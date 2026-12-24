@@ -1,0 +1,948 @@
+%% yogasana.sty -- libreria di ideogrammi (glifi TikZ) delle asana
+%% Estratto e unificato dalle sequenze "perme" (v15) e "Margherita" (v4).
+%% Associa: chiave asana  ->  ideogramma (glifo)  +  nome leggibile.
+%%
+%% Dipendenze: tikz, xcolor. Nessun'altra.
+%% Uso minimo:
+%%   \usepackage{yogasana}
+%%   \asanaicon{sirsasana}        % disegna il glifo
+%%   \asananame{sirsasana}        % stampa "Salamba Sirsasana"
+%%   \asanaentry{trikonasana}     % glifo + nome in linea
+%%   \poseHeadstand               % i glifi grezzi restano disponibili
+%%   \setasanaink{teal}           % cambia il colore dell'inchiostro
+%%   \asanachart                  % catalogo di tutte le asana registrate
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{yogasana}[2026/06/20 v1.0 Asana glyph library (TikZ ideograms)]
+
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+
+%% ---- colore dell'inchiostro (configurabile) -------------------------------
+%% Rispetta un eventuale colore Accent gia' definito dal documento ospite;
+%% altrimenti usa il marrone delle sequenze originali.
+\providecolor{Accent}{HTML}{7A3E2A}
+\colorlet{asanaink}{Accent}
+\newcommand{\setasanaink}[1]{\colorlet{asanaink}{#1}}
+
+%% ---- stile e bounding box dei glifi (namespace interno) -------------------
+\tikzset{asanaglyph/.style={x=0.62mm,y=0.62mm,line width=1.25pt,
+  line cap=round,line join=round,draw=asanaink,fill=asanaink}}
+\newcommand{\asanabbx}{\useasboundingbox (-9.5,-1.5) rectangle (10.5,20.5);}
+
+%% ===========================================================================
+%% IDEOGRAMMI (55 glifi). Comandi pubblici \poseXxx, invariati nell'aspetto.
+%% ===========================================================================
+% --- sedute / respiro ---
+\newcommand{\poseSeated}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,5)--(0,13.5);\fill (0,15.6) circle(1.9);
+  \draw (0,13)--(-5.5,4);\draw (0,13)--(5.5,4);
+  \draw (0,5)--(-6,1)--(0,0.4)--(6,1)--(0,5);\end{tikzpicture}}
+
+\newcommand{\poseSeatedTwist}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,2)--(0,7.5);\fill (0,9.4) circle(1.6);
+  \draw (0,7)--(-3.2,3.2);\draw (0,7)--(3,4.8);
+  \draw (0,2)--(-5,1)--(0,0.4)--(4,1);\end{tikzpicture}}
+
+% --- quadrupedia / melting heart ---
+\newcommand{\poseTable}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,7)--(4,7);\draw (-3,7)--(-3,0);\draw (4,7)--(4,0);
+  \fill (-4.8,6.2) circle(1.5);\draw (-3,7)--(-4.4,6.4);\end{tikzpicture}}
+
+\newcommand{\poseAnahata}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (5,0)--(4,7);\draw (4,7) to[out=200,in=30] (-2,2);
+  \draw (-2,2)--(-7,0.6);\fill (-3.4,1) circle(1.4);\end{tikzpicture}}
+
+\newcommand{\poseDog}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,16)--(-8,0);\draw (0,16)--(8,0);\fill (-5,4.6) circle(1.6);\end{tikzpicture}}
+
+% --- saluti / flussi ---
+\newcommand{\poseSun}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,8) circle(2.5);
+  \foreach \a in {0,45,...,315}{\draw ([shift={(0,8)}]\a:3.2)--([shift={(0,8)}]\a:4.8);}\end{tikzpicture}}
+
+\newcommand{\poseWave}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-7,4) to[out=35,in=145] (-2,4) to[out=-35,in=215] (3,4) to[out=35,in=145] (8,4);
+  \draw (-7,8) to[out=35,in=145] (-2,8) to[out=-35,in=215] (3,8) to[out=35,in=145] (8,8);\end{tikzpicture}}
+
+\newcommand{\poseMoon}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill[even odd rule] (0,8) circle(3.6) (2.4,8) circle(3.3);\end{tikzpicture}}
+
+% --- piedi / affondi ---
+\newcommand{\poseLunge}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (1,8)--(4,4)--(4,0);\draw (1,8)--(-4,2)--(-8,0.6);
+  \draw (1,8)--(1,13.5);\fill (1,15.6) circle(1.85);
+  \draw (1,13.5)--(-1,19.5);\draw (1,13.5)--(3,19.5);\end{tikzpicture}}
+
+\newcommand{\poseWarriorII}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (7,0)--(7,5.5)--(1.5,6.5);\draw (1.5,6.5)--(-8,0);
+  \draw (1.5,6.5)--(1.5,12.5);\fill (1.5,14.6) circle(1.9);
+  \draw (-6,12.5)--(9,12.5);\end{tikzpicture}}
+
+\newcommand{\poseWarriorI}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (6,0)--(6,6)--(2,7);\draw (2,7)--(-8,0);
+  \draw (2,7)--(2,13);\fill (2,15) circle(1.85);
+  \draw (2,13)--(0.4,19.5);\draw (2,13)--(3.6,19.5);\end{tikzpicture}}
+
+\newcommand{\poseWarriorIII}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,8);\draw (0,8)--(8,8.5);\fill (9.5,8.7) circle(1.5);
+  \draw (8,8.5)--(10.5,9);\draw (0,8)--(-8,7.4);\end{tikzpicture}}
+
+\newcommand{\poseTriangle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0)--(0,9)--(8,0);\draw (0,9)--(4.5,11.5);\fill (6,12.9) circle(1.7);
+  \draw (4.5,11.5)--(5.6,18);\draw (4.5,11.5)--(7,3);\end{tikzpicture}}
+
+\newcommand{\poseTwistTri}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0)--(0,9)--(8,0);\draw (0,9)--(5,11);\fill (6.4,12) circle(1.5);
+  \draw (5,11)--(4,17);\draw (5,11)--(0,2);\end{tikzpicture}}
+
+\newcommand{\poseSideAngle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (6,0)--(6,6)--(2,5);\draw (2,5)--(-8,0);\draw (2,5)--(6,8);
+  \fill (7.6,9) circle(1.6);\draw (6,8)--(10.5,11);\draw (6,8)--(6.6,1);\end{tikzpicture}}
+
+\newcommand{\poseHalfMoon}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (2,0)--(2,8);\draw (2,8)--(-5,9);\fill (-6.4,9.2) circle(1.5);
+  \draw (2,8)--(9,8.5);\draw (-4.5,8.7)--(-5.5,1);\draw (-4.5,9)--(-3.5,15);\end{tikzpicture}}
+
+\newcommand{\posePyramid}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (6,0)--(2,7)--(-7,0);\draw (2,7)--(6.2,3);\fill (7.2,1.9) circle(1.5);
+  \draw (3.2,6)--(1.6,6.8);\end{tikzpicture}}
+
+\newcommand{\poseStandBack}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,7);\draw (0,7) to[out=85,in=-70] (-2,12.5);
+  \fill (-2.7,14.4) circle(1.8);\draw (-2,12.5)--(-5.5,14.5);\end{tikzpicture}}
+
+\newcommand{\poseStandSplit}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,8);\draw (0,8)--(2.2,17);\draw (0,8) to[out=-95,in=85] (0.5,2.2);
+  \fill (0.6,0.9) circle(1.3);\draw (0.5,2.2)--(0.3,0.4);\end{tikzpicture}}
+
+\newcommand{\poseBalance}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,8);\draw (0,8)--(0,13.5);\fill (0,15.6) circle(1.9);
+  \draw (0,8)--(4,12)--(7,17);\draw (0,13)--(5,15);\draw (0,13)--(-3.5,9.5);\end{tikzpicture}}
+
+% --- inversioni ---
+\newcommand{\posePincha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3.8,0.5)--(3.8,0.5);\fill (-2.6,2.1) circle(1.1);
+  \draw (0,0.5) to[out=92,in=-78] (1.4,12.6);\draw (1.4,12.6)--(0.7,20.4);\draw (1.4,12.6)--(2.1,20.4);\end{tikzpicture}}
+
+\newcommand{\poseShoulderstand}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.6)--(0,16.5);\fill (-3,0.7) circle(1.5);\draw (-3,0.7)--(-1,0.9);
+  \draw (2,2)--(0.4,7);\draw (-1.6,0.7)--(2,1.6);\end{tikzpicture}}
+
+% --- equilibri sulle braccia ---
+\newcommand{\poseCrow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0)--(1,5);\draw (1,5) to[out=20,in=180] (5,6);\draw (5,6)--(8,8.5);
+  \draw (5,6)--(2.5,3.2);\fill (-2,3.8) circle(1.4);\end{tikzpicture}}
+
+\newcommand{\poseFirefly}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(1,3.6);\draw (1,3.6)--(0,5);\draw (0,5)--(9,6.2);
+  \fill (2.4,5.4) circle(1.3);\end{tikzpicture}}
+
+\newcommand{\poseSideBalance}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(2,4)--(5,5);\draw (5,5)--(9,2.3);\draw (5,5)--(8,11);
+  \fill (1,4.7) circle(1.3);\draw (2.2,4.2)--(7,9);\end{tikzpicture}}
+
+% --- anche / spaccate ---
+\newcommand{\poseLizard}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (5,0)--(5,6)--(1,5);\draw (1,5)--(-4,1)--(-8,0);\draw (1,5)--(3,2.2);
+  \fill (4,1.4) circle(1.3);\draw (2.6,2)--(2,0.3);\end{tikzpicture}}
+
+\newcommand{\posePigeon}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.4)--(3,0.4);\draw (0,3)--(-9,0.3);\draw (0,3) to[out=80,in=-80] (0.6,8);
+  \fill (1,9.6) circle(1.6);\draw (0.6,8)--(2.5,11);\end{tikzpicture}}
+
+\newcommand{\poseSplits}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-9,0.4)--(0,1)--(9,0.4);\draw (0,1)--(0,7);\fill (0,8.8) circle(1.7);
+  \draw (0,7)--(-1.6,11.5);\draw (0,7)--(1.6,11.5);\end{tikzpicture}}
+
+\newcommand{\poseGate}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,5);\draw (0,5)--(9,0.3);\draw (0,5)--(4,7);\fill (5.3,8) circle(1.5);
+  \draw (4,7)--(8.5,9);\draw (4,7)--(7,3);\end{tikzpicture}}
+
+\newcommand{\poseCompass}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,1)--(-1,6);\fill (-1.5,7.5) circle(1.5);\draw (0,1)--(7,11);
+  \draw (-0.9,5.6)--(6.2,10.2);\draw (0,1)--(4,0.6);\end{tikzpicture}}
+
+% --- piegamenti seduti ---
+\newcommand{\poseFold}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,1.5)--(10.5,1.5);\draw (10.5,1.5)--(10.5,3.4);\draw (0,1.5)--(1.3,6.6);
+  \draw (1.3,6.6) to[out=-18,in=152] (7.6,2.9);\fill (8.5,2.5) circle(1.5);
+  \draw (1.9,6.1) to[out=-22,in=150] (9.8,2.1);\end{tikzpicture}}
+
+\newcommand{\poseBoat}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,1)--(-3,7);\fill (-4,8.4) circle(1.5);\draw (0,1)--(7,8);
+  \draw (-2.6,6.2)--(4.2,7.6);\end{tikzpicture}}
+
+% --- archi ---
+\newcommand{\poseCobra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (2,1)--(10,0.6);\draw (2,1) to[out=150,in=-30] (-2.5,4);
+  \fill (-4,4.8) circle(1.5);\draw (-2.2,3.6)--(-1.2,0.6);\end{tikzpicture}}
+
+\newcommand{\poseLocust}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (1,1) to[out=160,in=-30] (-3,3.4);\fill (-4.7,3.9) circle(1.4);
+  \draw (1,1) to[out=20,in=210] (7,3.6);\draw (-2.6,3)--(3,1.8);\draw (-1,1)--(2,1);\end{tikzpicture}}
+
+\newcommand{\poseBow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1.2,1)--(1.2,1);\draw (-1.2,1) to[out=150,in=-45] (-5.5,5.4);
+  \fill (-6.8,5.9) circle(1.6);\draw (1.2,1) to[out=30,in=225] (5.4,5.4);
+  \draw (5.4,5.4)--(3.7,8.3);\draw (-5,5)--(4.3,7.7);\end{tikzpicture}}
+
+\newcommand{\poseBridge}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (6.5,0)--(6.5,5)--(1,5)--(-4,1);\fill (-5.8,1.1) circle(1.6);
+  \draw (-4,1)--(-5.2,1.1);\draw (6,0)--(7.2,0);\end{tikzpicture}}
+
+\newcommand{\poseFish}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-5,0.6) to[out=30,in=200] (-1,4) to[out=-20,in=150] (3,0.8);
+  \fill (-5.6,0.7) circle(1.3);\draw (3,0.8)--(8,1.1);\draw (5,0.6)--(6.4,1.9);\end{tikzpicture}}
+
+% --- supine ---
+\newcommand{\poseHappyBaby}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-6,1.2) circle(1.4);\draw (-4.2,1.2)--(0,1);
+  \draw (0,1)--(2,5)--(1.6,7.2);\draw (0,1)--(-1,5)--(-1.4,7.2);
+  \draw (-3,1.3)--(1.4,6.9);\draw (-3,1.3)--(-1.2,6.9);\end{tikzpicture}}
+
+\newcommand{\poseSavasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.5,1.5) circle(1.4);\draw (-6,1.4)--(5,1.4);
+  \draw (-4,1.4)--(-6.5,2.9);\draw (-4,1.4)--(-6.5,-0.1);
+  \draw (5,1.4)--(7.6,2.5);\draw (5,1.4)--(7.6,0.3);\end{tikzpicture}}
+
+% ===== Pose aggiuntive per la sequenza di Margherita =====
+\newcommand{\poseMountain}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,13);\fill (0,15) circle(1.9);
+  \draw (0,12)--(-2.5,5);\draw (0,12)--(2.5,5);\end{tikzpicture}}
+
+\newcommand{\poseTree}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,8);\draw (0,8)--(4,6)--(0.6,5);
+  \draw (0,8)--(0,13);\fill (0,15) circle(1.9);
+  \draw (0,13)--(-1,18);\draw (0,13)--(1,18);\end{tikzpicture}}
+
+\newcommand{\poseEagle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(0,6);\draw (0,6)--(2.5,3.5)--(-0.5,1.5);
+  \draw (0,6)--(0,12);\fill (0,14) circle(1.85);
+  \draw (0,11)--(1.3,9)--(0,7);\end{tikzpicture}}
+
+\newcommand{\poseDancer}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0)--(-1,7);\draw (-1,7)--(3,9);\fill (4.5,9.6) circle(1.6);
+  \draw (-1,7)--(-5,9.5)--(-6,13);\draw (2.5,8.7)--(-5,12);\draw (3,9)--(7,11);\end{tikzpicture}}
+
+\newcommand{\poseSquat}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0)--(-4,4.5)--(0,3.5)--(4,4.5)--(4,0);
+  \draw (0,3.5)--(0,10);\fill (0,12) circle(1.8);
+  \draw (0,8.5)--(-3,6);\draw (0,8.5)--(3,6);\end{tikzpicture}}
+
+\newcommand{\poseTwistChair}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0)--(1,5)--(-1,6);\draw (-1,6)--(0,11);\fill (0,13) circle(1.8);
+  \draw (0,9.5)--(4,8.5);\draw (0,9.5)--(-2,7.5);\end{tikzpicture}}
+
+\newcommand{\poseCatCow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,7)--(-3,0);\draw (4,7)--(4,0);
+  \draw (-3,7) to[out=35,in=145] (4,7);
+  \fill (-4.6,5.6) circle(1.5);\draw (-3,7)--(-4.3,6);\end{tikzpicture}}
+
+\newcommand{\poseChild}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (3,2)--(6,0.4);\draw (3,2) to[out=200,in=20] (-3,1);
+  \fill (-4.4,1) circle(1.4);\draw (-3,1)--(-7,0.5);\end{tikzpicture}}
+
+\newcommand{\poseTripod}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,1.0) circle(1.3);\draw (-4,0.4)--(-1.3,2.6);\draw (4,0.4)--(1.3,2.6);
+  \draw (0,2.2)--(0,11.3);\draw (0,11.3)--(-3.8,19.3);\draw (0,11.3)--(3.8,19.3);\end{tikzpicture}}
+
+\newcommand{\poseSideCrow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0)--(1,4);\draw (1,4)--(3,5);
+  \draw (3,5)--(6,3.2);\draw (6,3.2)--(8.5,4.5);
+  \fill (-2,3.6) circle(1.4);\end{tikzpicture}}
+
+\newcommand{\poseDolphin}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0)--(-4,0);\draw (-4,0)--(0,13);\draw (0,13)--(8,0);
+  \fill (-5,2) circle(1.4);\end{tikzpicture}}
+
+\newcommand{\poseBoundAngle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,3)--(-5,0.9)--(0,0.4)--(5,0.9)--(0,3);
+  \draw (0,3)--(0,9);\fill (0,11) circle(1.8);
+  \draw (0,8)--(-3,2);\draw (0,8)--(3,2);\end{tikzpicture}}
+
+% ===== Pose aggiuntive (Prasarita A/C, verticale a mani libere) =====
+\newcommand{\poseWideFoldA}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0.4)--(0,11)--(8,0.4);\draw (0,11)--(0,2.4);\fill (0,1.1) circle(1.3);\draw (-1.8,0.4)--(1.8,0.4);\end{tikzpicture}}
+
+\newcommand{\poseWideFoldC}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0.4)--(0,11)--(8,0.4);\draw (0,11)--(0,3);\fill (0,1.6) circle(1.3);
+  \draw (0,3.6)--(-2.6,10);\draw (0,3.6)--(2.6,10);\end{tikzpicture}}
+
+\newcommand{\poseHeadstand}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,1.0) circle(1.3);\draw (-2.6,0.4)--(0,2.0);\draw (2.6,0.4)--(0,2.0);
+  \draw (0,2.0)--(0,12.5);\draw (0,12.5)--(-0.35,20.3);\draw (0,12.5)--(0.35,20.3);\end{tikzpicture}}
+
+\newcommand{\poseBhujapida}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0)--(0,3.5);\draw (2,0)--(0,3.5);
+  \draw (0,3.5)--(2.6,4.8);
+  \fill (-2.8,2) circle(1.3);
+  \draw (2.6,4.8)--(-4,3.2);\draw (2.6,4.8)--(-4,4.4);
+  \draw (-3.4,3.5)--(-2.4,4.1);\end{tikzpicture}}
+
+%% ===========================================================================
+%% REGISTRO asana -> glifo + nome
+%% ===========================================================================
+\makeatletter
+%% stampa una chiave permettendo l'a-capo dopo ogni trattino
+\def\asana@kchar#1{\ifx\relax#1\else
+  #1\if#1-\penalty\z@\fi
+  \expandafter\asana@kchar\fi}
+\newcommand{\asanakey}[1]{\expandafter\asana@kchar\detokenize{#1}\relax}
+\newcommand{\asana@list}{}
+\newcommand{\asana@do}[1]{}
+\newcount\asana@n \asana@n=0\relax
+%% \DeclareAsana{chiave}{\poseCmd}{Nome leggibile}
+\newcommand{\DeclareAsana}[3]{%
+  \@namedef{asana@glyph@#1}{#2}%
+  \@namedef{asana@name@#1}{#3}%
+  \g@addto@macro\asana@list{\asana@do{#1}}%
+  \global\advance\asana@n\@ne
+}
+%% numero di asana registrate (glifo nativo + mappate)
+\newcommand{\asanatotal}{\number\asana@n}
+%% \AsanaAlias{nuova-chiave}{chiave-esistente}  (non compare nel catalogo)
+\newcommand{\AsanaAlias}[2]{%
+  \@ifundefined{asana@glyph@#2}%
+    {\PackageWarning{yogasana}{AsanaAlias: chiave bersaglio '#2' non definita}}%
+    {\expandafter\let\csname asana@glyph@#1\expandafter\endcsname
+        \csname asana@glyph@#2\endcsname
+     \expandafter\let\csname asana@name@#1\expandafter\endcsname
+        \csname asana@name@#2\endcsname}%
+}
+%% accessori pubblici
+\newcommand{\asanaicon}[1]{%
+  \@ifundefined{asana@glyph@#1}%
+    {\PackageWarning{yogasana}{asana sconosciuta: '#1'}\fbox{\,?\,}}%
+    {\@nameuse{asana@glyph@#1}}%
+}
+\newcommand{\asananame}[1]{%
+  \@ifundefined{asana@name@#1}%
+    {\PackageWarning{yogasana}{asana sconosciuta: '#1'}\texttt{#1}}%
+    {\@nameuse{asana@name@#1}}%
+}
+\newcommand{\asanaentry}[1]{\asanaicon{#1}\,\asananame{#1}}
+%% catalogo a galleria (non richiede longtable)
+\newcommand{\asanachartwidth}{3.1cm}
+\newcommand{\asana@chartitem}[1]{%
+  \begin{minipage}[t]{\asanachartwidth}\centering
+    \@nameuse{asana@glyph@#1}\par\smallskip
+    {\footnotesize\@nameuse{asana@name@#1}}\par
+    {\scriptsize\ttfamily\asanakey{#1}}
+  \end{minipage}%
+  \hspace{0.25cm plus 0.45cm minus 0.1cm}\penalty0\hspace{0pt}}
+\newcommand{\asanachart}{%
+  \begingroup
+  \renewcommand{\asana@do}[1]{\asana@chartitem{##1}}%
+  \noindent\asana@list\par
+  \endgroup}
+\makeatother
+
+%% ---- popolamento del registro ---------------------------------------------
+\DeclareAsana{sukhasana}{\poseSeated}{Sukhasana}
+\DeclareAsana{ardha-matsyendrasana}{\poseSeatedTwist}{Ardha Matsyendrasana}
+\DeclareAsana{bharmanasana}{\poseTable}{Bharmanasana (tabletop)}
+\DeclareAsana{anahatasana}{\poseAnahata}{Anahatasana}
+\DeclareAsana{adho-mukha-svanasana}{\poseDog}{Adho Mukha Svanasana}
+\DeclareAsana{surya}{\poseSun}{Surya (sole)}
+\DeclareAsana{jala}{\poseWave}{Jala (acqua)}
+\DeclareAsana{chandra}{\poseMoon}{Chandra (luna)}
+\DeclareAsana{anjaneyasana}{\poseLunge}{Anjaneyasana}
+\DeclareAsana{virabhadrasana-ii}{\poseWarriorII}{Virabhadrasana II}
+\DeclareAsana{virabhadrasana-i}{\poseWarriorI}{Virabhadrasana I}
+\DeclareAsana{virabhadrasana-iii}{\poseWarriorIII}{Virabhadrasana III}
+\DeclareAsana{trikonasana}{\poseTriangle}{Utthita Trikonasana}
+\DeclareAsana{parivrtta-trikonasana}{\poseTwistTri}{Parivrtta Trikonasana}
+\DeclareAsana{parsvakonasana}{\poseSideAngle}{Utthita Parsvakonasana}
+\DeclareAsana{ardha-chandrasana}{\poseHalfMoon}{Ardha Chandrasana}
+\DeclareAsana{parsvottanasana}{\posePyramid}{Parsvottanasana}
+\DeclareAsana{anuvittasana}{\poseStandBack}{Anuvittasana (standing backbend)}
+\DeclareAsana{urdhva-prasarita-eka-padasana}{\poseStandSplit}{Urdhva Prasarita Eka Padasana}
+\DeclareAsana{utthita-hasta-padangusthasana}{\poseBalance}{Utthita Hasta Padangusthasana}
+\DeclareAsana{pincha-mayurasana}{\posePincha}{Pincha Mayurasana}
+\DeclareAsana{sarvangasana}{\poseShoulderstand}{Salamba Sarvangasana}
+\DeclareAsana{bakasana}{\poseCrow}{Bakasana}
+\DeclareAsana{tittibhasana}{\poseFirefly}{Tittibhasana}
+\DeclareAsana{vasisthasana}{\poseSideBalance}{Vasisthasana}
+\DeclareAsana{utthan-pristhasana}{\poseLizard}{Utthan Pristhasana (lizard)}
+\DeclareAsana{eka-pada-rajakapotasana}{\posePigeon}{Eka Pada Rajakapotasana}
+\DeclareAsana{hanumanasana}{\poseSplits}{Hanumanasana}
+\DeclareAsana{parighasana}{\poseGate}{Parighasana}
+\DeclareAsana{parivrtta-surya-yantrasana}{\poseCompass}{Parivrtta Surya Yantrasana (compass)}
+\DeclareAsana{paschimottanasana}{\poseFold}{Paschimottanasana}
+\DeclareAsana{navasana}{\poseBoat}{Paripurna Navasana}
+\DeclareAsana{bhujangasana}{\poseCobra}{Bhujangasana}
+\DeclareAsana{shalabhasana}{\poseLocust}{Salabhasana}
+\DeclareAsana{dhanurasana}{\poseBow}{Dhanurasana}
+\DeclareAsana{setu-bandhasana}{\poseHeadBridge}{Setu Bandhasana}
+\DeclareAsana{matsyasana}{\poseFish}{Matsyasana}
+\DeclareAsana{ananda-balasana}{\poseHappyBaby}{Ananda Balasana}
+\DeclareAsana{savasana}{\poseSavasana}{Savasana}
+\DeclareAsana{tadasana}{\poseMountain}{Tadasana}
+\DeclareAsana{vrksasana}{\poseTree}{Vrksasana}
+\DeclareAsana{garudasana}{\poseEagle}{Garudasana}
+\DeclareAsana{natarajasana}{\poseDancer}{Natarajasana}
+\DeclareAsana{malasana}{\poseSquat}{Malasana}
+\DeclareAsana{parivrtta-utkatasana}{\poseTwistChair}{Parivrtta Utkatasana}
+\DeclareAsana{marjaryasana}{\poseCatCow}{Marjaryasana (cat)}
+\DeclareAsana{balasana}{\poseChild}{Balasana}
+\DeclareAsana{sirsasana-ii}{\poseTripod}{Salamba Sirsasana II (tripod)}
+\DeclareAsana{parsva-bakasana}{\poseSideCrow}{Parsva Bakasana}
+\DeclareAsana{catur-svanasana}{\poseDolphin}{Ardha Pincha Mayurasana (delfino)}
+\DeclareAsana{baddha-konasana}{\poseBoundAngle}{Baddha Konasana}
+\DeclareAsana{prasarita-padottanasana-a}{\poseWideFoldA}{Prasarita Padottanasana A}
+\DeclareAsana{prasarita-padottanasana-c}{\poseWideFoldC}{Prasarita Padottanasana C}
+\DeclareAsana{sirsasana}{\poseHeadstand}{Salamba Sirsasana}
+\DeclareAsana{bhujapidasana}{\poseBhujapida}{Bhujapidasana}
+
+%% alias comodi (EN / forme alternative)
+\AsanaAlias{downward-dog}{adho-mukha-svanasana}
+\AsanaAlias{happy-baby}{ananda-balasana}
+\AsanaAlias{crow}{bakasana}
+\AsanaAlias{tripod}{sirsasana-ii}
+\AsanaAlias{dolphin}{catur-svanasana}
+\AsanaAlias{bridge}{setu-bandhasana}
+\AsanaAlias{forward-fold}{paschimottanasana}
+\AsanaAlias{boat}{navasana}
+\AsanaAlias{tree}{vrksasana}
+\AsanaAlias{mountain}{tadasana}
+\AsanaAlias{corpse}{savasana}
+\AsanaAlias{salamba-sirsasana}{sirsasana}
+\AsanaAlias{salamba-sarvangasana}{sarvangasana}
+
+%% ===========================================================================
+%% v2 -- nuovi ideogrammi + corpus esteso (Ashtanga primaria/intermedia + Hatha/Iyengar)
+%% Le asana prive di glifo proprio sono mappate sulla figura archetipica piu' affine.
+%% ===========================================================================
+
+% candidate new glyphs, same asanaglyph style from yogasana.sty
+\newcommand{\posePlank}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (9,0.4)--(-3,3.6);\draw (-3,3.6)--(-3.8,0.4);
+  \fill (-5.2,4.1) circle(1.4);\draw (-3,3.6)--(-4,3.9);\end{tikzpicture}}
+\newcommand{\poseChaturanga}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (8,1.6)--(-4,1.6);\fill (-5.4,1.7) circle(1.3);
+  \draw (-2,1.6)--(-2.3,0.4);\draw (3,1.6)--(2.8,0.4);\draw (8,1.6)--(8,0.5);\end{tikzpicture}}
+\newcommand{\poseUpDog}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.4)--(-3,7);\draw (-3,7) to[out=-15,in=165] (3,3.5);\draw (3,3.5)--(9,0.6);
+  \fill (-2.3,8.9) circle(1.4);\draw (-3,7)--(-2.6,7.7);\end{tikzpicture}}
+\newcommand{\poseCamel}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.4)--(4.5,0.4);\draw (-1,0.4)--(-1,7);
+  \draw (-1,7) to[out=105,in=-25] (-4,10.5);\fill (-5.4,11.2) circle(1.5);
+  \draw (-3.6,9.6)--(3.5,1);\end{tikzpicture}}
+\newcommand{\poseWheel}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0.5) to[out=78,in=102] (8,0.5);\draw (-8,0.5)--(-8,2.6);\draw (8,0.5)--(8,2.6);
+  \fill (-6,2.3) circle(1.3);\end{tikzpicture}}
+\newcommand{\posePlow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0.4)--(0,12)--(4,0.6);\fill (5.6,0.7) circle(1.3);\draw (4,0.6)--(7.6,0.6);\end{tikzpicture}}
+\newcommand{\poseUttanasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,9);\draw (0,9) to[out=-72,in=82] (1.7,1.8);
+  \fill (2.0,0.7) circle(1.4);\draw (1.2,3)--(0.5,0.4);\end{tikzpicture}}
+\newcommand{\poseUtkatasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (2,0.4)--(2,5);\draw (2,5)--(-1,6.5);\draw (-1,6.5)--(2,12);
+  \fill (2.4,13.8) circle(1.7);\draw (2,12)--(4.6,18);\draw (2,12)--(3.1,18);\end{tikzpicture}}
+\newcommand{\poseHero}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.4)--(4,0.4);\draw (0,0.6)--(0,10);\fill (0,12) circle(1.8);
+  \draw (0,9)--(-3,5);\draw (0,9)--(3,5);\end{tikzpicture}}
+\newcommand{\poseRecTwist}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-8,1.7) circle(1.5);\draw (-6.2,1.6)--(2,1.3);
+  \draw (2,1.3)--(5,4.5)--(8,1.2);\draw (-3,1.5)--(6.5,4.2);\draw (-3,1.5)--(7,2);\end{tikzpicture}}
+
+%% --- registro esteso ---
+%% -- nuovi glifi nativi --
+\DeclareAsana{phalakasana}{\posePlank}{Phalakasana (plank)}
+\DeclareAsana{chaturanga-dandasana}{\poseChaturanga}{Chaturanga Dandasana}
+\DeclareAsana{urdhva-mukha-svanasana}{\poseUpDog}{Urdhva Mukha Svanasana}
+\DeclareAsana{ustrasana}{\poseCamel}{Ustrasana}
+\DeclareAsana{urdhva-dhanurasana}{\poseWheel}{Urdhva Dhanurasana}
+\DeclareAsana{halasana}{\posePlow}{Halasana}
+\DeclareAsana{uttanasana}{\poseUttanasana}{Uttanasana}
+\DeclareAsana{utkatasana}{\poseUtkatasana}{Utkatasana}
+\DeclareAsana{virasana}{\poseHero}{Virasana}
+\DeclareAsana{supta-matsyendrasana}{\poseRecTwist}{Supta Matsyendrasana}
+
+%% -- in piedi --
+\AsanaAlias{samasthiti}{tadasana}
+\DeclareAsana{urdhva-vrksasana}{\poseUrdhvaHasta}{Urdhva Hastasana}
+\DeclareAsana{ardha-uttanasana}{\poseHalfFold}{Ardha Uttanasana}
+\DeclareAsana{padangusthasana}{\posePadangustha}{Padangusthasana}
+\DeclareAsana{padahastasana}{\posePadahasta}{Padahastasana}
+\DeclareAsana{ashwa-sanchalanasana}{\poseHighLunge}{Ashwa Sanchalanasana (high lunge)}
+\DeclareAsana{parivrtta-parsvakonasana}{\poseRevSideAngle}{Parivrtta Parsvakonasana}
+\DeclareAsana{prasarita-padottanasana-b}{\posePrasaritaB}{Prasarita Padottanasana B}
+\DeclareAsana{prasarita-padottanasana-d}{\posePrasaritaD}{Prasarita Padottanasana D}
+\DeclareAsana{parivrtta-ardha-chandrasana}{\poseRevHalfMoon}{Parivrtta Ardha Chandrasana}
+\DeclareAsana{ardha-baddha-padmottanasana}{\poseHalfLotusFold}{Ardha Baddha Padmottanasana}
+\DeclareAsana{viparita-virabhadrasana}{\poseReverseWarrior}{Viparita Virabhadrasana (reverse warrior)}
+\DeclareAsana{skandasana}{\poseSideLunge}{Skandasana}
+\DeclareAsana{durvasasana}{\poseLegBehindHead}{Durvasasana}
+\DeclareAsana{vatayanasana}{\poseHorse}{Vatayanasana}
+
+%% -- equilibri in piedi --
+\DeclareAsana{ardha-baddha-padma-vrksasana}{\poseHalfLotusTree}{Ardha Baddha Padma Vrksasana}
+\DeclareAsana{svarga-dvijasana}{\poseBirdOfParadise}{Svarga Dvijasana (bird of paradise)}
+\DeclareAsana{parivrtta-hasta-padangusthasana}{\poseRevBalance}{Parivrtta Hasta Padangusthasana}
+
+%% -- marcatori --
+\DeclareAsana{surya-namaskara}{\poseSuryaNam}{Surya Namaskara}
+\DeclareAsana{chandra-namaskara}{\poseChandraNam}{Chandra Namaskara}
+
+%% -- sedute --
+\DeclareAsana{dandasana}{\poseStaff}{Dandasana}
+\DeclareAsana{padmasana}{\poseLotus}{Padmasana}
+\DeclareAsana{ardha-padmasana}{\poseHalfLotus}{Ardha Padmasana}
+\DeclareAsana{baddha-padmasana}{\poseBoundLotus}{Baddha Padmasana}
+\DeclareAsana{siddhasana}{\poseSiddha}{Siddhasana}
+\DeclareAsana{gomukhasana}{\poseGomukha}{Gomukhasana}
+\DeclareAsana{vajrasana}{\poseVajra}{Vajrasana}
+\DeclareAsana{supta-virasana}{\poseReclinedHero}{Supta Virasana}
+\DeclareAsana{agnistambhasana}{\poseFireLog}{Agnistambhasana (fire log)}
+\DeclareAsana{mandukasana}{\poseFrog}{Mandukasana (frog)}
+\DeclareAsana{yoga-mudrasana}{\poseYogaMudra}{Yoga Mudrasana}
+\DeclareAsana{tolasana}{\poseLifted}{Tolasana / Utpluthih}
+\DeclareAsana{kukkutasana}{\poseKukkuta}{Kukkutasana}
+\DeclareAsana{garbha-pindasana}{\poseEmbryo}{Garbha Pindasana}
+\DeclareAsana{supta-baddha-konasana}{\poseSuptaBound}{Supta Baddha Konasana}
+\DeclareAsana{upavistha-konasana}{\poseWideSeatedFold}{Upavistha Konasana}
+
+%% -- piegamenti seduti --
+\DeclareAsana{janu-sirsasana}{\poseJanu}{Janu Sirsasana}
+\DeclareAsana{parivrtta-janu-sirsasana}{\posePjanu}{Parivrtta Janu Sirsasana}
+\DeclareAsana{ardha-baddha-padma-paschimottanasana}{\poseHalfLotusSeatFold}{Ardha Baddha Padma Paschimottanasana}
+\DeclareAsana{trianga-mukhaikapada-paschimottanasana}{\poseTriMukha}{Trianga Mukhaikapada Paschimottanasana}
+\DeclareAsana{krounchasana}{\poseHeron}{Krounchasana (heron)}
+\DeclareAsana{marichyasana-a}{\poseMarichyFold}{Marichyasana A}
+\DeclareAsana{marichyasana-b}{\poseMarichyB}{Marichyasana B}
+\DeclareAsana{marichyasana-c}{\poseMarichyTwist}{Marichyasana C}
+\DeclareAsana{marichyasana-d}{\poseMarichyD}{Marichyasana D}
+\DeclareAsana{kurmasana}{\poseTortoise}{Kurmasana (tortoise)}
+\DeclareAsana{supta-kurmasana}{\poseSuptaKurma}{Supta Kurmasana}
+\DeclareAsana{akarna-dhanurasana}{\poseArcher}{Akarna Dhanurasana}
+\DeclareAsana{ubhaya-padangusthasana}{\poseUpwardBoat}{Ubhaya Padangusthasana}
+\DeclareAsana{urdhva-mukha-paschimottanasana}{\poseUMP}{Urdhva Mukha Paschimottanasana}
+\DeclareAsana{ardha-navasana}{\poseHalfBoat}{Ardha Navasana}
+
+%% -- torsioni --
+\DeclareAsana{bharadvajasana}{\poseTwistSide}{Bharadvajasana}
+\DeclareAsana{jathara-parivartanasana}{\poseJathara}{Jathara Parivartanasana}
+
+%% -- anche --
+\DeclareAsana{rajakapotasana}{\poseKingPigeon}{Rajakapotasana (king pigeon)}
+\DeclareAsana{eka-pada-rajakapotasana-ii}{\poseEPRajaII}{Eka Pada Rajakapotasana II}
+\DeclareAsana{samakonasana}{\poseStraddleSplit}{Samakonasana}
+\DeclareAsana{kapotasana}{\poseKapotasana}{Kapotasana}
+\DeclareAsana{bhekasana}{\poseBhekasana}{Bhekasana (frog)}
+\DeclareAsana{supta-padangusthasana}{\poseSuptaPadangustha}{Supta Padangusthasana}
+\DeclareAsana{anantasana}{\poseSideReclining}{Anantasana}
+
+%% -- archi --
+\DeclareAsana{salamba-bhujangasana}{\poseSphinx}{Salamba Bhujangasana (sphinx)}
+\DeclareAsana{purna-salabhasana}{\posePurnaLocust}{Purna Salabhasana}
+\DeclareAsana{parsva-dhanurasana}{\poseSideBow}{Parsva Dhanurasana}
+\DeclareAsana{laghu-vajrasana}{\poseLaghuVajra}{Laghu Vajrasana}
+\DeclareAsana{dwi-pada-viparita-dandasana}{\poseVipDanda}{Dwi Pada Viparita Dandasana}
+\DeclareAsana{uttana-padasana}{\poseUttanaPada}{Uttana Padasana}
+\DeclareAsana{purvottanasana}{\poseReversePlank}{Purvottanasana (upward plank)}
+\DeclareAsana{setu-bandha-sarvangasana}{\poseBridge}{Setu Bandha Sarvangasana}
+\DeclareAsana{eka-pada-setu-bandhasana}{\poseOneLegBridge}{Eka Pada Setu Bandhasana}
+
+%% -- core / braccia --
+\DeclareAsana{kakasana}{\poseKaka}{Kakasana}
+\DeclareAsana{astavakrasana}{\poseEightAngle}{Astavakrasana}
+\DeclareAsana{eka-pada-koundinyasana-i}{\poseKoundinya}{Eka Pada Koundinyasana I}
+\DeclareAsana{eka-pada-koundinyasana-ii}{\poseEPKII}{Eka Pada Koundinyasana II}
+\DeclareAsana{dwi-pada-koundinyasana}{\poseDPK}{Dwi Pada Koundinyasana}
+\DeclareAsana{galavasana}{\poseFlyingPigeon}{Galavasana (flying pigeon)}
+\DeclareAsana{mayurasana}{\poseMayura}{Mayurasana (peacock)}
+\DeclareAsana{lolasana}{\poseLolasana}{Lolasana}
+\DeclareAsana{adho-mukha-vrksasana}{\poseHandstand}{Adho Mukha Vrksasana (handstand)}
+\DeclareAsana{vrschikasana}{\poseScorpion}{Vrschikasana (scorpion)}
+\DeclareAsana{eka-hasta-bhujasana}{\poseEkaHasta}{Eka Hasta Bhujasana}
+\DeclareAsana{dwi-hasta-bhujasana}{\poseDwiHasta}{Dwi Hasta Bhujasana}
+
+%% -- inversioni --
+\AsanaAlias{salamba-sirsasana-i}{sirsasana}
+\DeclareAsana{mukta-hasta-sirsasana}{\poseMuktaHasta}{Mukta Hasta Sirsasana}
+\DeclareAsana{baddha-hasta-sirsasana}{\poseBaddhaHasta}{Baddha Hasta Sirsasana}
+\DeclareAsana{niralamba-sarvangasana}{\poseNiralamba}{Niralamba Sarvangasana}
+\DeclareAsana{karnapidasana}{\poseKneesToEars}{Karnapidasana}
+\DeclareAsana{urdhva-padmasana}{\poseShoulderLotus}{Urdhva Padmasana (in Sarvangasana)}
+\DeclareAsana{pindasana}{\posePindaShoulder}{Pindasana (in Sarvangasana)}
+\DeclareAsana{viparita-karani}{\poseLegsUpWall}{Viparita Karani}
+
+%% -- supine / restorative --
+\DeclareAsana{apanasana}{\poseApanasana}{Apanasana (knees to chest)}
+\DeclareAsana{makarasana}{\poseProne}{Makarasana (crocodile)}
+\DeclareAsana{matsya-kridasana}{\poseFlappingFish}{Matsya Kridasana}
+\DeclareAsana{advasana}{\poseAdvasana}{Advasana}
+
+%% -- quadrupedia --
+\DeclareAsana{vyaghrasana}{\poseTiger}{Vyaghrasana (tiger)}
+\DeclareAsana{bitilasana}{\poseCow}{Bitilasana (cow)}
+\DeclareAsana{parsva-balasana}{\poseThreadNeedle}{Parsva Balasana (thread the needle)}
+
+%% alias v2
+\AsanaAlias{plank}{phalakasana}
+\AsanaAlias{low-plank}{chaturanga-dandasana}
+\AsanaAlias{side-plank}{vasisthasana}
+\AsanaAlias{upward-dog}{urdhva-mukha-svanasana}
+\AsanaAlias{up-dog}{urdhva-mukha-svanasana}
+\AsanaAlias{camel}{ustrasana}
+\AsanaAlias{wheel}{urdhva-dhanurasana}
+\AsanaAlias{plow}{halasana}
+\AsanaAlias{chair}{utkatasana}
+\AsanaAlias{hero}{virasana}
+\AsanaAlias{lotus}{padmasana}
+\AsanaAlias{staff}{dandasana}
+\AsanaAlias{handstand}{adho-mukha-vrksasana}
+\AsanaAlias{scorpion}{vrschikasana}
+\AsanaAlias{peacock}{mayurasana}
+\AsanaAlias{cobra}{bhujangasana}
+\AsanaAlias{locust}{shalabhasana}
+\AsanaAlias{bow}{dhanurasana}
+\AsanaAlias{triangle}{trikonasana}
+\AsanaAlias{side-angle}{parsvakonasana}
+\AsanaAlias{half-moon}{ardha-chandrasana}
+\AsanaAlias{eagle}{garudasana}
+\AsanaAlias{dancer}{natarajasana}
+\AsanaAlias{fish}{matsyasana}
+\AsanaAlias{garland}{malasana}
+\AsanaAlias{warrior-i}{virabhadrasana-i}
+\AsanaAlias{warrior-ii}{virabhadrasana-ii}
+\AsanaAlias{warrior-iii}{virabhadrasana-iii}
+\AsanaAlias{standing-fold}{uttanasana}
+\AsanaAlias{reverse-warrior}{viparita-virabhadrasana}
+\AsanaAlias{king-pigeon}{rajakapotasana}
+\AsanaAlias{standing-split}{urdhva-prasarita-eka-padasana}
+
+%% ===========================================================================
+%% v3 -- ideogrammi distinti aggiuntivi (per ridurre i glifi condivisi)
+%% ===========================================================================
+\newcommand{\poseStaff}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(8,0.6);\draw (-3,0.6)--(-3,9);\fill (-3,11) circle(1.7);
+  \draw (-3,6.5)--(-1.5,1);\end{tikzpicture}}
+\newcommand{\poseLotus}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-5,0.6)--(0,2)--(5,0.6);\draw (0,2)--(0,10);\fill (0,12) circle(1.8);
+  \draw (0,7)--(-4,1.6);\draw (0,7)--(4,1.6);\end{tikzpicture}}
+\newcommand{\poseGomukha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(3,0.6);\draw (-1.6,1)--(1.6,1);\draw (0,1.6)--(0,8);\fill (0,10) circle(1.7);
+  \draw (0,7.5)--(1.6,11.5)--(-0.6,9);\draw (0,5.5)--(-2,8)--(0,9);\end{tikzpicture}}
+\newcommand{\poseJanu}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (1,0.6)--(9,0.6);\draw (1,0.6)--(-3.4,3)--(-1,0.8);
+  \draw (1,1.5) to[out=55,in=178] (5,2.6);\fill (6.4,2.5) circle(1.4);\draw (3,2.4)--(8,1);\end{tikzpicture}}
+\newcommand{\poseTriMukha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (1,0.6)--(9,0.6);\draw (1,0.6)--(-4,0.7);
+  \draw (1,1.4) to[out=55,in=178] (5,2.4);\fill (6.4,2.3) circle(1.4);\draw (3,2.2)--(8,1);\end{tikzpicture}}
+\newcommand{\poseMarichyFold}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (2,0.6)--(9,0.6);\draw (0,0.6)--(0,5);\draw (0,5)--(0.6,0.8);
+  \draw (2,1.2) to[out=60,in=170] (6,2.2);\fill (7.3,2.1) circle(1.3);\draw (4,2.1)--(0.4,3.4);\end{tikzpicture}}
+\newcommand{\poseTortoise}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-9,0.5)--(9,0.5);\draw (-8,0.5)--(-3,2.4)--(0,0.7)--(3,2.4)--(8,0.5);
+  \fill (0,1.6) circle(1.2);\end{tikzpicture}}
+\newcommand{\poseWideSeatedFold}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-9,0.6)--(0,1)--(9,0.6);\draw (0,1)--(0,4);\fill (0,5.6) circle(1.5);\end{tikzpicture}}
+\newcommand{\poseTwistSide}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.6)--(5,0.6);\draw (0,0.6)--(0,2)--(4,1.2);\draw (0,1)--(0.6,8);\fill (-1.4,9.6) circle(1.6);
+  \draw (0.4,6.5)--(-3,5.6);\draw (0.4,6.5)--(3.2,7.6);\end{tikzpicture}}
+\newcommand{\poseMarichyTwist}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (3,0.6)--(9,0.6);\draw (1,0.6)--(1,5);\draw (3,1)--(2.4,8);\fill (1,9.6) circle(1.6);
+  \draw (2.6,6)--(-1,5);\draw (2.6,6)--(5,7);\end{tikzpicture}}
+\newcommand{\poseHeron}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(2,0.6);\draw (-1,0.8)--(-1,7);\fill (-1,9) circle(1.6);
+  \draw (-1,3)--(5,16);\draw (-1,6)--(5,16);\end{tikzpicture}}
+\newcommand{\poseUpwardBoat}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.6)--(-1.4,6);\fill (-2,7.5) circle(1.5);\draw (0,0.6)--(3,16);\draw (-1,5)--(3,16);\end{tikzpicture}}
+\newcommand{\poseKingPigeon}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(1,0.6);\draw (1,1)--(5,3)--(3,7);
+  \draw (1,1) to[out=120,in=-40] (-3,9);\fill (-4.2,9.8) circle(1.5);\draw (-3.4,8)--(3,7);\end{tikzpicture}}
+\newcommand{\poseMayura}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7,3) circle(1.4);\draw (-5,2.9)--(9,2.4);\draw (-1,2.7)--(-1,0.4);\draw (0.2,2.7)--(0.2,0.4);\end{tikzpicture}}
+\newcommand{\poseLifted}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,3.2);\draw (0,3.2)--(0,6);\fill (0,7.8) circle(1.5);
+  \draw (0,4.6)--(-3,3)--(-1,2);\draw (0,4.6)--(3,3)--(1,2);\end{tikzpicture}}
+\newcommand{\poseEightAngle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.4)--(0,3);\draw (2,0.4)--(0,3);\fill (-2.6,3.3) circle(1.3);
+  \draw (0,3)--(4,4)--(8.5,3);\end{tikzpicture}}
+\newcommand{\poseKoundinya}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.4)--(-0.5,3);\draw (1.5,0.4)--(-0.5,3);\fill (-3,3) circle(1.3);
+  \draw (-0.5,3)--(7,6);\draw (-0.5,3)--(-3.5,1.2);\end{tikzpicture}}
+\newcommand{\poseHandstand}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1.3,0.4)--(0,4.6);\draw (1.3,0.4)--(0,4.6);\fill (2.0,2.0) circle(1.1);
+  \draw (0,4.6)--(0,12.6);\draw (0,12.6)--(-2.8,19.8);\draw (0,12.6)--(1.9,20.6);\end{tikzpicture}}
+\newcommand{\poseScorpion}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,6)--(-3.2,0.4);\draw (0,6)--(3.2,0.4);\fill (0,3) circle(1.4);
+  \draw (0,6)--(0,13);\draw (0,13)--(2.4,16.5)--(-1.2,14);\end{tikzpicture}}
+\newcommand{\poseLegsUpWall}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7,1.5) circle(1.5);\draw (-5.2,1.4)--(1,1.2);\draw (1,1.2)--(1.8,13);
+  \draw (-3,1.4)--(-1,0.4);\draw (-3,1.4)--(-1,2.4);\end{tikzpicture}}
+\newcommand{\poseReversePlank}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (8,0.5)--(-2,4.5);\draw (-2,4.5)--(-2.6,0.4);\fill (-3.8,5.1) circle(1.4);
+  \draw (-2,4.5)--(-3,4.9);\end{tikzpicture}}
+\newcommand{\poseHalfFold}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,9);\draw (0,9)--(7,9);\fill (8.6,9) circle(1.5);\draw (5,9)--(4,2);\end{tikzpicture}}
+\newcommand{\poseSideReclining}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-8,2) circle(1.5);\draw (-6.2,1.8)--(2,1.4);\draw (-5,1.8)--(-7,0.4);
+  \draw (2,1.4)--(5,8);\draw (2,3)--(5,8);\end{tikzpicture}}
+\newcommand{\poseSuptaPadangustha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-8,1.7) circle(1.5);\draw (-6.2,1.5)--(1,1.3);\draw (1,1.3)--(8,1);
+  \draw (1,1.3)--(4,12);\draw (-2,1.5)--(4,12);\end{tikzpicture}}
+\newcommand{\poseKneesToEars}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (4,0.6)--(0,9)--(-3,1.2)--(-5,0.6);\fill (5.4,0.7) circle(1.3);\draw (4,0.6)--(6.8,0.6);\end{tikzpicture}}
+\newcommand{\poseHalfBoat}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.6)--(-3.4,2.0);\fill (-4.5,2.4) circle(1.4);\draw (0,0.6)--(7,2.0);
+  \draw (-2.4,1.6)--(4.6,1.8);\end{tikzpicture}}
+\newcommand{\poseSphinx}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (9,0.5)--(-1,0.5);\draw (-1,0.5)--(-2.2,2.4);\fill (-3.6,3.0) circle(1.3);
+  \draw (-6,0.6)--(-1.4,0.6);\end{tikzpicture}}
+
+%% ===========================================================================
+%% v4 -- ulteriori ideogrammi distinti (pose diverse separate)
+%% ===========================================================================
+\newcommand{\poseFrog}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-6,0.6)--(-2,3.2)--(0,1)--(2,3.2)--(6,0.6);\draw (0,1)--(0,9);\fill (0,11) circle(1.7);\end{tikzpicture}}
+\newcommand{\poseThreadNeedle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-7.5,0.6)--(-3,0.6);\draw (-3,0.6)--(2.5,5);\draw (2.5,5)--(4,0.6)--(6,0.6);
+  \fill (-3.4,1.0) circle(1.3);\draw (0.4,3.0)--(1.8,6.4);\end{tikzpicture}}
+\newcommand{\poseKapotasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.6)--(4,0.6);\draw (-1,0.6)--(-1,6);\draw (-1,6) to[out=120,in=55] (-5,3);
+  \fill (-5.6,1.6) circle(1.4);\draw (-4.8,3.6)--(3,1);\end{tikzpicture}}
+\newcommand{\poseBhekasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.6,1.7) circle(1.3);\draw (-6,1.2)--(-5,2.2)--(-1,0.8);\draw (-1,0.8)--(3,0.8);
+  \draw (3,0.8)--(5,3.2)--(2,2.2);\draw (-3,1.1)--(4,2.8);\end{tikzpicture}}
+\newcommand{\poseFlyingPigeon}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.4)--(-0.5,3);\draw (0.5,0.4)--(-0.5,3);\fill (-3,3.2) circle(1.3);
+  \draw (-2,4)--(2,4);\draw (-0.5,3)--(6,7);\end{tikzpicture}}
+\newcommand{\poseStraddleSplit}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-9,0.5)--(9,0.5);\draw (0,0.5)--(0,8.5);\fill (0,10.5) circle(1.7);
+  \draw (0,7.5)--(-3.2,5.5);\draw (0,7.5)--(3.2,5.5);\end{tikzpicture}}
+\newcommand{\poseEmbryo}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,6.2) circle(1.7);\draw (-3,1.6)--(0,2.9)--(3,1.6);\draw (0,2.9)--(0,4.6);
+  \draw (-2,3.2)--(-3.6,4.8);\draw (2,3.2)--(3.6,4.8);\end{tikzpicture}}
+\newcommand{\poseFireLog}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.7)--(4,0.7);\draw (-4,2.3)--(4,2.3);\draw (0,2.6)--(0,9);\fill (0,11) circle(1.7);\end{tikzpicture}}
+\newcommand{\poseArcher}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.8)--(7,0.8);\draw (-2,0.8)--(-2,7);\fill (-2,9) circle(1.5);
+  \draw (-2,1.4)--(2.4,8);\draw (-2,5.5)--(2.4,8);\end{tikzpicture}}
+\newcommand{\poseReclinedHero}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.6)--(3,3.4)--(6,0.6);\draw (0,0.6)--(-8,1.5);\fill (-8.8,2.2) circle(1.4);\end{tikzpicture}}
+\newcommand{\poseUttanaPada}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.6,3) circle(1.3);\draw (-6,2.4)--(-3,3)--(0,1);\draw (0,1)--(6.5,8);\draw (-1,2.6)--(5.5,8);\end{tikzpicture}}
+\newcommand{\poseLegBehindHead}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,9);\draw (0,9)--(0,12.5);\fill (0,14.3) circle(1.6);
+  \draw (0,9)--(-4,15)--(2.2,14);\end{tikzpicture}}
+\newcommand{\poseBirdOfParadise}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,8);\draw (0,8)--(0,12);\fill (0,13.8) circle(1.6);
+  \draw (0,8)--(7,15.5);\draw (0,10)--(7,15.5);\end{tikzpicture}}
+\newcommand{\poseHorse}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (2,0.4)--(2,5);\draw (2,5)--(0,7);\draw (0,7)--(-3.5,1);\draw (0,7)--(0,12);
+  \fill (0,13.8) circle(1.6);\draw (0,10.5)--(1.4,12.5)--(-1.2,11.5);\end{tikzpicture}}
+\newcommand{\poseApanasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.4,1.7) circle(1.4);\draw (-5.8,1.4)--(0,1.2);\draw (0,1.2)--(1.5,4.2)--(-2,3.2);
+  \draw (-3,1.6)--(1,4);\end{tikzpicture}}
+
+%% v5 -- glifi nuovi (tigre, goddess, wild thing, noose, prone, foot-behind-head)
+\newcommand{\poseTiger}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,5)--(-4,0.6);\draw (-4,5)--(3,5);\draw (3,5)--(3,0.6);
+  \draw (3,5)--(8,11);\fill (-5.4,6.0) circle(1.4);\draw (-4,5)--(-5,5.7);\end{tikzpicture}}
+\newcommand{\poseGoddess}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-6,0.4)--(-3,5)--(0,7);\draw (6,0.4)--(3,5)--(0,7);\draw (0,7)--(0,11.5);
+  \fill (0,13.3) circle(1.6);\draw (0,10)--(-3,12)--(-3,15);\draw (0,10)--(3,12)--(3,15);\end{tikzpicture}}
+\newcommand{\poseWildThing}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(-2,5.5);\draw (-2,5.5) to[out=25,in=150] (4,5.8);\draw (4,5.8)--(5.5,0.6);
+  \draw (-2,5.5)--(-5.6,8);\fill (-6.2,8.6) circle(1.3);\end{tikzpicture}}
+\newcommand{\poseNoose}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2.5,0.6)--(2.5,0.6);\draw (-1,0.6)--(-1,4);\draw (-1,4)--(0.6,8);
+  \fill (-1,9.6) circle(1.5);\draw (0.4,6.2)--(-3,3.6)--(-1.6,1);\draw (0.4,6.2)--(3,7.2);\end{tikzpicture}}
+\newcommand{\poseProne}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-7,0.6)--(3,0.6);\draw (-7,0.6)--(-8.6,1.3);\draw (-7,0.6)--(-8.6,0.2);
+  \draw (3,0.6)--(5.6,1.5);\fill (6.3,2.2) circle(1.3);\end{tikzpicture}}
+\newcommand{\poseFootBehindHead}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.8)--(7,0.8);\draw (-2,0.8)--(-2,7);\fill (-1.4,8.8) circle(1.5);
+  \draw (-2,2) to[out=125,in=-35] (-4,9.5);\draw (-4,9.5)--(0.4,9.2);\end{tikzpicture}}
+
+%% v5 -- asana aggiuntive (verificate online)
+\DeclareAsana{utkata-konasana}{\poseGoddess}{Utkata Konasana (goddess)}
+\DeclareAsana{camatkarasana}{\poseWildThing}{Camatkarasana (wild thing)}
+\DeclareAsana{pasasana}{\poseNoose}{Pasasana (noose)}
+\DeclareAsana{eka-pada-sirsasana}{\poseFootBehindHead}{Eka Pada Sirsasana}
+\DeclareAsana{simhasana}{\poseLion}{Simhasana (lion)}
+\DeclareAsana{bhadrasana}{\poseThrone}{Bhadrasana}
+\DeclareAsana{gorakshasana}{\poseGoraksha}{Gorakshasana}
+\DeclareAsana{visvamitrasana}{\poseVisvamitra}{Visvamitrasana}
+\DeclareAsana{dwi-pada-sirsasana}{\poseDwiPadaSirsa}{Dwi Pada Sirsasana}
+\DeclareAsana{yoganidrasana}{\poseYogaNidra}{Yoganidrasana}
+\DeclareAsana{kala-bhairavasana}{\poseKalaBhairava}{Kala Bhairavasana}
+\DeclareAsana{hamsasana}{\poseHamsa}{Hamsasana (swan)}
+\DeclareAsana{supta-konasana}{\poseWidePlow}{Supta Konasana}
+\DeclareAsana{ganda-bherundasana}{\poseGanda}{Ganda Bherundasana}
+\DeclareAsana{makara-adho-mukha-svanasana}{\poseForearmPlank}{Makara Adho Mukha Svanasana (dolphin plank)}
+\DeclareAsana{trivikramasana}{\poseTrivikrama}{Trivikramasana}
+\DeclareAsana{bharadvajasana-ii}{\poseBharadvajaII}{Bharadvajasana II}
+\DeclareAsana{paripurna-matsyendrasana}{\poseFullTwist}{Paripurna Matsyendrasana}
+\DeclareAsana{supta-vajrasana}{\poseSuptaVajra}{Supta Vajrasana}
+\DeclareAsana{hindolasana}{\poseCradle}{Hindolasana (cradle)}
+\DeclareAsana{kasyapasana}{\poseKasyapa}{Kasyapasana}
+\DeclareAsana{naginyasana}{\poseMermaid}{Eka Pada Rajakapotasana (mermaid)}
+\DeclareAsana{bhairavasana}{\poseBhairava}{Bhairavasana}
+
+%% v6 -- referee fix: affondo laterale per Skandasana
+\newcommand{\poseSideLunge}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(-1.5,4);\draw (-1.5,4)--(1,2);\draw (1,2)--(9,0.6);
+  \draw (1,2)--(1,7.5);\fill (1,9.2) circle(1.5);\draw (1,5.5)--(6,1.2);\end{tikzpicture}}
+
+%% v6 -- referee fix: cradle per Hindolasana
+\newcommand{\poseCradle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3.5,0.6)--(3.5,0.6);\draw (0,0.9)--(0,7);\fill (0,8.8) circle(1.5);
+  \draw (-3.8,4.4)--(3,5.2);\draw (0,5)--(-3.8,4.4);\draw (0,5)--(3,5.2);\end{tikzpicture}}
+
+%% v7 -- glifi propri per ex-ripieghi
+\newcommand{\poseGoraksha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1.4,0.5)--(0,1.4)--(1.4,0.5);\draw (0,1.4)--(0,8.2);\fill (0,10.0) circle(1.5);
+  \draw (0,6.2)--(-1.3,8)--(0,9.0)--(1.3,8)--(0,6.2);\end{tikzpicture}}
+\newcommand{\poseForearmPlank}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (8,1.9)--(-3,1.9);\fill (-4.4,2.0) circle(1.3);\draw (-3,1.9)--(-3,0.5);
+  \draw (-3,0.5)--(0.2,0.5);\draw (8,1.9)--(8,0.5);\end{tikzpicture}}
+\newcommand{\poseReverseWarrior}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,4.6)--(-6,0.6);\draw (0,4.6)--(2,2.4)--(3.2,0.6);\draw (0,4.6)--(-1.6,9);
+  \fill (-2.1,10.5) circle(1.4);\draw (-1.3,8)--(2.4,12);\draw (-1,6.6)--(-4,4.2);\end{tikzpicture}}
+\newcommand{\poseYogaMudra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(2,0.6);\draw (1,0.9)--(-3,2.7);\fill (-4.3,3.1) circle(1.3);
+  \draw (0.4,1.6)--(4,4.2);\end{tikzpicture}}
+
+%% =========================================================
+%% v8 -- un glifo per ogni asana: 64 nuovi glifi
+%% =========================================================
+
+\newcommand{\poseVisvamitra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-5,0.6)--(2,4);\draw (2,4)--(3,0.6);\draw (2,4)--(8,10.5);\draw (0.4,3.1)--(7,10);\fill (-5.6,1.7) circle(1.3);\end{tikzpicture}}
+\newcommand{\poseKalaBhairava}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-5,0.6)--(-3,2.2);\draw (-3,2.2)--(5,3.4);\fill (5.7,4.2) circle(1.3);\draw (1,3)--(5.5,7)--(2,6);\end{tikzpicture}}
+\newcommand{\poseKasyapa}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4.5,0.6)--(2,5);\draw (2,5)--(4,0.6);\draw (2,5)--(-0.5,3);\draw (0.6,4.2)--(-1.5,2.4);\fill (2.8,6.2) circle(1.3);\end{tikzpicture}}
+\newcommand{\poseHalfLotusFold}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,7);\draw (0,7)--(0,2.6);\fill (0,1.3) circle(1.3);\draw (0,5.5)--(3.5,4.2)--(1.6,6.6);\end{tikzpicture}}
+\newcommand{\poseNiralamba}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,1.3) circle(1.3);\draw (0,2.6)--(0,16);\draw (0,16)--(-0.7,20);\draw (0,16)--(0.7,20);\draw (-3.5,1)--(0,2.6);\draw (3.5,1)--(0,2.6);\end{tikzpicture}}
+\newcommand{\poseShoulderLotus}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,1.3) circle(1.3);\draw (0,2.6)--(0,13);\draw (-4,15)--(0,12.5)--(4,15);\draw (-4,15)--(0,16.5)--(4,15);\draw (-3,3.4)--(0,2.6)--(3,3.4);\end{tikzpicture}}
+\newcommand{\poseHeadBridge}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (7,0.6)--(2,0.6);\draw (2,0.6) to[out=150,in=-30] (-5,4);\fill (-6,4.6) circle(1.4);\draw (-4,3.6)--(0,0.7);\end{tikzpicture}}
+\newcommand{\poseOneLegBridge}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (6,0.6)--(2,0.6);\draw (2,0.6) to[out=150,in=-40] (-4,2.4);\fill (-5,3) circle(1.3);\draw (-1,1.6)--(4,8);\end{tikzpicture}}
+\newcommand{\poseSuptaBound}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.5,1.5) circle(1.4);\draw (-6,1.2)--(2,1.2);\draw (2,1.2)--(5,3.2)--(2.5,0.6);\draw (2,1.2)--(-1,3.4)--(1.5,0.6);\end{tikzpicture}}
+\newcommand{\poseThrone}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(0,2)--(4,0.6);\draw (-4,0.6)--(0,1.2)--(4,0.6);\draw (0,1.6)--(0,8);\fill (0,9.8) circle(1.5);\draw (0,6)--(-3,5);\draw (0,6)--(3,5);\end{tikzpicture}}
+\newcommand{\poseMuktaHasta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,1.4) circle(1.3);\draw (-5,0.5)--(-1.5,0.5);\draw (1.5,0.5)--(5,0.5);
+  \draw (0,2.6)--(0,12.5);\draw (0,12.5)--(-0.6,20.3);\draw (0,12.5)--(0.6,20.3);\end{tikzpicture}}
+\newcommand{\poseBaddhaHasta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,2.6) circle(1.3);\draw (-3.2,0.5)--(-3.2,2.4)--(3.2,2.4)--(3.2,0.5);
+  \draw (0,3.9)--(0,12.8);\draw (0,12.8)--(-0.6,20.4);\draw (0,12.8)--(0.6,20.4);\end{tikzpicture}}
+\newcommand{\poseWidePlow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (8,1.6) circle(1.3);\draw (7,1.4)--(-1,1.4);\draw (-1,1.4)--(-7,5);\draw (-1,1.4)--(-5,-0.6);\end{tikzpicture}}
+\newcommand{\posePindaShoulder}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (0,1.3) circle(1.3);\draw (0,2.6)--(0,10);\draw (0,10)--(-2.5,5)--(-0.5,3);\draw (0,10)--(2.5,5)--(0.5,3);\draw (-3,1)--(0,2.6)--(3,1);\end{tikzpicture}}
+\newcommand{\poseLion}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(3,0.6);\draw (0,0.9)--(0,7.5);\fill (0,9.3) circle(1.5);\draw (-2.6,11)--(-1,9.6);\draw (2.6,11)--(1,9.6);\draw (0,5)--(-3.5,2);\draw (0,5)--(3.5,2);\end{tikzpicture}}
+\newcommand{\poseHighLunge}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-7,0.6)--(0,5.5);\draw (0,5.5)--(2.5,2.5)--(2.5,0.6);\draw (0,5.5)--(0.5,11.5);\fill (0.7,13.3) circle(1.5);\draw (0.4,10)--(-1.5,15);\draw (0.4,10)--(2.3,15);\end{tikzpicture}}
+\newcommand{\posePadangustha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1.2,0.5)--(-1.2,7);\draw (1.2,0.5)--(1.2,7);\draw (0,7)--(0,3);\fill (0,1.9) circle(1.2);
+  \draw (0,2.6)--(-1.2,0.5)--(-2,1.2);\draw (0,2.6)--(1.2,0.5)--(2,1.2);\end{tikzpicture}}
+\newcommand{\posePadahasta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1.2,1.6)--(-1.2,7.5);\draw (1.2,1.6)--(1.2,7.5);\draw (0,7.5)--(0,3);\fill (0,1.9) circle(1.1);
+  \draw (-2.4,0.5)--(2.4,0.5);\draw (-1.2,1.6)--(-1.2,0.5);\draw (1.2,1.6)--(1.2,0.5);\end{tikzpicture}}
+\newcommand{\poseFullTwist}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(0,1.6)--(4,0.6);\draw (-4,0.6)--(0,1.1)--(4,0.6);\draw (0,1.4)--(0.6,7.5);\fill (-0.6,9.2) circle(1.5);\draw (0.4,5.5)--(-3.5,4);\draw (0.4,6.5)--(3.5,7.5);\end{tikzpicture}}
+\newcommand{\posePjanu}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.8)--(8,0.8);\draw (-2,0.8)--(-4,3);\draw (-4,3)--(-2,0.8);\draw (-2,0.8)--(4,5);\fill (5,5.8) circle(1.4);\draw (-2.5,2)--(5,5.4);\end{tikzpicture}}
+\newcommand{\poseBoundLotus}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(0,1.8)--(4,0.6);\draw (-4,0.6)--(0,1.1)--(4,0.6);\draw (0,1.8)--(0,8);\fill (0,9.8) circle(1.5);\draw (-2.5,7)--(3.5,3.5);\draw (2.5,7)--(-3.5,3.5);\end{tikzpicture}}
+\newcommand{\poseHalfLotus}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(0,1.4)--(4,0.6);\draw (0,1.4)--(0,8);\fill (0,9.8) circle(1.5);\draw (-3.5,0.8)--(0,2.8);\draw (0,5.5)--(-2.6,4.5);\draw (0,5.5)--(2.6,4.5);\end{tikzpicture}}
+\newcommand{\poseKukkuta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.5)--(4,0.5);\draw (-3,0.5)--(-3,3.5);\draw (3,0.5)--(3,3.5);\draw (-4,2.5)--(0,4)--(4,2.5);\draw (0,4)--(0,7);\fill (0,8.6) circle(1.4);\draw (-3.4,2.6)--(-1.6,4.2);\draw (3.4,2.6)--(1.6,4.2);\end{tikzpicture}}
+\newcommand{\poseLolasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.5)--(3,0.5);\draw (-2,0.5)--(-2,4);\draw (2,0.5)--(2,4);\draw (0,4.5)--(-3,2.6);\draw (0,4.5)--(3,2.6);\draw (0,4.5)--(0,7.5);\fill (0,9.2) circle(1.4);\draw (0,5)--(2.5,7);\draw (0,5)--(-2.5,7);\end{tikzpicture}}
+\newcommand{\poseDwiPadaSirsa}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(3,0.6);\draw (0,0.9)--(0,5.5);\fill (0,7.2) circle(1.5);\draw (-3,4)--(0,8.6)--(3,4);\draw (-3,4)--(0,5.6)--(3,4);\end{tikzpicture}}
+\newcommand{\poseYogaNidra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7,1.5) circle(1.4);\draw (-5.5,1.3)--(0,1.3);\draw (0,1.3)--(3,4)--(0,2.6);\draw (0,1.3)--(3,-0.4)--(0,2.3);\end{tikzpicture}}
+\newcommand{\poseEPRajaII}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-6,0.6)--(-2,0.6);\draw (-2,0.6)--(3,3);\draw (3,3) to[out=80,in=-10] (0.5,7.5);\fill (-0.5,8.4) circle(1.4);\draw (-0.5,7.5)--(2.5,5)--(3,3);\end{tikzpicture}}
+\newcommand{\poseMermaid}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-6,0.6)--(2,0.6);\draw (2,0.6)--(0,4.5);\fill (-1,6) circle(1.4);\draw (1,4.5)--(4,3.5)--(2.5,6);\draw (4,3.5)--(6,0.8);\end{tikzpicture}}
+\newcommand{\poseEPKII}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.4)--(-2,3.5);\draw (1.5,0.4)--(-2,3.5);\fill (-3.6,3.8) circle(1.3);\draw (-2,4)--(7,6);\draw (-1.5,3.4)--(4,2);\end{tikzpicture}}
+\newcommand{\poseDPK}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.4)--(0,3.5);\draw (1.5,0.4)--(0,3.5);\fill (-1.6,3.9) circle(1.3);\draw (0,3.8)--(6,6.5);\draw (0,3.8)--(6.5,5);\end{tikzpicture}}
+\newcommand{\poseFlappingFish}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-7,0.6)--(2,0.6);\draw (-7,0.6)--(-8.5,1.4);\draw (3,0.6)--(5.5,1.4);\fill (6.2,2.1) circle(1.3);\draw (-2,0.6)--(-1,3)--(-4,2.4);\end{tikzpicture}}
+\newcommand{\poseAdvasana}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (3,0.6)--(-5,0.6);\draw (3,0.6)--(4.5,1.3);\draw (3,0.6)--(4.5,-0.1);\fill (-6,0.9) circle(1.2);\draw (-5,0.6)--(-9,1.4);\draw (-5,0.6)--(-9,0.6);\end{tikzpicture}}
+\newcommand{\poseSuryaNam}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (5.5,15) circle(1.1);\foreach \a in {0,45,...,315}{\draw (5.5,15)+(\a:1.8)--+(\a:2.7);}
+  \draw (0,0.4)--(0,7);\fill (0,8.6) circle(1.4);\draw (0,6)--(-1.2,11)--(0,12.6)--(1.2,11)--(0,6);\end{tikzpicture}}
+\newcommand{\poseChandraNam}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (5.5,15) circle(2.0);\fill[white] (6.4,15.4) circle(1.8);
+  \draw (0,0.4)--(0,7);\fill (0,8.6) circle(1.4);\draw (0,6)--(-1.2,11)--(0,12.6)--(1.2,11)--(0,6);\end{tikzpicture}}
+\newcommand{\poseRevSideAngle}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-7,0.6)--(0,4);\draw (0,4)--(2,2)--(3,0.6);\draw (0,4)--(2.5,6);\fill (3.2,6.8) circle(1.3);\draw (1.5,5)--(4,0.8);\draw (2.5,5.6)--(1,9);\end{tikzpicture}}
+\newcommand{\poseRevHalfMoon}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,6);\draw (0,6)--(8,6.5);\draw (0,6)--(-2,6);\draw (-2,6)--(-2,0.6);\fill (-3.2,6.4) circle(1.3);\draw (-1.5,6)--(-1.5,10);\end{tikzpicture}}
+\newcommand{\poseTrivikrama}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,7);\draw (0,7)--(0,12);\fill (0,13.8) circle(1.5);\draw (0,7)--(1.2,19.5);\draw (0,11)--(1,17);\end{tikzpicture}}
+\newcommand{\poseRevBalance}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,8);\draw (0,8)--(8,8.3);\draw (0,8)--(0,12);\fill (0,13.8) circle(1.5);\draw (0,10.5)--(7,8.2);\end{tikzpicture}}
+\newcommand{\poseKaka}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.4)--(-2.4,2);\draw (-2.4,2)--(-0.3,3.2);\draw (1,0.4)--(1.2,2);\draw (1.2,2)--(-0.3,3.2);
+  \fill (-2.6,3.4) circle(1.2);\draw (-0.3,3.2)--(2,4);\draw (1.4,3.2)--(2.4,4.2);\end{tikzpicture}}
+\newcommand{\posePurnaLocust}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.4,2.0) circle(1.3);\draw (-6,1.5)--(-5,2.6)--(0,1.4);\draw (0,1.4)--(7,8.5);\draw (-4,1.6)--(2,1.4);\end{tikzpicture}}
+\newcommand{\poseSideBow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,1) to[out=75,in=-75] (1,9);\fill (2.4,9.6) circle(1.3);\draw (0.4,2)--(-3,3);\draw (0.7,8)--(-3,7);\draw (-3,3)--(-3,7);\end{tikzpicture}}
+\newcommand{\poseUrdhvaHasta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,9);\fill (0,10.8) circle(1.5);\draw (0,8)--(-1.6,13.5);\draw (0,8)--(1.6,13.5);\end{tikzpicture}}
+\newcommand{\poseHalfLotusTree}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.4)--(0,8);\draw (0,5)--(-3.2,3.8)--(-1,6.2)--(0,5);\draw (0,8)--(0,12);\fill (0,13.8) circle(1.5);\draw (0.8,9)--(-3,5);\end{tikzpicture}}
+\newcommand{\poseCow}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,5)--(-4,0.6);\draw (-4,5) to[out=-28,in=208] (3,5);\draw (3,5)--(3,0.6);\fill (-5.6,6.0) circle(1.3);\draw (-4,5)--(-5,5.8);\end{tikzpicture}}
+\newcommand{\posePrasaritaB}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0.4)--(0,11)--(8,0.4);\draw (0,11)--(0,3);\fill (0,1.7) circle(1.3);\draw (0,6)--(-2,7.5);\draw (0,6)--(2,7.5);\end{tikzpicture}}
+\newcommand{\posePrasaritaD}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-8,0.4)--(0,11)--(8,0.4);\draw (0,11)--(0,2.6);\fill (0,1.3) circle(1.2);\fill (-2.6,0.6) circle(0.7);\fill (2.6,0.6) circle(0.7);\draw (-1,2.2)--(-2.6,0.9);\draw (1,2.2)--(2.6,0.9);\end{tikzpicture}}
+\newcommand{\poseDwiHasta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-2,0.4)--(0,3);\draw (2,0.4)--(0,3);\fill (-1.4,3.6) circle(1.2);\draw (0,3)--(5,2.2)--(-5,2.2)--(0,3);\end{tikzpicture}}
+\newcommand{\poseLaghuVajra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.6)--(4,0.6);\draw (-1,0.6)--(-1,6);\draw (-1,6) to[out=125,in=50] (-5.5,1.3);\fill (-6.4,1.0) circle(1.3);\draw (-4.5,2.4)--(3,0.9);\end{tikzpicture}}
+\newcommand{\poseVipDanda}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-5,0.6)--(-2,0.6);\fill (-3.6,1.5) circle(1.3);\draw (-3,0.7) to[out=42,in=140] (5,2.2);\draw (5,2.2)--(7,0.6);\end{tikzpicture}}
+\newcommand{\poseJathara}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.5,1.5) circle(1.4);\draw (-6,1.3)--(0,1.3);\draw (0,1.3)--(6,5);\draw (0,1.3)--(6.6,3.6);\draw (-3,1.3)--(-3,3.4);\end{tikzpicture}}
+\newcommand{\poseSuptaVajra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (1,0.6)--(5,0.6);\draw (1,0.6)--(1,2.8);\draw (1,2.8) to[out=165,in=25] (-5,2);\fill (-6,2.3) circle(1.4);\draw (-2.5,2.2)--(-2,3.8);\end{tikzpicture}}
+\newcommand{\poseHalfLotusSeatFold}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.8)--(7,0.8);\draw (-1,0.8)--(1.5,2.6)--(-1,2.2);\draw (-1,2.6)--(5,1.4);\fill (5.9,1.7) circle(1.3);\draw (-0.4,2.4)--(2.5,4);\end{tikzpicture}}
+\newcommand{\poseMarichyB}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(2,1.4)--(-1,1.0);\draw (3,0.6)--(3,4);\draw (3,4)--(0.5,1.4);\draw (0.5,1.4)--(0.5,6);\fill (0.5,7.6) circle(1.3);\draw (3,3.5)--(0.5,4.5);\end{tikzpicture}}
+\newcommand{\poseMarichyD}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3,0.6)--(1.5,1.6)--(-1,1.1);\draw (3,0.6)--(3,4);\draw (3,4)--(0,1.6);\draw (0,1.6)--(0.6,6);\fill (-0.6,7.6) circle(1.3);\draw (0.4,4.5)--(-3,3.5);\draw (0.5,5)--(3,4.2);\end{tikzpicture}}
+\newcommand{\poseSuptaKurma}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(4,0.6);\fill (0,1.3) circle(1.2);\draw (-4,3.4)--(0,1.0)--(4,3.4);\draw (-3,0.8)--(-5,0.5);\draw (3,0.8)--(5,0.5);\end{tikzpicture}}
+\newcommand{\poseUMP}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (0,0.8)--(5,9);\draw (0,0.8)--(2.2,5);\fill (2.9,5.8) circle(1.3);\draw (2.2,5)--(4.6,8.4);\end{tikzpicture}}
+\newcommand{\poseBharadvajaII}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-4,0.6)--(3,0.6);\draw (3,0.6)--(1,2.4);\draw (-3,0.6)--(-1,2.2);\draw (0,1.2)--(0.6,7);\fill (-0.6,8.7) circle(1.4);\draw (0.4,5)--(-3.5,4);\draw (0.5,5.5)--(3,6.5);\end{tikzpicture}}
+\newcommand{\poseEkaHasta}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.4)--(0,2.2);\draw (2,0.4)--(0,2.2);\fill (-1.6,2.6) circle(1.2);\draw (0,2.2)--(8,1.6);\draw (0,2.2)--(-3,3.4);\end{tikzpicture}}
+\newcommand{\poseHamsa}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (6,2.6)--(-4,2.6);\fill (-5.4,2.9) circle(1.3);\draw (-2,2.6)--(-2,0.6);\draw (-2,0.6)--(-5,0.6);\draw (6,2.6)--(7,3.6);\end{tikzpicture}}
+\newcommand{\poseGanda}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-5.4,1.4) circle(1.3);\draw (-4,0.6)--(2,0.6);\draw (2,0.6)--(5,6)--(-1,5)--(-3,2.6);\end{tikzpicture}}
+\newcommand{\poseBhairava}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \fill (-7.4,1.6) circle(1.3);\draw (-6,1.4)--(2,1.4);\draw (2,1.4)--(6,1.4);\draw (-4,1.4)--(-7,4)--(-4.5,1.6);\end{tikzpicture}}
+\newcommand{\poseSiddha}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-3.5,0.6)--(0,1.6)--(3.5,0.6);\draw (0,1.6)--(0,7.5);\fill (0,9.3) circle(1.5);\draw (0,5.5)--(-3,2.6);\draw (0,5.5)--(3,2.6);\fill (-3,2.6) circle(0.6);\fill (3,2.6) circle(0.6);\end{tikzpicture}}
+\newcommand{\poseVajra}{\begin{tikzpicture}[asanaglyph]\asanabbx
+  \draw (-1,0.6)--(5,0.6);\draw (-1,0.6)--(0,1.9);\draw (0,1.9)--(0,8);\fill (0,9.8) circle(1.5);
+  \draw (0,6)--(-2.6,4.6);\draw (0,6)--(2.6,4.6);\end{tikzpicture}}

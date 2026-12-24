@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Marzio De Corato">
+<meta name="theme-color" content="#0c0b09">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Comporre sequenze di āsana con le figure, praticarle e stamparle in PDF. Nel browser, senza account.">
+<title>Vinyāsa Vidyā · Comporre sequenze di āsana</title>
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/componi.css">
+<link rel="stylesheet" href="assets/signature.css">
+<script type="module" src="assets/app.mjs"></script>
+<script defer src="assets/background.js"></script>
+</head>
+<body data-vista="home">
+<a class="skip" href="#scelta">Vai alla scelta della sequenza</a>
+<header class="top">
+  <a class="brand" href="#home"><img src="assets/mark.svg" width="32" height="32" alt=""><span>Vinyāsa <strong>Vidyā</strong></span></a>
+  <nav class="languages" aria-label="Pagine"><a href="#componi">Componi</a><a href="#repertorio">Repertorio</a><a href="#crediti">Licenza e crediti</a></nav>
+  <button type="button" id="theme" class="quiet">Tema chiaro</button>
+</header>
+<p id="guasto" class="notice" role="alert" hidden>Il sito non si è caricato del tutto. Controlla la connessione e ricarica la pagina.</p>
+
+<main id="home" class="page vista">
+  <div class="opening">
+    <div><h1>Vinyāsa <em>Vidyā</em></h1><p class="ask">Da quale sequenza vuoi cominciare?</p></div>
+    <p class="lead">L’arte di disporre le āsana. Scegli le figure dal repertorio, mettile in ordine, assegna a ciascuna respiri, lato e nota. La sequenza si pratica dallo schermo oppure si stampa in PDF. Tutto resta sul tuo dispositivo, senza account.</p>
+  </div>
+  <p id="again" class="again" hidden><a id="again-link" class="button primary" href="#componi">Riprendi</a></p>
+  <ol id="scelta" class="choices" tabindex="-1"></ol>
+  <p class="note">Le durate sono calcolate con cinque secondi per respiro; nel compositore il ritmo si può cambiare.</p>
+  <section class="machine-path" aria-labelledby="h-repertorio"><span class="stand" data-glifo="kapotasana"></span><div><h2 id="h-repertorio">Repertorio delle āsana</h2><p>182 āsana in dodici famiglie, con il nome in traslitterazione scientifica e quello italiano. Le figure sono costruite su un unico modello del corpo, con proporzioni e scala costanti. <a href="#repertorio">Apri il repertorio</a>.</p></div></section>
+  <section class="machine-path" aria-labelledby="h-stampa"><span class="stand" data-glifo="setu-bandhasana"></span><div><h2 id="h-stampa">Dalla sequenza alla carta</h2><p>Tre formati: scheda a griglia, sequenza commentata con le note, sole figure. Il PDF è vettoriale e viene scritto dal browser. Per un’edizione curata a mano la stessa sequenza si esporta in LaTeX.</p></div></section>
+  <section class="machine-path" aria-labelledby="h-pratica"><span class="stand" data-glifo="sirsasana"></span><div><h2 id="h-pratica">Pratica guidata</h2><p>Una figura alla volta, con il conteggio dei respiri, i lati e le ripetizioni. Lo schermo resta acceso e un suono, se lo vuoi, annuncia il cambio di posizione.</p></div></section>
+  <p class="note">Le sequenze pronte sono materiale di studio. Chi ha dolori, patologie o è in gravidanza chieda prima un parere medico e pratichi con un insegnante.</p>
+</main>
+
+<main id="repertorio" class="page vista"><h1>Repertorio</h1><p id="quante"></p><div id="famiglie"></div></main>
+
+<main id="crediti" class="page vista credits">
+  <h1>Licenza e crediti</h1>
+  <div class="licence"><strong>CC BY-NC-SA 4.0</strong><p>Vinyāsa Vidyā, © 2026 Marzio De Corato. Testi, figure e codice si possono riprodurre e modificare citando l’autore, senza fini commerciali e con la stessa licenza. <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Sintesi della licenza</a>.</p></div>
+  <h2>Figure</h2><p>I nuovi disegni nascono da un modello del corpo in tre dimensioni con lunghezze fisse. Quelli schematici vengono dal pacchetto LaTeX <a href="https://github.com/marzione00/YogaAsanaLaTex">yogasana</a>, dello stesso autore, che è pubblicato anche con licenza GPL 3.0.</p>
+  <h2>Aspetto</h2><p>Colori, forme e impianto delle pagine vengono da <a href="https://marzione00.github.io/R_Lab/">Ars Programmandi</a> di Marzio De Corato e seguono SistemiLab, di Marzio De Corato e Danilo Bruschi. Lo sfondo è un adattamento di quello di SistemiLab. La licenza è la stessa.</p>
+  <h2>Caratteri</h2><p>Vidya Title deriva da Chakra Petch; Vidya Sans e Vidya Mono derivano da IBM Plex, con l’aggiunta delle lettere per la traslitterazione. Licenza SIL Open Font License 1.1.</p>
+  <h2>Dati</h2><p>Il sito non ha account, non raccoglie statistiche e non invia le sequenze. Restano nel browser finché non le cancelli dalla scheda File. Un collegamento condiviso contiene la sequenza stessa: chi lo riceve può leggerla. GitHub Pages, che ospita il sito, tratta gli indirizzi IP secondo le proprie regole.</p>
+</main>
+
+<main id="componi" class="vista" data-area="sequenza">
+  <h1 class="sr-only">Compositore di sequenze</h1>
+  <section id="studio" class="area" aria-label="Materiali">
+    <div class="tabs"><div role="tablist" id="schede-studio" aria-label="Materiali">
+      <button type="button" role="tab" data-scheda="repertorio" aria-controls="studio-repertorio" aria-selected="true">Repertorio</button>
+      <button type="button" role="tab" data-scheda="blocchi" aria-controls="studio-blocchi" aria-selected="false" tabindex="-1">Blocchi</button>
+      <button type="button" role="tab" data-scheda="file" aria-controls="studio-file" aria-selected="false" tabindex="-1">File</button>
+      <button type="button" role="tab" data-scheda="guida" aria-controls="studio-guida" aria-selected="false" tabindex="-1">Guida</button>
+    </div></div>
+    <div id="studio-repertorio" class="panel" role="tabpanel" aria-label="Repertorio" tabindex="0">
+      <div class="find"><input type="search" id="cerca" placeholder="Cerca: sirsasana, triangolo" aria-label="Cerca un’āsana" autocomplete="off" spellcheck="false"><select id="famiglia" aria-label="Famiglia"></select></div>
+      <ul id="elenco" class="tiles"></ul>
+    </div>
+    <div id="studio-blocchi" class="panel" role="tabpanel" aria-label="Blocchi" tabindex="0" hidden><h2>Blocchi pronti</h2><p>Un blocco entra in fondo alla sequenza, con le sue ripetizioni. Dopo, ogni parte si modifica liberamente.</p><ul id="blocchi" class="cards"></ul></div>
+    <div id="studio-file" class="panel" role="tabpanel" aria-label="File" tabindex="0" hidden>
+      <h2>Le tue sequenze</h2><p>Restano in questo browser. Scarica il file per conservarne una copia o portarla altrove.</p>
+      <div class="tools"><button type="button" id="nuova">Nuova</button><button type="button" id="file-scarica">Scarica file</button><button type="button" id="file-apri">Apri file</button><button type="button" id="link">Crea collegamento</button></div>
+      <p id="link-riga" hidden><label for="link-testo">Chi apre questo collegamento riceve una copia della sequenza</label><input id="link-testo" readonly></p>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <ul id="mie" class="cards"></ul>
+      <h3>Dati nel browser</h3><p>Il comando cancella tutte le sequenze conservate qui.</p><button type="button" id="cancella">Cancella tutte le sequenze</button>
+    </div>
+    <div id="studio-guida" class="panel guide" role="tabpanel" aria-label="Guida" tabindex="0" hidden>
+      <h2>Guida</h2>
+      <h3>Comporre</h3><ul><li>Tocca un’āsana del repertorio: entra dopo quella selezionata, oppure in fondo.</li><li>Trascina le figure per cambiarne l’ordine, anche da una parte all’altra. Sul telefono tieni premuto un istante.</li><li>Con la tastiera: Alt e freccia a sinistra o a destra spostano la figura selezionata, Canc la toglie, Ctrl o ⌘ e Z annulla.</li></ul>
+      <h3>Tempi</h3><ul><li>Una posizione tenuta si misura in respiri o in minuti. In un saluto al sole ogni figura vale un’inspirazione oppure un’espirazione.</li><li>«Due lati» raddoppia la durata. Le ripetizioni appartengono alla parte.</li></ul>
+      <h3>Stampare</h3><ul><li>Nella scheda Anteprima scegli formato, figure per riga e inchiostro. Il PDF è uguale all’anteprima.</li><li>Il sorgente LaTeX richiede i pacchetti <a href="latex/vinyasa.sty" download>vinyasa.sty</a> e <a href="latex/yogasana.sty" download>yogasana.sty</a>.</li></ul>
+      <h3>Disegni</h3><p>Le figure in grigio hanno ancora il disegno schematico e verranno sostituite. Le sequenze già composte prenderanno da sole il disegno nuovo.</p>
+    </div>
+  </section>
+  <section id="sequenza" class="area" aria-label="Sequenza">
+    <div class="title-row"><input id="titolo" maxlength="120" aria-label="Titolo della sequenza" autocomplete="off"><output id="tempo"></output></div>
+    <div class="tools run-tools"><button type="button" id="pdf" class="primary">Crea PDF</button><button type="button" id="pratica">Pratica</button><button type="button" id="parte">Nuova parte</button><button type="button" id="annulla">Annulla</button><button type="button" id="ripeti">Ripeti</button></div>
+    <div id="tavolo" class="board"></div>
+    <div class="status-line"><span id="conto"></span><span id="salvato">Salvato nel browser</span></div>
+  </section>
+  <section id="documento" class="area" aria-label="Documento">
+    <div class="tabs"><div role="tablist" id="schede-documento" aria-label="Documento">
+      <button type="button" role="tab" data-scheda="asana" aria-controls="pannello" aria-selected="true">Āsana</button>
+      <button type="button" role="tab" data-scheda="testi" aria-controls="pannello" aria-selected="false" tabindex="-1">Testi</button>
+      <button type="button" role="tab" data-scheda="anteprima" aria-controls="pannello" aria-selected="false" tabindex="-1">Anteprima</button>
+      <button type="button" role="tab" data-scheda="pratica" aria-controls="pannello" aria-selected="false" tabindex="-1">Pratica</button>
+    </div><button type="button" id="largo" class="quiet">Allarga</button></div>
+    <div id="pannello" class="panel" role="tabpanel" aria-label="Documento" tabindex="0"></div>
+  </section>
+</main>
+<footer class="signature"><div><p><strong>Marzio De Corato</strong> · Licenza <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p><nav aria-label="Informazioni sul sito"><a href="#crediti">Licenza e crediti</a></nav></div></footer>
+<footer class="signature slim"><a href="#crediti"><strong>Marzio De Corato</strong> · Licenza CC BY-NC-SA 4.0</a></footer>
+<nav class="areas-bar" aria-label="Parti del compositore"><button type="button" data-area="studio" aria-pressed="false">Repertorio</button><button type="button" data-area="sequenza" aria-pressed="true">Sequenza</button><button type="button" data-area="documento" aria-pressed="false">Documento</button></nav>
+<noscript><p class="notice">Il compositore funziona nel browser e richiede JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,195 @@
+# chiave | nome IAST | nome comune | 2 = si esegue sui due lati
+[In piedi]
+tadasana|Tāḍāsana|montagna, samasthiti
+urdhva-vrksasana|Ūrdhva Hastāsana|braccia in alto
+uttanasana|Uttānāsana|piegamento in avanti in piedi
+ardha-uttanasana|Ardha Uttānāsana|mezzo piegamento in avanti
+padangusthasana|Pādāṅguṣṭhāsana|presa degli alluci
+padahastasana|Pādahastāsana|mani sotto i piedi
+adho-mukha-svanasana|Adho Mukha Śvānāsana|cane a testa in giù
+utkatasana|Utkaṭāsana|sedia
+parivrtta-utkatasana|Parivṛtta Utkaṭāsana|sedia in torsione|2
+utkata-konasana|Utkaṭa Koṇāsana|dea
+malasana|Mālāsana|ghirlanda
+skandasana|Skandāsana|affondo laterale|2
+anjaneyasana|Āñjaneyāsana|affondo basso|2
+ashwa-sanchalanasana|Aśva Sañcalanāsana|affondo alto|2
+virabhadrasana-i|Vīrabhadrāsana I|guerriero I|2
+virabhadrasana-ii|Vīrabhadrāsana II|guerriero II|2
+virabhadrasana-iii|Vīrabhadrāsana III|guerriero III|2
+viparita-virabhadrasana|Viparīta Vīrabhadrāsana|guerriero rovesciato|2
+trikonasana|Utthita Trikoṇāsana|triangolo|2
+parivrtta-trikonasana|Parivṛtta Trikoṇāsana|triangolo in torsione|2
+parsvakonasana|Utthita Pārśvakoṇāsana|angolo laterale|2
+parivrtta-parsvakonasana|Parivṛtta Pārśvakoṇāsana|angolo laterale in torsione|2
+prasarita-padottanasana-a|Prasārita Pādottānāsana A|piegamento a gambe divaricate, mani a terra
+prasarita-padottanasana-b|Prasārita Pādottānāsana B|piegamento a gambe divaricate, mani ai fianchi
+prasarita-padottanasana-c|Prasārita Pādottānāsana C|piegamento a gambe divaricate, mani intrecciate
+prasarita-padottanasana-d|Prasārita Pādottānāsana D|piegamento a gambe divaricate, presa degli alluci
+parsvottanasana|Pārśvottānāsana|allungamento laterale intenso, piramide|2
+parighasana|Parighāsana|sbarra, cancello|2
+[Equilibri in piedi]
+vrksasana|Vṛkṣāsana|albero|2
+garudasana|Garuḍāsana|aquila|2
+natarajasana|Naṭarājāsana|danzatore|2
+ardha-chandrasana|Ardha Candrāsana|mezza luna|2
+parivrtta-ardha-chandrasana|Parivṛtta Ardha Candrāsana|mezza luna in torsione|2
+utthita-hasta-padangusthasana|Utthita Hasta Pādāṅguṣṭhāsana|presa dell’alluce in piedi|2
+parivrtta-hasta-padangusthasana|Parivṛtta Hasta Pādāṅguṣṭhāsana|presa dell’alluce in torsione|2
+urdhva-prasarita-eka-padasana|Ūrdhva Prasārita Eka Pādāsana|spaccata in piedi|2
+ardha-baddha-padma-vrksasana|Ardha Baddha Padma Vṛkṣāsana|albero in mezzo loto legato|2
+ardha-baddha-padmottanasana|Ardha Baddha Padmottānāsana|piegamento in mezzo loto legato|2
+vatayanasana|Vātāyanāsana|cavallo|2
+svarga-dvijasana|Svarga Dvijāsana|uccello del paradiso|2
+trivikramasana|Trivikramāsana|gamba verticale in piedi|2
+durvasasana|Durvāsāsana|gamba dietro la testa in piedi|2
+[Sedute e loto]
+sukhasana|Sukhāsana|posizione comoda
+dandasana|Daṇḍāsana|bastone
+padmasana|Padmāsana|loto
+ardha-padmasana|Ardha Padmāsana|mezzo loto|2
+baddha-padmasana|Baddha Padmāsana|loto legato
+siddhasana|Siddhāsana|posizione del perfetto
+gorakshasana|Gorakṣāsana|Gorakṣa
+gomukhasana|Gomukhāsana|muso di mucca|2
+simhasana|Siṃhāsana|leone
+bhadrasana|Bhadrāsana|posizione propizia
+virasana|Vīrāsana|eroe
+vajrasana|Vajrāsana|fulmine
+supta-virasana|Supta Vīrāsana|eroe supino
+supta-vajrasana|Supta Vajrāsana|fulmine supino
+hindolasana|Hindolāsana|culla|2
+balasana|Bālāsana|bambino
+mandukasana|Maṇḍūkāsana|rana
+yoga-mudrasana|Yoga Mudrāsana|sigillo dello yoga
+tolasana|Tolāsana|bilancia, utpluthiḥ
+kukkutasana|Kukkuṭāsana|gallo
+garbha-pindasana|Garbha Piṇḍāsana|embrione
+baddha-konasana|Baddha Koṇāsana|angolo legato, farfalla
+supta-baddha-konasana|Supta Baddha Koṇāsana|angolo legato supino
+agnistambhasana|Agnistambhāsana|ceppi sovrapposti|2
+upavistha-konasana|Upaviṣṭa Koṇāsana|angolo seduto
+[Piegamenti seduti]
+paschimottanasana|Paścimottānāsana|piegamento in avanti seduto
+janu-sirsasana|Jānu Śīrṣāsana|testa al ginocchio|2
+parivrtta-janu-sirsasana|Parivṛtta Jānu Śīrṣāsana|testa al ginocchio in torsione|2
+ardha-baddha-padma-paschimottanasana|Ardha Baddha Padma Paścimottānāsana|piegamento seduto in mezzo loto legato|2
+trianga-mukhaikapada-paschimottanasana|Triaṅga Mukhaikapāda Paścimottānāsana|piegamento seduto con una gamba flessa|2
+krounchasana|Krauñcāsana|airone|2
+marichyasana-a|Marīcyāsana A|Marīci A|2
+marichyasana-b|Marīcyāsana B|Marīci B|2
+marichyasana-c|Marīcyāsana C|Marīci C|2
+marichyasana-d|Marīcyāsana D|Marīci D|2
+kurmasana|Kūrmāsana|tartaruga
+supta-kurmasana|Supta Kūrmāsana|tartaruga addormentata
+akarna-dhanurasana|Ākarṇa Dhanurāsana|arciere|2
+ubhaya-padangusthasana|Ubhaya Pādāṅguṣṭhāsana|presa di entrambi gli alluci
+urdhva-mukha-paschimottanasana|Ūrdhva Mukha Paścimottānāsana|piegamento seduto verso l’alto
+navasana|Paripūrṇa Nāvāsana|barca
+ardha-navasana|Ardha Nāvāsana|mezza barca
+parivrtta-surya-yantrasana|Parivṛtta Sūrya Yantrāsana|compasso, meridiana|2
+[Torsioni]
+ardha-matsyendrasana|Ardha Matsyendrāsana|mezzo signore dei pesci|2
+paripurna-matsyendrasana|Paripūrṇa Matsyendrāsana|signore dei pesci|2
+bharadvajasana|Bharadvājāsana|Bharadvāja|2
+bharadvajasana-ii|Bharadvājāsana II|Bharadvāja II|2
+pasasana|Pāśāsana|cappio|2
+supta-matsyendrasana|Supta Matsyendrāsana|torsione supina|2
+jathara-parivartanasana|Jaṭhara Parivartanāsana|torsione dell’addome|2
+[Anche e spaccate]
+eka-pada-rajakapotasana|Eka Pāda Rājakapotāsana|piccione reale|2
+eka-pada-rajakapotasana-ii|Eka Pāda Rājakapotāsana II|piccione reale II|2
+rajakapotasana|Rājakapotāsana|re dei piccioni
+naginyasana|Nāginyāsana|sirena|2
+hanumanasana|Hanumānāsana|spaccata sagittale|2
+samakonasana|Samakoṇāsana|spaccata frontale
+utthan-pristhasana|Utthāna Pṛṣṭhāsana|lucertola|2
+eka-pada-sirsasana|Eka Pāda Śīrṣāsana|gamba dietro la testa|2
+dwi-pada-sirsasana|Dvi Pāda Śīrṣāsana|gambe dietro la testa
+yoganidrasana|Yoganidrāsana|sonno dello yogin
+bhairavasana|Bhairavāsana|Bhairava|2
+anantasana|Anantāsana|Ananta, gamba tesa sul fianco|2
+supta-padangusthasana|Supta Pādāṅguṣṭhāsana|presa dell’alluce da supini|2
+[Archi ed estensioni]
+bhujangasana|Bhujaṅgāsana|cobra
+salamba-bhujangasana|Sālamba Bhujaṅgāsana|sfinge
+urdhva-mukha-svanasana|Ūrdhva Mukha Śvānāsana|cane a testa in su
+shalabhasana|Śalabhāsana|locusta
+purna-salabhasana|Pūrṇa Śalabhāsana|locusta completa
+bhekasana|Bhekāsana|rana prona
+dhanurasana|Dhanurāsana|arco
+parsva-dhanurasana|Pārśva Dhanurāsana|arco sul fianco|2
+urdhva-dhanurasana|Ūrdhva Dhanurāsana|arco verso l’alto, ruota
+ustrasana|Uṣṭrāsana|cammello
+laghu-vajrasana|Laghu Vajrāsana|piccolo fulmine
+kapotasana|Kapotāsana|piccione
+dwi-pada-viparita-dandasana|Dvi Pāda Viparīta Daṇḍāsana|bastone rovesciato
+setu-bandhasana|Setu Bandhāsana|ponte sul capo
+setu-bandha-sarvangasana|Setu Bandha Sarvāṅgāsana|ponte
+eka-pada-setu-bandhasana|Eka Pāda Setu Bandhāsana|ponte su una gamba|2
+camatkarasana|Camatkārāsana|meraviglia|2
+purvottanasana|Pūrvottānāsana|piano inverso
+matsyasana|Matsyāsana|pesce
+uttana-padasana|Uttāna Pādāsana|gambe sollevate
+anuvittasana|Anuvittāsana|estensione all’indietro in piedi
+[Appoggi sulle braccia]
+phalakasana|Phalakāsana|asse, plank
+chaturanga-dandasana|Caturaṅga Daṇḍāsana|bastone sui quattro arti
+makara-adho-mukha-svanasana|Makara Adho Mukha Śvānāsana|asse sugli avambracci
+vasisthasana|Vasiṣṭhāsana|asse laterale|2
+visvamitrasana|Viśvāmitrāsana|Viśvāmitra|2
+kasyapasana|Kaśyapāsana|Kaśyapa|2
+kala-bhairavasana|Kāla Bhairavāsana|Kāla Bhairava|2
+bakasana|Bakāsana|gru
+kakasana|Kākāsana|corvo
+parsva-bakasana|Pārśva Bakāsana|gru laterale|2
+bhujapidasana|Bhujapīḍāsana|pressione sulle spalle
+dwi-hasta-bhujasana|Dvi Hasta Bhujāsana|gambe sulle braccia
+eka-hasta-bhujasana|Eka Hasta Bhujāsana|una gamba sul braccio|2
+tittibhasana|Ṭiṭṭibhāsana|lucciola
+astavakrasana|Aṣṭāvakrāsana|otto angoli|2
+eka-pada-koundinyasana-i|Eka Pāda Kauṇḍinyāsana I|Kauṇḍinya I|2
+eka-pada-koundinyasana-ii|Eka Pāda Kauṇḍinyāsana II|Kauṇḍinya II|2
+dwi-pada-koundinyasana|Dvi Pāda Kauṇḍinyāsana|Kauṇḍinya a due gambe|2
+galavasana|Gālavāsana|Gālava, piccione in volo|2
+hamsasana|Haṃsāsana|cigno
+lolasana|Lolāsana|pendente|2
+mayurasana|Mayūrāsana|pavone
+pincha-mayurasana|Piñcha Mayūrāsana|piuma di pavone
+adho-mukha-vrksasana|Adho Mukha Vṛkṣāsana|verticale sulle mani
+vrschikasana|Vṛścikāsana|scorpione
+[Inversioni]
+sirsasana|Sālamba Śīrṣāsana|verticale sulla testa
+sirsasana-ii|Sālamba Śīrṣāsana II|verticale a treppiede
+mukta-hasta-sirsasana|Mukta Hasta Śīrṣāsana|verticale a mani libere
+baddha-hasta-sirsasana|Baddha Hasta Śīrṣāsana|verticale a mani legate
+sarvangasana|Sālamba Sarvāṅgāsana|candela
+niralamba-sarvangasana|Nirālamba Sarvāṅgāsana|candela senza appoggio
+halasana|Halāsana|aratro
+karnapidasana|Karṇapīḍāsana|ginocchia alle orecchie
+urdhva-padmasana|Ūrdhva Padmāsana|loto in candela
+pindasana|Piṇḍāsana|embrione in candela
+supta-konasana|Supta Koṇāsana|angolo supino
+viparita-karani|Viparīta Karaṇī|gambe al muro
+catur-svanasana|Ardha Piñcha Mayūrāsana|delfino
+ganda-bherundasana|Gaṇḍa Bheruṇḍāsana|uccello terribile
+[Supine e di riposo]
+savasana|Śavāsana|cadavere
+apanasana|Apānāsana|ginocchia al petto
+ananda-balasana|Ānanda Bālāsana|bambino felice
+advasana|Advāsana|riposo prono
+makarasana|Makarāsana|coccodrillo
+matsya-kridasana|Matsya Krīḍāsana|pesce che guizza|2
+[Quadrupedia]
+bharmanasana|Bharmanāsana|tavolo
+marjaryasana|Mārjāryāsana|gatto
+bitilasana|Bitilāsana|mucca
+vyaghrasana|Vyāghrāsana|tigre|2
+anahatasana|Anāhatāsana|cuore a terra
+parsva-balasana|Pārśva Bālāsana|filo nell’ago|2
+[Marcatori]
+surya|Sūrya|sole
+chandra|Candra|luna
+jala|Jala|acqua
+surya-namaskara|Sūrya Namaskāra|saluto al sole
+chandra-namaskara|Candra Namaskāra|saluto alla luna

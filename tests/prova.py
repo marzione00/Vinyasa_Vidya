@@ -1,0 +1,60 @@
+"""Checks the site in a real browser: python3 tests/prova.py [output folder]. Needs playwright."""
+import http.server, threading, functools, os, sys, json
+from playwright.sync_api import sync_playwright
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = sys.argv[1] if len(sys.argv) > 1 else None
+class H(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.mjs': 'text/javascript'}
+    def log_message(s, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+U = f'http://127.0.0.1:{srv.server_port}/'; errori = []
+def foto(p, n, **k):
+    if OUT: p.screenshot(path=f'{OUT}/{n}.png', **k)
+with sync_playwright() as w:
+    b = w.chromium.launch(); c = b.new_context(viewport=dict(width=1280, height=860), accept_downloads=True); p = c.new_page()
+    p.on('pageerror', lambda e: errori.append(str(e))); p.on('console', lambda m: errori.append(m.text) if m.type == 'error' else None)
+    p.goto(U); p.wait_for_selector('body[data-pronto]'); foto(p, 'home', full_page=True)
+    assert p.locator('#scelta li').count() == 7
+    p.goto(U + '#repertorio'); p.wait_for_timeout(200); foto(p, 'repertorio'); assert p.locator('.gallery li').count() == 182
+    p.goto(U + '#home'); p.get_by_role('link', name='Pratica breve').click(); p.wait_for_selector('.row .tile'); n = p.locator('.row .tile').count(); assert n == 30, n
+    foto(p, 'componi')
+    # search without diacritics, insertion after the chosen asana, undo
+    p.fill('#cerca', 'triangolo'); assert p.locator('#elenco .tile').count() == 2; p.fill('#cerca', 'sirsasana ii'); assert p.locator('#elenco .tile').count() == 1
+    p.locator('.row .tile').nth(12).click(); p.locator('#elenco .tile').click(); assert p.locator('.row .tile').count() == n + 1; p.click('#annulla'); assert p.locator('.row .tile').count() == n
+    # dragging inside the sequence and from the repertoire
+    nomi = lambda: p.locator('.row .tile > span:nth-of-type(1)').all_inner_texts()
+    p.evaluate("document.querySelectorAll('.section')[1].scrollIntoView()"); prima = nomi(); a = p.locator('.row .tile').nth(1).bounding_box(); z = p.locator('.row .tile').nth(3).bounding_box()
+    p.mouse.move(a['x'] + 50, a['y'] + 50); p.mouse.down(); p.mouse.move(a['x'] + 80, a['y'] + 55, steps=4); p.mouse.move(z['x'] + 90, z['y'] + 50, steps=6); foto(p, 'trascina'); p.mouse.up(); dopo = nomi()
+    assert dopo[3] == prima[1] and sorted(dopo) == sorted(prima), (prima[:5], dopo[:5])
+    p.evaluate("document.getElementById('tavolo').scrollTop = 0"); p.fill('#cerca', 'kapotasana'); e = p.locator('#elenco .tile').last.bounding_box(); z = p.locator('.row .tile').nth(0).bounding_box()
+    p.mouse.move(e['x'] + 40, e['y'] + 40); p.mouse.down(); p.mouse.move(e['x'] + 70, e['y'] + 45, steps=4); p.mouse.move(z['x'] + 5, z['y'] + 50, steps=8); p.mouse.up(); assert len(nomi()) == n + 1
+    p.wait_for_timeout(80); p.click('#annulla'); p.click('#annulla'); assert nomi() == prima, [(i, a, b) for i, (a, b) in enumerate(zip(prima, nomi())) if a != b] or (len(prima), len(nomi()))
+    p.fill('#cerca', '')
+    # details, texts, preview
+    p.locator('.row .tile').nth(13).click(); p.locator('#pannello textarea').fill('Il ginocchio resta sopra la caviglia.'); foto(p, 'asana')
+    p.get_by_role('tab', name='Testi').click()
+    for et, v in (('Sottotitolo', 'Per il gruppo del mattino'), ('Insegnante o autore', 'Marzio De Corato'), ('Epigrafe', 'La posizione è stabile e comoda.'), ('Fonte dell’epigrafe', 'Patañjali, Yogasūtra II, 46'), ('Nota finale', 'Resta in Śavāsana almeno cinque minuti.')): p.get_by_label(et, exact=True).fill(v)
+    foto(p, 'testi'); p.get_by_role('tab', name='Anteprima').click(); p.wait_for_selector('.preview svg'); p.click('#largo'); p.wait_for_timeout(300); foto(p, 'anteprima', full_page=True)
+    for i, f in enumerate(('scheda', 'commentata', 'figure')):
+        p.get_by_label('Formato').select_option(f)
+        with p.expect_download() as d: p.locator('#pannello .primary').click()
+        if OUT: d.value.save_as(f'{OUT}/{f}.pdf')
+        if i == 0 and OUT: p.locator('.preview svg').first.screenshot(path=f'{OUT}/scheda_svg.png')
+    with p.expect_download() as d: p.get_by_role('button', name='Sorgente LaTeX').click()
+    if OUT: d.value.save_as(f'{OUT}/sequenza.tex')
+    p.click('#largo')
+    # guided practice
+    p.click('#pratica'); p.wait_for_selector('.practice'); p.get_by_role('button', name='Comincia').click(); p.wait_for_timeout(700); foto(p, 'pratica'); assert 'Respiro 1 di 10' in p.inner_text('.count'); q1, q2 = p.locator('.practice .stand').bounding_box(), p.locator('.practice .stand svg').bounding_box(); assert q2['height'] <= q1['height']; p.get_by_role('button', name='Pausa').click(); p.click('#largo')
+    # link: a second visitor receives the same sequence
+    p.get_by_role('tab', name='File').click(); p.click('#link'); p.wait_for_selector('#link-testo:visible'); link = p.input_value('#link-testo'); foto(p, 'file')
+    p.reload(); p.wait_for_selector('.row .tile'); assert p.locator('.row .tile').count() == n and p.input_value('#titolo') == 'Pratica breve'
+    c2 = b.new_context(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True, device_scale_factor=2); m = c2.new_page(); m.on('pageerror', lambda e: errori.append('m ' + str(e))); m.goto(link); m.wait_for_selector('.row .tile'); assert m.locator('.row .tile').count() == n
+    foto(m, 'm_sequenza'); m.click('.areas-bar button >> nth=0'); foto(m, 'm_repertorio'); m.locator('#elenco .tile').nth(7).click(); assert m.locator('.row .tile').count() == n + 1; m.click('.areas-bar button >> nth=1'); m.locator('.row .tile').nth(3).click(); foto(m, 'm_asana')
+    for v in ('home', 'repertorio', 'crediti', 'componi'):
+        m.goto(U + '#' + v); m.wait_for_timeout(150); assert m.evaluate('document.documentElement.scrollWidth') <= 390, v
+    m.goto(U + '#home'); m.wait_for_timeout(200); foto(m, 'm_home')
+    # hostile content: a link that tries to carry markup stays text
+    q = p.evaluate("""async () => { const {inLink} = await import('/assets/archivio.mjs'); return inLink({titolo: '<img src=x onerror=alert(1)>', sezioni: [{t: '<b>x</b>', n: 1e9, a: [{k: 'padmasana', r: -5, u: 'r', n: '<script>1</script>'}, {k: '__proto__'}, {k: 'inesistente'}]}]}); }""")
+    x = c2.new_page(); x.goto(q); x.wait_for_selector('.row .tile'); assert x.locator('.row .tile').count() == 1 and x.locator('#componi img, #componi b').count() == 0 and x.input_value('.section header input[type=number]') == '108'
+    p.click('#theme'); p.wait_for_timeout(200); foto(p, 'chiaro'); b.close()
+assert not errori, errori
+print('tutto a posto')

@@ -1,0 +1,26 @@
+// Elements are built one by one: no text ever becomes markup.
+import {GLIFI} from './sequenza.mjs';
+export const h = (nome, attr = {}, ...figli) => {
+  const e = document.createElement(nome);
+  for (const [k, v] of Object.entries(attr || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else if (k === 'value') e.value = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...figli.flat().filter(x => x !== null && x !== undefined && x !== false));
+  return e;
+};
+const NS = 'http://www.w3.org/2000/svg';
+export const s = (nome, attr = {}, ...figli) => { const e = document.createElementNS(NS, nome); for (const [k, v] of Object.entries(attr)) if (v !== undefined) e.setAttribute(k, v); e.append(...figli); return e; };
+// The drawing of an asana. «crop» cuts the empty space above low figures.
+export function glifo(k, crop) {
+  const g = GLIFI.g[k], alto = crop ? Math.max(g.h + 5, 58) : GLIFI.h - GLIFI.floor, largo = crop ? Math.max(g.w + 8, 58) : GLIFI.w;
+  const e = s('svg', {viewBox: `${-largo / 2} ${-alto} ${largo} ${alto + GLIFI.floor}`, 'aria-hidden': 'true'});
+  if (g.b) e.append(s('path', {d: g.b, fill: 'currentColor', 'fill-opacity': '.5'}));
+  if (g.s) e.append(s('path', {d: g.s, fill: 'none', stroke: 'currentColor', 'stroke-width': GLIFI.bar, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
+  if (g.a) e.append(s('path', {d: g.a, fill: 'currentColor'}));
+  return e;
+}
+export const $ = id => document.getElementById(id);
