@@ -3,6 +3,7 @@ import {h, $, glifo} from './dom.mjs';
 import {REP, FAMIGLIE, SCHEDE, DRSTI, asana, durata, totale, secondi, secondiSezione, quante} from './sequenza.mjs';
 import {BLOCCHI, GRUPPI, TEMI} from './blocchi.mjs';
 import {TAPPE} from './percorso.mjs';
+import {CAMPI, CORRISPONDENZE} from './corrispondenze.mjs';
 import {FONTI} from './fonti.mjs';
 import {movimenti, NOTE} from './vinyasa.mjs';
 import {scorri} from './partitura.mjs';
@@ -86,7 +87,7 @@ export function percorso(apri, pratica) {
   mostra(qui);
 }
 /* ---------- ready sequences ---------- */
-const rigaBlocco = (b, apri) => h('li', {id: 'sequenza-' + b.id}, h('span', {class: 'stand'}, glifo(b.g, true)), h('div', {}, h('h3', {}, h('a', {href: '#componi', onclick: () => apri(b)}, b.t)), h('p', {class: 'use'}, b.uso), h('p', {}, b.testo), h('p', {class: 'eyebrow'}, `${misura(b)}, ${GRADI[b.l]}`)), fregio(chiavi(b), 24));
+const rigaBlocco = (b, apri) => h('li', {id: 'sequenza-' + b.id}, h('span', {class: 'stand'}, glifo(b.g, true)), h('div', {}, h('h3', {}, h('a', {href: '#componi', onclick: () => apri(b)}, b.t)), h('p', {class: 'use'}, b.uso), h('p', {}, b.testo), h('p', {class: 'eyebrow'}, `${misura(b)}, ${GRADI[b.l]}`), h('p', {class: 'reads'}, h('a', {href: '#lettura-' + b.id}, h('span', {class: 'field ' + CORRISPONDENZE[b.id][0]}, CAMPI[CORRISPONDENZE[b.id][0]][0]), ' ', CORRISPONDENZE[b.id][1]))), fregio(chiavi(b), 24));
 export function sequenze(apri) {
   const scelta = (id, nome, voci) => h('label', {}, nome, h('select', {id, onchange: elenca}, h('option', {value: ''}, 'tutti'), voci.map(([v, t]) => h('option', {value: v}, t))));
   const elenca = () => {

@@ -22,6 +22,11 @@ export const FONTI = [
   {t: 'Elenchi di riferimento', p: 'Compilazioni utili per orientarsi, da verificare sulle opere che citano.', v: [
     ['Voce «List of asanas», Wikipedia', 'elenco', 'Da qui viene la maggior parte delle attestazioni riportate nelle schede. Alcune date sono state corrette sulla Gheraṇḍasaṃhitā.', 'https://en.wikipedia.org/wiki/List_of_asanas'],
     ['Elenchi delle serie, «Ashtanga Vinyasa Krama Yoga at Home»', 'diario di pratica', 'Ordine delle āsana nelle serie intermedia e avanzata.', 'https://grimmly1997.blogspot.com/2012/12/lists-lists-and-more-lists-plus-tan.html']]},
+  {t: 'Letture', p: 'Le opere da cui vengono i dati e i metodi delle quattro letture. L’accostamento con le āsana è una scelta di questo sito.', v: [
+    ['D. A. Winter, masse dei segmenti corporei', 'tabella', 'Le frazioni di massa usate per il baricentro, nella documentazione di Visual3D.', 'https://wiki.has-motion.com/Segment_Mass'],
+    ['Regole per le anse a forcina', 'banca dati', 'Il limite di tre posizioni per l’ansa. Nearest Neighbor Database, Università di Rochester.', 'https://rna.urmc.rochester.edu/NNDB/rna_1999/rna_1999_hairpin_loops.html'],
+    ['Durbin e altri, Biological Sequence Analysis', 'manuale', 'L’algoritmo di Nussinov, nel capitolo sull’RNA.', 'https://www.cl.cam.ac.uk/teaching/2324/Bioinfo/papers/RNApredictionDurbin.pdf'],
+    ['Open Music Theory, la forma del rondò', 'manuale in rete', 'Lo schema usato per Sūrya Namaskāra B.', 'https://viva.pressbooks.pub/openmusictheory/chapter/rondo/']]},
   {t: 'Sicurezza', p: 'Le ricerche su cui si fondano le attenzioni segnalate nelle schede.', v: [
     ['Cramer, Krucoff, Dobos, «Adverse Events Associated with Yoga»', '2013', 'Rassegna di settantasei casi clinici.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3797727/'],
     ['Cramer e altri, «The Safety of Yoga»', '2015', 'Rassegna di studi controllati.', 'https://doi.org/10.1093/aje/kwv071'],

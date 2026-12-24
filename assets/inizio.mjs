@@ -4,6 +4,10 @@ import {asana, durata, totale} from './sequenza.mjs';
 import {BLOCCHI} from './blocchi.mjs';
 import {caricaMovimento, saluto} from './movimento.mjs';
 import {scorri} from './partitura.mjs';
+import * as V from './viste.mjs';
+import {ascolta} from './pagina-letture.mjs';
+import {CAMPI, CORRISPONDENZE} from './corrispondenze.mjs';
+import {tocca as suonaNota, ferma as zittisci, suonando} from './suono.mjs';
 import {preferenza, ricorda} from './archivio.mjs';
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 let corpo, pausa = quieto.matches, visibile = true, linea = null, voci = [], ultima = -1;
@@ -17,9 +21,9 @@ export async function apertura() {
     if (i !== ultima || corpo?.ultimoFermo !== ferma) {
       ultima = i; if (corpo) corpo.ultimoFermo = ferma; const [, , k, f, n] = fase;
       $('posa').textContent = NOMI[k]; $('posa').href = '#asana-' + k; $('conteggio').textContent = n ? `Vinyāsa ${NUMERI[n]} di nove` : 'Stazione eretta'; $('fase').textContent = ferma ? 'respira' : f === 'i' ? 'inspira' : 'espira'; $('fase').dataset.f = ferma ? '' : f;
-      linea?.illumina(i + 1, voci.length && !pausa);
+      linea?.illumina(i + 1, voci.length > 0 && !pausa);
     }
-    if (linea) linea.punto(luogo(t, i, ferma)); $('apertura').style.setProperty('--respiro', respiro.toFixed(3));
+    if (linea) { const [n, u] = luogo(t, i, ferma); linea.muovi?.(n, u, t); } $('apertura').style.setProperty('--respiro', respiro.toFixed(3));
   });
   corpo.misura(); if (quieto.matches) corpo.vai(d.fasi[0][0]);
   new ResizeObserver(() => corpo.misura()).observe(tela); new IntersectionObserver(v => { visibile = v[0].isIntersecting; regola(); }).observe(tela); document.addEventListener('visibilitychange', regola);
@@ -28,12 +32,27 @@ export async function apertura() {
 function regola() { if (!corpo) return; const va = !pausa && visibile && !document.hidden && document.body.dataset.vista === 'home'; va ? corpo.parti() : corpo.ferma(); $('ferma-saluto').textContent = pausa ? 'Riprendi il movimento' : 'Ferma'; $('ferma-saluto').setAttribute('aria-pressed', pausa); }
 export const entra = () => { regola(); requestAnimationFrame(() => corpo?.misura()); };
 export const tema = () => corpo?.misura();
-// Place on the score: the mark runs from one figure to the next while the body moves.
-const luogo = (t, i, ferma) => { const v = voci, [fine, inizio] = corpo?.dati.fasi[i] ?? [1, 0], a = v[i], b = v[i + 1]; if (!b) return v.at(-1).x; return ferma ? b.x : a.x + (b.x - a.x) * Math.min(1, Math.max(0, (t - inizio) / (fine - inizio))); };
+// Place on the drawing: the figure left behind and how far the body has gone towards the next one.
+const luogo = (t, i, ferma) => { const [fine, inizio] = corpo?.dati.fasi[i] ?? [1, 0]; return ferma ? [i + 1, 0] : [i, Math.min(1, Math.max(0, (t - inizio) / (fine - inizio)))]; };
 
-export function spartito() {
-  const s = BLOCCHI.find(b => b.id === 'surya-a').s[0], q = {ritmo: 5, sezioni: [{...s, n: 1, a: s.a.map(a => a.k === 'adho-mukha-svanasana' ? a : {...a})}]};
-  const fasi = corpo?.dati.fasi; linea = scorri(q, {scala: 3.9, tocca: n => { if (!fasi) return; pausa = true; regola(); corpo.vai(n ? fasi[n - 1][0] + .01 : 0); }, nome: 'Sūrya Namaskāra A, partitura'}); voci = linea.voci; $('spartito').replaceChildren(linea.host); ultima = -1; if (!corpo?.attivo()) corpo?.misura();
+const LENTI = {
+  partitura: ['Partitura', '', 'La linea sale inspirando e scende espirando.'],
+  fisica: ['Moto', 'fisica', 'L’altezza della linea è quella del baricentro: il saluto è un giro chiuso, che torna all’energia di partenza.'],
+  chimica: ['Molecola', 'chimica', 'Le prime quattro āsana ritornano alla fine in ordine inverso. La sequenza si ripiega come una forcina di RNA: un gambo di quattro coppie e un’ansa di tre.'],
+  musica: ['Melodia', 'musica', 'Ogni altezza del baricentro diventa una nota: in piedi l’acuto, a terra il grave.'],
+  calcolo: ['Messaggio', 'calcolo', 'Sette simboli e dieci passaggi: il saluto è una passeggiata chiusa su un grafo.'],
+};
+export function spartito(quale = 'partitura') {
+  const s = BLOCCHI.find(b => b.id === 'surya-a').s[0], q = {ritmo: 5, sezioni: [{...s, n: 1}]}, fasi = corpo?.dati.fasi, larga = Math.min(1192, $('spartito').clientWidth || 1000), stretta = larga < 700; zittisci();
+  const vai = n => { if (!fasi) return; pausa = true; regola(); corpo.vai(n ? fasi[n - 1][0] + .01 : 0); };
+  if (quale === 'partitura') { const p = scorri(q, {scala: 3.9, tocca: vai, nome: 'Sūrya Namaskāra A, partitura'}); linea = {host: p.host, illumina: p.illumina, muovi: (n, u) => { const a = p.voci[n], b = p.voci[n + 1] ?? a; p.punto(a.x + (b.x - a.x) * u); }}; }
+  if (quale === 'fisica') { const e = V.energia(q, {scala: 3.1, ciclo: corpo?.dati}), o = corpo ? V.orbita(corpo.dati, stretta ? 250 : 260) : null; linea = {host: h('div', {class: 'with-orbit'}, e.host, o ? h('div', {class: 'graph'}, o.svg) : ''), illumina: e.illumina, muovi: (n, u, t) => { e.punto(n, u); o?.a(t); }}; }
+  if (quale === 'chimica') linea = V.molecola(q, {scala: stretta ? 3 : 3.7});
+  if (quale === 'musica') { const m = V.melodia(q, {scala: 3.9}); let ultimaNota = -1, vivo = false; const b = h('button', {type: 'button', 'aria-pressed': false, onclick: () => { vivo = !vivo; b.setAttribute('aria-pressed', vivo); b.textContent = vivo ? 'Silenzia la figura' : 'Fai suonare la figura'; if (vivo) { zittisci(); if (pausa) { pausa = false; regola(); } } }}, 'Fai suonare la figura');
+    linea = {host: h('div', {}, m.host, h('div', {class: 'tools centre'}, ascolta(m), b)), illumina: (n, x) => { if (suonando()) return; m.illumina(n, x); if (vivo && n !== ultimaNota && !pausa) suonaNota(m.mel[n].m); ultimaNota = n; }}; }
+  if (quale === 'calcolo') linea = V.automa({ritmo: 5, sezioni: [{...s, n: 1}]}, {lato: stretta ? 330 : 360});
+  voci = s.a; $('spartito').replaceChildren(linea.host); $('spiega').replaceChildren(h('p', {}, LENTI[quale][2]), quale === 'partitura' ? '' : h('a', {href: '#lettura-surya-a'}, 'La lettura completa'));
+  $('lenti').replaceChildren(...Object.entries(LENTI).map(([k, [t, c]]) => h('button', {type: 'button', class: c || null, 'aria-pressed': k === quale, onclick: () => spartito(k)}, t))); ultima = -1; if (corpo && !corpo.attivo()) corpo.misura();
 }
 
 /* ---------- the sequence for the time at hand ---------- */
@@ -46,7 +65,7 @@ export function tempo(apri, pratica) {
   };
   $('tempi').replaceChildren(...v.map(b => h('button', {type: 'button', 'data-id': b.id, onclick: () => mostra(b.id)}, min(b)))); mostra(scelto);
 }
-export function porte(n) {
-  const P = [['#sequenze', 'Pratica', 'virabhadrasana-ii', `Un percorso in sei tappe, dal primo saluto alla prima serie completa, e ${n.sequenze} sequenze pronte da scegliere per livello, durata e tema.`], ['#componi', 'Componi', 'natarajasana', 'Le figure si dispongono trascinandole. La sequenza si stampa in PDF, anche come partitura in formato A3.'], ['#lezioni', 'Studia', 'padmasana', `Dieci lezioni, i testi e le fonti, una scheda per ciascuna delle ${n.asana} voci del repertorio.`]];
-  $('porte').replaceChildren(...P.map(([a, t, k, x]) => h('li', {}, h('span', {class: 'figure'}, glifo(k, true)), h('h2', {}, h('a', {href: a}, t)), h('p', {}, x))));
+export function porte() {
+  const FIG = {fisica: 'schiena', chimica: 'surya-a', musica: 'surya-b', calcolo: 'serie-3'}, K = {fisica: 'ustrasana', chimica: 'chaturanga-dandasana', musica: 'virabhadrasana-i', calcolo: 'eka-pada-koundinyasana-i'};
+  $('porte').replaceChildren(...Object.entries(CAMPI).map(([k, [nome, t, x]]) => { const n = Object.values(CORRISPONDENZE).filter(c => c[0] === k), e = CORRISPONDENZE[FIG[k]]; return h('li', {class: k}, h('span', {class: 'figure'}, glifo(K[k], true)), h('span', {class: 'field ' + k}, nome), h('h3', {}, h('a', {href: '#letture-' + k}, t)), h('p', {}, x), h('p', {class: 'eg'}, n.map(c => c[1]).slice(0, 4).join(', ') + '.')); }));
 }
