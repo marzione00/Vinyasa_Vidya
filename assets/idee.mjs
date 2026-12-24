@@ -1,72 +1,12 @@
-// Proofs and algorithms from the four fields, told for everyone. Each one has an experiment (esperimenti.mjs) and a sequence.
-//   v: steps of the proof, or of the algorithm; c: the algorithm as pseudocode; nesso: what it says about the sequence
-import {h, $, s as el, glifo} from './dom.mjs';
+// The pages of proofs and algorithms: index and single page. The texts are in idee-testi.mjs, the experiments in esperimenti.mjs.
+import {h, $, s as el, glifo, ricco} from './dom.mjs';
 import {BLOCCHI} from './blocchi.mjs';
 import {CAMPI} from './corrispondenze.mjs';
-import {ESPERIMENTI as PRIMI} from './esperimenti.mjs';
-import {ALTRI} from './esperimenti2.mjs';
-import {NUOVE} from './idee2.mjs';
-const ESPERIMENTI = {...PRIMI, ...ALTRI};
-const PRIME = [
-  {id: 'asta', campo: 'fisica', tipo: 'Dimostrazione', t: 'Un’asta lunga cade più piano', d: 'Perché una scopa sta in equilibrio sul palmo e una matita no?', intro: [
-    'Un’asta appoggiata a un estremo e lasciata quasi verticale comincia a cadere. Chi vuole tenerla in piedi deve accorgersi dell’inclinazione e spostare la mano prima che sia tardi. Conta quindi il tempo della caduta, e questo tempo dipende dalla lunghezza.'],
-    v: ['Un’asta uniforme di massa m e lunghezza L è inclinata di un angolo θ rispetto alla verticale. Il peso agisce a metà asta e produce il momento mg(L/2) sin θ. Il momento d’inerzia rispetto all’appoggio è mL²/3.', 'La seconda legge della dinamica dà θ″ = (3g/2L) sin θ. La massa si semplifica: una scopa pesante e una leggera, a parità di lunghezza, cadono insieme.', 'Si misura il tempo con un orologio adattato all’asta, s = t · √(3g/2L). L’equazione diventa θ″ = sin θ, dove L non compare più.', 'Tutte le aste, viste ciascuna con il proprio orologio, compiono dunque lo stesso moto. Il tempo reale è proporzionale a √L: un’asta quattro volte più lunga impiega il doppio.'],
-    dopo: ['Il risultato vale per ogni ampiezza, senza approssimazioni per angoli piccoli. Si accorda con gli esperimenti: la più corta asta che una persona riesce a tenere in equilibrio cresce con il quadrato del ritardo di reazione.'],
-    seq: 'braccia', nesso: 'In Bakāsana il baricentro sta al 30 per cento della statura, in piedi al 57. Se si concentra tutta la massa nel baricentro, il tempo di caduta è proporzionale alla radice dell’altezza: in Bakāsana si riduce al 72 per cento. Una posizione bassa lascia meno tempo per correggere. Il modello trascura la larghezza dell’appoggio e il lavoro dei muscoli, che nel corpo contano molto.',
-    fonti: [['B. A. Kovacs, T. Insperger, Virtual stick balancing, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8889188'], ['Studio sulle incertezze nel controllo di un’asta virtuale, lunghezza critica e ritardo, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6894588']]},
-  {id: 'ricottura', campo: 'fisica', tipo: 'Algoritmo', t: 'Trovare la valle nella nebbia', d: 'Come si raggiunge il punto più basso se si vede soltanto il terreno sotto i piedi?', intro: [
-    'Chi scende sempre arriva in fondo alla valle in cui si trova, che può essere una conca qualsiasi. Per cercarne una più profonda bisogna accettare di risalire. La metallurgia conosce il problema: un metallo raffreddato in fretta conserva difetti, uno raffreddato lentamente si ordina. Nel 1983 Kirkpatrick, Gelatt e Vecchi ne trassero un metodo generale di ottimizzazione.'],
-    v: ['Si propone un piccolo spostamento a caso.', 'Se porta più in basso, si accetta.', 'Se porta più in alto di ΔE, si accetta con probabilità e^(−ΔE/T). A temperatura T alta quasi ogni salita passa; a temperatura bassa quasi nessuna.', 'Si abbassa T di poco e si ricomincia.'],
-    c: 'x ← punto di partenza\nT ← temperatura iniziale\nfinché T > soglia:\n    y ← vicino di x scelto a caso\n    ΔE ← E(y) − E(x)\n    se ΔE ≤ 0 oppure caso() < exp(−ΔE / T):\n        x ← y\n    T ← 0,995 · T',
-    dopo: ['Un teorema di Hajek garantisce che la probabilità di finire nel minimo assoluto tende a uno, purché il raffreddamento sia abbastanza lento. La velocità richiesta è così bassa che nella pratica si usa un raffreddamento più rapido e si rinuncia alla garanzia. Con il comando «Ripeti 200 volte» si vede quanto conta la durata.'],
-    seq: 'serie-1', nesso: 'La prima serie scende per gradi, con risalite, e per questo il sito la accosta alla ricottura. L’accostamento è un’immagine. Nell’algoritmo le salite sono casuali e servono a uscire da una conca; nella serie sono fissate in anticipo.',
-    fonti: [['S. Kirkpatrick, C. D. Gelatt, M. P. Vecchi, Optimization by Simulated Annealing, Science, 1983', 'https://pubmed.ncbi.nlm.nih.gov/17813860/'], ['D. Bertsimas, J. Tsitsiklis, Simulated Annealing, con il teorema di Hajek', 'https://www.nap.edu/read/2026/chapter/3']]},
-  {id: 'specchio', campo: 'chimica', tipo: 'Dimostrazione', t: 'La destra non diventa sinistra', d: 'Perché due molecole possono avere gli stessi atomi, gli stessi legami, e restare diverse?', intro: [
-    'Una mano destra e una sinistra hanno le stesse parti alle stesse distanze, eppure nessuna rotazione porta l’una sull’altra. Molte molecole si comportano allo stesso modo: si chiamano chirali, e le due forme sono enantiomeri. La dimostrazione è più semplice nel piano, con una figura ritagliata nella carta che può scorrere e ruotare senza essere capovolta.'],
-    v: ['Scorrimenti e rotazioni conservano il verso: tre punti letti in senso antiorario restano in senso antiorario. Uno specchio lo inverte.', 'Si suppone che un moto porti la figura sulla sua immagine allo specchio.', 'Applicando di nuovo lo specchio si torna alla figura di partenza. Il procedimento intero manda la figura in sé e inverte il verso.', 'Per una figura limitata una trasformazione di questo tipo è una riflessione rispetto a una retta. La figura ha quindi un asse di simmetria. Se non ne ha, l’ipotesi del secondo punto è falsa e la sovrapposizione è impossibile.'],
-    dopo: ['Nello spazio il ragionamento è lo stesso, con una condizione più ampia: un oggetto è chirale quando non possiede piani di simmetria, centri di inversione né assi di rotoriflessione. È la definizione della IUPAC.'],
-    seq: 'bihar', nesso: 'I due mezzi giri del saluto in dodici passi contengono le stesse posizioni, con destra e sinistra scambiate. Poiché ogni mezzo giro è asimmetrico, nessuno dei due può sostituire l’altro: servono entrambi.',
-    fonti: [['Voce «chirality», IUPAC Gold Book', 'https://doi.org/10.1351/goldbook.C01058']]},
-  {id: 'piega', campo: 'chimica', tipo: 'Algoritmo', t: 'Ripiegare una catena senza provare tutto', d: 'Come si trova la forma con più legami, se le forme possibili sono troppe?', intro: [
-    'Un filamento di RNA si ripiega su sé stesso quando le sue basi si appaiano: A con U, G con C. Il numero di forme cresce in modo esponenziale con la lunghezza e provarle una per una diventa presto impraticabile. L’algoritmo di Nussinov risolve prima i tratti brevi e riusa i risultati per quelli lunghi: è la programmazione dinamica.'],
-    v: ['Si chiama N(i, j) il massimo numero di coppie nel tratto dalla posizione i alla posizione j.', 'Per la forma migliore i casi sono quattro: i resta libera; j resta libera; i e j si legano fra loro; i e j si legano ad altre, e allora il tratto si divide in due parti indipendenti.', 'Non esistono altri casi, perché le coppie sono annidate. N(i, j) è il più grande dei quattro valori, tutti ricavati da tratti più corti già risolti.', 'Si riempie la tabella dai tratti brevi al tratto intero. L’ultima casella contiene la risposta e, tornando indietro, si leggono le coppie.'],
-    c: 'per ogni lunghezza l crescente:\n    per ogni i, con j = i + l:\n        N[i,j] ← max( N[i+1, j],\n                      N[i, j−1],\n                      N[i+1, j−1] + 1   se i e j si legano,\n                      N[i,k] + N[k+1,j] per ogni k fra i e j )',
-    dopo: ['Il numero di operazioni cresce come il cubo della lunghezza. I programmi usati in biologia seguono lo stesso schema, ma al posto del numero di coppie minimizzano l’energia misurata in laboratorio.'],
-    seq: 'surya-a', nesso: 'Il sito applica l’algoritmo alle sequenze: due āsana uguali possono legarsi se fra loro ce ne sono almeno tre. In Sūrya Namaskāra A trova quattro coppie annidate, cioè una forcina.',
-    fonti: [['Durbin e altri, Biological Sequence Analysis, capitolo sull’RNA', 'https://www.cl.cam.ac.uk/teaching/2324/Bioinfo/papers/RNApredictionDurbin.pdf'], ['Regole per le anse a forcina, Università di Rochester', 'https://rna.urmc.rochester.edu/NNDB/rna_1999/rna_1999_hairpin_loops.html']]},
-  {id: 'scacchiera', campo: 'matematica', tipo: 'Dimostrazione', t: 'La scacchiera senza due angoli', d: 'Come si dimostra che una cosa è impossibile, senza provarle tutte?', intro: [
-    'Una scacchiera ha 64 caselle e si ricopre facilmente con 32 tessere da due caselle. Si tolgono due angoli opposti: restano 62 caselle, il posto esatto per 31 tessere. Il rompicapo, proposto da Max Black nel 1946, chiede di ricoprirla. Conviene tentare, prima di leggere la dimostrazione.'],
-    v: ['Due angoli opposti hanno lo stesso colore. Tolti quelli, restano 32 caselle di un colore e 30 dell’altro.', 'Due caselle vicine hanno colori diversi, quindi ogni tessera ne copre una per colore, dovunque la si metta.', 'La differenza fra caselle scoperte dei due colori vale 2 all’inizio e resta 2 dopo ogni mossa.', 'A scacchiera ricoperta la differenza sarebbe 0. Nessuna successione di mosse può arrivarci.'],
-    dopo: ['La quantità che resta fissa si chiama invariante. Permette di escludere in poche righe un numero enorme di tentativi. In fisica le leggi di conservazione hanno lo stesso ruolo: dicono in anticipo quali esiti sono vietati.'],
-    seq: 'in-piedi', nesso: 'Nelle quattro forme di Prasārita Pādottānāsana cambia la presa e nel modello la flessione della schiena resta la stessa. Cercare che cosa non cambia fra due posizioni è un buon modo di studiarle. A differenza del colore delle caselle, però, qui la costanza è una proprietà delle figure e nel corpo vale solo in modo approssimato.',
-    fonti: [['Voce «Mutilated chessboard problem», Wikipedia', 'https://en.wikipedia.org/wiki/Mutilated_chessboard_problem'], ['L. C. Paulson, A Simple Formalization and Proof for the Mutilated Chess Board, 1996', 'https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-394.pdf']]},
-  {id: 'euclide', campo: 'matematica', tipo: 'Algoritmo', t: 'Due respiri che si ritrovano', d: 'Due persone respirano con ritmi diversi: quando tornano a inspirare insieme?', intro: [
-    'Una completa un respiro ogni a secondi, l’altra ogni b. Partono insieme e si ritrovano dopo il minimo comune multiplo di a e b. Per calcolarlo basta il massimo comune divisore, che si trova con il procedimento descritto da Euclide nel settimo libro degli Elementi.'],
-    v: ['Si divide il numero maggiore per il minore: a = q · b + r.', 'Chi divide a e b divide anche r = a − q · b; chi divide b e r divide anche a. Le coppie (a, b) e (b, r) hanno quindi gli stessi divisori comuni.', 'Si sostituisce (a, b) con (b, r) e si ripete. I resti sono interi non negativi e diminuiscono ogni volta, quindi il procedimento termina.', 'Quando il resto è 0, l’ultimo divisore è il massimo comune divisore. Il minimo comune multiplo è a · b diviso per quel numero.'],
-    c: 'finché b ≠ 0:\n    (a, b) ← (b, a mod b)\nrisposta: a',
-    dopo: ['Il disegno mostra lo stesso calcolo in forma geometrica. Da un rettangolo di lati a e b si tolgono i quadrati più grandi possibili; il lato dell’ultimo quadrato è il massimo comune divisore, e con quella misura si pavimenta tutto il rettangolo.'],
-    seq: 'respiro', nesso: 'Chi guida un gruppo incontra questo problema a ogni lezione. Con respiri di 4 e 6 secondi ci si ritrova ogni 12; con 5 e 7 ogni 35. Un respiro reale, però, varia da un ciclo all’altro, e l’incontro esatto resta un’idealizzazione.',
-    fonti: [['Euclide, Elementi, libro VII, proposizione 2, edizione di D. E. Joyce', 'https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html']]},
-  {id: 'cassetti', campo: 'calcolo', tipo: 'Dimostrazione', t: 'Nessun programma comprime tutto', d: 'Se un archivio si può comprimere, perché non comprimerlo ancora, e ancora?', intro: [
-    'Un compressore senza perdita trasforma un messaggio in uno più corto, da cui si può ricostruire l’originale. Un programma che accorciasse ogni messaggio si potrebbe applicare più volte, fino a ridurre una biblioteca a un solo bit. Per escluderlo basta contare.'],
-    v: ['I messaggi di n bit sono 2ⁿ.', 'I messaggi più corti di n bit, compreso quello vuoto, sono 1 + 2 + 4 + … + 2ⁿ⁻¹ = 2ⁿ − 1. Ne manca uno.', 'Se ogni messaggio di n bit diventasse più corto, almeno due finirebbero sullo stesso risultato, come accade con più oggetti che cassetti.', 'Da quel risultato non si potrebbe sapere quale dei due ricostruire, e la compressione avrebbe perso informazione. Per ogni n, dunque, almeno un messaggio non si accorcia.'],
-    dopo: ['Lo stesso conteggio dice di più: meno di un messaggio su mille si accorcia di almeno undici bit. I compressori funzionano perché i testi, le immagini e i programmi che usiamo sono pieni di ripetizioni, e appartengono a quella piccola minoranza.'],
-    seq: 'serie-3', nesso: 'La serie avanzata A ha ventiquattro posizioni tutte diverse e va elencata per intero. Cinque giri di Sūrya Namaskāra A si scrivono invece in una riga: undici posizioni e «cinque volte».',
-    fonti: [['A. Ladha, CS 2050, lezione 22, Georgia Institute of Technology, 2024', 'https://faculty.cc.gatech.edu/~ladha/S24/2050/L22.pdf'], ['S. Nandakumar, Introduction to Lossless Compression, IIT Kanpur, 2017', 'https://www.cse.iitk.ac.in/users/satyadev/au17/intro.pdf']]},
-  {id: 'ordine', campo: 'calcolo', tipo: 'Algoritmo', t: 'Mettere in ordine ciò che dipende', d: 'Se ogni posizione ne richiede altre prima, da quale si comincia?', intro: [
-    'Un compilatore deve sapere quali file elaborare per primi; un piano di studi, quali esami. Il problema si chiama ordinamento topologico, e A. B. Kahn ne descrisse una soluzione nel 1962. Qui l’algoritmo lavora sulle preparazioni indicate nelle schede: si sceglie una posizione e si ottiene una sequenza che la prepara.'],
-    v: ['Per ogni posizione si conta quante preparazioni mancano ancora.', 'Chi ha il conto a zero è pronta. Se ne prende una e si mette in fila.', 'Il conto di tutte quelle che la richiedevano scende di uno. Si ripete.', 'Se le dipendenze non formano cerchi, una posizione pronta esiste sempre: risalendo da una preparazione all’altra senza mai ripetersi, prima o poi si arriva a una che non ne ha. L’algoritmo allora colloca tutte le posizioni, ciascuna dopo le proprie preparazioni.'],
-    c: 'pronte ← posizioni senza preparazioni\nfinché pronte non è vuoto:\n    p ← togli la prima da pronte\n    scrivi p\n    per ogni q preparata da p:\n        mancanti[q] ← mancanti[q] − 1\n        se mancanti[q] = 0: aggiungi q a pronte\nse resta qualcuno: c’è un cerchio',
-    dopo: ['Il caso di Padmāsana è istruttivo. Nelle schede Sukhāsana e Baddha Koṇāsana si preparano a vicenda, nessuna posizione è mai pronta e l’algoritmo non può cominciare. Per la pratica la reciprocità ha senso, perché ciascuna posizione aiuta l’altra; per un programma è un cerchio, e tocca a una persona decidere da dove entrare.'],
-    seq: 'serie-2', nesso: 'L’ordine che si ottiene è uno dei molti possibili e rispetta soltanto le preparazioni: ignora durata, compensazioni e riposo. Va usato come ossatura, da completare nel compositore.',
-    fonti: [['A. B. Kahn, Topological sorting of large networks, Communications of the ACM, 1962', 'https://doi.org/10.1145/368996.369025']]},
-];
-// Grouped by field; computer science comes last and is the largest group.
-const ORDINE = ['asta', 'ricottura', 'appoggio', 'uranio', 'specchio', 'piega', 'catena', 'codoni', 'scacchiera', 'euclide', 'thue', 'metri', 'cassetti', 'ordine', 'palindromo', 'eulero', 'commesso', 'fermata'];
-export const IDEE = ORDINE.map(id => [...PRIME, ...NUOVE].find(x => x.id === id));
-const idea = id => IDEE.find(x => x.id === id);
+import {ESPERIMENTI} from './esperimenti.mjs';
+import {TESTI} from './idee-testi.mjs';
+const idea = id => TESTI.find(x => x.id === id);
 export const eIdea = id => !!idea(id), titoloIdea = id => idea(id).t;
-export const ideeDi = seq => IDEE.filter(x => x.seq === seq);
+export const ideeDi = seq => TESTI.filter(x => x.seq === seq || x.altre?.includes(seq));
 /* ---------- a small drawing for each ---------- */
 const L = (d, a = {}) => el('path', {d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...a});
 const SEGNI = {
@@ -87,22 +27,25 @@ const SEGNI = {
   eulero: () => [L('M14 40L32 10L50 40Z'), L('M14 40C24 30 40 30 50 40', {'stroke-opacity': .5}), ...[[14, 40], [32, 10], [50, 40]].map(([cx, cy]) => el('circle', {cx, cy, r: 4.6, fill: 'currentColor'}))],
   commesso: () => [L('M10 38L18 14L34 22L52 10L56 34L38 42Z'), ...[[10, 38], [18, 14], [34, 22], [52, 10], [56, 34], [38, 42]].map(([cx, cy]) => el('circle', {cx, cy, r: 3, fill: 'currentColor'}))],
   fermata: () => [L('M4 42L12 20L18 30L26 8L32 26L40 18L46 36L52 32L60 42')],
+  primi: () => [...[2, 3, 5, 7, 11, 13].map((p, i) => L(`M${4 + p * 3.6} ${36}V${14}`, {'stroke-width': 3})), L('M56 25H57M61 25H62', {'stroke-width': 3})],
+  triangolo: () => [L('M8 42H56L26 10Z', {'stroke-width': 2.2}), L('M4 10H60', {'stroke-dasharray': '3 3'})],
+  mappa: () => [L('M6 6H58V44H6Z'), L('M20 14L46 18L43 38L17 34Z'), L('M28 21L39 23L37 32L26 30Z'), el('circle', {cx: 32.5, cy: 26.5, r: 1.8, fill: 'currentColor'})],
   ordine: () => [L('M12 12L30 26L12 40M30 26H50'), ...[[12, 12], [12, 40], [30, 26], [52, 26]].map(([cx, cy]) => el('circle', {cx, cy, r: 5, fill: 'currentColor'}))],
 };
 const segnetto = id => el('svg', {viewBox: '0 0 64 50', 'aria-hidden': 'true'}, ...SEGNI[id]());
-const carta = x => h('li', {class: x.campo}, h('span', {class: 'sign'}, segnetto(x.id)), h('div', {}, h('p', {class: 'marks'}, h('span', {class: 'field ' + x.campo}, CAMPI[x.campo][0]), h('span', {class: 'grade'}, x.tipo)), h('h3', {}, h('a', {href: '#idea-' + x.id}, x.t)), h('p', {}, x.d)));
+const etichette = x => h('p', {class: 'marks'}, h('span', {class: 'field ' + x.campo}, CAMPI[x.campo][0]), h('span', {class: 'grade'}, x.tipo));
+const carta = x => h('li', {class: x.campo}, h('span', {class: 'sign'}, segnetto(x.id)), h('div', {}, etichette(x), h('h3', {}, h('a', {href: '#idea-' + x.id}, x.t)), h('p', {}, x.d)));
 export function indiceIdee(campo = '') {
-  $('idee-casa').replaceChildren(...IDEE.filter(x => ['asta', 'codoni', 'thue', 'palindromo'].includes(x.id)).map(carta));
+  $('idee-casa').replaceChildren(...['asta', 'specchio', 'triangolo', 'fermata'].map(idea).map(carta));
   $('campi-idee').replaceChildren(...[['', 'Tutte'], ...Object.entries(CAMPI).map(([k, v]) => [k, v[0]])].map(([k, t]) => h('button', {type: 'button', class: k || null, 'aria-pressed': k === campo, onclick: () => indiceIdee(k)}, t)));
-  $('elenco-idee').replaceChildren(...IDEE.filter(x => !campo || x.campo === campo).map(carta));
+  $('elenco-idee').replaceChildren(...TESTI.filter(x => !campo || x.campo === campo).map(carta));
 }
 export function paginaIdea(id, {apri}) {
-  const i = IDEE.findIndex(x => x.id === id), x = IDEE[i], b = BLOCCHI.find(z => z.id === x.seq);
-  $('idea').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#idee'}, 'Dimostrazioni e algoritmi'), ' / ', CAMPI[x.campo][0]), h('p', {class: 'marks'}, h('span', {class: 'field ' + x.campo}, CAMPI[x.campo][0]), h('span', {class: 'grade'}, x.tipo)), h('h1', {}, x.t), h('p', {class: 'ask'}, x.d),
-    h('div', {class: 'prose'}, x.intro.map(t => h('p', {}, t))),
-    h('section', {class: 'trial ' + x.campo, 'aria-label': 'Da provare'}, ESPERIMENTI[id]({apri})),
-    h('div', {class: 'prose ' + x.campo}, h('h2', {}, x.tipo === 'Algoritmo' ? 'Come procede' : 'La dimostrazione'), h('ol', {class: 'proof'}, x.v.map((t, n) => h('li', {}, t, x.tipo === 'Dimostrazione' && n === x.v.length - 1 ? h('span', {class: 'qed', role: 'img', 'aria-label': 'Fine della dimostrazione'}, ' ∎') : ''))), x.c ? h('pre', {class: 'code', tabindex: 0, 'aria-label': 'L’algoritmo in pseudocodice'}, x.c) : '', x.dopo.map(t => h('p', {}, t))),
-    h('section', {class: 'link'}, h('span', {class: 'figure'}, glifo(b.g, true)), h('div', {}, h('h2', {}, 'Nella sequenza'), h('p', {}, x.nesso), h('p', {}, h('a', {href: '#lettura-' + x.seq}, `La lettura di «${b.t}»`)))),
+  const i = TESTI.findIndex(x => x.id === id), x = TESTI[i], b = BLOCCHI.find(z => z.id === x.seq);
+  const pezzo = p => typeof p === 'string' ? h('p', {}, ricco(p)) : p.h ? h('h2', {}, p.h) : p.f ? h('p', {class: 'formula-line'}, p.f) : p.c ? h('pre', {class: 'code', tabindex: 0, 'aria-label': 'L’algoritmo in pseudocodice'}, p.c) : p.e ? h('section', {class: 'trial', 'aria-label': 'Da provare'}, ESPERIMENTI[id]({apri})) : h('p', {}, ricco(p.z), h('span', {class: 'qed', role: 'img', 'aria-label': 'Fine della dimostrazione'}, ' ∎'));
+  $('idea').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#idee'}, 'Dimostrazioni e algoritmi'), ' / ', CAMPI[x.campo][0]), etichette(x), h('h1', {}, x.t), h('p', {class: 'ask'}, x.d),
+    h('div', {class: 'prose ' + x.campo}, x.b.map(pezzo)),
+    h('section', {class: 'link'}, h('span', {class: 'figure'}, glifo(b.g, true)), h('div', {}, h('h2', {}, 'Nella sequenza'), x.nesso.map(t => h('p', {}, ricco(t))), h('p', {}, h('a', {href: '#lettura-' + x.seq}, `La lettura di «${b.t}»`)))),
     h('div', {class: 'prose'}, h('h2', {}, 'Fonti'), h('ul', {class: 'sources'}, x.fonti.map(([t, u]) => h('li', {}, h('a', {href: u, rel: 'noopener'}, t))))),
-    h('nav', {class: 'turn', 'aria-label': 'Altre idee'}, i ? h('a', {href: '#idea-' + IDEE[i - 1].id}, '← ' + IDEE[i - 1].t) : h('span'), i < IDEE.length - 1 ? h('a', {href: '#idea-' + IDEE[i + 1].id}, IDEE[i + 1].t + ' →') : h('span')));
+    h('nav', {class: 'turn', 'aria-label': 'Altre pagine'}, i ? h('a', {href: '#idea-' + TESTI[i - 1].id}, '← ' + TESTI[i - 1].t) : h('span'), i < TESTI.length - 1 ? h('a', {href: '#idea-' + TESTI[i + 1].id}, TESTI[i + 1].t + ' →') : h('span')));
 }

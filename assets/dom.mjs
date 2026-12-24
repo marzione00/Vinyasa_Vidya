@@ -23,3 +23,5 @@ export function glifo(k, crop) {
   return e;
 }
 export const $ = id => document.getElementById(id);
+// Text with links: [[id|words]] leads to an idea, [[#hash|words]] to any page of the site.
+export const ricco = t => t.split(/(\[\[[^\]|]+\|[^\]]+\]\])/).map(x => { const m = /^\[\[([^|]+)\|(.+)\]\]$/.exec(x); return m ? h('a', {href: m[1][0] === '#' ? m[1] : '#idea-' + m[1]}, m[2]) : x; });
