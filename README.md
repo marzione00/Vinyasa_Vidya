@@ -1,6 +1,6 @@
 # Vinyāsa Vidyā
 
-Sito per leggere una sequenza di āsana come moto, molecola, melodia e messaggio, per comporla con le figure, praticarla dallo schermo e stamparla in PDF. Funziona nel browser, su computer, tablet e telefono, senza account e senza server.
+Sito per leggere una sequenza di āsana come moto, molecola, dimostrazione e messaggio, per comporla con le figure, praticarla dallo schermo e stamparla in PDF. Funziona nel browser, su computer, tablet e telefono, senza account e senza server.
 
 Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 
@@ -8,7 +8,7 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 
 ## Che cosa contiene
 
-- **Letture.** Ogni sequenza pronta è associata a un processo della fisica, della chimica, della musica o del calcolo; la pagina mostra i numeri su cui si regge l’accostamento e il punto in cui smette di valere. Le stesse quattro letture valgono per qualunque sequenza aperta nel compositore.
+- **Letture.** Ogni sequenza pronta prende in prestito un’idea dalla fisica, dalla chimica, dalla matematica o dal calcolo. La pagina mostra dove l’accostamento regge, dove si ferma, che cosa suggerisce nella pratica, e lo giudica esatto, parziale o semplice immagine. Le letture che per una sequenza non dicono nulla sono escluse, con il motivo. Le stesse quattro letture valgono per qualunque sequenza aperta nel compositore.
 - **Repertorio.** 222 voci in tredici famiglie, con nome in traslitterazione, nome italiano, ricerca senza segni diacritici e filtri per famiglia, livello, serie, dṛṣṭi e attenzioni. Tutte le figure nascono dallo stesso modello del corpo.
 - **Schede.** Per ogni āsana: significato del nome, forma, dṛṣṭi, posto nelle serie dell’Ashtanga con il conteggio dei vinyāsa, attestazione, attenzioni, posizioni che preparano e che compensano.
 - **Entrare e uscire.** Per 61 āsana delle prime due serie, i movimenti numerati del vinyāsa come partitura, da portare anche nel compositore.
@@ -18,7 +18,7 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 - **Sequenze pronte.** Diciotto, con filtri per livello, durata e tema, fra cui la prima serie completa, la serie intermedia, l’avanzata A, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
 - **Compositore.** Parti con titolo e ripetizioni; per ogni āsana respiri, minuti oppure un solo movimento del respiro, lato e nota. Si trascina con mouse, dito e tastiera. Ogni modifica si annulla.
 - **Equilibrio.** Distribuzione del tempo fra famiglie e parti; segnala preparazioni, compensi, lati e riposi mancanti e propone che cosa inserire.
-- **Apertura.** Una figura esegue Sūrya Namaskāra A al ritmo del respiro; il movimento viene dallo stesso modello del corpo che genera i disegni. Sotto la figura scorrono, in sincronia, partitura, moto, molecola, melodia e messaggio.
+- **Apertura.** Una figura esegue Sūrya Namaskāra A al ritmo del respiro; il movimento viene dallo stesso modello del corpo che genera i disegni. Sotto la figura scorrono, in sincronia, partitura, moto, molecola, dimostrazione e messaggio.
 - **Partitura.** Le figure stanno su una linea che sale inspirando e scende espirando, con un’onda per ogni respiro nelle posizioni tenute. Si legge nel sito e si stampa su un foglio A3.
 - **PDF.** Scheda a griglia, sequenza commentata con il testo delle schede, partitura, sole figure. Vettoriale, con caratteri incorporati e testo ricercabile, uguale all’anteprima.
 - **LaTeX.** La stessa sequenza come sorgente, con `latex/vinyasa.sty`.
@@ -30,10 +30,10 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 |---|---|
 | Moto | Altezza *h* del baricentro dal modello del corpo, con le masse dei segmenti di Winter; *U = mgh*. Il lavoro è la somma delle risalite fra una posizione e la successiva, un limite inferiore. Curvatura e torsione della colonna vengono dallo stesso modello. |
 | Molecola | Due occorrenze della stessa āsana formano una coppia se fra loro ce ne sono almeno tre. L’algoritmo di Nussinov trova il massimo numero di coppie annidate. Isomeri: *N!/∏nᵢ!*. |
-| Melodia | *h* diviso in quindici gradi di una scala pentatonica; un movimento vale un battito, una tenuta al massimo quattro. |
+| Dimostrazione | Ogni āsana è una proposizione; le premesse sono le preparazioni della sua scheda che compaiono prima nella sequenza. La tesi è il nodo più profondo del grafo, la dimostrazione minima l’insieme delle posizioni da cui dipende. |
 | Messaggio | Entropia di Shannon, frasi di Lempel e Ziv, motivo la cui ripetizione fa risparmiare di più, grafo dei passaggi. |
 
-La regola di accoppiamento, la scala e le diciotto associazioni sono scelte di questo sito e non hanno un riscontro nella letteratura.
+La regola di accoppiamento, la lettura delle preparazioni come premesse e le diciotto associazioni sono scelte di questo sito e non hanno un riscontro nella letteratura.
 
 ## Pubblicazione
 
@@ -51,11 +51,10 @@ assets/percorso.mjs        tappe del percorso
 assets/fonti.mjs           testi e fonti
 assets/lezioni.mjs         testo e fonti delle lezioni
 assets/studio.mjs          repertorio, schede, lezioni, equilibrio
-assets/corrispondenze.mjs  processo associato a ogni sequenza: si corregge qui
+assets/corrispondenze.mjs  processo e teorema di ogni sequenza: si corregge qui
 assets/letture.mjs         calcolo delle quattro letture
 assets/viste.mjs           disegni delle quattro letture
 assets/pagina-letture.mjs  pagine delle letture
-assets/suono.mjs           ascolto della melodia
 assets/meccanica.json      baricentro, curvatura, torsione (generato)
 assets/foglio.mjs          impaginazione, comune ad anteprima e PDF
 assets/pdf.mjs             scrittura del PDF, senza librerie esterne

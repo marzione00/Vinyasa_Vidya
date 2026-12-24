@@ -1,7 +1,7 @@
-// Four readings of a sequence: motion, molecule, melody, message. Only computation; viste.mjs draws.
+// Four readings of a sequence: motion, molecule, proof, message. Only computation; viste.mjs draws.
 //   MECC[k] = [height of the centre of mass in % of stature, bend of the spine in degrees (+ extension, - flexion),
 //              turn of the shoulders in degrees, 1 if the head is below the pelvis]   (tools/glifi/meccanica.py)
-import {asana} from './sequenza.mjs';
+import {asana, SCHEDE} from './sequenza.mjs';
 export let MECC, MOTO;
 export async function caricaMeccanica(base = 'assets/') { if (MECC) return; const r = await fetch(base + 'meccanica.json'); if (!r.ok) throw new Error('meccanica.json'); ({p: MECC, moto: MOTO} = await r.json()); }
 const G = 9.80665;
@@ -36,14 +36,17 @@ export function piega(chiavi, ansa = 3) {
 // A single stem closed by one loop, if the pairs are all nested and touch each other.
 export function forcina(coppie, n) { if (coppie.length < 2) return null; for (let i = 1; i < coppie.length; i++) if (coppie[i][0] !== coppie[i - 1][0] + 1 || coppie[i][1] !== coppie[i - 1][1] - 1) return null; const [a, b] = coppie.at(-1); return coppie[0][0] === 0 && coppie[0][1] === n - 1 ? {gambo: coppie.length, ansa: b - a - 1} : null; }
 
-/* ---------- melody ---------- */
-const PENTA = [0, 2, 4, 7, 9];
-export const grado = h => Math.round(Math.min(1, Math.max(0, (h - 5) / 62)) * 14);         // fifteen notes, from lying to the leg raised
-export const midi = g => 45 + 12 * Math.floor(g / 5) + PENTA[g % 5];
-const SOLFA = ['do', 'do♯', 're', 're♯', 'mi', 'fa', 'fa♯', 'sol', 'sol♯', 'la', 'la♯', 'si'];
-export const nota = m => `${SOLFA[m % 12]}${Math.floor(m / 12) - 1}`;
-export const battiti = a => a.u === 'v' ? 1 : Math.min(4, (a.u === 'm' ? 4 : 2 * a.r) * (a.l === '2' ? 2 : 1));
-export const melodia = q => una(q).map((e, n) => ({...e, n, g: grado(MECC[e.a.k][0]), m: midi(grado(MECC[e.a.k][0])), b: battiti(e.a)}));
+/* ---------- proof ---------- */
+// Every asana is a proposition, numbered where it first appears. Its premises are the preparations listed in its card
+// that come earlier in the sequence; without any, it is assumed. The thesis is the deepest proposition, the last one if equal.
+export function prova(q) {
+  const v = una(q).map(e => e.a.k), righe = [], numero = new Map(); for (const k of v) if (!numero.has(k)) { numero.set(k, righe.length); righe.push({k, da: [], liv: 0}); }
+  let tardi = 0; righe.forEach((r, i) => { for (const p of SCHEDE[r.k].p ?? []) { const j = numero.get(p); if (j === undefined) continue; if (j < i) r.da.push(j); else tardi++; } r.da.sort((a, b) => a - b); r.liv = r.da.length ? 1 + Math.max(...r.da.map(j => righe[j].liv)) : 0; });
+  const alto = Math.max(...righe.map(r => r.liv)), tesi = alto ? righe.findLastIndex(r => r.liv === alto) : -1, minima = new Set(), pila = tesi < 0 ? [] : [tesi]; while (pila.length) { const i = pila.pop(); if (minima.has(i)) continue; minima.add(i); pila.push(...righe[i].da); }
+  return {righe, passi: v.map(k => numero.get(k)), alto, tesi, minima, tardi, assunte: righe.filter(r => !r.da.length).length};
+}
+// Partial sums of the differences of height: they telescope to h(n) - h(0).
+export function somme(q) { const v = una(q).map(e => MECC[e.a.k][0]); let s = 0; return v.map((x, n) => { const d = n ? x - v[n - 1] : 0; s += d; return {h: x, d, s: Math.abs(s) < 1e-9 ? 0 : s}; }); }
 
 /* ---------- message ---------- */
 const conta = v => v.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map());

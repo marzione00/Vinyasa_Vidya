@@ -9,7 +9,6 @@ import {scorri} from './partitura.mjs';
 import * as letture from './pagina-letture.mjs';
 import {caricaMeccanica, una} from './letture.mjs';
 import * as V from './viste.mjs';
-import {ferma as zittisci} from './suono.mjs';
 import {FORMATI, INCHIOSTRI, caricaMetriche, impagina, svg, mancanti} from './foglio.mjs';
 import {tutte, salva, scrivi, preferenza, ricorda, nuovoId, inLink, daLink, nomeFile, scarica} from './archivio.mjs';
 import {pdf} from './pdf.mjs';
@@ -31,7 +30,6 @@ function avviso(testo, azione) {
 
 /* ---------- pages ---------- */
 function vista(v, zona, titolo, sotto = v) {
-  zittisci();
   document.body.dataset.vista = v; document.title = titolo ? `${titolo} · ${NOME}` : VISTE[v];
   document.querySelectorAll('.languages a').forEach(a => a.toggleAttribute('aria-current', false)); document.querySelector(`.languages a[href="#${sotto}"]`)?.setAttribute('aria-current', 'page');
   if (v !== 'componi') { guida?.ferma(); scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); } else { if (zona) area(zona); disegna(); }
@@ -147,10 +145,10 @@ function documento() {
 }
 let lente = 'partitura';
 function paginaPartitura(host) {
-  if (!una(Q).length) return host.replaceChildren(h('p', {class: 'empty'}, 'Quando la sequenza contiene qualche āsana, qui compaiono le sue letture: partitura, moto, molecola, melodia, messaggio.'));
-  zittisci(); const x = host.querySelector('.score')?.scrollLeft ?? 0, fila = una(Q), qui = scelta() ? fila.findIndex(e => e.si === sel.s && e.i === sel.i) : -1; let v, sotto = '';
+  if (!una(Q).length) return host.replaceChildren(h('p', {class: 'empty'}, 'Quando la sequenza contiene qualche āsana, qui compaiono le sue letture: partitura, moto, molecola, dimostrazione, messaggio.'));
+  const x = host.querySelector('.score')?.scrollLeft ?? 0, fila = una(Q), qui = scelta() ? fila.findIndex(e => e.si === sel.s && e.i === sel.i) : -1; let v, sotto = '';
   if (lente === 'partitura') { v = scorri(Q, {tocca: n => { sel = {s: v.voci[n].si, i: v.voci[n].i}; tavolo(); v.illumina(n); document.querySelector('.row [aria-pressed=true]')?.scrollIntoView({block: 'nearest'}); }}); sotto = h('p', {class: 'note'}, 'La linea sale inspirando e scende espirando. Nelle posizioni tenute ha un’onda per ogni respiro. Si stampa su un foglio A3 dalla scheda Anteprima.'); if (scelta()) v.illumina(v.voci.findIndex(e => e.si === sel.s && e.i === sel.i), 'instant'); }
-  else { v = {fisica: V.energia, chimica: V.molecola, musica: V.melodia, calcolo: V.automa}[lente](Q); sotto = [lente === 'musica' ? h('div', {class: 'tools'}, letture.ascolta(v)) : '', V.tabella(v.dati), h('p', {class: 'note'}, h('a', {href: '#lettura-mia'}, 'Tutte le letture di questa sequenza'), '.')]; if (qui >= 0) v.illumina(qui, 'instant'); }
+  else { v = {fisica: V.energia, chimica: V.molecola, matematica: V.prova, calcolo: V.automa}[lente](Q); sotto = [V.tabella(v.dati), h('p', {class: 'note'}, h('a', {href: '#lettura-mia'}, 'Tutte le letture di questa sequenza'), '.')]; if (qui >= 0) v.illumina(qui, 'instant'); }
   host.replaceChildren(h('div', {class: 'chips lens small', role: 'group', 'aria-label': 'Lettura'}, [['partitura', 'Partitura'], ...Object.entries(CAMPI).map(([k, c]) => [k, c[1]])].map(([k, t]) => h('button', {type: 'button', class: k === 'partitura' ? null : k, 'aria-pressed': k === lente, onclick: () => { lente = k; paginaPartitura(host); }}, t))), v.host, ...[sotto].flat()); if (qui < 0) { const c = host.querySelector('.score'); if (c) c.scrollLeft = x; }
 }
 function inserisci(o) { cambia(() => Q.sezioni[o.s].a.splice(o.i, 0, {...voce(o.k), ...(o.l ? {l: o.l} : {}), ...(o.m ? {u: 'm', r: o.m} : {})})); sel = {s: o.s, i: o.i}; disegna(); avviso(`${asana(o.k).n} inserita.`, ['Annulla', () => storia(passato, futuro)]); }
