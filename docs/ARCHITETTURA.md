@@ -52,3 +52,7 @@ La politica dichiarata in `index.html` ammette soltanto file del sito e rifiuta 
 ## Convenzioni
 
 I nomi sono in italiano, i commenti in inglese. I commenti spiegano le ragioni e le unità di misura; ciò che il codice esprime già non viene ripetuto. Le forme dei dati sono in `js/tipi.d.ts`, e `npm run controlla` le confronta con il nucleo, i contenuti e lo stato. Nelle formule sono ammessi nomi brevi, come nei testi da cui sono tratte.
+
+## Pubblicazione
+
+`.github/workflows/controlli.yml` esegue i controlli a ogni modifica di `main` e, se sono superati, pubblica la cartella preparata da `tools/pubblica.py`. Poiché GitHub Pages consente ai browser di conservare ogni file per dieci minuti, codice, stili, dati e caratteri sono collocati in una cartella con il nome della versione, alla quale rinvia `index.html`: un lettore non può così ricevere file di versioni diverse. Le cartelle delle ultime versioni sono mantenute per le copie di `index.html` ancora conservate dai browser.

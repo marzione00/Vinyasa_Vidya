@@ -47,10 +47,10 @@ jobs:
       url: ${{ steps.pagine.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/configure-pages@v6
-      - run: |
-          mkdir _sito
-          cp -r index.html manifest.webmanifest css js dati caratteri immagini latex LICENSE LICENSE.md NOTICE.md _sito/
+      - run: python3 tools/pubblica.py _sito ${{ github.event.before }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _sito
