@@ -209,6 +209,7 @@ body[data-vista='componi'] #sfondo-velo {
 }
 .gallery li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   gap: 4px;
@@ -224,6 +225,11 @@ body[data-vista='componi'] #sfondo-velo {
   width: 110px;
   height: 126px;
   color: var(--gold);
+}
+.gallery strong,
+.gallery span {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .gallery strong {
   font: 600 1rem/1.25 var(--title);
@@ -312,7 +318,7 @@ body[data-vista='componi'] #sfondo-velo {
     font-size: 1.2rem;
   }
   .gallery {
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
     gap: 6px;
   }
   .gallery svg {
@@ -320,7 +326,7 @@ body[data-vista='componi'] #sfondo-velo {
     height: 90px;
   }
   .gallery strong {
-    font-size: 0.86rem;
+    font-size: 0.82rem;
   }
   .gallery span {
     font-size: 0.78rem;

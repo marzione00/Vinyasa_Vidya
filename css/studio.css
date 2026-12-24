@@ -33,6 +33,8 @@
 }
 .gallery a {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
   justify-items: center;
   align-content: start;
   gap: 4px;
@@ -508,7 +510,7 @@ td {
     margin-bottom: 8px;
   }
   .gallery a {
-    padding: 6px 4px 8px;
+    padding: 6px 0 8px;
   }
   .index li {
     grid-template-columns: 40px minmax(0, 1fr);
