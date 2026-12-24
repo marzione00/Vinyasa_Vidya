@@ -39,10 +39,19 @@ export const vuota = () => ({
   sezioni: [{t: tr`Prima parte`, n: 1, x: '', a: []}],
 });
 
-// Control characters and marks that reverse the direction of writing are left out.
+// Control characters and marks that reverse the direction of writing are left out, and so are halves of a character
+// left by a cut.
 // eslint-disable-next-line no-control-regex
 const NASCOSTI = /[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g;
-const testo = (v, max) => (typeof v === 'string' ? v.normalize('NFC').replace(NASCOSTI, '').slice(0, max) : '');
+const testo = (v, max) =>
+  typeof v === 'string'
+    ? v
+        .slice(0, 4 * max)
+        .normalize('NFC')
+        .replace(NASCOSTI, '')
+        .slice(0, max)
+        .toWellFormed()
+    : '';
 const numero = (v, min, max, altro) => {
   const x = Number(v);
   return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : altro;
