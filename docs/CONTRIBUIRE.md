@@ -17,7 +17,7 @@ npm run avvia          # http://localhost:8000
 | `npm run test:browser` | Test in un browser reale. Un minuto circa. Con `VINYASA_FOTO=cartella` salva le immagini delle pagine. |
 | `npm run tutto`        | Tutti i controlli insieme, da eseguire prima di pubblicare.                                            |
 
-Gli stessi controlli vengono eseguiti su GitHub a ogni modifica del ramo `main`.
+Gli stessi controlli vengono eseguiti su GitHub a ogni modifica del ramo `main`. Se sono superati, il sito viene pubblicato.
 
 ## Aggiungere una dimostrazione o un algoritmo
 

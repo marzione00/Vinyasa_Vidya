@@ -1,8 +1,9 @@
-name: Controlli
+name: Controlli e pubblicazione
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -10,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
@@ -27,3 +28,31 @@ jobs:
       - run: npm test
       - run: python -m playwright install --with-deps chromium
       - run: npm run test:browser
+
+  # GitHub Pages: only what has passed the checks, and only the files the site needs.
+  pubblica:
+    needs: controlli
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    concurrency:
+      group: pagine
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.pagine.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - run: |
+          mkdir _sito
+          cp -r index.html manifest.webmanifest css js dati caratteri immagini latex LICENSE LICENSE.md NOTICE.md _sito/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _sito
+      - id: pagine
+        uses: actions/deploy-pages@v5

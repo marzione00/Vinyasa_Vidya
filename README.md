@@ -38,7 +38,7 @@ La regola di accoppiamento, la lettura delle preparazioni come premesse e le dic
 
 ## Pubblicazione
 
-Il sito è statico e non ha una fase di compilazione. Su GitHub: _Settings → Pages → Deploy from a branch → main, / (root)_. In locale: `npm run avvia`, oppure `python3 -m http.server`, poi <http://localhost:8000>.
+Il sito è statico e non ha una fase di compilazione. A ogni modifica di `main` GitHub Actions esegue i controlli e, soltanto se sono superati, pubblica il sito (`.github/workflows/controlli.yml`). In _Settings → Pages_ la voce _Source_ deve essere _GitHub Actions_. In locale: `npm run avvia`, oppure `python3 -m http.server`, poi <http://localhost:8000>.
 
 ## Struttura
 
