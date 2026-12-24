@@ -4,7 +4,7 @@ Sito per comporre sequenze di āsana con le figure, praticarle dallo schermo e s
 
 Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 
-*Vinyāsa* è la disposizione ordinata, *vidyā* il sapere di un’arte. Il nome fa coppia con [Ars Programmandi](https://marzione00.github.io/R_Lab/), da cui vengono l’aspetto e l’impianto delle pagine. Autore: Marzio De Corato, 2026. Licenza: [CC BY-NC-SA 4.0](LICENSE).
+*Vinyāsa* è la disposizione ordinata, *vidyā* il sapere di un’arte. Il nome fa coppia con [Ars Programmandi](https://marzione00.github.io/R_Lab/), da cui vengono l’aspetto e l’impianto delle pagine. Autore: Marzio De Corato, 2026. Licenza: [CC BY-NC-SA 4.0](LICENSE.md), non commerciale.
 
 ## Che cosa contiene
 
