@@ -1,6 +1,6 @@
 // Una carta posata sul suo territorio.
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
-import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
+import {conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [

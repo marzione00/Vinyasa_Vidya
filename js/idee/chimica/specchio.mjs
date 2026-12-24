@@ -1,7 +1,7 @@
 // La destra non diventa sinistra.
 import {h, el} from '../../interfaccia/dom.mjs';
 import {GLIFI} from '../../nucleo/repertorio.mjs';
-import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
+import {conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
