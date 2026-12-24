@@ -19,7 +19,6 @@ export function glifo(k, crop) {
   const g = GLIFI.g[k], alto = crop ? Math.max(g.h + 5, 58) : GLIFI.h - GLIFI.floor, largo = crop ? Math.max(g.w + 8, 58) : GLIFI.w;
   const e = s('svg', {viewBox: `${-largo / 2} ${-alto} ${largo} ${alto + GLIFI.floor}`, 'aria-hidden': 'true'});
   if (g.b) e.append(s('path', {d: g.b, fill: 'currentColor', 'fill-opacity': '.5'}));
-  if (g.s) e.append(s('path', {d: g.s, fill: 'none', stroke: 'currentColor', 'stroke-width': GLIFI.bar, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
   if (g.a) e.append(s('path', {d: g.a, fill: 'currentColor'}));
   return e;
 }

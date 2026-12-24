@@ -1,6 +1,6 @@
 // The page of the document. It produces lists of marks in millimetres; svg() draws them on screen and
 // pdf.mjs writes them in the file, with the same measures of the same typefaces.
-import {GLIFI, asana, dettaglio, tempo, LATI, durata, totale, quante, secondiSezione} from './sequenza.mjs';
+import {GLIFI, SCHEDE, DRSTI, asana, dettaglio, tempo, LATI, durata, totale, quante, secondiSezione} from './sequenza.mjs';
 import {s as el} from './dom.mjs';
 import {NOME} from './config.mjs';
 export let METRICHE;
@@ -26,7 +26,7 @@ function righe(t, f, c, max) {
   }
   return out;
 }
-export function impagina(q, {formato = 'scheda', colonne = 5, inchiostro = 'terra'} = {}) {
+export function impagina(q, {formato = 'scheda', colonne = 5, inchiostro = 'terra', schede = true} = {}) {
   const INK = INCHIOSTRI[inchiostro]?.[1] ?? INCHIOSTRI.terra[1], NERO = '#1c1a16', GRIGIO = '#5d564a', FILO = '#cfc6b4';
   const pagine = []; let p, y;
   const testo = (t, x, yy, f, c, col = NERO, al = 'l', sp = 0) => { if (!t) return; const w = al === 'l' ? 0 : larghezza(t, f, c, sp); p.push({q: 't', t, x: al === 'c' ? x - w / 2 : al === 'r' ? x - w : x, y: yy, f, c, col, sp}); };
@@ -58,14 +58,14 @@ export function impagina(q, {formato = 'scheda', colonne = 5, inchiostro = 'terr
     for (const r of note) { y += 4.2; testo(r, M, y, S4, 9, GRIGIO); }
     if (note.length) y += 1.6;
   };
-  let n = 0;
+  let n = 0; const dette = new Set();      // the text of a card is printed once, the first time its asana appears
   for (const s of q.sezioni) {
     if (!s.a.length && !s.x) continue;
     if (formato === 'commentata') {
       const blocchi = s.a.map(a => {
         const z = asana(a.k), xt = 36, lt = 62, ln = W - xt - lt - 6;
-        const nome = righe(z.n, T6, 11.5, lt), com = righe(z.i, S4, 9, lt), nota = a.n ? righe(a.n, S4, 9.2, ln) : [], g = Math.max(9, GLIFI.g[a.k].h * alto / GLIFI.h);
-        return {a, nome, com, nota, g, xt, lt, alto: Math.max(g + 4, 5 + nome.length * 4.8 + com.length * 4 + 5, nota.length * 4.3 + 5)};
+        const nome = righe(z.n, T6, 11.5, lt), com = righe(z.i, S4, 9, lt), nota = a.n ? righe(a.n, S4, 9.2, ln) : [], c = SCHEDE[a.k], forma = schede && !dette.has(a.k) ? righe(c.c + (c.d ? ' Dṛṣṭi: ' + [...c.d].map(x => DRSTI[x][0]).join(', ') + '.' : ''), S4, 8.6, ln) : [], g = Math.max(9, GLIFI.g[a.k].h * alto / GLIFI.h);
+        dette.add(a.k); return {a, nome, com, nota, forma, g, xt, lt, alto: Math.max(g + 4, 5 + nome.length * 4.8 + com.length * 4 + 5, forma.length * 3.9 + nota.length * 4.3 + 5)};
       });
       testa(s, blocchi[0]?.alto ?? 0);
       blocchi.forEach((b, i) => {
@@ -73,7 +73,7 @@ export function impagina(q, {formato = 'scheda', colonne = 5, inchiostro = 'terr
         testo(String(n), M, y + 5, M5, 7.5, GRIGIO); disegno(b.a.k, M + 20, y + b.alto - 2, alto);
         let t = y + 5; for (const r of b.nome) { testo(r, M + b.xt, t, T6, 11.5, NERO); t += 4.8; } for (const r of b.com) { testo(r, M + b.xt, t - .4, S4, 9, GRIGIO); t += 4; }
         testo(dettaglio(b.a), M + b.xt, t + .2, M5, 8.2, INK);
-        b.nota.forEach((r, j) => testo(r, M + b.xt + b.lt + 6, y + 5 + j * 4.3, S4, 9.2, NERO));
+        b.nota.forEach((r, j) => testo(r, M + b.xt + b.lt + 6, y + 5 + j * 4.3, S4, 9.2, NERO)); b.forma.forEach((r, j) => testo(r, M + b.xt + b.lt + 6, y + 5 + b.nota.length * 4.3 + j * 3.9, S4, 8.6, GRIGIO));
         y += b.alto; if (i < blocchi.length - 1) linea(M, y, L - M, y, .12, FILO);
       });
       continue;
@@ -113,7 +113,7 @@ export function svg({pagine, L, A}) {
       else if (m.q === 'p') e.append(el('path', {d: 'M' + m.d.map(v => v.join(' ')).join('L') + 'Z', fill: m.col}));
       else {
         const g = GLIFI.g[m.k], x = el('g', {transform: `translate(${m.x} ${m.y}) scale(${m.z})`});
-        if (g.b) x.append(el('path', {d: g.b, fill: chiaro(m.col)})); if (g.s) x.append(el('path', {d: g.s, fill: 'none', stroke: m.col, 'stroke-width': GLIFI.bar, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'})); if (g.a) x.append(el('path', {d: g.a, fill: m.col}));
+        if (g.b) x.append(el('path', {d: g.b, fill: chiaro(m.col)})); if (g.a) x.append(el('path', {d: g.a, fill: m.col}));
         e.append(x);
       }
     }

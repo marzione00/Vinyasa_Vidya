@@ -8,10 +8,13 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 
 ## Che cosa contiene
 
-- **Repertorio.** 182 āsana in dodici famiglie, con nome in traslitterazione, nome italiano e ricerca senza segni diacritici. 45 hanno il nuovo disegno; le altre 137 conservano quello schematico di [yogasana](https://github.com/marzione00/YogaAsanaLaTex).
+- **Repertorio.** 222 voci in tredici famiglie, con nome in traslitterazione, nome italiano, ricerca senza segni diacritici e filtri per famiglia, serie, dṛṣṭi e attenzioni. Tutte le figure nascono dallo stesso modello del corpo.
+- **Schede.** Per ogni āsana: significato del nome, forma, dṛṣṭi, posto nelle serie dell’Ashtanga con il conteggio dei vinyāsa, attestazione, attenzioni, posizioni che preparano e che compensano.
+- **Lezioni.** Dieci letture con le fonti: respiro, dṛṣṭi, bandha, serie, composizione, saluti, nomi, storia, prāṇāyāma, prudenza.
+- **Sequenze pronte.** Diciotto, fra cui la prima serie completa, la serie intermedia, l’avanzata A, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
 - **Compositore.** Parti con titolo e ripetizioni; per ogni āsana respiri, minuti oppure un solo movimento del respiro, lato e nota. Si trascina con mouse, dito e tastiera. Ogni modifica si annulla.
-- **Blocchi pronti.** Sūrya Namaskāra A e B, posizioni in piedi, chiusura, una pratica breve, aperture della schiena.
-- **PDF.** Scheda a griglia, sequenza commentata, sole figure. Vettoriale, con caratteri incorporati e testo ricercabile, uguale all’anteprima.
+- **Equilibrio.** Distribuzione del tempo fra famiglie e parti; segnala preparazioni, compensi, lati e riposi mancanti e propone che cosa inserire.
+- **PDF.** Scheda a griglia, sequenza commentata con il testo delle schede, sole figure. Vettoriale, con caratteri incorporati e testo ricercabile, uguale all’anteprima.
 - **LaTeX.** La stessa sequenza come sorgente, con `latex/vinyasa.sty`.
 - **Pratica guidata.** Una figura alla volta, con respiri, lati e ripetizioni.
 
@@ -22,10 +25,12 @@ Il sito è statico e non ha una fase di compilazione. Su GitHub: *Settings → P
 ## Struttura
 
 ```
-index.html                 le quattro pagine: inizio, compositore, repertorio, crediti
+index.html                 le pagine del sito
 assets/app.mjs             pagine e compositore
 assets/sequenza.mjs        forma della sequenza, controlli sui dati ricevuti, tempi
-assets/blocchi.mjs         blocchi pronti, una riga per āsana
+assets/blocchi.mjs         sequenze pronte, una riga per āsana
+assets/lezioni.mjs         testo e fonti delle lezioni
+assets/studio.mjs          repertorio, schede, lezioni, equilibrio
 assets/foglio.mjs          impaginazione, comune ad anteprima e PDF
 assets/pdf.mjs             scrittura del PDF, senza librerie esterne
 assets/latex.mjs           esportazione in LaTeX
@@ -33,7 +38,11 @@ assets/pratica.mjs         pratica guidata
 assets/archivio.mjs        salvataggio nel browser, file, collegamenti
 assets/glifi.json, .svg    figure (generate)
 assets/repertorio.json     nomi e famiglie (generato)
+assets/schede.json         testo delle schede (generato)
 tools/repertorio.txt       nomi delle āsana: si corregge qui
+tools/schede.txt           testo delle schede: si corregge qui
+tools/alias.txt            altri nomi per la ricerca
+tools/testi.py             porta i tre file di testo nel sito
 tools/glifi/               modello del corpo e pose
 tools/caratteri.py         caratteri con le lettere della traslitterazione
 tests/prova.py             controllo automatico in un browser vero
@@ -41,11 +50,13 @@ tests/prova.py             controllo automatico in un browser vero
 
 ## Aggiungere o correggere una figura
 
-Le pose sono in `tools/glifi/poses.py` e `poses2.py`: si indicano la posizione del bacino, la curva della colonna e i punti di appoggio di mani e piedi. Le lunghezze degli arti sono fisse. Dopo la modifica:
+Le pose sono in `tools/glifi/poses.py` e nei file da `poses2.py` a `poses5.py`: si indicano la posizione del bacino, la curva della colonna e i punti di appoggio di mani e piedi. Le lunghezze degli arti sono fisse. Dopo la modifica:
 
 ```
 python3 tools/glifi/costruisci.py     # numpy, scipy, shapely
 python3 tests/prova.py                # playwright
 ```
+
+`python3 tools/glifi/vedi.py prova.png padmasana bakasana` disegna soltanto le pose indicate. Per i soli testi basta `python3 tools/testi.py`.
 
 Il comando rigenera insieme sito e pacchetto LaTeX.

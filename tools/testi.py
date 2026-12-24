@@ -1,0 +1,27 @@
+"""Builds assets/repertorio.json and assets/schede.json from repertorio.txt, alias.txt and schede.txt.
+  python3 tools/testi.py          (costruisci.py calls it too)"""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__)); ASSETS = os.path.join(HERE, '..', 'assets')
+def righe(f):
+    for l in open(os.path.join(HERE, f), encoding='utf8'):
+        l = l.rstrip('\n')
+        if l.strip() and l[0] != '#': yield l
+def scrivi():
+    fams, asana, alias = [], [], dict(l.split('|') for l in righe('alias.txt'))
+    for l in righe('repertorio.txt'):
+        if l[0] == '[': fams.append(l[1:-1]); continue
+        k, n, it, *due = l.split('|'); asana.append(dict(k=k, n=n, i=it, f=len(fams) - 1, **({'d': 1} if due else {}), **({'e': alias[k]} if k in alias else {})))
+    keys = [a['k'] for a in asana]; assert len(set(keys)) == len(keys) and set(alias) <= set(keys), set(alias) - set(keys)
+    S = {}
+    for l in righe('schede.txt'):
+        k, sig, forma, dr, vin, orig, caut, prima, dopo = l.split('|')
+        assert k in keys and k not in S, k; assert set(dr) <= set('NBPHLUAV') and set(caut) <= set('itefgpcq'), k
+        assert all(x in keys for x in (prima + ' ' + dopo).split()), k
+        d = dict(s=sig, c=forma, d=dr, o=orig, x=caut, p=prima.split(), q=dopo.split())
+        if vin: v = vin.split(':'); assert v[0] in '123F'; d['v'] = [v[0], int(v[1]) if len(v) > 1 else 0, v[2] if len(v) > 2 else '']
+        S[k] = {a: b for a, b in d.items() if b}
+    assert set(S) == set(keys), set(keys) - set(S)
+    for f, d in (('repertorio.json', dict(famiglie=fams, asana=asana)), ('schede.json', S)):
+        open(os.path.join(ASSETS, f), 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+    print(len(asana), 'asanas in', len(fams), 'families, with their cards'); return asana
+if __name__ == '__main__': scrivi()

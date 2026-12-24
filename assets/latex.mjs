@@ -3,7 +3,7 @@ import {asana, dettaglio, durata, secondiSezione, totale, quante} from './sequen
 const SEGNI = {'\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '$': '\\$', '&': '\\&', '#': '\\#', '%': '\\%', '_': '\\_', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}'};
 const tex = t => t.replace(/[\\{}$&#%_^~]/g, x => SEGNI[x]).replace(/\n+/g, '\\par ');
 export function latex(q, colonne = 5) {
-  const r = ['% Da compilare con LuaLaTeX o XeLaTeX. Servono, nella stessa cartella, vinyasa.sty e yogasana.sty.', '\\documentclass[a4paper,11pt]{article}', '\\usepackage[margin=18mm]{geometry}', '\\usepackage{fontspec}', '\\usepackage[italian]{babel}', '\\usepackage{vinyasa}', `\\renewcommand{\\vvcolumns}{${colonne}}`, '\\setlength{\\parindent}{0pt}', '\\begin{document}',
+  const r = ['% Da compilare con LuaLaTeX o XeLaTeX. Serve, nella stessa cartella, vinyasa.sty.', '\\documentclass[a4paper,11pt]{article}', '\\usepackage[margin=18mm]{geometry}', '\\usepackage{fontspec}', '\\usepackage[italian]{babel}', '\\usepackage{vinyasa}', `\\renewcommand{\\vvcolumns}{${colonne}}`, '\\setlength{\\parindent}{0pt}', '\\begin{document}',
     `{\\Huge\\bfseries ${tex(q.titolo)}\\par}`];
   if (q.sottotitolo) r.push(`\\smallskip{\\large ${tex(q.sottotitolo)}\\par}`);
   r.push(`\\medskip{\\small ${tex([q.autore, quante(q) + ' āsana', durata(totale(q))].filter(Boolean).join(' · '))}\\par}`);

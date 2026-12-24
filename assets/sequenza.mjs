@@ -1,10 +1,11 @@
 // The sequence: shape, checks on what comes from outside, times, steps of the practice.
-export let REP, GLIFI, FAMIGLIE;
+export let REP, GLIFI, FAMIGLIE, SCHEDE;
+export const DRSTI = {N: ['nāsāgre', 'punta del naso'], B: ['bhrūmadhye', 'fra le sopracciglia'], P: ['pādayoragre', 'dita dei piedi'], H: ['hastāgre', 'mano'], L: ['pārśva', 'di lato'], U: ['ūrdhvā', 'in alto'], A: ['aṅguṣṭhamadhye', 'pollici'], V: ['nābhicakre', 'ombelico']};
 const indice = new Map();
 export const asana = k => indice.get(k);
 export async function carica(base = 'assets/') {
-  const [r, g] = await Promise.all(['repertorio.json', 'glifi.json'].map(async f => { const x = await fetch(base + f); if (!x.ok) throw new Error(f); return x.json(); }));
-  REP = r.asana; FAMIGLIE = r.famiglie; GLIFI = g; REP.forEach(a => indice.set(a.k, a));
+  const [r, g, s] = await Promise.all(['repertorio.json', 'glifi.json', 'schede.json'].map(async f => { const x = await fetch(base + f); if (!x.ok) throw new Error(f); return x.json(); }));
+  REP = r.asana; FAMIGLIE = r.famiglie; GLIFI = g; SCHEDE = s; REP.forEach(a => indice.set(a.k, a));
 }
 const testo = (v, max) => typeof v === 'string' ? v.normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, max) : '';
 const numero = (v, min, max, altro) => { const x = Number(v); return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : altro; };

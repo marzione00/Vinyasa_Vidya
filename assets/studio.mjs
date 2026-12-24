@@ -1,0 +1,104 @@
+// The study pages: repertoire with filters, cards of the asanas, ready sequences, lessons, balance of a sequence.
+import {h, $, glifo} from './dom.mjs';
+import {REP, FAMIGLIE, SCHEDE, DRSTI, asana, durata, totale, secondi, secondiSezione, quante} from './sequenza.mjs';
+import {BLOCCHI, GRUPPI} from './blocchi.mjs';
+import {LEZIONI, SIGLE} from './lezioni.mjs';
+
+export const SERIE = {p: 'Ashtanga, posizioni in piedi', 1: 'Ashtanga, prima serie', 2: 'Ashtanga, serie intermedia', 3: 'Ashtanga, serie avanzata A', F: 'Ashtanga, chiusura'};
+const CAUTELE = {
+  i: ['Inversione', 'In caso di glaucoma o altre malattie dell’occhio, ipertensione o disturbi cerebrovascolari occorre prima un parere medico.'],
+  t: ['Torsione', 'Si ruota dalla parte alta della schiena, con il bacino stabile. In gravidanza si scelgono torsioni aperte.'],
+  e: ['Estensione', 'L’arco si distribuisce su tutta la colonna. Un dolore lombare indica di ridurre l’ampiezza.'],
+  f: ['Flessione', 'Il movimento parte dalle anche. Con dolore lombare o alla parte posteriore della coscia si flettono le ginocchia.'],
+  g: ['Ginocchia', 'La rotazione viene dalle anche. Un dolore al ginocchio interrompe la posizione.'],
+  p: ['Polsi e spalle', 'Il carico cresce per gradi, dopo un riscaldamento di polsi e spalle.'],
+  c: ['Tratto cervicale', 'La testa non si gira durante la posizione. Con problemi cervicali si sceglie un’alternativa.'],
+  q: ['Equilibrio', 'Chi comincia pratica vicino a una parete.'],
+};
+const EVITA = {i: 'senza inversioni', c: 'senza carico cervicale', p: 'senza carico sui polsi', g: 'senza carico sulle ginocchia', e: 'senza estensioni', f: 'senza flessioni intense', t: 'senza torsioni'};
+export const piega = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase();
+export const serie = k => { const v = SCHEDE[k].v; return !v ? '' : v[0] === '1' && asana(k).f < 2 ? 'p' : v[0]; };
+export const trova = (a, parole) => { const dove = piega([a.n, a.i, a.e ?? '', a.k.replace(/-/g, ' ')].join(' ')); return parole.every(x => dove.includes(x)); };
+const maiuscola = t => t[0].toUpperCase() + t.slice(1);
+const figura = k => h('li', {}, h('a', {href: '#asana-' + k}, glifo(k), h('strong', {}, asana(k).n), h('span', {}, asana(k).i)));
+export const fregio = (chiavi, n) => h('div', {class: 'strip', 'aria-hidden': 'true'}, chiavi.slice(0, n).map(k => glifo(k)), chiavi.length > n ? h('span', {class: 'more'}, `+ ${chiavi.length - n}`) : null);
+export const chiavi = b => b.s.flatMap(s => s.a.map(a => a.k));
+export const misura = b => `${chiavi(b).length} passaggi, ${durata(totale({ritmo: 5, sezioni: b.s}))}`;
+
+/* ---------- repertoire ---------- */
+export function repertorio() {
+  const menu = (id, nome, voci) => h('label', {}, nome, h('select', {id, onchange: mostra}, h('option', {value: ''}, 'tutte'), voci.map(([v, t]) => h('option', {value: v}, t))));
+  $('filtri').replaceChildren(h('label', {}, 'Cerca', h('input', {type: 'search', id: 'r-cerca', placeholder: 'sirsasana, triangolo, warrior', autocomplete: 'off', spellcheck: 'false', oninput: mostra})),
+    menu('r-famiglia', 'Famiglia', FAMIGLIE.map((f, i) => [i, f])), menu('r-serie', 'Serie', Object.entries(SERIE)), menu('r-drsti', 'Dṛṣṭi', Object.entries(DRSTI).map(([k, v]) => [k, `${v[0]}, ${v[1]}`])), menu('r-evita', 'Attenzioni', Object.entries(EVITA)));
+  mostra();
+}
+function mostra() {
+  const parole = piega($('r-cerca').value.trim()).split(/\s+/).filter(Boolean), [f, s, d, e] = ['famiglia', 'serie', 'drsti', 'evita'].map(x => $('r-' + x).value);
+  const v = REP.filter(a => (f === '' || a.f === +f) && (!s || serie(a.k) === s) && (!d || (SCHEDE[a.k].d ?? '').includes(d)) && (!e || !(SCHEDE[a.k].x ?? '').includes(e)) && trova(a, parole));
+  $('quante').textContent = v.length === REP.length ? `${REP.length} āsana in ${FAMIGLIE.length} famiglie. Ogni figura apre la propria scheda.` : v.length === 1 ? 'Una āsana.' : `${v.length} āsana.`;
+  $('famiglie').replaceChildren(...FAMIGLIE.map((nome, i) => [nome, v.filter(a => a.f === i)]).filter(x => x[1].length).map(([nome, a]) => h('section', {class: 'family'}, h('h2', {}, nome, h('small', {}, a.length)), h('ul', {class: 'gallery'}, a.map(x => figura(x.k))))));
+}
+
+/* ---------- the card of an asana ---------- */
+const sigle = t => t.split(/(?<![\p{L}])(DU|PŚV|AS|GŚ|VM|ŚS|HYP|GhS|HR|BH|HAP|ŚT|YS|TK|TB|LoY|V)(?![\p{L}])/u).map((x, i) => i % 2 ? h('abbr', {title: SIGLE[x]}, x) : x);
+export function schedaAsana(k, aggiungi) {
+  const a = asana(k), s = SCHEDE[k], i = REP.indexOf(a), v = s.v, dove = BLOCCHI.filter(b => chiavi(b).includes(k)), riga = (n, ...x) => [h('dt', {}, n), h('dd', {}, ...x)];
+  const gruppo = (t, l) => l?.length ? [h('h2', {}, t), h('ul', {class: 'gallery'}, l.map(figura))] : [];
+  $('asana').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#repertorio'}, 'Repertorio'), ' / ', FAMIGLIE[a.f]),
+    h('div', {class: 'card-head'}, h('div', {class: 'plate'}, glifo(k, true)), h('div', {}, h('h1', {}, a.n), h('p', {class: 'use'}, maiuscola(a.i)), h('p', {class: 'form'}, s.c),
+      h('dl', {class: 'facts'}, ...[riga('Nome', s.s), s.d ? riga('Dṛṣṭi', [...s.d].map(x => `${DRSTI[x][0]}, ${DRSTI[x][1]}`).join('; ')) : [], v ? riga('Serie', SERIE[serie(k)]) : [], v?.[1] ? riga('Vinyāsa', v[2] ? `${v[1]} in tutto; la posizione si raggiunge al numero ${v[2].replace(/,/g, ', ').replace(/, (\d+)$/, ' e $1')}` : `${v[1]} in tutto`) : [], s.o ? riga('Attestazione', ...sigle(s.o)) : [], riga('Lati', a.d ? 'si esegue a destra e a sinistra' : 'simmetrica'), a.e ? riga('Altri nomi', a.e) : []].flat()),
+      h('div', {class: 'tools'}, h('button', {type: 'button', class: 'primary', onclick: () => aggiungi(k)}, 'Aggiungi alla sequenza')))),
+    ...(s.x ? [h('h2', {}, 'Attenzioni'), h('ul', {class: 'warnings'}, [...s.x].map(x => h('li', {}, h('strong', {}, CAUTELE[x][0]), ' ', CAUTELE[x][1])))] : []),
+    ...gruppo('Preparano', s.p), ...gruppo('Vengono bene dopo', s.q), ...(dove.length ? [h('h2', {}, 'Sequenze che la contengono'), h('p', {}, ...dove.flatMap((b, j) => [j ? ', ' : '', h('a', {href: '#sequenza-' + b.id}, b.t)]), '.')] : []),
+    h('nav', {class: 'turn', 'aria-label': 'Altre schede'}, i ? h('a', {href: '#asana-' + REP[i - 1].k}, '← ' + REP[i - 1].n) : h('span'), i < REP.length - 1 ? h('a', {href: '#asana-' + REP[i + 1].k}, REP[i + 1].n + ' →') : h('span')),
+    h('p', {class: 'note'}, 'La scheda ha valore di studio. ', h('a', {href: '#lezione-storia'}, 'Significato delle sigle'), '. ', h('a', {href: '#lezione-prudenza'}, 'Indicazioni di prudenza'), '.'));
+}
+
+/* ---------- ready sequences ---------- */
+const rigaBlocco = (b, apri) => h('li', {id: 'sequenza-' + b.id}, h('span', {class: 'stand'}, glifo(b.g, true)), h('div', {}, h('h3', {}, h('a', {href: '#componi', onclick: () => apri(b)}, b.t)), h('p', {class: 'use'}, b.uso), h('p', {}, b.testo), h('p', {class: 'eyebrow'}, misura(b))), fregio(chiavi(b), 24));
+export function sequenze(apri) { $('gruppi').replaceChildren(...GRUPPI.flatMap((g, i) => [h('h2', {}, g), h('ol', {class: 'choices'}, BLOCCHI.filter(b => b.gr === i).map(b => rigaBlocco(b, apri)))])); }
+
+/* ---------- lessons ---------- */
+export function lezioni() {
+  $('indice').replaceChildren(...LEZIONI.map((l, i) => h('li', {}, h('span', {class: 'num', 'aria-hidden': 'true'}, String(i + 1).padStart(2, '0')), h('div', {}, h('h2', {}, h('a', {href: '#lezione-' + l.id}, l.t)), h('p', {}, l.s)), fregio(l.f, 5))));
+}
+const tabella = ([capo, ...righe]) => h('div', {class: 'table'}, h('table', {}, h('thead', {}, h('tr', {}, capo.map(x => h('th', {scope: 'col'}, x)))), h('tbody', {}, righe.map(r => h('tr', {}, r.map((x, i) => i ? h('td', {}, x) : h('th', {scope: 'row'}, x)))))));
+export function lezione(id, apri) {
+  const i = LEZIONI.findIndex(l => l.id === id), l = LEZIONI[i], b = BLOCCHI.find(x => x.id === l.blocco); if (!l) return false;
+  $('lezione').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#lezioni'}, 'Lezioni'), ' / ', String(i + 1)), h('h1', {}, l.t), h('p', {class: 'ask'}, l.s),
+    h('ul', {class: 'figures'}, l.f.map(k => h('li', {}, h('a', {href: '#asana-' + k, 'aria-label': asana(k).n, title: asana(k).n}, glifo(k))))),
+    ...l.b.map(x => typeof x === 'string' ? h('p', {}, x) : x.h ? h('h2', {}, x.h) : x.l ? h('ul', {}, x.l.map(y => h('li', {}, y))) : x.t ? tabella(x.t) : h('dl', {class: 'facts'}, Object.entries(SIGLE).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
+    b ? h('p', {class: 'again'}, h('a', {class: 'button primary', href: '#componi', onclick: () => apri(b)}, `Apri «${b.t}» nel compositore`)) : '',
+    h('h2', {}, 'Fonti'), h('ul', {class: 'sources'}, l.fonti.map(([t, u]) => h('li', {}, h('a', {href: u, rel: 'noopener'}, t)))),
+    h('nav', {class: 'turn', 'aria-label': 'Altre lezioni'}, i ? h('a', {href: '#lezione-' + LEZIONI[i - 1].id}, '← ' + LEZIONI[i - 1].t) : h('span'), i < LEZIONI.length - 1 ? h('a', {href: '#lezione-' + LEZIONI[i + 1].id}, LEZIONI[i + 1].t + ' →') : h('span')));
+  return l.t;
+}
+export const eLezione = id => LEZIONI.some(l => l.id === id);
+
+/* ---------- balance of a sequence ---------- */
+const RIPOSI = ['balasana', 'paschimottanasana', 'apanasana', 'savasana', 'supta-matsyendrasana', 'uttanasana', 'padahastasana', 'adho-mukha-svanasana'];
+let base;           // asanas that prepare many others need no preparation of their own
+const semplice = k => { base ??= Object.values(SCHEDE).flatMap(s => s.p ?? []).reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map()); return (base.get(k) ?? 0) > 3; };
+export function analizza(q) {
+  const fila = q.sezioni.flatMap((s, si) => s.a.map((a, i) => ({a, s: si, i, sec: secondi(a, q.ritmo) * s.n, x: SCHEDE[a.k].x ?? '', z: asana(a.k)}))), avvisi = [], tempi = new Map(), viste = new Set(), lati = new Map();
+  fila.forEach((e, n) => {
+    const S = SCHEDE[e.a.k]; tempi.set(e.z.f, (tempi.get(e.z.f) ?? 0) + e.sec);
+    if (e.z.d) { const l = lati.get(e.a.k) ?? {d: 0, s: 0, n: 0, e}; if (e.a.l === '2') { l.d++; l.s++; } else l[e.a.l]++; lati.set(e.a.k, l); }
+    if (!viste.has(e.a.k) && S.p && e.a.u !== 'v' && (e.x.includes('i') || (e.x.length > 1 && !semplice(e.a.k)))) { const prima = fila.slice(0, n); if (!prima.some(p => S.p.includes(p.a.k)) && !prima.some(p => (SCHEDE[p.a.k].p ?? []).some(k => S.p.includes(k)) && p.z.f === e.z.f)) avvisi.push({t: `Prima di ${e.z.n} può servire una preparazione.`, k: S.p[0], s: e.s, i: e.i}); }
+    viste.add(e.a.k);
+    const dopo = fila.slice(n + 1, n + 5), forte = e.x.includes('e') || (e.x.includes('i') && e.x.includes('c')), tipo = e.x.includes('i') ? 'i' : 'e';
+    if (forte && e.a.u !== 'v' && (e.a.u === 'm' || e.a.r > 2) && !(fila[n + 1]?.x.includes(tipo)) && S.q && !dopo.some(p => S.q.includes(p.a.k) || RIPOSI.includes(p.a.k) || (tipo === 'e' && /[fi]/.test(p.x) && !p.x.includes('e')))) avvisi.push({t: `Dopo ${e.z.n} manca una posizione di compenso.`, k: S.q[0], s: e.s, i: e.i + 1});
+  });
+  for (const [k, l] of lati) if (l.d !== l.s) avvisi.push({t: `${asana(k).n} compare ${l.d > l.s ? 'più volte a destra' : 'più volte a sinistra'}.`, k, s: l.e.s, i: l.e.i + 1, l: l.d > l.s ? 's' : 'd'});
+  const u = fila.at(-1); if (totale(q) > 600 && u.a.k !== 'savasana') avvisi.push({t: 'La sequenza finisce senza un riposo in Śavāsana.', k: 'savasana', s: u.s, i: u.i + 1, m: 5});
+  return {avvisi, tempi: [...tempi].sort((a, b) => b[1] - a[1]), tot: totale(q), respiri: Math.round(totale(q) / q.ritmo), diverse: viste.size, n: quante(q)};
+}
+export function paginaEquilibrio(host, q, inserisci) {
+  const r = analizza(q); if (!r.n) return host.replaceChildren(h('p', {class: 'empty'}, 'Quando la sequenza contiene qualche āsana, qui compare la distribuzione del tempo.'));
+  const barra = (nome, sec) => { const i = h('i'); i.style.width = 100 * sec / r.tot + '%'; return h('li', {}, h('span', {}, nome), h('div', {class: 'bar'}, i), h('output', {}, durata(sec))); };
+  host.replaceChildren(h('p', {class: 'k'}, `${r.diverse} āsana diverse, circa ${r.respiri} respiri, ${durata(r.tot)}`),
+    h('h3', {}, 'Tempo per famiglia'), h('ul', {class: 'bars'}, r.tempi.map(([f, s]) => barra(FAMIGLIE[f], s))),
+    h('h3', {}, 'Tempo per parte'), h('ul', {class: 'bars'}, q.sezioni.filter(s => s.a.length).map(s => barra(s.t || 'Parte', secondiSezione(s, q.ritmo)))),
+    h('h3', {}, 'Osservazioni'), r.avvisi.length ? h('ul', {class: 'cards remarks'}, r.avvisi.slice(0, 12).map(o => h('li', {}, h('p', {}, o.t), h('button', {type: 'button', onclick: () => inserisci(o)}, `Inserisci ${asana(o.k).n}${o.l ? o.l === 'd' ? ' a destra' : ' a sinistra' : ''}`)))) : h('p', {}, 'Nessuna mancanza evidente fra preparazioni, compensi, lati e riposo.'),
+    h('p', {class: 'note'}, 'Le osservazioni nascono dalle schede delle āsana e valgono come promemoria. L’ordine definitivo spetta a chi insegna.'));
+}

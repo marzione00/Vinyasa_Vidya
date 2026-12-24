@@ -26,7 +26,7 @@
 .family { margin-top: 34px; } .family h2 { font-size: 1.45rem; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); } .family h2 small { font: 500 .8rem var(--mono); color: var(--gold); margin-left: 10px; }
 .gallery { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .gallery li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 8px; text-align: center; background: var(--surface); border: 1px solid var(--line); } .gallery li:hover { border-color: var(--gold); }
-.gallery svg { width: 110px; height: 126px; color: var(--gold); } .gallery strong { font: 600 1rem/1.25 var(--title); color: var(--bright); } .gallery span { font-size: .85rem; line-height: 1.35; color: var(--muted); } .gallery .old svg { color: var(--muted); }
+.gallery svg { width: 110px; height: 126px; color: var(--gold); } .gallery strong { font: 600 1rem/1.25 var(--title); color: var(--bright); } .gallery span { font-size: .85rem; line-height: 1.35; color: var(--muted); }
 /* Credits */
 .credits { max-width: 900px; } .credits h2 { margin: 30px 0 8px; font-size: 1.45rem; } .credits p { max-width: 74ch; } .credits p + p { margin-top: 12px; }
 .credits .licence { margin-top: 22px; padding: 18px 22px; border: 1px solid var(--gold); background: linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat, var(--raised); } .licence strong { font: 600 1.25rem var(--title); color: var(--bright); }

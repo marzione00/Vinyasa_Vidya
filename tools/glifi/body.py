@@ -282,6 +282,7 @@ class Figure:
             if cut:
                 q = q.difference(unary_union(cut))
             (back if n in far else near).append(q)
+        near += getattr(s, 'extra', [])
         fin = lambda L: tidy(unary_union([x.buffer(.015) for x in L])) if L else None
         N, B = fin(near), fin(back)
         for x, y0, y1 in getattr(s, 'seams', []):      # symmetric line between the legs

@@ -1,7 +1,8 @@
 // Vinyāsa Vidyā: the pages of the site and the composer.
 import {h, $, glifo} from './dom.mjs';
-import {REP, FAMIGLIE, GLIFI, carica, asana, voce, vuota, pulita, secondiSezione, totale, quante, durata, dettaglio} from './sequenza.mjs';
-import {BLOCCHI} from './blocchi.mjs';
+import {REP, FAMIGLIE, SCHEDE, carica, asana, voce, vuota, pulita, secondiSezione, totale, quante, durata, dettaglio} from './sequenza.mjs';
+import {BLOCCHI, GRUPPI} from './blocchi.mjs';
+import * as studio from './studio.mjs';
 import {FORMATI, INCHIOSTRI, caricaMetriche, impagina, svg, mancanti} from './foglio.mjs';
 import {tutte, salva, scrivi, preferenza, ricorda, nuovoId, inLink, daLink, nomeFile, scarica} from './archivio.mjs';
 import {pdf} from './pdf.mjs';
@@ -9,9 +10,9 @@ import {latex} from './latex.mjs';
 import {pratica} from './pratica.mjs';
 import {NOME} from './config.mjs';
 
-const VISTE = {home: `${NOME} · Comporre sequenze di āsana`, componi: `Componi · ${NOME}`, repertorio: `Repertorio · ${NOME}`, crediti: `Licenza e crediti · ${NOME}`};
-const copia = x => structuredClone(x), piega = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase();
-let archivio, id, Q, sel = null, passato = [], futuro = [], guida = null, stampa = {formato: 'scheda', colonne: 5, inchiostro: 'terra'}, scheda = 'asana', attesa = 0;
+const VISTE = {home: `${NOME} · Comporre sequenze di āsana`, componi: `Componi · ${NOME}`, repertorio: `Repertorio · ${NOME}`, sequenze: `Sequenze pronte · ${NOME}`, lezioni: `Lezioni · ${NOME}`, crediti: `Licenza e crediti · ${NOME}`};
+const copia = x => structuredClone(x), {piega, fregio} = studio;
+let archivio, id, Q, sel = null, passato = [], futuro = [], guida = null, stampa = {formato: 'scheda', colonne: 5, inchiostro: 'terra', schede: true}, scheda = 'asana', attesa = 0;
 
 /* ---------- messages ---------- */
 let spegni = 0;
@@ -22,10 +23,10 @@ function avviso(testo, azione) {
 }
 
 /* ---------- pages ---------- */
-function vista(v, zona) {
-  document.body.dataset.vista = v; document.title = VISTE[v];
-  document.querySelectorAll('.languages a').forEach(a => a.toggleAttribute('aria-current', false)); document.querySelector(`.languages a[href="#${v}"]`)?.setAttribute('aria-current', 'page');
-  if (v !== 'componi') { guida?.ferma(); scrollTo(0, 0); } else { if (zona) area(zona); disegna(); }
+function vista(v, zona, titolo, sotto = v) {
+  document.body.dataset.vista = v; document.title = titolo ? `${titolo} · ${NOME}` : VISTE[v];
+  document.querySelectorAll('.languages a').forEach(a => a.toggleAttribute('aria-current', false)); document.querySelector(`.languages a[href="#${sotto}"]`)?.setAttribute('aria-current', 'page');
+  if (v !== 'componi') { guida?.ferma(); scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); } else { if (zona) area(zona); disegna(); }
   if (v === 'home') riprendi();
 }
 async function indirizzo() {
@@ -35,24 +36,22 @@ async function indirizzo() {
     if (q) { apri(q); vista('componi', 'sequenza'); avviso('Sequenza ricevuta e aggiunta alle tue.'); } else { vista('home'); avviso('Il collegamento non contiene una sequenza leggibile.'); }
     return;
   }
-  if (t === 'scelta' || t === 'studio') return;
-  vista(VISTE[t] ? t : 'home');
+  if (t === 'scelta') return;
+  const [, tipo, x] = /^(asana|lezione|sequenza)-(.+)$/.exec(t) ?? [];
+  if (tipo === 'asana' && asana(x)) { studio.schedaAsana(x, k => { aggiungi(k); avviso(`${asana(k).n} aggiunta a «${Q.titolo}».`, ['Vedi', () => { location.hash = '#componi'; }]); }); return vista('asana', '', asana(x).n, 'repertorio'); }
+  if (tipo === 'lezione' && studio.eLezione(x)) return vista('lezione', '', studio.lezione(x, apriBlocco), 'lezioni');
+  if (tipo === 'sequenza' && BLOCCHI.some(b => b.id === x)) { vista('sequenze'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(t).scrollIntoView({block: 'center'}))); return; }
+  vista(Object.hasOwn(VISTE, t) ? t : 'home');
 }
 const area = z => { $('componi').dataset.area = z; document.querySelectorAll('.areas-bar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === z)); };
-const fregio = (voci, n) => h('div', {class: 'strip', 'aria-hidden': 'true'}, voci.slice(0, n).map(a => glifo(a.k)), voci.length > n ? h('span', {class: 'more'}, `+ ${voci.length - n}`) : null);
-const tutteLe = b => b.s.flatMap(s => s.a);
 function riprendi() { const x = [...archivio].filter(([, v]) => quante(v.q)).sort((a, b) => b[1].t - a[1].t)[0]; $('again').hidden = !x; if (x) { $('again-link').textContent = 'Riprendi «' + x[1].q.titolo + '»'; $('again-link').onclick = () => { passaA(x[0]); }; } }
+const daBlocco = b => pulita({titolo: b.t, ritmo: 5, sezioni: copia(b.s)}), apriBlocco = b => { apri(daBlocco(b)); };
 function home() {
-  const righe = [{t: 'Sequenza vuota', g: 'tadasana', uso: 'Parti dal repertorio.', testo: `${REP.length} āsana da cercare per nome sanscrito o italiano e da disporre nell’ordine che vuoi.`, vai: () => apri(vuota()), mostra: REP.filter(a => GLIFI.g[a.k].n)},
-    ...BLOCCHI.map(b => ({...b, vai: () => apri(daBlocco(b)), mostra: tutteLe(b), tempo: `${tutteLe(b).length} passaggi, ${durata(totale({ritmo: 5, sezioni: b.s}))}`}))];
+  const righe = [{t: 'Sequenza vuota', g: 'tadasana', uso: 'Parti dal repertorio.', testo: `${REP.length} āsana da cercare per nome sanscrito o italiano e da disporre nell’ordine che vuoi.`, vai: () => apri(vuota()), mostra: ['vrksasana', 'trikonasana', 'natarajasana', 'padmasana', 'janu-sirsasana', 'ardha-matsyendrasana', 'hanumanasana', 'ustrasana', 'dhanurasana', 'bakasana', 'eka-pada-koundinyasana-ii', 'sirsasana', 'halasana', 'pincha-mayurasana']},
+    ...BLOCCHI.filter(b => b.casa).map(b => ({...b, vai: () => apriBlocco(b), mostra: studio.chiavi(b), tempo: studio.misura(b)}))];
   $('scelta').replaceChildren(...righe.map(r => h('li', {}, h('span', {class: 'stand'}, glifo(r.g, true)), h('div', {}, h('h2', {}, h('a', {href: '#componi', onclick: r.vai}, r.t)), h('p', {class: 'use'}, r.uso), h('p', {}, r.testo), r.tempo ? h('p', {class: 'eyebrow'}, r.tempo) : null), fregio(r.mostra, 16))));
   document.querySelectorAll('[data-glifo]').forEach(e => e.replaceChildren(glifo(e.dataset.glifo, true)));
-}
-const daBlocco = b => pulita({titolo: b.t, ritmo: 5, sezioni: copia(b.s)});
-function repertorio() {
-  const nuovi = REP.filter(a => GLIFI.g[a.k].n).length;
-  $('quante').textContent = `${REP.length} āsana in ${FAMIGLIE.length} famiglie. ${nuovi} hanno il nuovo disegno; le altre, in grigio, conservano per ora quello schematico.`;
-  $('famiglie').replaceChildren(...FAMIGLIE.map((f, i) => { const v = REP.filter(a => a.f === i); return h('section', {class: 'family'}, h('h2', {}, f, h('small', {}, v.length)), h('ul', {class: 'gallery'}, v.map(a => h('li', {class: GLIFI.g[a.k].n ? null : 'old'}, glifo(a.k), h('strong', {}, a.n), h('span', {}, a.i))))); }));
+  document.querySelectorAll('[data-conta]').forEach(e => { e.textContent = {asana: REP.length, famiglie: FAMIGLIE.length, sequenze: BLOCCHI.length}[e.dataset.conta]; });
 }
 
 /* ---------- the sequence and its history ---------- */
@@ -87,7 +86,7 @@ function intestazione() {
   if (document.activeElement !== $('titolo')) $('titolo').value = Q.titolo;
   $('tempo').textContent = durata(totale(Q)); $('conto').textContent = `${quante(Q)} āsana in ${Q.sezioni.length} ${Q.sezioni.length === 1 ? 'parte' : 'parti'}`; $('annulla').disabled = !passato.length; $('ripeti').disabled = !futuro.length;
 }
-const tessera = (a, extra = {}) => { const z = asana(a.k); return h('button', {type: 'button', class: 'tile' + (GLIFI.g[a.k].n ? '' : ' old'), ...extra}, glifo(a.k), h('span', {}, z.n)); };
+const tessera = (a, extra = {}) => { const z = asana(a.k); return h('button', {type: 'button', class: 'tile', ...extra}, glifo(a.k), h('span', {}, z.n)); };
 function tavolo() {
   let n = 0;
   $('tavolo').replaceChildren(...Q.sezioni.map((s, si) => h('section', {class: 'section', 'aria-label': s.t || 'Parte'},
@@ -99,26 +98,26 @@ function tavolo() {
       h('button', {type: 'button', class: 'quiet', disabled: si === Q.sezioni.length - 1, 'aria-label': `Sposta in giù ${s.t}`, onclick: () => { cambia(() => Q.sezioni.splice(si + 1, 0, Q.sezioni.splice(si, 1)[0])); sel = null; disegna(); }}, '↓'),
       h('button', {type: 'button', class: 'quiet', 'aria-label': `Togli la parte ${s.t}`, onclick: () => { cambia(() => { Q.sezioni.splice(si, 1); if (!Q.sezioni.length) Q.sezioni = vuota().sezioni; }); sel = null; disegna(); avviso('Parte tolta.', ['Annulla', () => storia(passato, futuro)]); }}, 'Togli')),
     h('ol', {class: 'row', 'data-s': si}, s.a.length ? s.a.map((a, i) => { n++; const t = tessera(a, {'aria-pressed': sel?.s === si && sel?.i === i, 'data-s': si, 'data-i': i, title: asana(a.k).i}); t.append(h('span', {class: 'n'}, n), h('span', {class: 'd'}, dettaglio(a)), a.n ? h('span', {class: 'm', title: 'Ha una nota'}) : ''); return h('li', {}, t); })
-      : h('li', {class: 'hint'}, 'Scegli un’āsana dal repertorio, oppure trascinala qui.')))));
+      : h('li', {class: 'hint'}, 'Scegli un’āsana dal repertorio, oppure trascinala qui.')),
+    s.x ? h('textarea', {rows: 2, maxlength: 1000, value: s.x, 'aria-label': 'Testo della parte', oninput: e => { cambia(() => { s.x = e.target.value; }, 'x' + si); rimanda(); }}) : null)));
   // The hint must not be squeezed in the width of a tile.
   document.querySelectorAll('.row .hint').forEach(e => { e.style.width = 'auto'; });
 }
-const rimanda = () => { intestazione(); clearTimeout(attesa); attesa = setTimeout(() => { if (scheda === 'anteprima') documento(); }, 350); };
+const rimanda = () => { intestazione(); clearTimeout(attesa); attesa = setTimeout(() => { if (scheda === 'anteprima' || scheda === 'equilibrio') documento(); }, 350); };
 
 /* ---------- left side ---------- */
 function elenco() {
   const t = piega($('cerca').value.trim()).split(/\s+/).filter(Boolean), f = $('famiglia').value; const out = []; let ultima = -1;
   for (const a of REP) {
-    if (f !== '' && f !== 'nuove' && a.f !== +f) continue; if (f === 'nuove' && !GLIFI.g[a.k].n) continue;
-    const dove = piega([a.n, a.i, a.e ?? '', a.k.replace(/-/g, ' ')].join(' ')); if (!t.every(x => dove.includes(x))) continue;
+    if (f[0] === 's' ? studio.serie(a.k) !== f[1] : f !== '' && a.f !== +f) continue; if (!studio.trova(a, t)) continue;
     if (a.f !== ultima) { ultima = a.f; out.push(h('li', {class: 'title'}, FAMIGLIE[a.f])); }
     const b = tessera({k: a.k}, {'data-k': a.k, 'aria-label': `Aggiungi ${a.n}`}); b.append(h('small', {}, a.i)); out.push(h('li', {}, b));
   }
   $('elenco').replaceChildren(...(out.length ? out : [h('li', {class: 'title'}, 'Nessuna āsana con questo nome')]));
 }
 function blocchi() {
-  $('blocchi').replaceChildren(...BLOCCHI.map(b => h('li', {}, h('strong', {}, b.t), h('p', {}, b.testo), fregio(tutteLe(b), 14), h('p', {class: 'k'}, `${tutteLe(b).length} passaggi · ${durata(totale({ritmo: 5, sezioni: b.s}))}`),
-    h('div', {class: 'tools'}, h('button', {type: 'button', onclick: () => { cambia(() => { if (Q.sezioni.length === 1 && !Q.sezioni[0].a.length) Q.sezioni = []; Q.sezioni.push(...daBlocco(b).sezioni); }); disegna(); area('sequenza'); avviso(`«${b.t}» aggiunto in fondo.`, ['Annulla', () => storia(passato, futuro)]); $('tavolo').scrollTop = 1e6; }}, 'Aggiungi in fondo')))));
+  $('blocchi').replaceChildren(...GRUPPI.flatMap((g, i) => [h('li', {class: 'title'}, g), ...BLOCCHI.filter(b => b.gr === i).map(b => h('li', {}, h('strong', {}, b.t), h('p', {}, b.testo), fregio(studio.chiavi(b), 14), h('p', {class: 'k'}, studio.misura(b)),
+    h('div', {class: 'tools'}, h('button', {type: 'button', onclick: () => { cambia(() => { if (Q.sezioni.length === 1 && !Q.sezioni[0].a.length) Q.sezioni = []; Q.sezioni.push(...daBlocco(b).sezioni); }); disegna(); area('sequenza'); avviso(`«${b.t}» aggiunto in fondo.`, ['Annulla', () => storia(passato, futuro)]); $('tavolo').scrollTop = 1e6; }}, 'Aggiungi in fondo'))))]));
 }
 function archivioPagina() {
   $('mie').replaceChildren(...[...archivio].sort((a, b) => b[1].t - a[1].t).map(([x, v]) => h('li', {'aria-current': x === id}, h('strong', {}, v.q.titolo), h('p', {class: 'k'}, `${quante(v.q)} āsana · ${durata(totale(v.q))}`),
@@ -133,15 +132,17 @@ function documento() {
   const host = $('pannello'); if (scheda !== 'pratica') { guida?.ferma(); guida = null; }
   if (scheda === 'asana') return paginaAsana(host);
   if (scheda === 'testi') return paginaTesti(host);
+  if (scheda === 'equilibrio') return studio.paginaEquilibrio(host, Q, inserisci);
   if (scheda === 'anteprima') return paginaAnteprima(host);
   guida?.ferma(); guida = pratica(host, copia(Q));
 }
+function inserisci(o) { cambia(() => Q.sezioni[o.s].a.splice(o.i, 0, {...voce(o.k), ...(o.l ? {l: o.l} : {}), ...(o.m ? {u: 'm', r: o.m} : {})})); sel = {s: o.s, i: o.i}; disegna(); avviso(`${asana(o.k).n} inserita.`, ['Annulla', () => storia(passato, futuro)]); }
 function paginaAsana(host) {
   const a = scelta(); if (!a) return host.replaceChildren(h('p', {class: 'empty'}, 'Scegli un’āsana della sequenza per regolarne durata, lato e nota. Le āsana si spostano trascinandole; sul telefono tieni premuto prima di trascinare.'));
   const z = asana(a.k), m = (f, g) => { cambia(f, g); tavolo(); intestazione(); };
   const quanto = h('input', {type: 'number', min: a.u === 'm' ? .5 : 1, max: a.u === 'm' ? 90 : 300, step: a.u === 'm' ? .5 : 1, value: a.r, oninput: e => { const v = +e.target.value; if (v > 0) m(() => { a.r = a.u === 'm' ? Math.min(90, Math.max(.5, v)) : Math.min(300, Math.max(1, Math.round(v))); }, 'r'); }});
   const unita = a.u === 'v' ? 'v' + a.f : a.u;
-  host.replaceChildren(h('div', {class: 'chosen'}, h('span', {class: 'stand'}, glifo(a.k)), h('div', {}, h('h2', {}, z.n), h('p', {}, z.i),
+  host.replaceChildren(h('div', {class: 'chosen'}, h('span', {class: 'stand'}, glifo(a.k)), h('div', {}, h('h2', {}, z.n), h('p', {}, z.i), h('p', {class: 'how'}, SCHEDE[a.k].c, ' ', h('a', {href: '#asana-' + a.k}, 'Scheda completa')),
     h('div', {class: 'fields'},
       campo('Si misura in', menu({r: 'respiri', m: 'minuti', vi: 'un’inspirazione', ve: 'un’espirazione'}, unita, v => { m(() => { a.u = v[0]; a.f = v[1] ?? ''; a.r = v === 'm' ? 1 : v === 'r' ? 5 : 1; }); paginaAsana(host); })),
       a.u === 'v' ? null : campo(a.u === 'm' ? 'Minuti' : 'Respiri', quanto),
@@ -156,9 +157,9 @@ function paginaTesti(host) {
     h('p', {class: 'note'}, 'Il titolo si scrive sopra la sequenza. La durata è calcolata dai respiri e serve da orientamento.'));
 }
 function paginaAnteprima(host) {
-  const m = k => v => { stampa[k] = k === 'colonne' ? +v : v; ricorda('stampa', stampa); paginaAnteprima(host); };
+  const m = k => v => { stampa[k] = k === 'colonne' ? +v : k === 'schede' ? v === 'si' : v; ricorda('stampa', stampa); paginaAnteprima(host); };
   const fogli = svg(impagina(Q, stampa)), ignoti = mancanti([Q.titolo, Q.sottotitolo, Q.autore, Q.epigrafe, Q.fonte, Q.nota, ...Q.sezioni.flatMap(s => [s.t, s.x, ...s.a.map(a => a.n)])].join(''));
-  host.replaceChildren(h('div', {class: 'fields'}, campo('Formato', menu(FORMATI, stampa.formato, m('formato'))), stampa.formato === 'commentata' ? null : campo('Figure per riga', menu({4: '4', 5: '5', 6: '6'}, stampa.colonne, m('colonne'))), campo('Inchiostro', menu(Object.fromEntries(Object.entries(INCHIOSTRI).map(([k, v]) => [k, v[0]])), stampa.inchiostro, m('inchiostro')))),
+  host.replaceChildren(h('div', {class: 'fields'}, campo('Formato', menu(FORMATI, stampa.formato, m('formato'))), stampa.formato === 'commentata' ? campo('Testo delle schede', menu({si: 'stampato', no: 'escluso'}, stampa.schede ? 'si' : 'no', m('schede'))) : campo('Figure per riga', menu({4: '4', 5: '5', 6: '6'}, stampa.colonne, m('colonne'))), campo('Inchiostro', menu(Object.fromEntries(Object.entries(INCHIOSTRI).map(([k, v]) => [k, v[0]])), stampa.inchiostro, m('inchiostro')))),
     ignoti ? h('p', {class: 'note'}, `Questi segni non sono compresi nei caratteri del sito e nel PDF diventano un punto interrogativo: ${ignoti}`) : '',
     h('div', {class: 'preview'}, fogli), h('div', {class: 'tools'}, h('button', {type: 'button', class: 'primary', onclick: creaPdf}, 'Crea PDF'), h('button', {type: 'button', onclick: () => scarica(nomeFile(Q.titolo) + '.tex', new Blob([latex(Q, stampa.colonne)], {type: 'text/plain'}))}, 'Sorgente LaTeX')));
 }
@@ -203,10 +204,10 @@ async function parti() {
   $('theme').onclick = () => { const c = document.documentElement.dataset.theme === 'chiaro'; if (c) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'chiaro'; try { localStorage.setItem('vinyasa-tema', c ? 'scuro' : 'chiaro'); } catch { /* the theme lasts for this visit */ } $('theme').textContent = c ? 'Tema chiaro' : 'Tema scuro'; };
   if (document.documentElement.dataset.theme === 'chiaro') $('theme').textContent = 'Tema scuro';
   await Promise.all([carica(), caricaMetriche()]);
-  archivio = tutte(); const a = preferenza('attiva', ''), p = preferenza('stampa', null); if (p && FORMATI[p.formato] && INCHIOSTRI[p.inchiostro]) stampa = {formato: p.formato, colonne: [4, 5, 6].includes(p.colonne) ? p.colonne : 5, inchiostro: p.inchiostro};
+  archivio = tutte(); const a = preferenza('attiva', ''), p = preferenza('stampa', null); if (p && FORMATI[p.formato] && INCHIOSTRI[p.inchiostro]) stampa = {formato: p.formato, colonne: [4, 5, 6].includes(p.colonne) ? p.colonne : 5, inchiostro: p.inchiostro, schede: p.schede !== false};
   if (archivio.has(a)) { id = a; Q = archivio.get(a).q; } else if (archivio.size) { id = [...archivio.keys()][0]; Q = archivio.get(id).q; } else { id = nuovoId(); Q = vuota(); }
-  home(); repertorio(); blocchi();
-  $('famiglia').replaceChildren(h('option', {value: ''}, 'Tutte le famiglie'), h('option', {value: 'nuove'}, 'Solo i nuovi disegni'), ...FAMIGLIE.map((f, i) => h('option', {value: i}, f))); $('cerca').oninput = $('famiglia').onchange = elenco; elenco();
+  home(); studio.repertorio(); studio.sequenze(apriBlocco); studio.lezioni(); blocchi();
+  $('famiglia').replaceChildren(h('option', {value: ''}, 'Tutte le famiglie'), ...FAMIGLIE.map((f, i) => h('option', {value: i}, f)), h('optgroup', {label: 'Serie'}, Object.entries(studio.SERIE).map(([k, t]) => h('option', {value: 's' + k}, t)))); $('cerca').oninput = $('famiglia').onchange = elenco; elenco();
   $('elenco').onclick = e => { const t = e.target.closest('.tile'); if (t) { aggiungi(t.dataset.k); if (matchMedia('(max-width: 900px)').matches) avviso(`${asana(t.dataset.k).n} aggiunta.`, ['Vedi', () => area('sequenza')]); } };
   const destra = schede($('schede-documento'), n => { scheda = n; documento(); });
   schede($('schede-studio'), n => document.querySelectorAll('#studio > .panel').forEach(x => { x.hidden = x.id !== 'studio-' + n; }));
