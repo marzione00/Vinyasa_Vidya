@@ -4,27 +4,27 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Si scelga un numero intero. Se è pari lo si divide per due, se è dispari lo si moltiplica per tre e si aggiunge uno. Si ripete con il risultato, e ci si ferma quando si arriva a 1. Partendo da 6 si passa per 3, 10, 5, 16, 8, 4, 2 e si finisce in otto passi. Partendo da 27 ce ne vogliono 111, e lungo la strada si sale fino a 9232.',
-  'I calcolatori hanno provato tutti i numeri inferiori a 2⁷¹, più di duemila miliardi di miliardi, e ogni volta sono arrivati a 1. Che accada sempre è la congettura di Collatz, e nessuno sa dimostrarla. Se un numero facesse eccezione, il programma che lo segue girerebbe in eterno, e guardandolo lavorare non si potrebbe mai distinguere un’attesa lunga da un’attesa infinita.',
+  'Dato un numero intero, lo si divida per due se è pari, lo si moltiplichi per tre e si aggiunga uno se è dispari, e si ripeta l’operazione sul risultato fino a ottenere 1. A partire da 6 si incontrano 3, 10, 5, 16, 8, 4, 2, e il procedimento termina in otto passi; a partire da 27 ne occorrono 111, e i valori intermedi raggiungono 9232.',
+  'Il calcolo è stato eseguito per tutti i numeri inferiori a 2⁷¹, oltre duemila miliardi di miliardi, e ha sempre condotto a 1. Che ciò accada in ogni caso è l’enunciato della congettura di Collatz, tuttora priva di dimostrazione. Se un numero costituisse un’eccezione, il relativo programma proseguirebbe indefinitamente, e dalla sola osservazione dell’esecuzione non si potrebbe distinguere un’attesa lunga da un’attesa infinita.',
   {esperimento: true},
-  {titolo: 'Un programma che giudica programmi'},
-  'Sarebbe prezioso un programma F che esamina il testo di un altro programma e risponde se, avviato su un certo dato, prima o poi si fermerà. Ai programmatori segnalerebbe le istruzioni che si bloccano. Ai matematici darebbe molto di più: per decidere un’antica congettura si scriverebbe un programma che cerca un controesempio e si arresta quando lo trova, e si chiederebbe a F se quel programma si ferma. Un oggetto simile non esiste, e il motivo è di natura logica. Calcolatori più veloci non lo rimuoverebbero.',
+  {titolo: 'Un programma che esamina programmi'},
+  'Sarebbe di grande utilità un programma F capace di esaminare il testo di un altro programma e di stabilire se, avviato su un determinato dato, esso si arresterà. Ai programmatori segnalerebbe le esecuzioni senza termine; ai matematici offrirebbe assai di più, poiché per decidere una congettura basterebbe scrivere un programma che ne cerchi un controesempio, arrestandosi qualora lo trovi, e sottoporlo a F. Un simile programma non esiste, e la ragione è di natura logica: nessun aumento della velocità dei calcolatori potrebbe rimuoverla.',
   {titolo: 'La dimostrazione'},
-  'Un programma è un testo, e i programmi sanno leggere testi. Si può quindi dare a un programma, come dato, il testo di un programma, e anche il proprio.',
-  'Si supponga che F esista e risponda sempre correttamente. Con il suo aiuto si costruisce un programma D, che riceve il testo di un programma P e chiede a F: «P si ferma, se gli si dà il suo stesso testo?». Se F risponde di sì, D entra di proposito in un ciclo senza fine. Se F risponde di no, D si arresta. Il comportamento di D è l’opposto di quello che F prevede per P.',
+  'Un programma è un testo, e i programmi possono ricevere testi come dati. A un programma si può dunque fornire il testo di un programma, compreso il proprio.',
+  'Si supponga che F esista e risponda sempre correttamente. Servendosene, si costruisca un programma D che riceve il testo di un programma P e sottopone a F la questione: «P si arresta quando riceve come dato il proprio testo?». Se F risponde affermativamente, D entra deliberatamente in un ciclo senza fine; se F risponde negativamente, D si arresta. Il comportamento di D è dunque l’opposto di quello che F prevede per P.',
   {
     conclusione:
-      'Si dia ora a D il proprio testo. Se D si ferma, vuol dire che F aveva risposto di no, e aveva torto. Se D prosegue in eterno, F aveva risposto di sì, e aveva torto anche in questo caso. In entrambe le eventualità F sbaglia, contro l’ipotesi che rispondesse sempre correttamente. Un programma come F è dunque impossibile.',
+      'Si fornisca ora a D il proprio testo. Se D si arresta, F ha risposto negativamente, e la risposta è errata; se D prosegue indefinitamente, F ha risposto affermativamente, e la risposta è errata anche in questo caso. In entrambe le eventualità F commette un errore, in contraddizione con l’ipotesi. Un programma come F è pertanto impossibile.',
   },
-  {titolo: 'Da dove viene l’argomento'},
-  'Lo stratagemma di costruire un oggetto che si differenzia da ciascun elemento di un elenco nel punto che lo riguarda si deve a Georg Cantor, che se ne servì per mostrare che i numeri reali sono più degli interi. Alan Turing lo portò nel mondo delle macchine nel 1936. L’enunciato sulla fermata viene di solito attribuito a lui, e uno studio recente ha precisato la vicenda: Turing dimostrò indecidibili due problemi equivalenti, mentre il nome e la forma riportata qui sono successivi. Dalla stessa impossibilità si ricavano i [[godel|teoremi di incompletezza]] e il [[omega|numero Omega]].',
-  {titolo: 'Che cosa rimane possibile'},
-  'Il teorema esclude un metodo valido per tutti i programmi e lascia spazio a risposte parziali. Un programma che contiene soltanto ripetizioni con un numero di giri stabilito in partenza si ferma sempre, e lo si vede leggendolo. Anche su Collatz qualcosa si sa. Nel 2019 Terence Tao ha dimostrato che quasi tutti i numeri, in un senso statistico preciso, scendono al di sotto di qualunque soglia che cresca all’infinito, per quanto lentamente. Da «quasi tutti» a «tutti» la distanza è ancora intera.',
+  {titolo: 'L’origine dell’argomento'},
+  'L’idea di costruire un oggetto che differisca da ciascun elemento di un elenco in almeno un punto si deve a Georg Cantor, che se ne servì per dimostrare che i numeri reali sono più numerosi degli interi. Nel 1936 Alan Turing la applicò alle macchine. L’enunciato sulla fermata viene di solito attribuito a lui, ma uno studio recente ha precisato la vicenda: Turing dimostrò l’indecidibilità di due problemi equivalenti, mentre la denominazione e la forma qui riportata sono successive. Dallo stesso risultato si ricavano i [[godel|teoremi di incompletezza]] e il [[omega|numero Omega]].',
+  {titolo: 'Le risposte parziali'},
+  'Il teorema esclude un metodo valido per tutti i programmi e lascia aperta la possibilità di risposte parziali. Un programma che contenga soltanto ripetizioni in numero prestabilito si arresta sempre, e la proprietà è riconoscibile dal testo. Anche sulla congettura di Collatz esistono risultati parziali: nel 2019 Terence Tao ha dimostrato che quasi tutti i numeri, in un senso statistico preciso, scendono al di sotto di qualunque soglia che cresca all’infinito, per quanto lentamente. Fra «quasi tutti» e «tutti» la distanza rimane tuttavia incolmata.',
 ];
 
 export const nesso = [
-  'Le sequenze del sito sono programmi della specie più docile. Una parte si ripete un numero di volte scritto in anticipo, perciò la pratica finisce sempre e la sua durata si calcola prima di cominciare.',
-  'Manca il modo di scrivere «ripeti finché il respiro è calmo», l’istruzione che un insegnante dà a voce. Una sequenza che la contenesse potrebbe durare un tempo che nessuno conosce prima.',
+  'Le sequenze del sito sono programmi della specie più semplice. Ogni parte si ripete un numero di volte stabilito in anticipo, cosicché la pratica termina sempre e la sua durata può essere calcolata prima dell’inizio.',
+  'Non è prevista un’istruzione del tipo «ripeti finché il respiro è calmo», quale un insegnante può impartire a voce. La durata di una sequenza che la contenesse non sarebbe determinabile in anticipo.',
 ];
 
 export const fonti = [
@@ -63,7 +63,7 @@ export function esperimento() {
   const mostra = () => {
     const n = Math.floor(+campo.value);
     if (!(n >= 1 && n <= 999999)) {
-      nota.textContent = 'Scegli un numero intero fra 1 e 999 999.';
+      nota.textContent = 'Inserisci un numero intero fra 1 e 999 999.';
       return;
     }
     const v = grandine(n);
@@ -85,7 +85,7 @@ export function esperimento() {
       scritta(10, 10, inCifre(max), {'text-anchor': 'start'}),
       scritta(250, 10, 'scala logaritmica', {'text-anchor': 'end'}),
     );
-    nota.textContent = `Da ${inCifre(n)} si arriva a 1 in ${inCifre(v.length - 1)} ${v.length === 2 ? 'passo' : 'passi'}; il valore più alto è ${inCifre(max)}.`;
+    nota.textContent = `Da ${inCifre(n)} si raggiunge 1 in ${inCifre(v.length - 1)} ${v.length === 2 ? 'passo' : 'passi'}; il valore massimo è ${inCifre(max)}.`;
     fila.textContent =
       v
         .slice(0, 14)

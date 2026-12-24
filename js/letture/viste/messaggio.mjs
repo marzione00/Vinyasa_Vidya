@@ -99,14 +99,16 @@ export function automa(q, {lato = 420} = {}) {
             [
               'Frasi nuove',
               String(frasi),
-              `di Lempel e Ziv, su ${d.length} passi: ${frasi / d.length < 0.4 ? 'molto si ripete' : frasi / d.length < 0.8 ? 'qualcosa si ripete' : 'quasi nulla si ripete'}`,
+              `di Lempel e Ziv, su ${d.length} passi: ${frasi / d.length < 0.4 ? 'ripetitività elevata' : frasi / d.length < 0.8 ? 'ripetitività moderata' : 'ripetitività minima'}`,
             ],
           ]
         : []),
       [
         'Motivo',
         m ? `${m.chiavi.length} āsana, ${m.dove.length} volte` : 'nessuno',
-        m ? 'il passaggio la cui ripetizione fa risparmiare di più' : 'nessun passaggio di due o più āsana ritorna',
+        m
+          ? 'il passaggio la cui ripetizione consente il maggiore risparmio'
+          : 'nessun passaggio di due o più āsana ricorre più volte',
       ],
     ],
   };

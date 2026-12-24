@@ -34,7 +34,7 @@ export const FONTI = [
       [
         'Śrītattvanidhi',
         'XIX secolo',
-        'Raccolta illustrata compilata alla corte di Mysore, ponte fra il repertorio antico e quello moderno.',
+        'Raccolta illustrata compilata alla corte di Mysore, anello di congiunzione fra il repertorio antico e quello moderno.',
         null,
       ],
     ],
@@ -64,7 +64,7 @@ export const FONTI = [
       [
         'M. Singleton, Yoga Body',
         '2010',
-        'L’origine novecentesca di gran parte delle posizioni in piedi.',
+        'L’origine novecentesca della maggior parte delle posizioni in piedi.',
         'https://global.oup.com/academic/product/yoga-body-9780195395341',
       ],
     ],
@@ -72,7 +72,7 @@ export const FONTI = [
   {
     titolo: 'Manuali e scuole',
     presentazione:
-      'Testi di maestri moderni e siti di insegnamento. Documentano una tradizione dall’interno; per la storia vanno confrontati con gli studi.',
+      'Testi di maestri moderni e siti di insegnamento. Documentano una tradizione dal suo interno; per la ricostruzione storica devono essere confrontati con gli studi.',
     opere: [
       [
         'T. Krishnamacharya, Yoga Makaranda',
@@ -83,13 +83,13 @@ export const FONTI = [
       [
         'B. K. S. Iyengar, Light on Yoga',
         '1966',
-        'Il repertorio illustrato che ha fissato nomi e forme per il pubblico internazionale.',
+        'Il repertorio illustrato che ha stabilito nomi e forme per il pubblico internazionale.',
         null,
       ],
       [
         'AshtangaYoga.info',
         'sito',
-        'Conteggio dei vinyāsa della prima e della seconda serie, usato per le sezioni «Entrare e uscire».',
+        'Conteggio dei vinyāsa della prima e della seconda serie, usato per le sezioni «Ingresso e uscita».',
         'https://www.ashtangayoga.info/practice/traditional-practice-series',
       ],
       [
@@ -108,12 +108,12 @@ export const FONTI = [
   },
   {
     titolo: 'Elenchi di riferimento',
-    presentazione: 'Compilazioni utili per orientarsi, da verificare sulle opere che citano.',
+    presentazione: 'Compilazioni utili per un primo orientamento, da verificare sulle opere citate.',
     opere: [
       [
         'Voce «List of asanas», Wikipedia',
         'elenco',
-        'Da qui viene la maggior parte delle attestazioni riportate nelle schede. Alcune date sono state corrette sulla Gheraṇḍasaṃhitā.',
+        'Fonte della maggior parte delle attestazioni riportate nelle schede. Alcune date sono state corrette sulla base della Gheraṇḍasaṃhitā.',
         'https://en.wikipedia.org/wiki/List_of_asanas',
       ],
       [
@@ -127,7 +127,7 @@ export const FONTI = [
   {
     titolo: 'Letture',
     presentazione:
-      'Le opere da cui vengono i dati e i metodi delle quattro letture. L’accostamento con le āsana è una scelta di questo sito.',
+      'Le opere da cui sono tratti i dati e i metodi delle quattro letture. L’accostamento con le āsana è una scelta di questo sito.',
     opere: [
       [
         'D. A. Winter, masse dei segmenti corporei',
@@ -138,7 +138,7 @@ export const FONTI = [
       [
         'Regole per le anse a forcina',
         'banca dati',
-        'Il limite di tre posizioni per l’ansa. Nearest Neighbor Database, Università di Rochester.',
+        'Il numero minimo di tre basi per l’ansa. Nearest Neighbor Database, Università di Rochester.',
         'https://rna.urmc.rochester.edu/NNDB/rna_1999/rna_1999_hairpin_loops.html',
       ],
       [
@@ -157,7 +157,7 @@ export const FONTI = [
   },
   {
     titolo: 'Sicurezza',
-    presentazione: 'Le ricerche su cui si fondano le attenzioni segnalate nelle schede.',
+    presentazione: 'Le ricerche su cui si fondano le indicazioni di prudenza riportate nelle schede.',
     opere: [
       [
         'Cramer, Krucoff, Dobos, «Adverse Events Associated with Yoga»',

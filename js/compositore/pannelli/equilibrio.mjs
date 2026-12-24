@@ -14,7 +14,7 @@ export function pannelloEquilibrio(host) {
   const r = analizza(q);
   if (!r.n) {
     host.replaceChildren(
-      h('p', {class: 'empty'}, 'Quando la sequenza contiene qualche āsana, qui compare la distribuzione del tempo.'),
+      h('p', {class: 'empty'}, 'La distribuzione del tempo compare quando la sequenza contiene almeno un’āsana.'),
     );
     return;
   }
@@ -44,11 +44,11 @@ export function pannelloEquilibrio(host) {
     h('h3', {}, 'Osservazioni'),
     r.avvisi.length
       ? h('ul', {class: 'cards remarks'}, r.avvisi.slice(0, MASSIMO).map(osservazione))
-      : h('p', {}, 'Nessuna mancanza evidente fra preparazioni, compensi, lati e riposo.'),
+      : h('p', {}, 'Nessuna mancanza evidente fra preparazioni, compensazioni, lati e riposo.'),
     h(
       'p',
       {class: 'note'},
-      'Le osservazioni nascono dalle schede delle āsana e valgono come promemoria. L’ordine definitivo spetta a chi insegna.',
+      'Le osservazioni sono ricavate dalle schede delle āsana e hanno valore indicativo. L’ordine definitivo spetta a chi insegna.',
     ),
   );
 }

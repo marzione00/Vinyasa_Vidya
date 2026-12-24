@@ -6,38 +6,38 @@ import {voce} from '../../nucleo/sequenza.mjs';
 import {tasto, anima} from '../strumenti.mjs';
 
 export const testo = [
-  'Per vestirsi occorre infilare i calzini prima delle scarpe e la camicia prima della giacca, mentre fra calzini e camicia l’ordine è indifferente. Un piano di studi, il montaggio di un mobile e la costruzione di un edificio pongono lo stesso problema con centinaia di voci. Alla fine degli anni Cinquanta le grandi opere di ingegneria avevano reti di attività così estese che ordinarle a mano era diventato un lavoro a sé. Nel 1962 A. B. Kahn pubblicò un algoritmo che lo affida al calcolatore.',
-  'Qui le voci sono le āsana e i vincoli sono le preparazioni indicate nelle schede. Scelta una posizione, si raccolgono le sue preparazioni, le preparazioni delle preparazioni e così via, e si chiede un ordine nel quale ciascuna arrivi dopo quelle che richiede.',
+  'Nel vestirsi è necessario indossare i calzini prima delle scarpe e la camicia prima della giacca, mentre fra i calzini e la camicia l’ordine è indifferente. Un piano di studi, il montaggio di un mobile e la costruzione di un edificio presentano lo stesso problema con centinaia di voci. Alla fine degli anni Cinquanta le grandi opere di ingegneria comportavano reti di attività così estese da rendere gravoso l’ordinamento manuale. Nel 1962 A. B. Kahn pubblicò un algoritmo che lo affida al calcolatore.',
+  'In questa pagina le voci sono le āsana e i vincoli sono le preparazioni indicate nelle schede. Data una posizione, se ne raccolgono le preparazioni, le preparazioni di queste ultime e così via, e si cerca un ordine nel quale ciascuna segua quelle che richiede.',
   {esperimento: true},
   {titolo: 'Il procedimento'},
-  'Accanto a ogni posizione si scrive quante preparazioni le mancano. Quelle con il numero zero sono pronte. Se ne esegue una e si abbassa di uno il numero di tutte quelle che la richiedevano. Qualcuna arriverà a zero e diventerà pronta a sua volta. Si continua finché ce ne sono.',
+  'A ogni posizione si associa il numero delle preparazioni mancanti; quelle per cui il numero è zero sono eseguibili. Se ne sceglie una e si diminuisce di uno il numero di tutte le posizioni che la richiedevano, alcune delle quali potranno raggiungere lo zero e divenire a loro volta eseguibili. Il procedimento continua finché ne rimangono.',
   {
     codice: [
-      'pronte ← posizioni senza preparazioni',
-      'finché pronte non è vuoto:',
-      '    p ← togli la prima da pronte',
+      'eseguibili ← posizioni senza preparazioni',
+      'finché eseguibili non è vuoto:',
+      '    p ← estrai la prima da eseguibili',
       '    scrivi p',
       '    per ogni q preparata da p:',
       '        mancanti[q] ← mancanti[q] − 1',
-      '        se mancanti[q] = 0: aggiungi q a pronte',
-      'se resta qualcuno: c’è un cerchio',
+      '        se mancanti[q] = 0: aggiungi q a eseguibili',
+      'se rimangono posizioni: esiste un ciclo',
     ].join('\n'),
   },
-  {titolo: 'Perché non si blocca'},
-  'Una posizione viene scritta soltanto quando tutte le sue preparazioni sono già state scritte, e l’ordine ottenuto è quindi corretto. Resta il dubbio che a un certo punto nessuna sia pronta e alcune siano ancora in attesa.',
-  'Si supponga che accada. Ogni posizione in attesa ne ha almeno un’altra che le manca, anch’essa in attesa. Si parta da una qualunque e si risalga a una che le manca, poi da questa a una che manca a lei, senza smettere. Le posizioni sono in numero finito e la risalita non termina mai, perciò prima o poi si passa di nuovo per una già visitata.',
+  {titolo: 'La correttezza dell’algoritmo'},
+  'Una posizione viene scritta soltanto quando tutte le sue preparazioni sono già state scritte, e l’ordine ottenuto è quindi corretto. Occorre ancora escludere che a un certo punto nessuna posizione sia eseguibile mentre alcune rimangono in attesa.',
+  'Si supponga che ciò accada. A ogni posizione in attesa manca almeno una preparazione, anch’essa in attesa. A partire da una posizione qualsiasi si risalga a una preparazione mancante, da questa a una delle sue, e così di seguito. Poiché le posizioni sono in numero finito e la risalita non ha termine, si incontrerà necessariamente una posizione già visitata.',
   {
     conclusione:
-      'Il cammino da quella posizione a sé stessa è un cerchio: la prima richiede la seconda, la seconda la terza, l’ultima la prima. Se le dipendenze non contengono cerchi il blocco è impossibile e l’algoritmo le ordina tutte. Se si blocca, invece, un cerchio c’è, e il procedimento lo ha appena scoperto.',
+      'Il cammino che da quella posizione riconduce a sé stessa costituisce un ciclo: la prima richiede la seconda, la seconda la terza, l’ultima la prima. In assenza di cicli il blocco è dunque impossibile e l’algoritmo ordina tutte le posizioni; se invece si blocca, un ciclo esiste e il procedimento lo ha individuato.',
   },
-  {titolo: 'Due esempi dalle schede'},
-  'Per Kapotāsana le posizioni da ordinare sono diciotto e l’algoritmo le sistema senza incontrare ostacoli. Per Padmāsana non riesce a cominciare. Le schede indicano che Sukhāsana prepara Baddha Koṇāsana e che Baddha Koṇāsana prepara Sukhāsana. Per chi pratica la reciprocità è sensata, perché ognuna delle due posizioni aiuta l’altra. Un programma ha bisogno che qualcuno decida da quale delle due entrare.',
-  'Ogni posizione e ogni legame vengono esaminati una volta sola, e il lavoro cresce in proporzione al loro numero. Per questo l’algoritmo si trova dappertutto, dai fogli di calcolo, che devono sapere in che ordine aggiornare le celle, ai programmi che installano altri programmi.',
+  {titolo: 'Due esempi tratti dalle schede'},
+  'Per Kapotāsana le posizioni da ordinare sono diciotto, e l’algoritmo perviene a un ordine completo. Per Padmāsana non può nemmeno cominciare, poiché le schede indicano Sukhāsana come preparazione di Baddha Koṇāsana e Baddha Koṇāsana come preparazione di Sukhāsana. Nella pratica la reciprocità è sensata, in quanto ciascuna delle due posizioni agevola l’altra; un programma esige invece che si stabilisca da quale delle due cominciare.',
+  'Ogni posizione e ogni vincolo vengono esaminati una sola volta, e il numero delle operazioni è proporzionale al loro numero complessivo. L’algoritmo ha per questo una diffusione larghissima, dai fogli di calcolo, che devono determinare l’ordine di aggiornamento delle celle, ai programmi per l’installazione di altri programmi.',
 ];
 
 export const nesso = [
-  'La sequenza che si ottiene si può aprire nel compositore. Rispetta le preparazioni e ignora tutto il resto: durata, compensazioni, riposo, transizioni.',
-  'Va presa come un’ossatura. Quando più posizioni sono pronte insieme l’algoritmo ne sceglie una per comodità, e chi compone può scegliere con criteri migliori.',
+  'La sequenza ottenuta può essere aperta nel compositore. Rispetta le preparazioni e prescinde da ogni altro criterio: durata, compensazioni, riposo, transizioni.',
+  'Va dunque considerata una struttura di partenza. Quando più posizioni sono eseguibili nello stesso momento l’algoritmo ne sceglie una per convenzione, mentre nella composizione la scelta può fondarsi su criteri migliori.',
 ];
 
 export const fonti = [
@@ -114,12 +114,12 @@ export function esperimento({apri}) {
     const u = st.ordine.at(-1);
     nota.textContent =
       !n && !fine
-        ? `Per ${asana(meta).n} servono ${r.v.length - 1} posizioni, contando le preparazioni delle preparazioni. Pronte: ${st.pronte.length}.`
+        ? `Per ${asana(meta).n} occorrono ${r.v.length - 1} posizioni, comprese le preparazioni indirette. Eseguibili: ${st.pronte.length}.`
         : !fine
-          ? `Passo ${n}: ${asana(u).n}. Pronte: ${st.pronte.length ? st.pronte.map(k => asana(k).n).join(', ') : 'nessuna'}.`
+          ? `Passo ${n}: ${asana(u).n}. Eseguibili: ${st.pronte.length ? st.pronte.map(k => asana(k).n).join(', ') : 'nessuna'}.`
           : r.resto.length
             ? cerchio()
-            : `Fatto: ${r.ordine.length} posizioni in ordine, ciascuna dopo le proprie preparazioni.`;
+            : `Ordinamento completato: ${r.ordine.length} posizioni, ciascuna successiva alle proprie preparazioni.`;
   };
   const cerchio = () => {
     let k = r.resto[0];
@@ -129,7 +129,7 @@ export function esperimento({apri}) {
       k = SCHEDE[k].p.find(p => r.resto.includes(p));
     }
     const c = via.slice(via.indexOf(k));
-    return `Nessuna posizione è pronta: l’algoritmo ${n ? 'si ferma' : 'non può cominciare'}, e ne restano ${r.resto.length}. C’è un cerchio: ${c.map((x, i) => `${asana(x).n} richiede ${asana(c[(i + 1) % c.length]).n}`).join(', ')}.`;
+    return `Nessuna posizione è eseguibile: l’algoritmo ${n ? 'si arresta' : 'non può cominciare'}, e ne rimangono ${r.resto.length}. Le dipendenze contengono un ciclo: ${c.map((x, i) => `${asana(x).n} richiede ${asana(c[(i + 1) % c.length]).n}`).join(', ')}.`;
   };
   const scegli = k => {
     ferma?.();
@@ -162,7 +162,7 @@ export function esperimento({apri}) {
         },
         true,
       ),
-      tasto('Fino in fondo', () => {
+      tasto('Fino al termine', () => {
         ferma?.();
         if (quieto()) {
           n = r.stati.length - 1;
@@ -181,7 +181,7 @@ export function esperimento({apri}) {
           return n < r.stati.length - 1;
         });
       }),
-      tasto('Da capo', () => {
+      tasto('Ricomincia', () => {
         ferma?.();
         n = 0;
         mostra();

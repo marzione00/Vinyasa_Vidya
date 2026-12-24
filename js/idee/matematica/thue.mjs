@@ -4,26 +4,26 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Due bambini si dividono una torta scegliendo a turno la fetta migliore fra quelle rimaste. Chi comincia ha un vantaggio, e alternandosi lo conserva a ogni giro. Per riequilibrare si può cambiare l’ordine del secondo giro: prima Anna e poi Bruno, poi prima Bruno e poi Anna. Resta un vantaggio più sottile, e per toglierlo si rovescia l’intero blocco di quattro turni. Si può proseguire quanto si vuole, raddoppiando ogni volta.',
-  'Scrivendo A e B si ottiene A B, poi A B B A, poi A B B A B A A B. La successione che ne nasce porta i nomi di Axel Thue, che la studiò nel 1906, e di Marston Morse, che la ritrovò nel 1921. L’aveva già usata Eugène Prouhet nel 1851, per la proprietà di cui si parla qui.',
+  'Due bambini si dividono una torta scegliendo a turno la fetta migliore fra quelle rimaste. Chi comincia gode di un vantaggio che, con un’alternanza semplice, si ripete a ogni giro. Per compensarlo si può invertire l’ordine nel secondo giro, facendo scegliere prima Anna e poi Bruno, quindi prima Bruno e poi Anna. Permane un vantaggio di entità minore, per eliminare il quale si inverte l’intero blocco di quattro turni; il procedimento può essere proseguito indefinitamente, con un raddoppio a ogni passaggio.',
+  'Indicando i due bambini con A e B si ottiene A B, poi A B B A, poi A B B A B A A B. La successione che ne risulta prende il nome da Axel Thue, che la studiò nel 1906, e da Marston Morse, che la riscoprì nel 1921. L’aveva già impiegata Eugène Prouhet nel 1851, in virtù della proprietà di cui si tratta in questa pagina.',
   {esperimento: true},
-  {titolo: 'Che cosa si pareggia'},
-  'Si numerino i turni a partire da 0. Con otto turni ad A toccano 0, 3, 5, 6 e a B toccano 1, 2, 4, 7. Le due somme sono uguali, 14 e 14. Sono uguali anche le somme dei quadrati, 70 e 70. Con sedici turni si pareggiano anche i cubi.',
-  'Il significato è questo. Se la qualità di ciò che si riceve cala di una quantità fissa a ogni turno, contano le somme dei numeri di turno e quattro turni bastano a essere equi. Se cala sempre più in fretta contano anche i quadrati, e ne occorrono otto. L’alternanza semplice favorisce chi comincia a qualunque lunghezza.',
-  {titolo: 'Perché accade'},
-  'Si prenda un blocco di n turni nel quale A e B abbiano già lo stesso numero di turni e le stesse somme delle potenze fino a un certo grado d. Il blocco doppio si ottiene accostandogli una copia con i ruoli scambiati. Ad A toccano i vecchi turni di A e, spostati in avanti di n, i vecchi turni di B. A B tocca il contrario.',
-  'Si confrontino ora le somme delle potenze di grado d + 1. Per i turni spostati si deve sviluppare (x + n)ᵈ⁺¹, che è uguale a xᵈ⁺¹ più una combinazione di potenze di grado inferiore. I termini di grado più alto compaiono, per ciascuno dei due, una volta sui vecchi turni di A e una volta su quelli di B: il totale è lo stesso e nella differenza si cancellano.',
+  {titolo: 'Le quantità che si equivalgono'},
+  'Si numerino i turni a partire da 0. Con otto turni ad A spettano 0, 3, 5, 6 e a B 1, 2, 4, 7. Le due somme sono uguali, 14 e 14, e lo sono anche le somme dei quadrati, 70 e 70. Con sedici turni l’uguaglianza si estende ai cubi.',
+  'Il significato è il seguente. Se il valore di ciò che si riceve diminuisce di una quantità fissa a ogni turno, contano soltanto le somme dei numeri di turno, e quattro turni sono sufficienti a garantire l’equità. Se la diminuzione accelera intervengono anche i quadrati, e ne occorrono otto. L’alternanza semplice favorisce chi comincia, qualunque sia il numero dei turni.',
+  {titolo: 'La dimostrazione'},
+  'Si consideri un blocco di n turni nel quale ad A e a B spettino lo stesso numero di turni e le stesse somme delle potenze fino a un determinato grado d. Il blocco doppio si ottiene accostandogli una copia con i ruoli scambiati: ad A spettano allora i precedenti turni di A e, traslati di n, i precedenti turni di B; a B spetta l’insieme complementare.',
+  'Si confrontino ora le somme delle potenze di grado d + 1. Per i turni traslati occorre sviluppare (x + n)ᵈ⁺¹, che è uguale a xᵈ⁺¹ più una combinazione di potenze di grado inferiore. I termini di grado massimo compaiono, per ciascuno dei due, una volta sui precedenti turni di A e una volta su quelli di B; il totale è pertanto lo stesso, e nella differenza essi si elidono.',
   {
     conclusione:
-      'Restano potenze di grado al più d, che per ipotesi avevano somme uguali per A e per B, e si cancellano anch’esse. Il blocco doppio pareggia quindi un grado in più. Partendo da un solo turno, a ogni raddoppio si guadagna un grado: due turni pareggiano il numero dei turni, quattro la somma, otto i quadrati, sedici i cubi.',
+      'Rimangono potenze di grado non superiore a d, le cui somme erano uguali per ipotesi e si elidono anch’esse. Il blocco doppio estende quindi l’uguaglianza di un grado. A partire da un solo turno, ogni raddoppio aumenta di uno il grado: con due turni si equivale il numero dei turni, con quattro la somma, con otto i quadrati, con sedici i cubi.',
   },
-  {titolo: 'Una successione che un automa sa scrivere'},
-  'Per sapere a chi tocca il turno n non occorre ricostruire tutto ciò che precede. Si scrive n in base due e si contano le cifre 1: se sono in numero pari il turno è di A, se dispari di B. Il turno 6 è 110 in base due, contiene due 1 e spetta ad A. A leggere le cifre e a ricordare la parità basta una macchina con due soli stati, del genere descritto a proposito della [[palindromo|memoria degli automi]]. Thue dimostrò inoltre che nella successione nessun blocco compare tre volte di seguito, per quanto la si prolunghi.',
+  {titolo: 'Il calcolo diretto di un termine'},
+  'Per stabilire a chi spetti il turno n non è necessario ricostruire i precedenti. Si scrive n in base due e si contano le cifre 1: se il loro numero è pari il turno spetta ad A, se è dispari a B. Il turno 6, che in base due è 110, contiene due 1 e spetta ad A. Per leggere le cifre e conservare la parità è sufficiente una macchina con due soli stati, del genere descritto a proposito della [[palindromo|memoria degli automi]]. Thue dimostrò inoltre che nella successione, per quanto la si prolunghi, nessun blocco compare tre volte consecutive.',
 ];
 
 export const nesso = [
-  'Nell’Ashtanga si comincia di norma dal lato destro, e il sinistro riceve sempre il corpo un po’ più stanco, o un po’ più caldo. Chi vuole pareggiare può scegliere il lato d’inizio, da una posizione alla successiva, secondo l’ordine destra, sinistra, sinistra, destra.',
-  'Il calcolo tiene conto del solo ordine. La tradizione può avere avuto altri motivi per la sua scelta.',
+  'Nell’Ashtanga l’esecuzione comincia di norma dal lato destro, cosicché il sinistro è sempre praticato con il corpo lievemente più affaticato, o più caldo. Per compensare l’asimmetria si può scegliere il lato iniziale, da una posizione alla successiva, secondo l’ordine destra, sinistra, sinistra, destra.',
+  'Il calcolo considera il solo ordine; la scelta della tradizione può essere dipesa da altre ragioni.',
 ];
 
 export const fonti = [
@@ -46,7 +46,7 @@ export const potenze = (v, p) => [0, 1].map(l => v.reduce((s, x, i) => (x === l 
 export function esperimento() {
   const MODI = [
     ['alterna', 'Sempre la destra per prima'],
-    ['coppie', 'A coppie rovesciate'],
+    ['coppie', 'A coppie invertite'],
     ['thue', 'Thue e Morse'],
   ];
   const svg = el('svg', {
@@ -98,7 +98,7 @@ export function esperimento() {
     nota.textContent = `Qualità media dei turni: destra ${inCifre(m[0], 2)}, sinistra ${inCifre(m[1], 2)}. Somme dei numeri di turno, contati da zero: ${p1[0]} e ${p1[1]}; dei quadrati: ${inCifre(p2[0])} e ${inCifre(p2[1])}; dei cubi: ${inCifre(p3[0])} e ${inCifre(p3[1])}.`;
   };
   const E = cursore('Turni', {min: 1, max: 4, v: 3, mostra: x => String(2 ** x), cambia: () => mostra()});
-  const A = cursore('Calo a ogni turno', {
+  const A = cursore('Diminuzione a ogni turno', {
     min: 0,
     max: 3,
     passo: 0.25,
@@ -106,7 +106,7 @@ export function esperimento() {
     mostra: x => inCifre(x, 2),
     cambia: () => mostra(),
   });
-  const B = cursore('Calo che accelera', {
+  const B = cursore('Accelerazione della diminuzione', {
     min: 0,
     max: 0.2,
     passo: 0.02,

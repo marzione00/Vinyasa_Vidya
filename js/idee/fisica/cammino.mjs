@@ -4,28 +4,28 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Un bagnino vede una persona in difficoltà al largo, spostata di lato rispetto alla sua torretta. Potrebbe raggiungerla in linea retta, ed è la strada più corta. Sulla sabbia però corre a sette metri al secondo e in acqua ne nuota due. Gli conviene allungare il tratto di corsa e abbreviare quello a nuoto, entrando in mare un poco più avanti. La luce che passa dall’aria all’acqua si comporta allo stesso modo, e il punto in cui si piega è quello che le fa guadagnare più tempo.',
+  'Un bagnino scorge al largo una persona in difficoltà, in posizione laterale rispetto alla torretta. Il percorso rettilineo, pur essendo il più breve, richiede un tempo maggiore del necessario, dal momento che sulla sabbia la corsa procede a sette metri al secondo e il nuoto a due soltanto: conviene pertanto prolungare il tratto sulla spiaggia e ridurre quello in acqua. La luce che passa dall’aria all’acqua obbedisce al medesimo criterio, e il punto in cui il raggio si piega è quello che rende minimo il tempo complessivo.',
   {esperimento: true},
   {titolo: 'Da Erone a Fermat'},
-  'Per gli specchi l’idea è antica. Erone di Alessandria osservò che la luce, riflettendosi, prende la via più corta fra quelle che toccano lo specchio. Per vederlo si sostituisce il punto di arrivo con la sua immagine dall’altra parte. Ogni strada spezzata diventa lunga quanto una strada che attraversa lo specchio, e la più corta è la retta, che forma con lo specchio angoli uguali.',
-  'Quando la luce entra nell’acqua si piega, e la via più corta sarebbe invece diritta. Nel 1662 Pierre de Fermat propose di sostituire la lunghezza con il tempo, supponendo che nell’acqua la luce andasse più lenta. Nessuno era allora in grado di misurarlo.',
+  'Per la riflessione l’idea è antica. Già Erone di Alessandria osservò che il raggio riflesso segue il cammino più breve fra quelli che toccano lo specchio. Lo si riconosce sostituendo al punto di arrivo la sua immagine speculare: ogni spezzata acquista la lunghezza di una linea che attraversa lo specchio, e la più breve di tali linee è il segmento rettilineo, che forma con lo specchio angoli uguali.',
+  'Nel passaggio dall’aria all’acqua il criterio della lunghezza minima fallisce, giacché il raggio si piega mentre il cammino più breve è rettilineo. Nel 1662 Pierre de Fermat propose di sostituire alla lunghezza il tempo, supponendo che nell’acqua la luce procedesse più lentamente; nessuno strumento dell’epoca consentiva di verificarlo.',
   {titolo: 'La dimostrazione'},
-  'La luce parte da un punto nell’aria e arriva a un punto nell’acqua, più a destra. Va veloce v₁ sopra la superficie e v₂ sotto. Si chiami i l’angolo che il raggio forma con la verticale nell’aria, r quello che forma nell’acqua, e C il punto in cui attraversa la superficie.',
-  'Si sposti C verso destra di un tratto piccolissimo s. Il percorso nell’aria si allunga di s · sin i, perché soltanto la parte dello spostamento diretta lungo il raggio conta. Quello nell’acqua si accorcia, per la stessa ragione, di s · sin r. Il tempo perso è s · sin i / v₁, quello guadagnato s · sin r / v₂. Se il guadagno prevale conviene spostarsi ancora, se prevale la perdita conviene tornare indietro. Nel punto più rapido le due quantità sono uguali:',
+  'Sia dato un punto di partenza nell’aria e un punto di arrivo nell’acqua, situato più a destra, e siano v₁ e v₂ le velocità della luce nei due mezzi. Si indichino con i e con r gli angoli che il raggio forma con la verticale rispettivamente nell’aria e nell’acqua, e con C il punto di attraversamento della superficie.',
+  'Si sposti C verso destra di un tratto piccolissimo s. Il percorso nell’aria si allunga di s · sin i, poiché dello spostamento conta soltanto la componente diretta lungo il raggio; quello nell’acqua si accorcia, per la stessa ragione, di s · sin r. All’aumento di tempo s · sin i / v₁ si contrappone la diminuzione s · sin r / v₂. Quando prevale la diminuzione è vantaggioso proseguire lo spostamento, quando prevale l’aumento conviene invertirlo; nel punto di tempo minimo le due quantità si equivalgono:',
   {formula: 'sin i / v₁  =  sin r / v₂'},
   {
     conclusione:
-      'Un punto simile è uno solo. Spostando C verso destra l’angolo i aumenta e r diminuisce: il primo membro cresce, il secondo cala, e possono incontrarsi una volta sola. Prima di quel punto conviene avanzare, dopo conviene arretrare, dunque lì il tempo è minimo. L’uguaglianza trovata è la legge della rifrazione, che Snell aveva scoperto con le misure nel 1621.',
+      'Il punto così individuato è unico. Al procedere di C verso destra l’angolo i aumenta e r diminuisce, cosicché il primo membro cresce mentre il secondo decresce, e l’uguaglianza può verificarsi una sola volta. Poiché prima di quel punto il tempo diminuisce e dopo aumenta, si tratta di un minimo. L’uguaglianza trovata è la legge della rifrazione, che Snell aveva stabilito per via sperimentale nel 1621.',
   },
-  'Nell’acqua la luce è 1,33 volte più lenta che nell’aria. Un raggio che arriva a 45 gradi prosegue a 32, e un cucchiaio nel bicchiere sembra spezzato.',
-  {titolo: 'Come fa la luce a saperlo'},
-  'Detta così, la legge sembra attribuire alla luce un’intenzione. La spiegazione viene dalle onde. La luce percorre tutte le strade, e in arrivo le onde si sommano. Vicino alla strada più rapida un piccolo spostamento lascia il tempo quasi invariato, perciò molte onde arrivano insieme, cresta su cresta, e si rinforzano. Lontano da essa strade vicine impiegano tempi diversi, le creste cadono sulle valli e si cancellano.',
-  'Il ragionamento chiede soltanto che il tempo sia quasi costante attorno alla strada percorsa. Di solito questo accade in un minimo. Con certi specchi concavi accade in un massimo, e la luce segue quella strada senza difficoltà. La meccanica intera si può descrivere con un principio analogo, dal quale nasce il [[noether|teorema di Noether]].',
+  'Nell’acqua la luce procede 1,33 volte più lentamente che nell’aria. Un raggio con incidenza di 45 gradi prosegue a 32, e a ciò si deve l’apparenza spezzata di un cucchiaio immerso in un bicchiere.',
+  {titolo: 'L’interpretazione ondulatoria'},
+  'Enunciato in questi termini, il principio parrebbe attribuire alla luce un’intenzione. Una spiegazione si ottiene dalla natura ondulatoria: la luce percorre tutti i cammini, e nel punto di arrivo le onde si sovrappongono. In prossimità del cammino più rapido un piccolo spostamento lascia il tempo quasi invariato, cosicché molte onde giungono in fase e si rinforzano; lontano da esso cammini vicini richiedono tempi diversi, le creste si sovrappongono alle valli e i contributi si annullano.',
+  'Il ragionamento presuppone soltanto che il tempo sia quasi costante nell’intorno del cammino percorso. Tale condizione si realizza di solito in corrispondenza di un minimo, ma con determinati specchi concavi si realizza in corrispondenza di un massimo, e la luce segue ugualmente quel cammino. Un principio analogo consente di descrivere l’intera meccanica e costituisce la premessa del [[noether|teorema di Noether]].',
 ];
 
 export const nesso = [
-  'La lettura di questa sequenza la descrive come un cammino in uno spazio di angoli. Fra due posizioni i cammini possibili sono infiniti, e chi compone ne sceglie uno, come il bagnino.',
-  'Per la luce il criterio è unico, il tempo. Per il corpo contano insieme la fatica, il rischio per le ginocchia, il ritmo del respiro. Finché manca una sola grandezza da rendere minima, dire che una transizione è «la più naturale» esprime una preferenza.',
+  'La lettura di questa sequenza la descrive come un cammino in uno spazio di angoli. Fra due posizioni i cammini possibili sono infiniti, e la composizione consiste nel selezionarne uno, come nel caso del bagnino.',
+  'Per la luce il criterio è unico, ed è il tempo. Per il corpo concorrono la fatica, il carico sulle ginocchia e il ritmo del respiro, senza che sia definita una sola grandezza da rendere minima; fino a che questa manca, qualificare una transizione come «la più naturale» equivale a esprimere una preferenza.',
 ];
 
 export const fonti = [
@@ -61,7 +61,7 @@ export function esperimento() {
     viewBox: '0 0 260 160',
     class: 'few',
     role: 'img',
-    'aria-label': 'Un raggio che passa dall’aria all’acqua e il tempo che impiega al variare del punto di ingresso',
+    'aria-label': 'Un raggio che passa dall’aria all’acqua e il tempo richiesto al variare del punto di ingresso',
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const mostra = () => {
@@ -105,8 +105,8 @@ export function esperimento() {
     const pc = (t / tm - 1) * 100;
     nota.textContent =
       pc < 0.005
-        ? `È la strada più rapida. Il rapporto sin i / sin r vale ${inCifre(si / sr, 2)}, quanto il rapporto fra le due velocità.`
-        : `Questa strada richiede il ${inCifre(pc, pc < 1 ? 2 : 1)} per cento di tempo in più della più rapida. Il rapporto sin i / sin r vale ${sr < 1e-6 ? 'infinito' : inCifre(si / sr, 2)}, quello fra le velocità ${inCifre(n, 2)}.`;
+        ? `È il cammino più rapido. Il rapporto sin i / sin r vale ${inCifre(si / sr, 2)}, quanto il rapporto fra le due velocità.`
+        : `Questo cammino richiede un tempo superiore al minimo del ${inCifre(pc, pc < 1 ? 2 : 1)} per cento. Il rapporto sin i / sin r è ${sr < 1e-6 ? 'infinito' : inCifre(si / sr, 2)}, quello fra le velocità ${inCifre(n, 2)}.`;
   };
   const X = cursore('Punto di ingresso', {
     min: 30,
@@ -132,7 +132,7 @@ export function esperimento() {
       X.host,
       N.host,
       tasto(
-        'Trova la più rapida',
+        'Individua il più rapido',
         () => {
           X.metti(rapido(N.v));
           mostra();
@@ -145,7 +145,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Con il valore 1 i due mezzi sono uguali e la strada più rapida è la retta. Per l’acqua il valore è 1,33, per il diamante 2,42.',
+        'Al valore 1 corrispondono due mezzi uguali, per i quali il cammino più rapido è rettilineo. Per l’acqua il valore è 1,33, per il diamante 2,42.',
       ),
     ],
   );

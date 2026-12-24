@@ -86,7 +86,7 @@ export function togliParte(s) {
   });
   scegli(null);
   ridisegna();
-  avviso('Parte tolta.', ['Annulla', stato.annulla]);
+  avviso('Parte eliminata.', ['Annulla', stato.annulla]);
 }
 /** Appends the parts of a ready block; an empty sequence is replaced. */
 export function accoda(sezioni) {

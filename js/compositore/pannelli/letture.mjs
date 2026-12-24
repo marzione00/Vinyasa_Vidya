@@ -25,7 +25,7 @@ function partitura() {
     );
   }
   const nota =
-    'La linea sale inspirando e scende espirando. Nelle posizioni tenute ha un’onda per ogni respiro. Si stampa su un foglio A3 dalla scheda Anteprima.';
+    'La linea sale durante l’inspirazione e scende durante l’espirazione; nelle posizioni tenute presenta un’onda per ogni respiro. La stampa, su un foglio A3, si esegue dalla scheda Anteprima.';
   return [v.host, h('p', {class: 'note'}, nota)];
 }
 function lettura(posto) {
@@ -42,7 +42,7 @@ export function pannelloLetture(host) {
       h(
         'p',
         {class: 'empty'},
-        'Quando la sequenza contiene qualche āsana, qui compaiono le sue letture: partitura, moto, molecola, dimostrazione, messaggio.',
+        'Le letture compaiono quando la sequenza contiene almeno un’āsana: partitura, moto, molecola, dimostrazione, messaggio.',
       ),
     );
     return;

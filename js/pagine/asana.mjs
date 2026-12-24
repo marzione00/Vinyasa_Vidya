@@ -13,24 +13,30 @@ import {NOTE, movimenti} from '../contenuti/vinyasa.mjs';
 const CAUTELE = {
   i: [
     'Inversione',
-    'In caso di glaucoma o altre malattie dell’occhio, ipertensione o disturbi cerebrovascolari occorre prima un parere medico.',
+    'In caso di glaucoma o altre malattie dell’occhio, ipertensione o disturbi cerebrovascolari è necessario un parere medico preventivo.',
   ],
   t: [
     'Torsione',
-    'Si ruota dalla parte alta della schiena, con il bacino stabile. In gravidanza si scelgono torsioni aperte.',
+    'La rotazione ha origine nella parte superiore della schiena, con il bacino stabile. In gravidanza si scelgono torsioni aperte.',
   ],
-  e: ['Estensione', 'L’arco si distribuisce su tutta la colonna. Un dolore lombare indica di ridurre l’ampiezza.'],
+  e: [
+    'Estensione',
+    'L’arco deve essere distribuito su tutta la colonna. In presenza di dolore lombare occorre ridurre l’ampiezza.',
+  ],
   f: [
     'Flessione',
-    'Il movimento parte dalle anche. Con dolore lombare o alla parte posteriore della coscia si flettono le ginocchia.',
+    'Il movimento ha origine nelle anche. In presenza di dolore lombare o alla parte posteriore della coscia si flettono le ginocchia.',
   ],
-  g: ['Ginocchia', 'La rotazione viene dalle anche. Un dolore al ginocchio interrompe la posizione.'],
-  p: ['Polsi e spalle', 'Il carico cresce per gradi, dopo un riscaldamento di polsi e spalle.'],
+  g: [
+    'Ginocchia',
+    'La rotazione deve provenire dalle anche. Un dolore al ginocchio impone di interrompere la posizione.',
+  ],
+  p: ['Polsi e spalle', 'Il carico deve aumentare per gradi, dopo un riscaldamento di polsi e spalle.'],
   c: [
     'Tratto cervicale',
-    'La testa non si gira durante la posizione. Con problemi cervicali si sceglie un’alternativa.',
+    'Durante la posizione la testa non deve ruotare. In presenza di problemi cervicali si sceglie un’alternativa.',
   ],
-  q: ['Equilibrio', 'Chi comincia pratica vicino a una parete.'],
+  q: ['Equilibrio', 'Ai principianti si consiglia di praticare in prossimità di una parete.'],
 };
 
 /* ---------- entering and leaving ---------- */
@@ -59,13 +65,17 @@ function entrareEUscire(k, componi) {
   const q = conVinyasa(k);
   if (!q) return [];
   const voci = q.sezioni[0].a;
-  const riga = scorri(q, {scala: 3.7, verso: voci.findIndex(a => !a.spento), nome: 'Movimenti per entrare e uscire'});
+  const riga = scorri(q, {
+    scala: 3.7,
+    verso: voci.findIndex(a => !a.spento),
+    nome: 'Movimenti di ingresso e di uscita',
+  });
   return [
-    h('h2', {}, 'Entrare e uscire'),
+    h('h2', {}, 'Ingresso e uscita'),
     h(
       'p',
       {class: 'under'},
-      `${voci.length} movimenti numerati, dalla stazione eretta al ritorno. In oro la posizione, tenuta cinque respiri. Fra due numeri possono trovarsi respiri che il conteggio non comprende.`,
+      `${voci.length} movimenti numerati, dalla stazione eretta al ritorno. In oro la posizione, tenuta cinque respiri. Fra due numeri possono essere compresi respiri esclusi dal conteggio.`,
     ),
     h('div', {class: 'inout'}, riga.host),
     h(
@@ -79,7 +89,7 @@ function entrareEUscire(k, componi) {
     h(
       'div',
       {class: 'tools'},
-      h('button', {type: 'button', onclick: componi}, 'Porta questi movimenti nel compositore'),
+      h('button', {type: 'button', onclick: componi}, 'Trasferisci questi movimenti nel compositore'),
     ),
   ];
 }
@@ -158,14 +168,14 @@ export function schedaAsana(k, {aggiungi, componi}) {
     ),
     ...entrareEUscire(k, componi),
     ...attenzioni(s.x),
-    ...galleria('Preparano', s.p),
-    ...galleria('Vengono bene dopo', s.q),
+    ...galleria('Posizioni preparatorie', s.p),
+    ...galleria('Posizioni di compensazione', s.q),
     ...contenutaIn(k),
     voltaPagina('Altre schede', vicina(REP[i - 1]), vicina(REP[i + 1])),
     h(
       'p',
       {class: 'note'},
-      'La scheda ha valore di studio. ',
+      'La scheda ha finalità di studio. ',
       h('a', {href: '#lezione-storia'}, 'Significato delle sigle'),
       '. ',
       h('a', {href: '#testi'}, 'Testi e fonti'),

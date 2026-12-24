@@ -38,7 +38,7 @@ export async function creaPdf() {
     avviso('PDF pronto.');
   } catch (e) {
     console.error(e);
-    avviso('Il PDF non è stato creato. Ricarica la pagina e riprova.');
+    avviso('Il PDF non è stato creato. Ricarica la pagina e ripeti l’operazione.');
   }
 }
 function creaLatex() {
@@ -97,7 +97,7 @@ export function pannelloAnteprima(host) {
       ? h(
           'p',
           {class: 'note'},
-          `Questi segni non sono compresi nei caratteri del sito e nel PDF diventano un punto interrogativo: ${ignoti}`,
+          `Questi segni non sono compresi nei caratteri del sito e nel PDF sono sostituiti da un punto interrogativo: ${ignoti}`,
         )
       : '',
     h('div', {class: 'preview'}, fogli(impagina(q, stampa))),

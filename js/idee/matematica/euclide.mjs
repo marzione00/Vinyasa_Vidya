@@ -4,32 +4,32 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Due persone siedono una accanto all’altra e cominciano a inspirare nello stesso istante. La prima completa un respiro ogni 10 secondi, la seconda ogni 6. Dopo quanto tempo inspireranno di nuovo insieme? Serve il più piccolo numero di secondi che sia multiplo tanto di 10 quanto di 6. Per numeri così piccoli lo si trova a occhio, ed è 30. Per numeri grandi c’è un procedimento che Euclide descrisse nel settimo libro degli Elementi e che i calcolatori eseguono ancora oggi, per esempio nelle operazioni che proteggono gli acquisti in rete.',
+  'Due persone sedute l’una accanto all’altra cominciano a inspirare nello stesso istante. La prima completa un respiro ogni 10 secondi, la seconda ogni 6, e si intende stabilire dopo quanto tempo le due inspirazioni torneranno a coincidere. Occorre determinare il più piccolo multiplo comune a 10 e a 6. Per numeri così piccoli il risultato, 30, è immediato; per numeri grandi si dispone di un procedimento descritto da Euclide nel settimo libro degli Elementi, che i calcolatori eseguono tuttora, per esempio nei protocolli crittografici che proteggono gli acquisti in rete.',
   {titolo: 'Il massimo comune divisore'},
-  'Euclide cerca il più grande numero che divide entrambi, dal quale il multiplo si ricava subito. Si divide il maggiore per il minore, poi il minore per il resto, e si ripete finché il resto è zero.',
+  'Il procedimento determina il più grande numero che divide entrambi, dal quale il multiplo si ricava immediatamente. Si divide il maggiore per il minore, quindi il minore per il resto, e si ripete l’operazione finché il resto è nullo.',
   {codice: ['finché b ≠ 0:', '    (a, b) ← (b, a mod b)', 'risposta: a'].join('\n')},
-  'Con 10 e 6 si ha 10 = 1 · 6 + 4, poi 6 = 1 · 4 + 2, poi 4 = 2 · 2 + 0. L’ultimo divisore, 2, è la risposta.',
+  'Con 10 e 6 si ottiene 10 = 1 · 6 + 4, poi 6 = 1 · 4 + 2, infine 4 = 2 · 2 + 0. L’ultimo divisore, 2, è il risultato cercato.',
   {esperimento: true},
-  'Il disegno mostra il calcolo come lo avrebbe visto un geometra greco. Da un rettangolo di 10 per 6 si toglie il quadrato più grande possibile, e dal rettangolo che avanza si toglie di nuovo il quadrato più grande. Il lato dell’ultimo quadrato è il massimo comune divisore, e con piastrelle di quella misura si pavimenta esattamente tutto il rettangolo.',
-  {titolo: 'Perché funziona'},
-  'Si scriva la divisione a = q · b + r. Un numero che divide a e b divide anche r, perché r = a − q · b. Un numero che divide b e r divide anche a, per la stessa uguaglianza letta nell’altro verso. Le coppie (a, b) e (b, r) hanno quindi esattamente gli stessi divisori comuni, e in particolare lo stesso massimo. A ogni passo i numeri cambiano e la risposta resta la stessa.',
+  'Il disegno rappresenta il calcolo nella forma geometrica propria della matematica greca. Da un rettangolo di 10 per 6 si sottrae il più grande quadrato possibile, e l’operazione si ripete sul rettangolo rimanente. Il lato dell’ultimo quadrato è il massimo comune divisore, e piastrelle di tale misura ricoprono esattamente l’intero rettangolo.',
+  {titolo: 'La correttezza del procedimento'},
+  'Si scriva la divisione nella forma a = q · b + r. Un numero che divide a e b divide anche r, poiché r = a − q · b; viceversa, un numero che divide b e r divide anche a, in virtù della medesima uguaglianza. Le coppie (a, b) e (b, r) hanno quindi gli stessi divisori comuni e, in particolare, lo stesso massimo. A ogni passo i numeri variano, mentre il massimo comune divisore rimane invariato.',
   {
     conclusione:
-      'Il procedimento finisce, perché ogni resto è minore del precedente e gli interi non negativi non possono diminuire per sempre. Alla fine il resto è zero e la coppia è (g, 0). Il più grande numero che divide g e zero è g, ed è perciò anche il massimo comune divisore dei numeri di partenza.',
+      'Il procedimento termina, in quanto ogni resto è minore del precedente e una successione di interi non negativi non può decrescere indefinitamente. Quando il resto si annulla la coppia è (g, 0). Il più grande numero che divide g e zero è g, il quale coincide pertanto con il massimo comune divisore dei numeri di partenza.',
   },
   {titolo: 'Dal divisore al multiplo'},
-  'Resta da tornare ai due respiri. Si dividano a e b per il loro massimo comune divisore g, ottenendo a = g · u e b = g · v, con u e v privi di divisori comuni. Un multiplo di a ha la forma k · g · u. Perché sia anche multiplo di b occorre che k · u sia multiplo di v, e siccome v non ha nulla in comune con u deve dividere k.',
+  'Si ritorni ora al problema dei due respiri. Dividendo a e b per il loro massimo comune divisore g si ottiene a = g · u e b = g · v, con u e v privi di divisori comuni. Un multiplo di a ha la forma k · g · u; perché sia anche multiplo di b occorre che k · u sia multiplo di v, e poiché v non ha divisori comuni con u esso deve dividere k.',
   {
     conclusione:
-      'Il più piccolo k ammesso è v, e il minimo comune multiplo è g · u · v, che equivale ad a · b diviso per g. Con 10 e 6 si trova 60 diviso 2, cioè 30 secondi: tre respiri per la prima persona e cinque per la seconda.',
+      'Il più piccolo valore ammissibile di k è v, e il minimo comune multiplo è g · u · v, equivalente al prodotto a · b diviso per g. Con 10 e 6 si ottiene 60 diviso 2, ossia 30 secondi, corrispondenti a tre respiri della prima persona e a cinque della seconda.',
   },
-  {titolo: 'La rapidità'},
-  'Dopo due passi il numero maggiore si è ridotto a meno della metà. Il resto r è infatti minore di b, e se b non supera metà di a la cosa è evidente. Se la supera, b entra in a una volta sola e il resto a − b è minore di metà di a. Per due numeri di cento cifre bastano quindi meno di settecento divisioni, mentre cercarne i divisori uno per uno richiederebbe più tempo dell’età dell’universo.',
+  {titolo: 'L’efficienza'},
+  'Dopo due passi il numero maggiore si è ridotto a meno della metà. Il resto r è infatti minore di b, e se b non supera la metà di a la proprietà è immediata; se la supera, b è contenuto in a una sola volta e il resto a − b è minore della metà di a. Per due numeri di cento cifre sono quindi sufficienti meno di settecento divisioni, laddove la ricerca dei divisori uno per uno richiederebbe un tempo superiore all’età dell’universo.',
 ];
 
 export const nesso = [
-  'Chi guida un gruppo ha davanti a sé respiri di durata diversa. Con 4 e 6 secondi ci si ritrova ogni 12, con 5 e 7 soltanto ogni 35.',
-  'Nessuno respira con la regolarità di un orologio, e nella realtà l’incontro è approssimativo. Il conto spiega perché alcune coppie di ritmi sembrino accordarsi e altre no.',
+  'Nella conduzione di un gruppo i respiri dei partecipanti hanno durate diverse. Con durate di 4 e 6 secondi le inspirazioni coincidono ogni 12, con durate di 5 e 7 soltanto ogni 35.',
+  'Poiché la respirazione non ha la regolarità di un orologio, nella realtà la coincidenza è approssimativa. Il calcolo spiega tuttavia perché alcune coppie di ritmi appaiano concordi e altre discordanti.',
 ];
 
 export const fonti = [
@@ -127,7 +127,7 @@ export function esperimento() {
       scritta(6, 42, '0 s', {'text-anchor': 'start'}),
       scritta(254, 42, `${inCifre(m)} s`, {'text-anchor': 'end'}),
     );
-    nota.textContent = `Massimo comune divisore ${mcd}, minimo comune multiplo ${inCifre(m)}. Le due persone inspirano di nuovo insieme dopo ${inCifre(m)} secondi: ${inCifre(m / A.v)} ${m / A.v === 1 ? 'respiro' : 'respiri'} per la prima, ${inCifre(m / B.v)} per la seconda.`;
+    nota.textContent = `Massimo comune divisore ${mcd}, minimo comune multiplo ${inCifre(m)}. Le due inspirazioni coincidono nuovamente dopo ${inCifre(m)} secondi, corrispondenti a ${inCifre(m / A.v)} ${m / A.v === 1 ? 'respiro' : 'respiri'} della prima persona e a ${inCifre(m / B.v)} della seconda.`;
   };
   const A = cursore('Primo respiro', {min: 2, max: 30, v: 10, mostra: x => `${x} s`, cambia: () => mostra()});
   const B = cursore('Secondo respiro', {min: 2, max: 30, v: 6, mostra: x => `${x} s`, cambia: () => mostra()});

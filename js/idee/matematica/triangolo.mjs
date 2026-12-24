@@ -4,31 +4,31 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Che gli angoli di un triangolo sommino a 180 gradi lo si impara presto e lo si dimentica raramente. La dimostrazione è breve e contiene un passaggio che per duemila anni ha messo a disagio i matematici.',
+  'Che la somma degli angoli di un triangolo sia di 180 gradi è fra le prime nozioni di geometria che si apprendono. La dimostrazione è breve, e contiene un passaggio che per duemila anni i matematici considerarono insoddisfacente.',
   {titolo: 'La dimostrazione'},
-  'Sia ABC un triangolo. Per il vertice C si tracci la retta parallela al lato AB. Attorno a C, dalla parte del triangolo, si formano tre angoli affiancati che insieme riempiono mezzo giro, cioè 180 gradi. Quello di mezzo è l’angolo del triangolo in C.',
-  'I due laterali si riconoscono. Il lato AC attraversa due rette parallele e forma con esse angoli uguali, perciò l’angolo a sinistra di C è uguale a quello in A. Per la stessa ragione, considerando il lato BC, quello a destra è uguale all’angolo in B.',
+  'Sia ABC un triangolo. Per il vertice C si tracci la retta parallela al lato AB. Attorno a C, dalla parte del triangolo, si formano tre angoli adiacenti che insieme costituiscono un angolo piatto, ossia 180 gradi. Quello intermedio è l’angolo del triangolo in C.',
+  'Gli altri due sono riconducibili agli angoli in A e in B. Il lato AC interseca due rette parallele e forma con esse angoli uguali, perciò l’angolo a sinistra di C è uguale a quello in A. Per la stessa ragione, considerando il lato BC, l’angolo a destra è uguale a quello in B.',
   {
     conclusione:
-      'I tre angoli affiancati in C sono dunque quelli in A, in C e in B, e la loro somma è 180 gradi. Del triangolo non si è supposto nulla, e il risultato vale per tutti.',
+      'I tre angoli adiacenti in C sono dunque uguali a quelli in A, in C e in B, e la loro somma è di 180 gradi. Poiché sul triangolo non è stata formulata alcuna ipotesi, il risultato è valido per tutti i triangoli.',
   },
   {esperimento: true},
   {titolo: 'I corollari'},
-  'Un corollario è una conseguenza che si raccoglie con poca fatica. In un triangolo rettangolo i due angoli acuti sommano a 90 gradi, perché l’altro ne occupa già 90. In un triangolo equilatero ogni angolo è di 60. Un quadrilatero si divide con una diagonale in due triangoli, e i suoi angoli sommano a 360. In generale un poligono di n lati senza intrecci si divide in n − 2 triangoli, e la somma è (n − 2) · 180 gradi.',
+  'Si dice corollario una proposizione che discende immediatamente da un teorema. In un triangolo rettangolo la somma dei due angoli acuti è di 90 gradi, essendo 90 l’ampiezza del terzo; in un triangolo equilatero ogni angolo misura 60 gradi. Un quadrilatero si suddivide mediante una diagonale in due triangoli, e la somma dei suoi angoli è di 360 gradi. In generale un poligono non intrecciato di n lati si suddivide in n − 2 triangoli, e la somma è (n − 2) · 180 gradi.',
   {titolo: 'La condizione'},
-  'La dimostrazione comincia tracciando la parallela per C, e nell’uguaglianza degli angoli sfrutta il fatto che ve ne sia una sola. Euclide lo aveva messo fra i postulati, cioè fra le cose che si chiede di concedere senza prova. A molti pareva troppo elaborato per un punto di partenza, e fino all’Ottocento si tentò di ricavarlo dagli altri. Ogni tentativo conteneva da qualche parte un’ipotesi equivalente introdotta senza accorgersene.',
-  'Nella prima metà dell’Ottocento Lobačevskij e Bolyai seguirono la via opposta. Supposero che per un punto passassero più parallele e svilupparono le conseguenze. Ne uscì una geometria insolita e senza contraddizioni apparenti, nella quale gli angoli di un triangolo sommano a meno di 180 gradi. Nel 1868 Eugenio Beltrami mostrò come rappresentarla con oggetti della geometria ordinaria. Se quella nuova nascondesse una contraddizione, la nasconderebbe anche l’antica.',
+  'La dimostrazione comincia con il tracciamento della parallela per C, e nell’uguaglianza degli angoli si serve del fatto che tale parallela sia unica. Euclide aveva incluso questa proprietà fra i postulati, ossia fra le proposizioni che si chiede di ammettere senza dimostrazione. A molti essa parve troppo complessa per fungere da principio, e fino all’Ottocento si tentò di dedurla dagli altri postulati. Ogni tentativo introduceva tacitamente un’ipotesi equivalente.',
+  'Nella prima metà dell’Ottocento Lobačevskij e Bolyai adottarono il procedimento opposto: ammisero che per un punto passassero più parallele e ne svilupparono le conseguenze. Ne risultò una geometria inconsueta e in apparenza priva di contraddizioni, nella quale la somma degli angoli di un triangolo è inferiore a 180 gradi. Nel 1868 Eugenio Beltrami mostrò come rappresentarla mediante oggetti della geometria ordinaria, cosicché un’eventuale contraddizione della nuova geometria implicherebbe una contraddizione dell’antica.',
   {
     conclusione:
-      'Il modello chiude la questione. Una conseguenza degli altri assiomi dovrebbe valere in ogni modello che li soddisfa. Nel disco rappresentato qui sopra essi valgono tutti e il postulato delle parallele è falso. Il postulato non è dunque una conseguenza degli altri, e chi vuole i 180 gradi deve assumerlo.',
+      'Il modello risolve la questione. Una conseguenza degli altri assiomi dovrebbe essere vera in ogni modello che li soddisfi. Nel disco rappresentato sopra gli altri assiomi sono tutti verificati, mentre il postulato delle parallele è falso. Il postulato è dunque indipendente dagli altri, e la somma di 180 gradi ne richiede l’assunzione esplicita.',
   },
-  {titolo: 'Triangoli sulla Terra'},
-  'Sulla superficie di una sfera l’eccesso va nell’altro senso. Si parta dal Polo Nord, si scenda all’equatore lungo un meridiano, si percorra un quarto dell’equatore e si torni al Polo. Il triangolo ha tre angoli retti, 270 gradi in tutto. Su un triangolo disegnato in un campo l’eccesso c’è ugualmente, ed è troppo piccolo perché uno strumento lo riveli.',
+  {titolo: 'I triangoli sulla superficie terrestre'},
+  'Su una superficie sferica lo scarto è di segno opposto. A partire dal Polo Nord si scenda all’equatore lungo un meridiano, si percorra un quarto dell’equatore e si ritorni al Polo: il triangolo così descritto ha tre angoli retti, per una somma di 270 gradi. Anche in un triangolo tracciato su un terreno la somma supera i 180 gradi, ma lo scarto è troppo piccolo per essere rilevato da uno strumento.',
 ];
 
 export const nesso = [
-  'Nella chiusura dell’Ashtanga da Sarvāṅgāsana si raggiungono Halāsana, Karṇapīḍāsana, Ūrdhva Padmāsana e Piṇḍāsana senza mai lasciare l’appoggio sulle spalle, come corollari di una posizione sola.',
-  'Anche qui c’è una condizione all’inizio: due di quelle quattro posizioni richiedono il loto. Le āsana della Haṭhapradīpikā somigliano piuttosto agli assiomi, perché il testo le presenta tutte insieme e quasi nessuna prepara un’altra dell’elenco.',
+  'Nella chiusura dell’Ashtanga da Sarvāṅgāsana si raggiungono Halāsana, Karṇapīḍāsana, Ūrdhva Padmāsana e Piṇḍāsana senza abbandonare l’appoggio sulle spalle, come corollari di una sola posizione.',
+  'Anche in questo caso è necessaria una condizione preliminare, poiché due delle quattro posizioni richiedono il loto. Le āsana della Haṭhapradīpikā sono invece accostabili agli assiomi, in quanto il testo le presenta insieme e quasi nessuna ne prepara un’altra dell’elenco.',
 ];
 
 export const fonti = [
@@ -111,7 +111,7 @@ export function esperimento() {
       scritta(x0 + base + 5, y0 + 5, 'B', {'text-anchor': 'start'}),
       scritta(cx, cy - 4, 'C'),
     );
-    nota.textContent = `A ${A.v}°, B ${B.v}°, C ${180 - A.v - B.v}°. Nel vertice C i tre angoli si affiancano lungo la parallela e riempiono 180 gradi.`;
+    nota.textContent = `A ${A.v}°, B ${B.v}°, C ${180 - A.v - B.v}°. Nel vertice C i tre angoli sono adiacenti lungo la parallela e formano un angolo di 180 gradi.`;
   };
   // Equilateral triangle centred in the drawing: sides are arcs of circle, both for the sphere seen from its pole and for the disk.
   const curvo = () => {
@@ -164,11 +164,11 @@ export function esperimento() {
         }),
       ),
     );
-    nota.textContent = `Triangolo con tre lati uguali. Gli angoli sommano a ${inCifre(tot, 1)} gradi: ${inCifre(Math.abs(tot - 180), 1)} ${geo === 'sfera' ? 'in più' : 'in meno'} di un triangolo del piano. Rimpicciolendolo la differenza svanisce.`;
+    nota.textContent = `Triangolo con tre lati uguali. La somma degli angoli è di ${inCifre(tot, 1)} gradi: ${inCifre(Math.abs(tot - 180), 1)} ${geo === 'sfera' ? 'in più' : 'in meno'} rispetto a un triangolo del piano. Al ridursi delle dimensioni la differenza tende a zero.`;
   };
   const A = cursore('Angolo in A', {min: 20, max: 100, v: 62, mostra: x => `${x}°`, cambia: () => mostra()});
   const B = cursore('Angolo in B', {min: 20, max: 70, v: 44, mostra: x => `${x}°`, cambia: () => mostra()});
-  const L = cursore('Grandezza', {min: 5, max: 100, passo: 1, v: 70, mostra: x => `${x}%`, cambia: () => mostra()});
+  const L = cursore('Dimensione', {min: 5, max: 100, passo: 1, v: 70, mostra: x => `${x}%`, cambia: () => mostra()});
   const mostra = () => {
     const p = geo === 'piano';
     A.host.hidden = B.host.hidden = !p;
@@ -200,7 +200,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'La sfera è vista dal polo, con l’equatore come bordo. Il disco è uno dei modelli introdotti da Beltrami, e le sue rette sono archi perpendicolari al bordo. I due disegni conservano gli angoli.',
+        'La sfera è vista dal polo, con l’equatore come contorno. Il disco è uno dei modelli introdotti da Beltrami, nel quale le rette sono archi perpendicolari al bordo. Entrambe le rappresentazioni conservano gli angoli.',
       ),
     ],
   );

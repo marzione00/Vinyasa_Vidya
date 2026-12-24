@@ -6,39 +6,39 @@ import {MECC, una} from '../../letture/calcolo.mjs';
 import {tasto, scritta, pannello, figurina} from '../strumenti.mjs';
 
 export const testo = [
-  'Un commesso viaggiatore deve visitare alcune città, una volta ciascuna, percorrendo meno strada possibile. Lo stesso problema si pone a chi consegna pacchi e a chi programma un trapano che deve forare un circuito in mille punti. Qui le città sono le posizioni di una sequenza, disposte su un piano secondo la curvatura della schiena e l’altezza del baricentro, e la strada è la distanza nel disegno.',
+  'Un commesso viaggiatore deve visitare un insieme di città, una sola volta ciascuna, lungo il percorso più breve possibile. Il problema si presenta, in forma identica, nella consegna dei pacchi e nella programmazione di un trapano che debba forare un circuito in mille punti. In questa pagina le città sono le posizioni di una sequenza, rappresentate su un piano secondo la curvatura della schiena e l’altezza del baricentro, e la lunghezza del percorso è misurata sul disegno.',
   {esperimento: true},
-  {titolo: 'Provare tutti gli ordini'},
-  'Con dieci posizioni si può scegliere la prima in dieci modi, la seconda in nove, e così via. Il prodotto è 3.628.800, e siccome un percorso e il suo rovescio hanno la stessa lunghezza ne bastano la metà, 1.814.400. Un calcolatore li prova in un attimo. Con ventotto posizioni, quante ne ha la serie intermedia, il numero ha trenta cifre. Chi ne avesse provati un miliardo al secondo dall’inizio dell’universo sarebbe ancora sotto l’uno per cento.',
-  {titolo: 'Dimenticare il superfluo'},
-  'Nel 1962 Bellman e, indipendentemente, Held e Karp osservarono che la maggior parte di quel lavoro è ripetizione. Si pensi di aver già visitato un certo gruppo di posizioni e di trovarsi nell’ultima. Per proseguire conta sapere quali sono state visitate e dove ci si trova. L’ordine in cui le precedenti sono state percorse non ha più alcun effetto su ciò che resta.',
+  {titolo: 'L’enumerazione completa'},
+  'Con dieci posizioni la prima può essere scelta in dieci modi, la seconda in nove, e così di seguito. Il prodotto è 3.628.800; poiché un percorso e il suo inverso hanno la stessa lunghezza, è sufficiente esaminarne la metà, 1.814.400, operazione che un calcolatore esegue in un tempo trascurabile. Con ventotto posizioni, quante ne comprende la serie intermedia, il numero ha trenta cifre: esaminandone un miliardo al secondo dall’inizio dell’universo, se ne sarebbe completato finora meno dell’uno per cento.',
+  {titolo: 'L’eliminazione delle informazioni superflue'},
+  'Nel 1962 Bellman e, indipendentemente, Held e Karp osservarono che la maggior parte di tale lavoro è ripetitiva. Si supponga di avere già visitato un determinato gruppo di posizioni e di trovarsi nell’ultima. Per proseguire è necessario conoscere quali siano state visitate e quale sia quella attuale, mentre l’ordine in cui le precedenti sono state percorse è ininfluente sulla parte restante.',
   {
     conclusione:
-      'Fra tutti i percorsi parziali che coprono lo stesso gruppo e finiscono nello stesso punto basta perciò conservare il più corto. Se il percorso ottimo ne contenesse uno più lungo, sostituendo quel tratto con il più corto si otterrebbe un percorso ancora migliore dell’ottimo, il che è assurdo.',
+      'Fra tutti i percorsi parziali che comprendono lo stesso gruppo e terminano nello stesso punto è dunque sufficiente conservare il più breve. Se il percorso ottimale ne contenesse uno più lungo, la sostituzione di quel tratto con il più breve produrrebbe un percorso migliore dell’ottimale, il che è assurdo.',
   },
-  'I gruppi possibili di n posizioni sono 2ⁿ, e per ciascuno le ultime posizioni sono al più n. Ogni casella della tabella si calcola confrontandone n. In tutto sono circa n² · 2ⁿ operazioni, centomila per dieci posizioni. È la stessa economia del [[piega|ripiegamento dell’RNA]], con una differenza: lì il lavoro cresceva come il cubo della lunghezza, qui raddoppia a ogni posizione aggiunta. Verso le trenta posizioni anche questa strada si chiude.',
-  {titolo: 'Sciogliere gli incroci'},
-  'Quando l’ottimo è fuori portata si parte da un ordine qualunque e lo si migliora. Un difetto si riconosce a occhio, il percorso che incrocia sé stesso. Se va da a a b e più tardi da c a d, e i due tratti si incrociano in un punto o, conviene andare da a a c e da b a d, percorrendo al contrario ciò che sta in mezzo.',
+  'I gruppi possibili di n posizioni sono 2ⁿ, e per ciascuno le posizioni finali sono al più n. Poiché il calcolo di ogni casella della tabella richiede fino a n confronti, le operazioni sono in tutto circa n² · 2ⁿ, ossia centomila per dieci posizioni. Il principio è lo stesso del [[piega|ripiegamento dell’RNA]], con una differenza sostanziale: in quel caso il lavoro cresceva come il cubo della lunghezza, mentre qui raddoppia a ogni posizione aggiunta. Intorno alle trenta posizioni anche questo metodo diviene impraticabile.',
+  {titolo: 'L’eliminazione degli incroci'},
+  'Quando la soluzione ottimale non è calcolabile in un tempo ragionevole, si parte da un ordine arbitrario e lo si migliora progressivamente. Un difetto immediatamente riconoscibile è l’intersezione del percorso con sé stesso. Se esso procede da a a b e, in seguito, da c a d, e i due tratti si intersecano in un punto o, è vantaggioso procedere da a a c e da b a d, percorrendo in senso inverso la parte intermedia.',
   {
     conclusione:
-      'Il guadagno è certo. Il tratto da a a c è più corto della strada che passa per o, cioè ao + oc, e quello da b a d è più corto di bo + od. Sommando, i due tratti nuovi sono più corti di ao + ob + co + od, che è la lunghezza dei due vecchi. Un percorso con un incrocio non è mai il più breve.',
+      'La riduzione è garantita. Il tratto da a a c è più breve del cammino passante per o, ossia ao + oc, e quello da b a d è più breve di bo + od. La lunghezza complessiva dei due nuovi tratti è pertanto inferiore ad ao + ob + co + od, che è quella dei due precedenti. Ne consegue che un percorso con un’intersezione non è mai il più breve.',
   },
   {
     codice: [
-      'finché un rovesciamento accorcia il percorso:',
+      'finché un’inversione abbrevia il percorso:',
       '    per ogni coppia di passaggi (a → b) e (c → d):',
       '        se dist(a, c) + dist(b, d) < dist(a, b) + dist(c, d):',
-      '            rovescia il tratto da b a c',
+      '            inverti il tratto da b a c',
     ].join('\n'),
   },
-  'Il procedimento finisce, perché la lunghezza diminuisce a ogni mossa e gli ordini sono in numero finito. Può però arrestarsi in un percorso che nessun rovesciamento migliora e che non è il migliore, come l’escursionista che scende sempre e si ferma nella [[ricottura|prima valle]].',
+  'Il procedimento termina, poiché la lunghezza diminuisce a ogni passo e gli ordini possibili sono in numero finito. Può tuttavia arrestarsi in un percorso che nessuna inversione migliora e che non è il più breve in assoluto, analogamente all’escursionista che, accettando le sole discese, si ferma nella [[ricottura|prima valle]].',
   {titolo: 'Una questione aperta'},
-  'Nel 1972 Richard Karp collocò il problema fra quelli detti NP-difficili. Sono centinaia, vengono da campi lontani e sono legati fra loro in modo che un metodo rapido per uno solo basterebbe a risolverli tutti. Nessuno lo ha trovato, e nessuno ha dimostrato che sia impossibile. La domanda, nota come P contro NP, è una delle grandi questioni aperte della matematica.',
+  'Nel 1972 Richard Karp dimostrò che il problema appartiene alla classe detta NP-difficile. I problemi di questa famiglia sono centinaia, provengono da ambiti lontani e sono legati fra loro in modo tale che un metodo rapido per uno solo di essi consentirebbe di risolverli tutti. Un simile metodo non è stato trovato, né è stato dimostrato che sia impossibile. La questione, nota come P contro NP, è fra i maggiori problemi aperti della matematica.',
 ];
 
 export const nesso = [
-  'Per le dieci aperture della schiena il percorso più corto misura 295 unità del disegno, quello della sequenza 466. La sequenza torna spesso indietro, e lo fa per preparare, compensare e lasciare riposo.',
-  'La distanza nel disegno non vede queste ragioni. Il confronto misura quanto costano, e la scelta di sostenerne il costo spetta a chi insegna.',
+  'Per le dieci aperture della schiena il percorso più breve misura 295 unità del disegno, quello della sequenza 466. La sequenza ritorna frequentemente su posizioni vicine alle precedenti per ragioni di preparazione, di compensazione e di riposo.',
+  'La distanza sul disegno non tiene conto di queste ragioni. Il confronto ne misura il costo, e la decisione di sostenerlo compete a chi insegna.',
 ];
 
 export const fonti = [
@@ -124,7 +124,7 @@ export function esperimento() {
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': 'Sequenza'});
-  const esatto = tasto('Il più corto', () => {
+  const esatto = tasto('Il più breve', () => {
     modo = 'esatto';
     mostra();
   });
@@ -175,10 +175,10 @@ export function esperimento() {
     esatto.disabled = n > 12;
     nota.textContent =
       modo === 'base'
-        ? `${n} posizioni nell’ordine della sequenza: il percorso è lungo ${inCifre(l0)} unità del disegno. Gli ordini possibili sono ${ordini}.${n > 12 ? ' Sono troppi per la tabella esatta: resta lo scioglimento degli incroci.' : ''}`
+        ? `${n} posizioni nell’ordine della sequenza: la lunghezza del percorso è di ${inCifre(l0)} unità del disegno. Gli ordini possibili sono ${ordini}.${n > 12 ? ' Il loro numero eccede le possibilità della tabella esatta; rimane applicabile l’eliminazione degli incroci.' : ''}`
         : modo === 'opt'
-          ? `Sciolti gli incroci, il percorso è lungo ${inCifre(l)}: il ${inCifre((1 - l / l0) * 100)} per cento in meno. Nessun rovesciamento lo accorcia ancora, e tuttavia un ordine migliore può esistere.`
-          : `Il più corto fra tutti gli ordini è lungo ${inCifre(l)}: il ${inCifre((1 - l / l0) * 100)} per cento in meno dell’ordine della sequenza. Lo garantisce la tabella di Held e Karp, con ${inCifre(n * n * 2 ** n)} operazioni al posto di ${ordini} tentativi.`;
+          ? `Eliminati gli incroci, la lunghezza del percorso è ${inCifre(l)}, con una riduzione del ${inCifre((1 - l / l0) * 100)} per cento. Nessuna inversione lo abbrevia ulteriormente, sebbene possa esistere un ordine migliore.`
+          : `La lunghezza minima fra tutti gli ordini è ${inCifre(l)}, inferiore del ${inCifre((1 - l / l0) * 100)} per cento a quella della sequenza. Il risultato è garantito dalla tabella di Held e Karp, con ${inCifre(n * n * 2 ** n)} operazioni in luogo di ${ordini} tentativi.`;
   };
   const prepara = id => {
     quale = id;
@@ -196,7 +196,7 @@ export function esperimento() {
         mostra();
       }),
       tasto(
-        'Sciogli gli incroci',
+        'Elimina gli incroci',
         () => {
           modo = 'opt';
           mostra();
@@ -210,7 +210,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In orizzontale la curvatura della schiena, in verticale l’altezza del baricentro, dal modello del corpo. I punti chiari sono gli estremi del percorso; tratteggiato, l’ordine della sequenza.',
+        'In ascissa la curvatura della schiena, in ordinata l’altezza del baricentro, secondo il modello del corpo. I punti chiari sono gli estremi del percorso; la linea tratteggiata rappresenta l’ordine della sequenza.',
       ),
     ],
   );

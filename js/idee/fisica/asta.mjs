@@ -4,30 +4,30 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Tenere una scopa dritta sul palmo della mano riesce quasi a tutti dopo qualche tentativo. Con una matita la stessa prova fallisce sempre. Il primo sospetto cade sul peso, perché la scopa è l’oggetto più pesante e sembra per questo il più stabile. Il calcolo mostra che il peso è estraneo alla faccenda e che la differenza viene tutta dalla lunghezza.',
-  'Un’asta appoggiata sul palmo è in equilibrio soltanto se è perfettamente verticale. Appena si inclina, il peso la inclina di più, e la mano deve spostarsi per rimettersi sotto. Fra il momento in cui l’occhio vede l’inclinazione e quello in cui la mano si muove passano circa due decimi di secondo, durante i quali la caduta continua indisturbata. Chi tiene l’asta ha bisogno che in quell’intervallo essa si inclini poco.',
+  'Con un poco di esercizio quasi chiunque riesce a mantenere una scopa in equilibrio verticale sul palmo della mano; con una matita, invece, la prova fallisce sistematicamente. Si sarebbe portati ad attribuire la differenza al peso, dal momento che la scopa è il più pesante dei due oggetti, ma il calcolo dimostra che la massa è ininfluente e che la durata della caduta dipende dalla sola lunghezza.',
+  'Un’asta appoggiata sul palmo è in equilibrio soltanto nella posizione esattamente verticale. A ogni minima inclinazione il peso tende ad accrescerla, e la mano deve spostarsi per ricondurre l’appoggio sotto il baricentro. Fra la percezione visiva dell’inclinazione e l’inizio del movimento trascorrono circa due decimi di secondo, durante i quali la caduta prosegue senza correzione. Il controllo riesce, di conseguenza, soltanto se in tale intervallo l’inclinazione rimane contenuta.',
   {esperimento: true},
-  {titolo: 'Che cosa fa cadere l’asta'},
-  'Si consideri un’asta uniforme di massa m e lunghezza L, inclinata di un angolo θ rispetto alla verticale e libera di ruotare attorno all’estremo appoggiato. Il peso mg agisce nel suo punto di mezzo, a distanza L/2 dall’appoggio, e il suo effetto di rotazione è mg(L/2) sin θ: nullo quando l’asta è verticale, massimo quando è orizzontale.',
-  'A questa spinta si oppone l’inerzia. Ogni pezzetto dell’asta resiste alla rotazione in proporzione alla propria massa e al quadrato della distanza dall’appoggio, e la media dei quadrati delle distanze fra 0 e L vale L²/3. L’inerzia complessiva è quindi mL²/3. La legge della dinamica uguaglia l’effetto del peso al prodotto dell’inerzia per l’accelerazione angolare θ″:',
+  {titolo: 'L’equazione della caduta'},
+  'Si consideri un’asta uniforme di massa m e lunghezza L, inclinata di un angolo θ rispetto alla verticale e libera di ruotare attorno all’estremo appoggiato. Il peso mg, applicato nel punto medio, a distanza L/2 dall’appoggio, esercita un momento pari a mg(L/2) sin θ, nullo quando l’asta è verticale e massimo quando è orizzontale.',
+  'Alla rotazione si oppone l’inerzia. Ciascun elemento dell’asta vi contribuisce in proporzione alla propria massa e al quadrato della distanza dall’appoggio; poiché la media dei quadrati delle distanze comprese fra 0 e L vale L²/3, l’inerzia complessiva risulta mL²/3. La legge della dinamica uguaglia il momento del peso al prodotto dell’inerzia per l’accelerazione angolare θ″:',
   {formula: '(mL²/3) · θ″ = mg (L/2) sin θ,   da cui   θ″ = (3g/2L) sin θ'},
-  'La massa compare in entrambi i membri e si semplifica. Un’asta di legno e una di ferro della stessa lunghezza cadono nello stesso modo, come i gravi di Galileo. La lunghezza invece rimane, al denominatore: più l’asta è lunga, più la caduta è lenta.',
-  {titolo: 'Un orologio per ogni asta'},
-  'Resta da stabilire quanto più lenta. Risolvere l’equazione richiede funzioni che a scuola non si incontrano, e un piccolo artificio permette di farne a meno. Si dia a ogni asta un orologio regolato sulla sua lunghezza, che segna il tempo s = c · t, con c² = 3g/2L. Un orologio che corre c volte più in fretta vede ogni velocità divisa per c e ogni accelerazione divisa per c². Letta su quell’orologio, l’equazione della caduta diventa',
+  'La massa compare in entrambi i membri e si elide, cosicché un’asta di legno e una di ferro della stessa lunghezza cadono in modo identico, come i gravi di Galileo. La lunghezza rimane invece al denominatore: al suo crescere l’accelerazione diminuisce.',
+  {titolo: 'Una scala dei tempi per ogni asta'},
+  'Occorre ora determinare di quanto la caduta rallenti. La soluzione esplicita dell’equazione richiede funzioni estranee ai programmi scolastici, delle quali si può tuttavia fare a meno introducendo per ciascuna asta un orologio regolato sulla sua lunghezza, che segni il tempo s = c · t, con c² = 3g/2L. Poiché un simile orologio procede c volte più rapidamente di quello ordinario, le velocità misurate con esso risultano divise per c e le accelerazioni per c². L’equazione della caduta assume allora la forma',
   {formula: 'θ″ = sin θ'},
-  'e la lunghezza è scomparsa. Tutte le aste del mondo, ciascuna misurata con il proprio orologio, obbediscono alla stessa legge. Se partono dalla stessa inclinazione compiono lo stesso identico moto e toccano terra quando i loro orologi segnano lo stesso valore S.',
+  'nella quale la lunghezza non compare più. Tutte le aste, ciascuna riferita al proprio orologio, obbediscono dunque alla stessa legge. Se l’inclinazione iniziale coincide, il moto è il medesimo e il contatto con il suolo avviene quando i rispettivi orologi segnano lo stesso valore S.',
   {
     conclusione:
-      'Per tornare al tempo ordinario si divide per c. La caduta dura T = S/c = S · √(2L/3g), ed è proporzionale alla radice quadrata della lunghezza: un’asta quattro volte più lunga impiega il doppio del tempo. Il ragionamento vale per inclinazioni di qualunque ampiezza, perché in nessun punto si è supposto che l’angolo fosse piccolo.',
+      'Per ritornare al tempo ordinario è sufficiente dividere per c. La durata della caduta è T = S/c = S · √(2L/3g), proporzionale alla radice quadrata della lunghezza: a una lunghezza quadrupla corrisponde un tempo doppio. Il ragionamento è valido per inclinazioni di qualunque ampiezza, poiché in nessun passaggio si è supposto che l’angolo fosse piccolo.',
   },
-  'Partendo da tre gradi, una matita di 18 centimetri è a terra dopo 0,46 secondi e un manico di scopa di 1,30 metri dopo 1,23. Con un ritardo di due decimi la matita ha già consumato quasi metà della sua caduta prima che la mano si muova, la scopa un sesto.',
-  {titolo: 'La verifica in laboratorio'},
-  'Il calcolo permette una previsione. Se per riuscire occorre che la caduta duri almeno un certo numero di ritardi di reazione, la lunghezza minima deve crescere con il quadrato del ritardo. Un gruppo di ricercatori lo ha controllato con aste simulate al calcolatore, nelle quali il ritardo si può allungare a piacere, e ha trovato la proporzionalità prevista.',
+  'A partire da un’inclinazione di tre gradi, una matita di 18 centimetri raggiunge il suolo in 0,46 secondi, un manico di scopa di 1,30 metri in 1,23. Un ritardo di due decimi equivale quindi a quasi metà della caduta nel primo caso e a un sesto nel secondo.',
+  {titolo: 'La verifica sperimentale'},
+  'Dal calcolo discende una previsione. Se il controllo richiede che la caduta duri almeno un certo multiplo del ritardo di reazione, la lunghezza minima dell’asta deve crescere con il quadrato di tale ritardo. La proporzionalità è stata confermata da uno studio condotto con aste simulate al calcolatore, nelle quali il ritardo può essere aumentato a piacere.',
 ];
 
 export const nesso = [
-  'Negli appoggi sulle mani il corpo si trova nella condizione dell’asta corta. In Bakāsana il baricentro sta al 30 per cento della statura, in piedi al 57. Concentrando tutta la massa nel baricentro, il tempo di caduta si riduce al 72 per cento, e la correzione deve arrivare prima.',
-  'Il modello trascura la larghezza dell’appoggio, trattata in un’[[appoggio|altra pagina]], e il lavoro delle dita, che spostano di continuo il punto su cui il corpo poggia.',
+  'Negli appoggi sulle mani il corpo si trova nella condizione dell’asta corta. In Bakāsana l’altezza del baricentro è pari al 30 per cento della statura, contro il 57 della stazione eretta; se si suppone l’intera massa concentrata nel baricentro, il tempo di caduta si riduce al 72 per cento e la correzione deve intervenire con maggiore prontezza.',
+  'Il modello trascura la larghezza dell’appoggio, esaminata in un’[[appoggio|altra pagina]], e l’azione delle dita, che spostano di continuo il centro di pressione.',
 ];
 
 export const fonti = [
@@ -90,7 +90,7 @@ export function esperimento() {
     nomi.forEach((e, i) => {
       e.textContent = `${inCifre(l[i].v, 2)} m, ${inCifre([a, b][i], 2)} s`;
     });
-    nota.textContent = `Da 3 gradi fino a terra: ${inCifre(a, 2)} secondi e ${inCifre(b, 2)} secondi. Rapporto dei tempi ${inCifre(b / a, 2)}; radice del rapporto delle lunghezze ${inCifre(Math.sqrt(l[1].v / l[0].v), 2)}.`;
+    nota.textContent = `Durata della caduta a partire da 3 gradi: ${inCifre(a, 2)} secondi e ${inCifre(b, 2)} secondi. Rapporto fra i tempi ${inCifre(b / a, 2)}; radice del rapporto fra le lunghezze ${inCifre(Math.sqrt(l[1].v / l[0].v), 2)}.`;
   };
   const azzera = () => {
     ferma?.();
@@ -132,7 +132,10 @@ export function esperimento() {
   azzera();
   return pannello(
     svg,
-    [l[0].host, l[1].host, tasto('Lascia cadere', via, true), tasto('Rialza', azzera)],
-    [nota, h('p', {class: 'note'}, 'Il moto è rallentato tre volte. Le aste sono in scala fra loro.')],
+    [l[0].host, l[1].host, tasto('Avvia la caduta', via, true), tasto('Posizione iniziale', azzera)],
+    [
+      nota,
+      h('p', {class: 'note'}, 'Il moto è rallentato di tre volte e le due aste sono rappresentate nella stessa scala.'),
+    ],
   );
 }

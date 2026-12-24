@@ -4,43 +4,43 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Si lanci una moneta e si scriva 1 quando esce testa, 0 quando esce croce. Si continui finché la fila di cifre forma un programma completo per un certo calcolatore, e lo si avvii. Alcuni programmi si fermano, altri girano senza fine. La probabilità che quello ottenuto si fermi è un numero compreso fra 0 e 1. Gregory Chaitin lo definì nel 1975 e lo chiamò Omega.',
-  'La definizione è limpida e il numero esiste, con le sue infinite cifre, ciascuna delle quali è 0 oppure 1. Eppure nessun programma può produrle, e nessun sistema di assiomi può stabilirne più di una quantità finita.',
+  'Si lanci ripetutamente una moneta, annotando 1 per la testa e 0 per la croce, fino a quando la successione di cifre costituisca un programma completo per un determinato calcolatore, e si avvii il programma così ottenuto. Alcuni programmi si arrestano, altri proseguono senza fine. La probabilità che il programma ottenuto si arresti è un numero compreso fra 0 e 1, che Gregory Chaitin definì nel 1975 e chiamò Omega.',
+  'La definizione è univoca e il numero esiste, con le sue infinite cifre, ciascuna delle quali è 0 oppure 1. Nessun programma può tuttavia generarle, e nessun sistema di assiomi può stabilirne più di una quantità finita.',
   {titolo: 'Il peso di un programma'},
-  'Perché la definizione funzioni bisogna sapere quando smettere di lanciare la moneta. Si chiede quindi che nessun programma sia l’inizio di un altro, come accade ai numeri di telefono, che sono completi appena composta l’ultima cifra. Un programma lungo n cifre esce allora con probabilità 2⁻ⁿ, che chiameremo il suo peso. La somma dei pesi di tutti i programmi non supera 1, perché due programmi diversi non possono uscire dagli stessi lanci.',
-  {formula: 'Ω  =  somma dei pesi 2⁻ⁿ di tutti i programmi che si fermano'},
-  'Il valore dipende dal linguaggio scelto, e si dovrebbe parlare di un Omega per ogni linguaggio. Le proprietà che seguono valgono per tutti i linguaggi in cui si può scrivere qualunque programma.',
+  'La definizione richiede un criterio per interrompere i lanci. Si impone pertanto che nessun programma costituisca l’inizio di un altro, come accade per i numeri telefonici, che risultano completi non appena è composta l’ultima cifra. Un programma di n cifre si ottiene allora con probabilità 2⁻ⁿ, detta il suo peso. La somma dei pesi di tutti i programmi non supera 1, poiché due programmi diversi non possono derivare dagli stessi lanci.',
+  {formula: 'Ω  =  somma dei pesi 2⁻ⁿ di tutti i programmi che si arrestano'},
+  'Il valore dipende dal linguaggio prescelto, e a rigore esiste un Omega per ogni linguaggio. Le proprietà che seguono sono comuni a tutti i linguaggi nei quali è possibile scrivere qualunque programma.',
   {esperimento: true},
-  'Il linguaggio dell’esperimento è un giocattolo. Ogni programma contiene un numero intero di partenza e gli applica sempre la stessa regola: se il numero è pari lo dimezza, se è dispari lo moltiplica per cinque e aggiunge uno, e si ferma quando arriva a 1. Concedendo più passi, altri programmi si fermano e la somma cresce. Alcuni entrano in un ciclo e si possono scartare. Altri proseguono, e nessuno sa dire se si fermeranno. Già qui la terza cifra resta in sospeso: se il programma che parte da 7 si fermasse sarebbe 1, ed è una questione aperta.',
-  {titolo: 'Le cifre di Omega risolvono la fermata'},
-  'Si immagini di ricevere in dono le prime n cifre di Omega, scritto in base due. Esse formano un numero Ωₙ un poco più piccolo di Omega, e la differenza è minore di 2⁻ⁿ. Con questo dono si può stabilire, per ogni programma lungo al più n cifre, se si ferma.',
-  'Si avviino tutti i programmi insieme, a turno: un passo del primo, poi un altro passo del primo e uno del secondo, poi uno per ciascuno dei primi tre, e così via, in modo che ognuno riceva tempo senza limite. Ogni volta che un programma si ferma se ne aggiunge il peso a una somma. La somma cresce verso Omega, e poiché Omega è maggiore di Ωₙ prima o poi lo supera.',
+  'Il linguaggio impiegato nell’esperimento è estremamente semplificato. Ogni programma contiene un numero intero iniziale e gli applica sempre la stessa regola: se il numero è pari lo dimezza, se è dispari lo moltiplica per cinque e aggiunge uno, arrestandosi quando ottiene 1. All’aumentare dei passi concessi altri programmi si arrestano e la somma cresce. Alcuni entrano in un ciclo e possono essere esclusi; altri proseguono, e non si sa se si arresteranno. Già in questo caso la terza cifra rimane indeterminata: sarebbe 1 se il programma con valore iniziale 7 si arrestasse, ma si tratta di una questione aperta.',
+  {titolo: 'Omega e il problema della fermata'},
+  'Si supponga di conoscere le prime n cifre di Omega, scritto in base due. Esse formano un numero Ωₙ lievemente inferiore a Omega, con una differenza minore di 2⁻ⁿ. Tale informazione permette di stabilire, per ogni programma di lunghezza non superiore a n cifre, se si arresta.',
+  'Si eseguano tutti i programmi in alternanza: un passo del primo, poi un altro passo del primo e uno del secondo, poi uno di ciascuno dei primi tre, e così via, in modo che a ognuno sia concesso un tempo illimitato. Ogni volta che un programma si arresta, il suo peso viene aggiunto a una somma. Questa cresce verso Omega e, poiché Omega è maggiore di Ωₙ, dopo un tempo finito supera Ωₙ.',
   {
     conclusione:
-      'In quel momento si interrompe tutto. Un programma lungo al più n cifre che stesse ancora girando non si fermerà mai. Se lo facesse, aggiungerebbe alla somma un peso di almeno 2⁻ⁿ, e Omega supererebbe Ωₙ di 2⁻ⁿ o più, mentre la differenza è minore. Chi conosce le cifre di Omega sa quindi risolvere il [[fermata|problema della fermata]]. Un programma che le calcolasse tutte ne darebbe la soluzione, che non esiste.',
+      'Raggiunta questa condizione, l’esecuzione viene interrotta. Un programma di lunghezza non superiore a n cifre che non si sia ancora arrestato non si arresterà mai: in caso contrario aggiungerebbe alla somma un peso di almeno 2⁻ⁿ, e Omega supererebbe Ωₙ di 2⁻ⁿ o più, mentre la differenza è minore. La conoscenza delle cifre di Omega consentirebbe quindi di risolvere il [[fermata|problema della fermata]]. Un programma che le calcolasse tutte ne fornirebbe la soluzione, che non esiste.',
   },
-  'Il dono sarebbe immenso. Molte congetture sugli interi equivalgono a chiedere se un breve programma che cerca un controesempio si ferma, e poche migliaia di cifre basterebbero a deciderle. Il tempo di attesa sarebbe però così lungo da rendere il metodo inservibile.',
-  {titolo: 'Cifre senza una regola'},
-  'Un numero come pi greco ha infinite cifre e un programma breve che le produce tutte. Per Omega la cosa è impossibile in un senso molto forte: per ottenere le prime n cifre occorre un programma lungo quasi n cifre. È la situazione di un messaggio casuale nel senso di [[kolmogorov|Kolmogorov]].',
-  'Si supponga di avere un programma di m cifre che scrive le prime n di Omega. Grazie a queste, come si è visto, si trovano tutti i programmi lunghi al più n che si fermano, e se ne leggono i risultati. Si scriva poi il primo messaggio che non compare fra quei risultati. L’intera procedura è a sua volta un programma, formato da quello di m cifre e da un certo numero fisso c di istruzioni.',
+  'L’informazione contenuta in tali cifre è enorme. Molte congetture sugli interi equivalgono a stabilire se un breve programma, che ne cerchi un controesempio, si arresti, e per deciderle sarebbero sufficienti poche migliaia di cifre. Il tempo di esecuzione risulterebbe però così lungo da rendere il metodo inapplicabile.',
+  {titolo: 'L’assenza di regolarità'},
+  'Un numero come pi greco possiede infinite cifre, generate tutte da un programma breve. Nel caso di Omega ciò è impossibile in un senso assai forte, poiché per ottenerne le prime n cifre occorre un programma di lunghezza prossima a n. È questa la condizione di un messaggio casuale nel senso di [[kolmogorov|Kolmogorov]].',
+  'Si supponga di disporre di un programma di m cifre che scriva le prime n di Omega. Grazie a esse, come si è dimostrato, è possibile individuare tutti i programmi di lunghezza non superiore a n che si arrestano, e leggerne i risultati. Si scriva quindi il primo messaggio assente da tali risultati. L’intera procedura è a sua volta un programma, composto da quello di m cifre e da un numero fisso c di cifre per le istruzioni aggiuntive.',
   {
     conclusione:
-      'Il messaggio trovato non è il risultato di alcun programma lungo al più n cifre, per come è stato scelto. Il programma che lo ha appena scritto deve essere più lungo di n. Si ha dunque m + c > n, ossia m > n − c. Le cifre di Omega si possono riassumere al massimo di una quantità fissa, per quante se ne considerino. Sono casuali come i lanci di una moneta, pur appartenendo a un numero ben definito.',
+      'Il messaggio così individuato non è, per costruzione, il risultato di alcun programma di lunghezza non superiore a n, e il programma che lo ha scritto deve pertanto essere più lungo di n. Si ha dunque m + c > n, ossia m > n − c. Le cifre di Omega possono essere abbreviate al massimo di una quantità fissa, per quante se ne considerino: hanno la casualità dei lanci di una moneta, pur appartenendo a un numero univocamente definito.',
   },
-  {titolo: 'Verità senza una ragione più breve'},
-  'Resta da vedere che cosa ne possono sapere i matematici. Si prenda un sistema di assiomi che dimostri soltanto cose vere, e sia N la lunghezza di un programma che ne elenca i teoremi. Se il sistema stabilisse le prime n cifre di Omega, basterebbe scorrere l’elenco fino a trovarle. Si avrebbe un programma che le scrive, lungo N più una quantità fissa, più le poche cifre necessarie a indicare n.',
+  {titolo: 'Il limite degli assiomi'},
+  'Rimane da stabilire quali cifre siano accessibili alla dimostrazione matematica. Si consideri un sistema di assiomi che dimostri soltanto proposizioni vere, e sia N la lunghezza di un programma che ne elenca i teoremi. Se il sistema determinasse le prime n cifre di Omega, sarebbe sufficiente scorrere l’elenco fino a trovarle. Si otterrebbe così un programma che le scrive, la cui lunghezza è N più una quantità fissa, più le poche cifre necessarie a indicare n.',
   {
     conclusione:
-      'Quando n è grande, questa lunghezza è molto minore di n, contro quanto si è appena dimostrato. Il sistema può perciò stabilire soltanto un numero finito di cifre iniziali. Chaitin provò che il limite riguarda anche cifre prese qua e là: da un certo punto in poi, affermazioni come «la millesima cifra di Omega è 1» sono vere o false, e il sistema tace.',
+      'Per n grande tale lunghezza è molto minore di n, in contraddizione con quanto dimostrato. Il sistema può perciò determinare soltanto un numero finito di cifre iniziali. Chaitin dimostrò che il limite si estende a cifre in posizione arbitraria: oltre un certo numero, affermazioni come «la millesima cifra di Omega è 1» sono vere oppure false, ma indecidibili nel sistema.',
   },
-  'È di nuovo l’[[godel|incompletezza di Gödel]], vista da un’altra parte. Gödel costruisce una singola frase che sfugge agli assiomi. Omega ne fornisce infinite, e ne mostra il motivo: gli assiomi contengono una quantità limitata di informazione, e le cifre di Omega ne richiedono sempre di più.',
+  'Si ritrova in questo modo l’[[godel|incompletezza di Gödel]]. Mentre Gödel costruisce un singolo enunciato che si sottrae agli assiomi, Omega ne fornisce infiniti e ne rende manifesta la ragione: gli assiomi contengono una quantità limitata di informazione, e le cifre di Omega ne richiedono una quantità illimitata.',
   {titolo: 'Sessantaquattro cifre'},
-  'Che Omega sia incalcolabile non impedisce di conoscerne l’inizio. Nel 2002 Calude, Dinneen e Shu, per un linguaggio scelto da loro, esaminarono uno a uno i programmi più brevi, dimostrarono quali si fermano e ricavarono le prime 64 cifre. Cominciano con 0000001000000100. Per le successive ogni passo richiede dimostrazioni nuove, e da un certo punto in poi gli assiomi di cui disponiamo cesseranno di bastare.',
+  'L’incalcolabilità di Omega non preclude la conoscenza delle prime cifre. Nel 2002 Calude, Dinneen e Shu, per un linguaggio di loro scelta, esaminarono uno per uno i programmi più brevi, dimostrarono quali si arrestano e ricavarono le prime 64 cifre, che cominciano con 0000001000000100. La determinazione delle successive richiede dimostrazioni sempre nuove e, oltre un certo punto, assiomi ulteriori rispetto a quelli di cui si dispone.',
 ];
 
 export const nesso = [
-  'Le diciassette posizioni in piedi sono tutte diverse, e un compressore vi vedrebbe un messaggio che resiste. Chi conosce l’Ashtanga le riassume in poche parole, «le posizioni in piedi della prima serie», perché l’elenco si trova in un libro.',
-  'La misura introdotta da Chaitin tiene conto di ogni possibile riassunto, purché un programma sappia svolgerlo. In quel senso nessuna sequenza di āsana è casuale, e Omega lo è.',
+  'Le diciassette posizioni in piedi sono tutte diverse, e per un programma di compressione costituirebbero un messaggio non abbreviabile. Chi conosce l’Ashtanga le riassume in poche parole, «le posizioni in piedi della prima serie», in quanto l’elenco è reperibile in un libro.',
+  'La misura introdotta da Chaitin tiene conto di ogni possibile riassunto, purché eseguibile da un programma. In questo senso nessuna sequenza di āsana è casuale, mentre Omega lo è.',
 ];
 
 export const fonti = [
@@ -105,7 +105,7 @@ export function esperimento() {
     viewBox: '0 0 260 62',
     class: 'few',
     role: 'img',
-    'aria-label': 'I programmi, ciascuno largo quanto il suo peso, e la somma di quelli che si sono fermati',
+    'aria-label': 'I programmi, ciascuno di larghezza pari al proprio peso, e la somma di quelli arrestati',
   });
   const elenco = h('ol', {class: 'programs'});
   const nota = h('p', {class: 'reading-line', role: 'status'});
@@ -120,7 +120,7 @@ export function esperimento() {
     for (let i = 0; i < 12 && ca[i] === cb[i]; i++) certe += ca[i];
     const conta = s => PROGRAMMI.filter(q => q.ora === s).length;
     svg.replaceChildren(
-      scritta(6, 7, 'i programmi, larghi quanto il loro peso', {'text-anchor': 'start'}),
+      scritta(6, 7, 'i programmi, con larghezza pari al peso', {'text-anchor': 'start'}),
       ...PROGRAMMI.map(q =>
         el('rect', {
           x: X(q.inizio),
@@ -144,7 +144,7 @@ export function esperimento() {
       el('line', {x1: X(0), x2: X(a), y1: 42, y2: 42, stroke: 'var(--campo)', 'stroke-width': 2.4}),
       scritta(6, 55, '0', {'text-anchor': 'start'}),
       scritta(254, 55, '1', {'text-anchor': 'end'}),
-      scritta(X((a + b) / 2), 55, 'Ω è in questo tratto', {
+      scritta(X((a + b) / 2), 55, 'Ω appartiene a questo intervallo', {
         fill: 'var(--gold)',
         'text-anchor': (a + b) / 2 > 0.8 ? 'end' : 'middle',
       }),
@@ -155,16 +155,16 @@ export function esperimento() {
           'li',
           {class: q.ora},
           h('code', {}, q.testo),
-          h('span', {}, `parte da ${q.n}`),
+          h('span', {}, `valore iniziale ${q.n}`),
           h(
             'span',
             {class: 'how'},
-            q.ora === 'fermo' ? `fermo dopo ${q.fato[1]}` : q.ora === 'ciclo' ? 'gira in tondo' : 'in corso',
+            q.ora === 'fermo' ? `arrestato dopo ${q.fato[1]}` : q.ora === 'ciclo' ? 'in un ciclo' : 'in corso',
           ),
         ),
       ),
     );
-    nota.textContent = `Con ${inCifre(p)} passi a testa, su ${inCifre(PROGRAMMI.length)} programmi ${inCifre(conta('fermo'))} si sono fermati, ${inCifre(conta('ciclo'))} girano in tondo e ${inCifre(conta('corso'))} sono in corso. Omega sta fra ${inCifre(a, 4)} e ${inCifre(b, 4)}. ${certe ? `In base due comincia con 0,${certe}, e le cifre seguenti sono ancora ignote.` : 'Nessuna cifra è ancora certa.'}`;
+    nota.textContent = `Con ${inCifre(p)} passi per ciascun programma, su ${inCifre(PROGRAMMI.length)} programmi ${inCifre(conta('fermo'))} si sono arrestati, ${inCifre(conta('ciclo'))} sono entrati in un ciclo e ${inCifre(conta('corso'))} sono in esecuzione. Omega è compreso fra ${inCifre(a, 4)} e ${inCifre(b, 4)}. ${certe ? `In base due comincia con 0,${certe}, e le cifre seguenti sono ancora ignote.` : 'Nessuna cifra è ancora certa.'}`;
   };
   const P = cursore('Passi concessi', {
     min: 0,
@@ -182,7 +182,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Pieni i programmi che si sono fermati, spenti quelli che girano in tondo, vuoti quelli in corso. I programmi più lunghi di 19 cifre sono contati fra gli incerti. Un linguaggio così povero non può esprimere ogni programma, e il suo Omega ha soltanto l’aspetto di quello vero.',
+        'Le aree piene rappresentano i programmi arrestati, quelle attenuate i programmi in un ciclo, quelle vuote i programmi in esecuzione. I programmi più lunghi di 19 cifre sono inclusi fra gli incerti. Un linguaggio così limitato non può esprimere ogni programma, e il suo Omega ha con quello autentico una somiglianza soltanto esteriore.',
       ),
     ],
   );

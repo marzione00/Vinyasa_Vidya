@@ -4,32 +4,32 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Anna e Bruno giocano in squadra. Vengono chiusi in due stanze lontane, senza alcun modo di comunicare. A ciascuno un arbitro pone una di due domande, sorteggiata, che chiameremo 0 e 1, e ciascuno risponde sì o no. Vincono se danno la stessa risposta, con un’eccezione: quando a entrambi è toccata la domanda 1, vincono se danno risposte diverse.',
-  'Prima di separarsi possono accordarsi come vogliono, e portare con sé qualunque appunto. Quante partite riusciranno a vincere?',
+  'Due giocatori della stessa squadra, Anna e Bruno, vengono condotti in due stanze lontane, prive di ogni mezzo di comunicazione. A ciascuno un arbitro rivolge una di due domande, estratta a sorte e indicata con 0 oppure 1, alla quale si risponde sì o no. La squadra vince quando le due risposte coincidono, salvo che a entrambi sia stata rivolta la domanda 1: in tal caso vince quando le risposte sono diverse.',
+  'Prima della separazione i giocatori possono concordare qualsiasi strategia e portare con sé qualunque appunto. Si tratta di stabilire quale frazione delle partite possano vincere.',
   {esperimento: true},
-  {titolo: 'Il limite di ogni accordo'},
-  'Un accordo stabilisce che cosa risponderà ciascuno a ciascuna domanda. Siano A₀ e A₁ le due risposte di Anna, B₀ e B₁ quelle di Bruno. Per vincere sempre dovrebbero valere quattro condizioni:',
+  {titolo: 'Il limite delle strategie concordate'},
+  'Una strategia assegna a ciascun giocatore una risposta per ciascuna domanda. Siano A₀ e A₁ le risposte di Anna, B₀ e B₁ quelle di Bruno. La vittoria in ogni partita richiederebbe quattro condizioni:',
   {formula: 'A₀ = B₀     A₀ = B₁     A₁ = B₀     A₁ ≠ B₁'},
   {
     conclusione:
-      'Le prime tre danno A₁ = B₀ = A₀ = B₁, e contraddicono la quarta. Ogni accordo ne viola quindi almeno una. Le quattro coppie di domande sono ugualmente probabili, e la squadra vince al più tre volte su quattro. Tirare a sorte fra diversi accordi è inutile, perché la media di numeri che non superano il 75 per cento rimane sotto la stessa soglia.',
+      'Dalle prime tre si ricava A₁ = B₀ = A₀ = B₁, in contraddizione con la quarta. Ogni strategia ne viola quindi almeno una e, poiché le quattro coppie di domande sono equiprobabili, la squadra vince al più tre volte su quattro. Il ricorso a un sorteggio fra strategie diverse non offre alcun vantaggio, in quanto la media di valori non superiori al 75 per cento è soggetta allo stesso limite.',
   },
-  'Le ipotesi sono soltanto due. Ciascuno ha pronta una risposta per entrambe le domande, e la risposta di Bruno è indipendente dalla domanda posta ad Anna. Vale per gli appunti, per i gemelli, per qualunque meccanismo nascosto che i due portino con sé.',
+  'Le ipotesi sono due soltanto: ciascun giocatore dispone di una risposta predeterminata per entrambe le domande, e la risposta di Bruno è indipendente dalla domanda rivolta ad Anna. Il limite si applica pertanto agli appunti, ai gemelli e a qualunque meccanismo nascosto di cui i due siano provvisti.',
   {titolo: 'Due fotoni'},
-  'Anna e Bruno ricevono ora un fotone a testa, prodotti insieme in uno stato che i fisici chiamano entangled. Ciascuno fa passare il proprio attraverso un filtro polarizzatore, che orienta secondo la domanda ricevuta, e risponde sì se il fotone passa, no se viene fermato. Per coppie preparate in modo opportuno la meccanica quantistica prevede che i due risultati coincidano con probabilità cos² θ, dove θ è l’angolo fra i due filtri.',
-  'Anna sceglie 0 gradi per la domanda 0 e 45 per la domanda 1. Bruno sceglie 22,5 gradi e −22,5. Nelle prime tre combinazioni i filtri formano un angolo di 22,5 gradi, e i risultati coincidono con probabilità cos² 22,5°, cioè 0,854. Nella quarta l’angolo è di 67,5 gradi. I risultati coincidono con probabilità 0,146, e differiscono, come richiede il gioco, con probabilità 0,854.',
+  'Si supponga ora che Anna e Bruno ricevano ciascuno un fotone, e che i due fotoni siano stati prodotti insieme in uno stato detto entangled. Ognuno dirige il proprio verso un filtro polarizzatore, orientato secondo la domanda ricevuta, e risponde sì se il fotone lo attraversa, no se viene arrestato. Per coppie opportunamente preparate la meccanica quantistica prevede che i due esiti coincidano con probabilità cos² θ, dove θ è l’angolo compreso fra i due filtri.',
+  'Anna orienta il filtro a 0 gradi per la domanda 0 e a 45 per la domanda 1; Bruno, rispettivamente, a 22,5 e a −22,5. Nelle prime tre combinazioni l’angolo fra i filtri è di 22,5 gradi, e gli esiti coincidono con probabilità cos² 22,5°, ossia 0,854. Nella quarta è di 67,5 gradi: gli esiti coincidono con probabilità 0,146 e differiscono, come il gioco richiede, con probabilità 0,854.',
   {
     conclusione:
-      'Qualunque siano le domande, la squadra vince nell’85 per cento dei casi. Nessun accordo può arrivarci, e le previsioni della meccanica quantistica sono quindi incompatibili con l’idea che le risposte fossero già scritte nei fotoni alla partenza.',
+      'Quali che siano le domande, la squadra vince nell’85 per cento dei casi. Il valore supera quello consentito a ogni strategia concordata, e le previsioni della meccanica quantistica risultano perciò incompatibili con l’ipotesi che le risposte fossero già determinate nei fotoni al momento della partenza.',
   },
-  {titolo: 'La natura ha giocato'},
-  'John Bell trovò nel 1964 la prima disuguaglianza di questo tipo. Restava da vedere chi avesse ragione. John Clauser, Alain Aspect e Anton Zeilinger lo verificarono in esperimenti sempre più accurati, e per questo ricevettero il premio Nobel nel 2022. Nel 2015, a Delft, due elettroni distanti 1,3 chilometri furono interrogati tanto in fretta che nemmeno la luce avrebbe potuto portare notizia da uno all’altro. Il punteggio, tradotto nel nostro gioco, fu dell’80 per cento circa in 245 prove.',
-  'Per questa via è comunque impossibile inviare un messaggio. Le risposte di Bruno, prese da sole, sono un’alternanza casuale di sì e di no, qualunque cosa faccia Anna. La coincidenza appare soltanto quando i due si incontrano e confrontano gli elenchi.',
+  {titolo: 'La verifica sperimentale'},
+  'La prima disuguaglianza di questo tipo fu ricavata da John Bell nel 1964, e si poneva il problema di stabilire quale delle due previsioni fosse corretta. Gli esperimenti via via più accurati di John Clauser, Alain Aspect e Anton Zeilinger diedero ragione alla meccanica quantistica e valsero ai tre autori il premio Nobel nel 2022. Nel 2015, a Delft, le misure su due elettroni distanti 1,3 chilometri furono eseguite in un intervallo così breve da escludere anche uno scambio di segnali alla velocità della luce. Il risultato, tradotto nei termini del gioco, fu dell’80 per cento circa su 245 prove.',
+  'Il fenomeno non consente in alcun modo la trasmissione di messaggi. Considerate isolatamente, le risposte di Bruno formano una successione casuale di sì e di no, indipendente dalle scelte di Anna; la correlazione si manifesta soltanto quando i due elenchi vengono confrontati.',
 ];
 
 export const nesso = [
-  'Ogni torsione a destra ha la sua gemella a sinistra, con lo stesso angolo e il verso opposto. Chi vede un lato conosce l’altro, e la corrispondenza è perfetta.',
-  'È una corrispondenza stabilita in anticipo da chi ha scritto la sequenza, cioè un accordo, e nel gioco di Anna e Bruno si fermerebbe al 75 per cento. Il criterio è utile anche altrove. Quando si sente chiamare «quantistico» un legame fra mente e corpo, si può chiedere quale esperimento abbia superato quella soglia.',
+  'A ogni torsione verso destra ne corrisponde una verso sinistra, con lo stesso angolo e il verso opposto. La conoscenza di un lato determina quella dell’altro, e la correlazione è perfetta.',
+  'Si tratta di una correlazione stabilita in anticipo da chi ha composto la sequenza, dunque di una strategia concordata, che nel gioco di Anna e Bruno non supererebbe il 75 per cento. Il criterio ha una portata più generale: quando un legame fra mente e corpo viene definito «quantistico», è legittimo domandare quale esperimento abbia oltrepassato quella soglia.',
 ];
 
 export const fonti = [
@@ -140,16 +140,16 @@ export function esperimento() {
         'stroke-width': 0.7,
         'stroke-dasharray': '2 1.5',
       }),
-      scritta(X(0.75) + 4, 42, 'limite degli accordi, 75%', {'text-anchor': 'end'}),
+      scritta(X(0.75) + 4, 42, 'limite delle strategie, 75%', {'text-anchor': 'end'}),
     );
     const v = ok.filter(Boolean).length;
-    nota.textContent = `Questo accordo vince con ${v} coppie di domande su 4. ${v === 3 ? 'È il massimo possibile.' : 'Cambiando una risposta si arriva a 3.'}${esiti[1] === null ? '' : ` I fotoni hanno vinto il ${inCifre(esiti[1] * 100, 1)} per cento delle partite; la previsione è 85,4.`}`;
+    nota.textContent = `La strategia vince con ${v} coppie di domande su 4. ${v === 3 ? 'È il massimo possibile.' : 'Modificando una risposta si raggiunge il valore 3.'}${esiti[1] === null ? '' : ` Con i fotoni è stato vinto il ${inCifre(esiti[1] * 100, 1)} per cento delle partite; la previsione è 85,4.`}`;
   };
   mostra();
   return pannello(
     h('div', {}, tasti, griglia, barre),
     [
-      tasto('Mille partite con l’accordo', () => {
+      tasto('Mille partite con la strategia', () => {
         esiti[0] = partite(1000, accordo(r));
         mostra();
       }),
@@ -167,7 +167,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Tocca le risposte per cambiare l’accordo. Gli accordi possibili sono sedici, e si possono provare tutti. I fotoni sono simulati al calcolatore con le probabilità della meccanica quantistica: il programma conosce entrambe le domande, cosa che ad Anna e Bruno è vietata.',
+        'Le risposte si modificano toccandole. Le strategie possibili sono sedici e possono essere esaminate tutte. I fotoni sono simulati al calcolatore secondo le probabilità della meccanica quantistica: il programma conosce entrambe le domande, informazione che ad Anna e a Bruno è preclusa.',
       ),
     ],
   );

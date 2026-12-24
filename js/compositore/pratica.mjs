@@ -34,7 +34,7 @@ export function avviaPratica(host, q) {
     }
   };
   if (!P.length) {
-    host.replaceChildren(h('p', {class: 'empty'}, 'La sequenza è vuota: aggiungi qualche āsana dal repertorio.'));
+    host.replaceChildren(h('p', {class: 'empty'}, 'La sequenza è vuota. Aggiungi un’āsana dal repertorio.'));
     return {ferma() {}};
   }
   const stand = h('span', {class: 'stand'});
@@ -148,7 +148,7 @@ export function avviaPratica(host, q) {
         ),
         nt,
         poi,
-        h('p', {}, h('label', {for: 'suono'}, h('span', {}, spunta, ' Un suono al cambio di posizione'))),
+        h('p', {}, h('label', {for: 'suono'}, h('span', {}, spunta, ' Segnale acustico a ogni cambio di posizione'))),
         h(
           'p',
           {class: 'note'},

@@ -122,7 +122,7 @@ function testi() {
     h(
       'p',
       {},
-      'Le opere sono distinte per natura, perché un trattato, uno studio e un elenco meritano una fiducia diversa.',
+      'Le opere sono distinte per natura, poiché un trattato, uno studio e un elenco richiedono un diverso grado di cautela.',
     ),
     ...FONTI.flatMap(g => [
       h('h2', {}, g.titolo),

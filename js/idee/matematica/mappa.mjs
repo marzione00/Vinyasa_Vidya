@@ -4,26 +4,26 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Si stenda sul pavimento di una stanza di Milano una carta della Lombardia. Un punto della carta si trova esattamente sopra il luogo che rappresenta. Si può girare la carta, spostarla, posarla di traverso: il punto cambia, e ce n’è sempre uno e uno solo. L’affermazione vale per qualunque carta esatta stesa dentro il proprio territorio, ed è un caso particolare di un teorema pubblicato da Stefan Banach nel 1922.',
+  'Si distenda sul pavimento di una stanza di Milano una carta della Lombardia. Esiste un punto della carta che si trova esattamente al di sopra del luogo che rappresenta. Ruotando o spostando la carta il punto cambia, ma ne esiste sempre uno, e uno soltanto. L’affermazione è valida per qualunque carta esatta distesa all’interno del territorio raffigurato e costituisce un caso particolare di un teorema pubblicato da Stefan Banach nel 1922.',
   {esperimento: true},
-  {titolo: 'Seguire la carta'},
-  'A ogni luogo x del territorio la carta associa un altro luogo, quello che sta sotto il punto della carta che rappresenta x. Lo si chiami f(x). La stanza di Milano, per esempio, ha sulla carta un puntino, e il puntino si trova sopra una certa piastrella. Cercare un punto che stia sopra sé stesso significa cercare un luogo p per cui f(p) = p. Un punto siffatto si dice punto fisso.',
-  'La proprietà che conta è la riduzione in scala. Se due luoghi distano d, i loro corrispondenti distano k · d, dove k è un numero minore di 1. In una carta 1 a 250.000 è un duecentocinquantamillesimo.',
+  {titolo: 'La carta come trasformazione'},
+  'A ogni luogo x del territorio si associ il luogo f(x) situato al di sotto del punto della carta che rappresenta x. La stanza di Milano, per esempio, è rappresentata sulla carta da un punto, il quale si trova al di sopra di una determinata piastrella. Cercare un punto della carta sovrapposto al luogo che rappresenta equivale a cercare un luogo p tale che f(p) = p. Un punto con questa proprietà si dice punto fisso.',
+  'La proprietà essenziale è la riduzione in scala: se due luoghi distano d, i corrispondenti distano k · d, dove k è un numero minore di 1. In una carta 1 a 250.000 il suo valore è un duecentocinquantamillesimo.',
   {titolo: 'La dimostrazione'},
-  'Si parta da un luogo qualsiasi x₀ e si applichi f più volte: x₁ = f(x₀), x₂ = f(x₁), e così di seguito. Se il primo passo è lungo D, il secondo è lungo kD, il terzo k²D. I passi si accorciano in proporzione costante, e la lunghezza totale di quelli che restano dopo i primi n non supera',
+  'A partire da un luogo qualsiasi x₀ si applichi ripetutamente f, ottenendo x₁ = f(x₀), x₂ = f(x₁) e così di seguito. Se il primo spostamento ha lunghezza D, il secondo ha lunghezza kD e il terzo k²D. Gli spostamenti si riducono in proporzione costante, e la lunghezza totale di quelli successivi ai primi n non supera',
   {formula: 'kⁿD + kⁿ⁺¹D + kⁿ⁺²D + …  =  kⁿD / (1 − k)'},
-  'che diventa piccola quanto si vuole. I punti si addensano attorno a una posizione p. Se f avvicina i luoghi fra loro, avvicina anche i corrispondenti: quando xₙ è vicinissimo a p, f(xₙ) è vicinissimo a f(p). Ma f(xₙ) è il punto successivo, che tende anch’esso a p. Le due posizioni coincidono e f(p) = p.',
+  'quantità che diviene arbitrariamente piccola al crescere di n. I punti si addensano dunque attorno a una posizione p. Poiché f riduce le distanze, quando xₙ è vicinissimo a p anche f(xₙ) è vicinissimo a f(p); d’altra parte f(xₙ) è il punto successivo della successione, che tende anch’esso a p. Le due posizioni coincidono, e f(p) = p.',
   {
     conclusione:
-      'Il punto fisso è uno solo. Se ve ne fossero due, p e q, la distanza fra i loro corrispondenti dovrebbe essere k volte quella di partenza. I corrispondenti sono però p e q medesimi, e una distanza uguale a k volte sé stessa, con k minore di 1, può essere soltanto zero.',
+      'Il punto fisso è unico. Se ne esistessero due, p e q, la distanza fra i corrispondenti dovrebbe essere k volte quella di partenza; i corrispondenti sono però p e q stessi, e una distanza uguale a k volte sé stessa, con k minore di 1, è necessariamente nulla.',
   },
   {titolo: 'Un metodo di calcolo'},
-  'La dimostrazione indica anche la strada per trovare il punto: si parte da dove si vuole e si ripete. Con una calcolatrice regolata in radianti si scriva un numero e si prema molte volte il tasto del coseno. Il risultato si stabilizza su 0,739085, qualunque fosse il numero iniziale. È il punto fisso del coseno, l’unico numero uguale al proprio coseno. Molti programmi risolvono in questo modo equazioni per le quali manca una formula.',
+  'La dimostrazione fornisce anche un metodo per determinare il punto fisso: si sceglie un valore iniziale qualsiasi e si ripete l’operazione. Se su una calcolatrice regolata in radianti si inserisce un numero e si preme più volte il tasto del coseno, il risultato si stabilizza su 0,739085, indipendentemente dal valore iniziale. Si tratta del punto fisso del coseno, l’unico numero uguale al proprio coseno. Numerosi programmi risolvono in questo modo equazioni per le quali non è disponibile una formula.',
 ];
 
 export const nesso = [
-  'Un respiro lento ripetuto a lungo ha qualcosa di questo procedimento. Il corpo, a ogni ciclo, torna quasi dov’era, e lo scarto si riduce finché la posizione resta quella.',
-  'L’accostamento è un’immagine. Nessuno ha misurato il fattore k di una seduta, e il torace continua comunque a muoversi.',
+  'Un respiro lento e ripetuto a lungo presenta un’affinità con questo procedimento: a ogni ciclo il corpo ritorna pressoché nella stessa posizione, e lo scarto si riduce fino a divenire trascurabile.',
+  'L’accostamento ha il valore di un’immagine. Il fattore k di una seduta non è mai stato misurato, e il torace continua comunque a muoversi.',
 ];
 
 export const fonti = [
@@ -42,7 +42,7 @@ export function esperimento() {
   const svg = el('svg', {
     viewBox: '0 0 260 150',
     role: 'img',
-    'aria-label': 'Una carta stesa dentro il territorio che rappresenta, più volte',
+    'aria-label': 'Una carta distesa ripetutamente all’interno del territorio che rappresenta',
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const LARGO = 200;
@@ -120,8 +120,8 @@ export function esperimento() {
       el('circle', {cx: 130 + z[0], cy: 75 + z[1], r: 3, fill: 'none', stroke: 'var(--bright)', 'stroke-width': 1}),
     );
     nota.textContent = N
-      ? `Dopo ${N} ${N === 1 ? 'applicazione' : 'applicazioni'} il punto di partenza, in alto a sinistra, è arrivato al ${inCifre((100 * Math.hypot(p[0] - z[0], p[1] - z[1])) / D, 1)} per cento della distanza iniziale dal punto fisso, segnato dal cerchio.`
-      : 'Il territorio con la sua casa e la sua strada. Il cerchio segna il luogo che la carta, una volta stesa, lascerà al proprio posto.';
+      ? `Dopo ${N} ${N === 1 ? 'applicazione' : 'applicazioni'} la distanza del punto iniziale, in alto a sinistra, dal punto fisso, segnato dal cerchio, si è ridotta al ${inCifre((100 * Math.hypot(p[0] - z[0], p[1] - z[1])) / D, 1)} per cento del valore di partenza.`
+      : 'Il territorio, con una casa e una strada. Il cerchio indica il luogo che, una volta distesa la carta, coinciderà con il punto che lo rappresenta.';
   };
   const P = cursore('Ripetizioni', {
     min: 0,

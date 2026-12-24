@@ -7,14 +7,14 @@ import {una} from '../../letture/calcolo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Una molecola di RNA è un filamento lungo e sottile, e quasi mai resta disteso. Alcune delle sue basi si attraggono a due a due, A con U e G con C, e legandosi ripiegano il filamento su sé stesso. Dalla forma che ne risulta dipende il compito della molecola. Leggere la successione delle basi è facile, vedere la forma è difficile, e perciò interessa poterla calcolare.',
-  'Una prima idea consiste nel cercare la forma con il maggior numero di coppie. Elencarle tutte è fuori discussione. Per una catena di 76 basi, la lunghezza di un piccolo RNA di trasporto, se ogni base potesse legarsi con ogni altra le forme sarebbero dell’ordine di un milione di miliardi di miliardi. Nel 1978 Ruth Nussinov, con Pieczenik, Griggs e Kleitman, mostrò che bastano poche centinaia di migliaia di operazioni.',
-  {titolo: 'Problemi piccoli dentro problemi grandi'},
-  'Si chiami N(i, j) il massimo numero di coppie che si possono formare nel tratto che va dalla base i alla base j. L’obiettivo è N per la catena intera. L’osservazione su cui tutto si regge è che le coppie sono annidate: disegnate come archi sopra il filamento, non si incrociano mai.',
-  'Si guardi la forma migliore di un tratto e in essa le due basi estreme. La prima può essere libera, e allora le coppie stanno tutte nel tratto più corto da i + 1 a j. Può essere libera l’ultima, e il tratto è quello da i a j − 1. Le due estreme possono essere legate fra loro, e si ha una coppia più il meglio di ciò che racchiudono. Se infine sono legate entrambe, ma con altre basi, i due archi non possono incrociarsi e il tratto si divide in un punto k in due parti che non hanno rapporti.',
+  'Una molecola di RNA è un filamento lungo e sottile, che raramente si presenta disteso. Alcune delle sue basi si attraggono a coppie, A con U e G con C, e i legami così formati ripiegano il filamento su sé stesso. Dalla forma risultante dipende la funzione della molecola. Poiché la successione delle basi si determina con relativa facilità, mentre la forma è difficile da osservare, risulta di grande interesse poterla calcolare.',
+  'Un primo criterio consiste nel ricercare la forma con il massimo numero di coppie. Un’elencazione completa è impraticabile: per una catena di 76 basi, quante ne contiene un piccolo RNA di trasporto, se ogni base potesse legarsi con ogni altra le forme sarebbero dell’ordine di un milione di miliardi di miliardi. Nel 1978 Ruth Nussinov, con Pieczenik, Griggs e Kleitman, dimostrò che sono sufficienti alcune centinaia di migliaia di operazioni.',
+  {titolo: 'La scomposizione in sottoproblemi'},
+  'Si indichi con N(i, j) il massimo numero di coppie che si possono formare nel tratto compreso fra la base i e la base j; la soluzione cercata è il valore di N per l’intera catena. Il procedimento si fonda sull’osservazione che le coppie sono annidate: rappresentate come archi al di sopra del filamento, non si intersecano mai.',
+  'Si considerino la forma ottimale di un tratto e le due basi che lo delimitano. Se la prima è libera, tutte le coppie appartengono al tratto più breve da i + 1 a j; se è libera l’ultima, appartengono a quello da i a j − 1. Se le due basi estreme sono legate fra loro, si ottiene una coppia, alla quale si aggiunge la soluzione ottimale del tratto che racchiudono. Se infine sono entrambe legate, ma con altre basi, i due archi non possono intersecarsi e il tratto si suddivide, in corrispondenza di un punto k, in due parti indipendenti.',
   {
     conclusione:
-      'I casi possibili sono questi quattro. Il valore N(i, j) è il più grande dei quattro risultati, e ciascuno riguarda tratti più corti di quello di partenza. Se i tratti corti sono già stati risolti, quello lungo si risolve confrontando pochi numeri.',
+      'I casi possibili si riducono a questi quattro. Il valore N(i, j) è il maggiore dei quattro risultati, ciascuno dei quali dipende da tratti più brevi di quello di partenza. Una volta risolti i tratti brevi, quello lungo richiede soltanto il confronto di pochi numeri.',
   },
   {
     codice: [
@@ -27,13 +27,13 @@ export const testo = [
     ].join('\n'),
   },
   {esperimento: true},
-  {titolo: 'Che cosa si risparmia'},
-  'La tabella contiene una casella per ogni tratto, e i tratti sono circa la metà del quadrato della lunghezza. Per riempire una casella si esaminano al più tante divisioni quante sono le basi. Il lavoro cresce quindi come il cubo della lunghezza: raddoppiando la catena si moltiplica per otto, mentre il numero delle forme si moltiplicherebbe per miliardi. Questo modo di procedere, che risolve una volta sola ogni problema parziale e ne conserva la risposta, si chiama programmazione dinamica. Se ne servono anche il calcolo dei [[metri|metri sanscriti]] e quello dell’[[commesso|ordine più corto]].',
-  'I programmi usati oggi in biologia conservano lo schema e ne cambiano la misura. Al posto del numero di coppie rendono minima l’energia, con valori ricavati in laboratorio per ogni tipo di legame e di ansa. Una regola però è già qui: fra due basi legate devono restarne almeno tre libere, perché il filamento ha bisogno di spazio per curvarsi.',
+  {titolo: 'Il costo del calcolo'},
+  'La tabella contiene una casella per ogni tratto, e il numero dei tratti è circa la metà del quadrato della lunghezza. Per calcolare una casella occorre esaminare un numero di suddivisioni non superiore a quello delle basi. Il numero delle operazioni cresce pertanto come il cubo della lunghezza: al raddoppiare della catena si moltiplica per otto, laddove il numero delle forme si moltiplicherebbe per miliardi. Il metodo, che consiste nel risolvere una sola volta ogni sottoproblema conservandone il risultato, prende il nome di programmazione dinamica. Vi ricorrono anche il calcolo dei [[metri|metri sanscriti]] e quello dell’[[commesso|ordine più breve]].',
+  'I programmi attualmente impiegati in biologia mantengono lo schema e ne modificano il criterio: anziché rendere massimo il numero delle coppie, rendono minima l’energia, con valori determinati sperimentalmente per ogni tipo di legame e di ansa. Una delle regole è tuttavia già presente in questa versione: fra due basi legate devono rimanerne almeno tre libere, poiché la curvatura del filamento richiede uno spazio minimo.',
 ];
 
 export const nesso = [
-  'Il sito applica lo stesso algoritmo alle sequenze, facendo corrispondere due āsana uguali quando fra loro ce ne sono almeno tre. In Sūrya Namaskāra A trova quattro coppie annidate attorno a tre posizioni libere, la figura che i biologi chiamano forcina.',
+  'Il sito applica lo stesso algoritmo alle sequenze, associando due āsana uguali quando ne siano separate almeno altre tre. In Sūrya Namaskāra A si ottengono quattro coppie annidate attorno a tre posizioni libere, configurazione che in biologia prende il nome di forcina.',
 ];
 
 export const fonti = [
@@ -63,19 +63,19 @@ export function tabella(n, lega, ansa = 3) {
       const j = i + l;
       const si = l > ansa && lega(i, j);
       let m = v(i + 1, j);
-      let come = [`${i + 1} resta libera`];
+      let come = [`la base ${i + 1} rimane libera`];
       if (v(i, j - 1) > m) {
         m = v(i, j - 1);
-        come = [`${j + 1} resta libera`];
+        come = [`la base ${j + 1} rimane libera`];
       }
       if (si && v(i + 1, j - 1) + 1 > m) {
         m = v(i + 1, j - 1) + 1;
-        come = [`${i + 1} e ${j + 1} si legano`];
+        come = [`le basi ${i + 1} e ${j + 1} si legano`];
       }
       for (let k = i + 1; k < j - 1; k++) {
         if (v(i, k) + v(k + 1, j) > m) {
           m = v(i, k) + v(k + 1, j);
-          come = [`il tratto si divide dopo ${k + 1}`];
+          come = [`il tratto si suddivide dopo la base ${k + 1}`];
         }
       }
       N[i][j] = m;
@@ -161,12 +161,12 @@ export function esperimento() {
     avanti.metti(x);
     if (!x) {
       nota.textContent =
-        'Ogni casella riguarda un tratto della catena: la riga dice dove comincia, la colonna dove finisce.';
+        'Ogni casella corrisponde a un tratto della catena, del quale la riga indica l’inizio e la colonna la fine.';
     } else {
       const [i, j, v, come] = t.fila[x - 1];
       nota.textContent =
         x === t.fila.length
-          ? `Tabella completa: ${v} ${v === 1 ? 'coppia' : 'coppie'} al massimo. Gli archi mostrano una delle forme che le contengono.`
+          ? `Tabella completa: ${v} ${v === 1 ? 'coppia' : 'coppie'} al massimo. Gli archi rappresentano una delle forme che le contengono.`
           : `Tratto da ${i + 1} a ${j + 1}: ${v} ${v === 1 ? 'coppia' : 'coppie'}, perché ${come}.`;
     }
   };
@@ -228,7 +228,7 @@ export function esperimento() {
     riquadro.replaceChildren(svg);
     const i = avanti.host.querySelector('input');
     i.max = t.fila.length;
-    conto.textContent = `Le forme ammesse per questa catena sono ${inCifre(t.forme)}; le caselle da calcolare ${inCifre(t.fila.length)}. Allungando la catena le prime crescono in modo esponenziale, le seconde come il quadrato della lunghezza.`;
+    conto.textContent = `Le forme ammesse per questa catena sono ${inCifre(t.forme)}; le caselle da calcolare ${inCifre(t.fila.length)}. All’aumentare della lunghezza le prime crescono in modo esponenziale, le seconde come il quadrato.`;
     scelta.replaceChildren(
       ...[
         ['rna', 'RNA'],

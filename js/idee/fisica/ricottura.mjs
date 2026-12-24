@@ -4,10 +4,10 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Un escursionista vuole raggiungere il punto più basso di una regione montuosa. La nebbia è fitta e gli permette di sentire soltanto la pendenza del terreno sotto i piedi. Se scende a ogni passo arriverà di certo in fondo a una valle, e da lì tutte le direzioni salgono. Non ha modo di sapere se altrove ne esista una più profonda. Per scoprirlo deve accettare di risalire.',
-  'Chi lavora i metalli conosce una situazione simile. Un pezzo raffreddato in fretta resta duro e fragile, perché i suoi atomi si sono fermati nella prima disposizione passabile che hanno incontrato. Riscaldandolo e lasciandolo raffreddare lentamente gli si dà il tempo di trovarne una migliore. L’operazione si chiama ricottura. Nel 1983 Kirkpatrick, Gelatt e Vecchi, nei laboratori dell’IBM, ne fecero un algoritmo per i problemi in cui si cerca l’ottimo fra moltissime possibilità, come la disposizione dei circuiti in un calcolatore.',
+  'Si immagini un escursionista che, immerso nella nebbia, debba raggiungere il punto più basso di una regione montuosa disponendo di una sola informazione, la pendenza del terreno sotto i piedi. Scendendo a ogni passo perverrà certamente al fondo di una valle, dal quale ogni direzione è in salita, ma non avrà modo di sapere se ne esista altrove una più profonda. Per accertarlo dovrebbe accettare di risalire.',
+  'Una situazione analoga si presenta nella lavorazione dei metalli. Un pezzo raffreddato rapidamente risulta duro e fragile, poiché gli atomi si sono arrestati in una disposizione accettabile ma lontana dalla migliore. Mediante un nuovo riscaldamento, seguito da un raffreddamento lento, si concede loro il tempo di raggiungerne una più stabile; l’operazione prende il nome di ricottura. Nel 1983 Kirkpatrick, Gelatt e Vecchi, nei laboratori dell’IBM, ne ricavarono un algoritmo per i problemi in cui si cerca l’ottimo fra un numero enorme di possibilità, quale la disposizione dei circuiti in un calcolatore.',
   {titolo: 'La regola'},
-  'La quota del terreno prende il nome di energia E, e a guidare la ricerca è un numero T chiamato temperatura. A ogni passo si sceglie a caso un punto vicino. Se è più basso ci si sposta. Se è più alto di una quantità ΔE ci si sposta soltanto qualche volta, con probabilità e^(−ΔE/T). Quando T è grande rispetto a ΔE la probabilità è vicina a uno e si vaga quasi liberamente; quando T è piccola le salite diventano rarissime. Durante la ricerca si abbassa T poco per volta.',
+  'Alla quota del terreno si dà il nome di energia, indicata con E, mentre un parametro T, detto temperatura, governa la ricerca. A ogni passo si sceglie a caso un punto vicino. Se la sua energia è minore, lo spostamento viene eseguito; se è maggiore di una quantità ΔE, viene eseguito con probabilità e^(−ΔE/T). Quando T è grande rispetto a ΔE tale probabilità è prossima a uno e l’esplorazione è quasi libera; quando T è piccola, gli spostamenti verso l’alto divengono rarissimi. Nel corso della ricerca il valore di T viene ridotto gradualmente.',
   {
     codice: [
       'x ← punto di partenza',
@@ -21,21 +21,21 @@ export const testo = [
     ].join('\n'),
   },
   {esperimento: true},
-  {titolo: 'Perché quella probabilità'},
-  'L’espressione e^(−ΔE/T) viene da un articolo del 1953 di Metropolis, dei coniugi Rosenbluth e dei coniugi Teller, che simulavano al calcolatore gli atomi di un fluido. La sua ragione si comprende immaginando una folla di escursionisti che seguono tutti la regola alla stessa temperatura, e chiedendosi come si distribuiscono dopo molto tempo.',
-  'Si prendano due punti vicini, a in basso e b più in alto di ΔE, e siano p(a) e p(b) le frazioni della folla che li occupano. In un passo si trasferisce da a a b una quota proporzionale a p(a) · e^(−ΔE/T), mentre da b ad a si trasferisce una quota proporzionale a p(b), perché le discese sono sempre accettate. La distribuzione smette di cambiare quando i due flussi si pareggiano, cioè quando',
+  {titolo: 'L’origine della probabilità di accettazione'},
+  'L’espressione e^(−ΔE/T) risale a un articolo del 1953 di Metropolis, dei coniugi Rosenbluth e dei coniugi Teller, dedicato alla simulazione degli atomi di un fluido. Per comprenderne la ragione conviene considerare un gran numero di escursionisti che seguano la stessa regola alla stessa temperatura e domandarsi come risultino distribuiti dopo un tempo molto lungo.',
+  'Siano dati due punti vicini, a e b, il secondo più alto del primo di ΔE, e siano p(a) e p(b) le frazioni di escursionisti che li occupano. A ogni passo la quota che si trasferisce da a a b è proporzionale a p(a) · e^(−ΔE/T), mentre quella che si trasferisce da b ad a è proporzionale a p(b), dal momento che le discese sono sempre accettate. La distribuzione cessa di variare quando i due flussi si equivalgono, vale a dire quando',
   {formula: 'p(b) / p(a) = e^(−ΔE/T)'},
   {
     conclusione:
-      'Questa è la legge con cui, secondo Boltzmann, la materia in equilibrio alla temperatura T si distribuisce fra stati di energia diversa. Se si abbassa T il rapporto tende a zero, e i punti alti si svuotano a vantaggio dei bassi. Al limite tutta la folla si trova nella valle più profonda, purché a ogni temperatura abbia avuto il tempo di raggiungere l’equilibrio.',
+      'È questa la legge con cui, secondo Boltzmann, la materia in equilibrio alla temperatura T si distribuisce fra stati di energia diversa. Al diminuire di T il rapporto tende a zero, e i punti più alti si svuotano a vantaggio dei più bassi. Al limite l’intera popolazione occupa la valle più profonda, purché a ciascuna temperatura sia stato raggiunto l’equilibrio.',
   },
   {titolo: 'Il tempo necessario'},
-  'La condizione finale è severa. Un teorema di Hajek stabilisce quanto lento debba essere il raffreddamento perché la probabilità di successo tenda a uno: la temperatura deve scendere come l’inverso del logaritmo del numero di passi. Per dimezzarla occorre elevare al quadrato il numero dei passi già compiuti. Nessuno può permetterselo, e nella pratica si raffredda più in fretta, rinunciando alla garanzia. Il comando «Ripeti 200 volte» mostra che cosa si perde: con la durata cresce la frequenza dei successi, senza che diventi mai una certezza.',
+  'La condizione finale è assai restrittiva. Un teorema di Hajek stabilisce la lentezza necessaria perché la probabilità di successo tenda a uno: la temperatura deve decrescere come l’inverso del logaritmo del numero di passi, cosicché per dimezzarla occorre elevare al quadrato il numero dei passi già compiuti. Un raffreddamento simile è impraticabile, e nelle applicazioni se ne adotta uno più rapido, rinunciando alla garanzia. Il comando «Ripeti 200 volte» ne mostra la conseguenza: all’aumentare della durata cresce la frequenza dei successi, che non raggiunge tuttavia la certezza.',
 ];
 
 export const nesso = [
-  'La prima serie scende dalle posizioni in piedi a quelle sedute e infine al riposo, con risalite nei saluti, negli archi e nelle inversioni. Il profilo ricorda quello di un metallo che viene ricotto, e il paragone aiuta a ricordarne la forma.',
-  'Nell’algoritmo però le salite sono casuali e servono a uscire da una valle sbagliata. Quelle della serie hanno un posto fissato da chi l’ha composta.',
+  'La prima serie procede dalle posizioni in piedi a quelle sedute e infine al riposo, con risalite in corrispondenza dei saluti, degli archi e delle inversioni. Il profilo richiama quello di un metallo sottoposto a ricottura, e l’analogia ne facilita la memorizzazione.',
+  'Nell’algoritmo, tuttavia, le risalite sono casuali e servono ad abbandonare una valle secondaria, mentre quelle della serie occupano un posto stabilito da chi l’ha composta.',
 ];
 
 export const fonti = [
@@ -98,7 +98,7 @@ export function esperimento() {
   const nota = h(
     'p',
     {class: 'reading-line', role: 'status'},
-    'La pallina parte dalla valle di sinistra. La più profonda è a destra.',
+    'La pallina parte dalla valle di sinistra; la più profonda si trova a destra.',
   );
   let ferma = null;
   let x = 40;
@@ -136,14 +136,14 @@ export function esperimento() {
     const fine = () => {
       nota.textContent =
         Math.abs(x - FONDO) <= 9
-          ? 'La pallina ha trovato la valle più profonda.'
+          ? 'La pallina ha raggiunto la valle più profonda.'
           : freddo
-            ? 'Scendendo soltanto, la pallina resta nella prima conca che incontra.'
-            : 'Questa volta il raffreddamento l’ha fermata in una valle secondaria. Con una durata maggiore accade meno spesso.';
+            ? 'Accettando le sole discese, la pallina si arresta nella prima valle che incontra.'
+            : 'In questa esecuzione il raffreddamento ha arrestato la pallina in una valle secondaria. Con una durata maggiore l’esito diviene meno frequente.';
     };
     nota.textContent = freddo
       ? 'La pallina accetta soltanto le discese.'
-      : 'La pallina accetta anche qualche salita, sempre più di rado.';
+      : 'La pallina accetta anche alcune risalite, con frequenza decrescente.';
     if (quieto()) {
       avanza(N);
       return fine();
@@ -166,7 +166,7 @@ export function esperimento() {
     };
     const a = conta(true);
     const b = conta(false);
-    nota.textContent = `Su 200 partenze a caso il minimo assoluto è raggiunto ${a} volte dalla sola discesa e ${b} volte dalla ricottura di ${inCifre(N)} passi.`;
+    nota.textContent = `Su 200 partenze casuali il minimo assoluto è raggiunto ${a} volte dalla sola discesa e ${b} volte dalla ricottura di ${inCifre(N)} passi.`;
   };
   x = 12;
   posa();

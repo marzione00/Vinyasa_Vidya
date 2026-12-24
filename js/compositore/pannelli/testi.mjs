@@ -47,7 +47,7 @@ export function pannelloTesti(host) {
     h(
       'p',
       {class: 'note'},
-      'Il titolo si scrive sopra la sequenza. La durata è calcolata dai respiri e serve da orientamento.',
+      'Il titolo si inserisce sopra la sequenza. La durata, calcolata dai respiri, ha valore indicativo.',
     ),
   );
 }

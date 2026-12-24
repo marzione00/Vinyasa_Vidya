@@ -4,28 +4,28 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Un programma di apprendimento automatico riceve alcuni esempi già risolti e deve rispondere su casi nuovi. I metodi per farlo sono molti, e ogni anno ne compaiono altri. Viene spontaneo chiedersi se ne esista uno migliore di tutti, qualunque sia il problema. Nel 1996 David Wolpert dimostrò che la risposta è no. Il risultato prende il nome da un detto americano, «no free lunch»: nessun pranzo è gratis.',
-  {titolo: 'Un mondo in miniatura'},
-  'Si prendano otto casi, ciascuno con una risposta giusta, sì o no. Il problema da imparare è una regola, cioè un elenco di otto risposte, e le regole possibili sono 2⁸ = 256. Al metodo si mostrano le risposte di tre casi, e gli si chiede di indovinare le altre cinque. Il punteggio si calcola soltanto su queste, perché ripetere gli esempi già visti è un merito da poco.',
+  'Un programma di apprendimento automatico riceve un insieme di esempi già risolti e deve fornire risposte su casi nuovi. I metodi disponibili sono numerosi, e altri ne vengono proposti ogni anno; è dunque naturale domandarsi se ne esista uno superiore a tutti gli altri, qualunque sia il problema. Nel 1996 David Wolpert dimostrò che la risposta è negativa. Il risultato prende il nome da un’espressione proverbiale americana, «no free lunch», secondo la quale nessun pranzo è gratuito.',
+  {titolo: 'Un modello elementare'},
+  'Siano dati otto casi, a ciascuno dei quali corrisponde una risposta corretta, sì o no. L’oggetto dell’apprendimento è una regola, ossia un elenco di otto risposte, e le regole possibili sono 2⁸ = 256. Il metodo riceve le risposte relative a tre casi e deve prevedere le altre cinque. Il punteggio è calcolato esclusivamente su queste ultime, poiché la riproduzione degli esempi già noti non costituisce una prova di apprendimento.',
   {esperimento: true},
   {titolo: 'La dimostrazione'},
-  'Si consideri un metodo qualsiasi, raffinato o sciocco. Dopo aver visto i tre esempi, produce una risposta per ciascuno dei casi rimanenti. Se ne guardi uno, il settimo, e si supponga che il metodo risponda sì.',
-  'Le regole compatibili con i tre esempi sono 2⁵ = 32, una per ogni modo di riempire i cinque posti vuoti. Si possono raggruppare a coppie, mettendo insieme due regole che coincidono dappertutto tranne che sul settimo caso. In ogni coppia una regola dice sì e l’altra no. Il metodo ha visto gli stessi esempi per entrambe, quindi dà la stessa risposta: con una ha ragione, con l’altra ha torto.',
+  'Si consideri un metodo qualsiasi, indipendentemente dalla sua qualità. Ricevuti i tre esempi, esso produce una risposta per ciascuno dei casi rimanenti. Si esamini uno di questi, il settimo, e si supponga che la risposta sia sì.',
+  'Le regole compatibili con i tre esempi sono 2⁵ = 32, una per ogni combinazione delle cinque risposte ignote. Esse possono essere raggruppate in coppie, associando due regole che coincidano ovunque tranne che nel settimo caso. In ogni coppia una regola assegna al settimo caso il sì, l’altra il no. Poiché gli esempi ricevuti sono identici, il metodo fornisce in entrambe le situazioni la stessa risposta, che risulta corretta per una regola ed errata per l’altra.',
   {
     conclusione:
-      'Sul settimo caso il metodo indovina dunque con metà esatta delle regole. Lo stesso accade per ogni altro caso mai visto, e per qualunque terna di esempi. In media su tutte le regole possibili la sua precisione è del 50 per cento. L’argomento non ha usato alcuna proprietà del metodo, e si ripete identico con più casi e più esempi. Una rete neurale, una moneta e un metodo che risponde sempre il contrario di ciò che gli esempi suggeriscono ottengono la stessa media.',
+      'Nel settimo caso la risposta del metodo è dunque corretta per esattamente metà delle regole. La conclusione si estende a ogni altro caso ignoto e a qualunque terna di esempi: la precisione media su tutte le regole possibili è del 50 per cento. L’argomento non si è fondato su alcuna proprietà del metodo e si ripete identico con un numero maggiore di casi e di esempi. Una rete neurale, il lancio di una moneta e un metodo che risponda sistematicamente il contrario di quanto suggerito dagli esempi ottengono la stessa media.',
   },
-  {titolo: 'Perché allora si impara'},
-  'La media del teorema dà lo stesso peso a tutte le regole. Quasi tutte sono elenchi di sì e di no senza alcun ordine, [[kolmogorov|incomprimibili]] nel senso di Kolmogorov. In un mondo governato da una regola simile gli esempi già visti non direbbero nulla su quelli da vedere, e nessuno potrebbe imparare.',
-  'Il mondo in cui viviamo somiglia poco a questa media. Casi vicini hanno spesso risposte vicine, e le regolarità si ripetono. Nell’esperimento è sufficiente limitarsi alle regole che lungo la fila cambiano risposta al massimo una volta, e il metodo che copia l’esempio più vicino stacca nettamente gli altri.',
-  'Ogni metodo che funziona contiene un’ipotesi di questo genere. Può essere la vicinanza, oppure l’idea che un gatto resti un gatto anche se spostato in un angolo della fotografia. Il teorema dice che di un’ipotesi non si può fare a meno, e che il merito di un buon risultato va diviso fra il metodo e la sua affinità con il problema.',
-  {titolo: 'Un teorema spesso citato male'},
-  'Lo si usa a volte per sostenere che un algoritmo vale l’altro. Su un problema determinato, invece, alcuni metodi sono migliori di altri, e lo si può misurare. Fra gli specialisti si discute anche su quanto sia ragionevole la media uniforme. Uno studio recente sostiene che i dati reali hanno in genere complessità bassa e che le reti neurali preferiscono spontaneamente soluzioni di complessità bassa. L’accordo fra le due cose spiegherebbe perché uno stesso modello riesca in campi tanto lontani.',
+  {titolo: 'Le condizioni dell’apprendimento'},
+  'La media considerata dal teorema attribuisce lo stesso peso a tutte le regole, le quali, nella quasi totalità, sono elenchi di sì e di no privi di qualunque ordine, [[kolmogorov|incomprimibili]] nel senso di Kolmogorov. Se la realtà fosse governata da una regola simile, gli esempi noti non fornirebbero alcuna informazione su quelli ignoti, e l’apprendimento sarebbe impossibile.',
+  'I problemi reali si discostano notevolmente da questa media, poiché a casi vicini corrispondono spesso risposte vicine e le regolarità si ripetono. Nell’esperimento è sufficiente limitarsi alle regole che lungo la successione dei casi cambiano risposta al massimo una volta perché il metodo che riproduce l’esempio più vicino risulti nettamente superiore agli altri.',
+  'Ogni metodo efficace contiene un’ipotesi di questo genere, quale la vicinanza, oppure l’assunzione che l’identità di un oggetto in una fotografia sia indipendente dalla sua posizione. Il teorema afferma che un’ipotesi è indispensabile, e che un buon risultato è attribuibile in parte al metodo, in parte alla sua affinità con il problema.',
+  {titolo: 'Un’interpretazione errata'},
+  'Il teorema viene talvolta invocato per sostenere che tutti gli algoritmi si equivalgono. Per un problema determinato, al contrario, alcuni metodi sono superiori ad altri, e la differenza è misurabile. Fra gli specialisti si discute inoltre sulla plausibilità della media uniforme. Uno studio recente sostiene che i dati reali hanno in genere complessità bassa e che le reti neurali tendono spontaneamente verso soluzioni di complessità bassa; la corrispondenza fra le due proprietà spiegherebbe perché uno stesso modello risulti efficace in ambiti tanto lontani.',
 ];
 
 export const nesso = [
-  'A chi insegna viene chiesto spesso quale sia la sequenza migliore. La pratica lenta è adatta alla sera o a un giorno di stanchezza, e il mattino di un’altra persona ne chiede una diversa.',
-  'Il teorema riguarda algoritmi e medie su tutte le regole possibili, e alle sequenze si applica come immagine. Suggerisce comunque una buona abitudine: davanti a un metodo presentato come universale, chiedere su quali casi sia stato provato e che cosa dia per scontato.',
+  'Agli insegnanti si domanda spesso quale sia la sequenza migliore. La pratica lenta è indicata per la sera o per una giornata di affaticamento, mentre il mattino di un’altra persona ne richiede una diversa.',
+  'Il teorema riguarda algoritmi e medie su tutte le regole possibili, e alle sequenze si applica soltanto come immagine. Ne discende comunque un’indicazione metodologica: di fronte a un metodo presentato come universale, è opportuno accertare su quali casi sia stato verificato e quali ipotesi presupponga.',
 ];
 
 export const fonti = [
@@ -46,7 +46,7 @@ export const fonti = [
 /* ---------- all the worlds ---------- */
 export const METODI = {
   vicino: [
-    'Copia l’esempio più vicino',
+    'Riproduce l’esempio più vicino',
     'vicino',
     (es, i) => {
       let m = null;
@@ -55,11 +55,11 @@ export const METODI = {
     },
   ],
   maggioranza: [
-    'Segue la maggioranza',
+    'Segue la maggioranza degli esempi',
     'maggioranza',
     es => (es.reduce((s, [, v]) => s + (v ? 1 : -1), 0.5) > 0 ? 1 : 0),
   ],
-  contrario: ['Fa il contrario del vicino', 'contrario', (es, i) => 1 - METODI.vicino[2](es, i)],
+  contrario: ['Risponde il contrario del più vicino', 'contrario', (es, i) => 1 - METODI.vicino[2](es, i)],
 };
 export const REGOLE8 = Array.from({length: 256}, (_, n) => Array.from({length: 8}, (_, i) => (n >> i) & 1));
 export const ordinate = r => r.slice(1).filter((x, i) => x !== r[i]).length <= 1;
@@ -187,8 +187,8 @@ export function esperimento() {
       }),
     );
     nota.textContent = tutte
-      ? 'In media su tutte le regole i tre metodi indovinano metà dei casi nuovi, quali che siano gli esempi mostrati.'
-      : 'Se la regola cambia risposta al massimo una volta lungo la fila, la vicinanza diventa un buon indizio, e i metodi si separano.';
+      ? 'Nella media su tutte le regole la precisione dei tre metodi sui casi nuovi è del 50 per cento, quali che siano gli esempi mostrati.'
+      : 'Se la regola cambia risposta al massimo una volta lungo la successione, la vicinanza diviene un indizio attendibile e i metodi si differenziano.';
   };
   const altra = () => {
     const R = insieme();
@@ -204,7 +204,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Tocca un caso della prima riga per mostrarlo o nasconderlo ai metodi. Quelli mostrati sono evidenziati. La tabella riguarda una regola sola; le barre sono la media esatta su tutte quelle scelte, calcolata sui soli casi nascosti.',
+        'Toccando un caso della prima riga lo si mostra ai metodi o lo si nasconde; quelli mostrati sono evidenziati. La tabella si riferisce a una sola regola, mentre le barre rappresentano la media esatta su tutte quelle selezionate, calcolata sui soli casi nascosti.',
       ),
     ],
   );

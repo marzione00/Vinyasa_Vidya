@@ -4,28 +4,28 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Una vasca riceve acqua da un serbatoio che si va svuotando e la perde da uno scarico sul fondo. All’inizio il livello sale, perché l’acqua arriva in abbondanza e lo scarico, con poca acqua sopra, ne lascia uscire poca. Poi il serbatoio si impoverisce e il livello comincia a scendere. Da qualche parte in mezzo c’è un massimo.',
-  'In chimica la situazione è frequente. Molte reazioni avvengono in due tempi: la sostanza A si trasforma in B, e B si trasforma in C. La sostanza intermedia B ha la sorte dell’acqua nella vasca. La si trova anche in una catena di decadimenti radioattivi, dove ogni elemento nasce dal precedente e alimenta il successivo.',
+  'Una vasca è alimentata da un serbatoio che si svuota progressivamente e perde acqua da uno scarico sul fondo. In una prima fase il livello aumenta, poiché l’afflusso è abbondante mentre lo scarico, sotto una modesta altezza d’acqua, ha una portata ridotta; in seguito l’afflusso diminuisce e il livello decresce. In un istante intermedio si raggiunge necessariamente un massimo.',
+  'In chimica la situazione è frequente. Molte reazioni avvengono in due stadi, nei quali una sostanza A si trasforma in B e quest’ultima in C; la quantità dell’intermedio B segue un andamento analogo a quello dell’acqua nella vasca. Lo stesso accade nelle catene di decadimenti radioattivi, dove ogni elemento è prodotto dal precedente e alimenta il successivo.',
   {esperimento: true},
   {titolo: 'Le equazioni'},
-  'L’ipotesi è che ogni sostanza si trasformi con velocità proporzionale alla quantità presente. Se di A ne rimane la metà, se ne trasforma la metà nello stesso tempo. Con k₁ e k₂ si indicano le rapidità delle due tappe. La quantità di A diminuisce di k₁A nell’unità di tempo; quella di B riceve k₁A e perde k₂B.',
-  'La prima sostanza segue la legge di ogni decadimento, A = A₀ e^(−k₁t), dove A₀ è la quantità iniziale. Per la seconda si ha',
+  'Si assume che ogni sostanza si trasformi con velocità proporzionale alla quantità presente, cosicché, al dimezzarsi di questa, si dimezza anche la quantità trasformata nell’unità di tempo. Siano k₁ e k₂ le costanti di velocità dei due stadi. Nell’unità di tempo la quantità di A diminuisce di k₁A, mentre quella di B aumenta di k₁A e diminuisce di k₂B.',
+  'La prima sostanza segue la legge comune a ogni decadimento, A = A₀ e^(−k₁t), dove A₀ è la quantità iniziale. Per la seconda vale',
   {formula: 'B′ = k₁A₀ e^(−k₁t) − k₂B'},
-  'e la difficoltà sta nel fatto che B compare sia come incognita sia nella propria velocità. La si supera osservando il prodotto B · e^(k₂t), che equivale a tenere il conto dell’acqua entrata come se lo scarico fosse chiuso. Derivandolo, i termini che contengono B si cancellano e resta k₁A₀ e^((k₂−k₁)t), una funzione nota. Si risale alla quantità sommando nel tempo questi contributi, e dividendo di nuovo per e^(k₂t) si ottiene',
+  'e la difficoltà consiste nel fatto che B compare sia come incognita sia nell’espressione della propria velocità di variazione. La si supera considerando il prodotto B · e^(k₂t), che equivale a contabilizzare l’acqua entrata come se lo scarico fosse chiuso. Nella sua derivata i termini contenenti B si elidono e rimane k₁A₀ e^((k₂−k₁)t), una funzione nota. Sommando nel tempo questi contributi e dividendo nuovamente per e^(k₂t) si ottiene',
   {formula: 'B = A₀ · k₁/(k₂ − k₁) · (e^(−k₁t) − e^(−k₂t))'},
-  {titolo: 'Il momento del massimo'},
-  'B cresce finché riceve più di quanto perde e cala quando perde più di quanto riceve. Il massimo cade nell’istante in cui le due quantità sono uguali, cioè k₁A = k₂B. Sostituendo le espressioni trovate, la quantità iniziale A₀ si semplifica e rimane k₁ e^(−k₁t) = k₂ e^(−k₂t).',
+  {titolo: 'L’istante del massimo'},
+  'La quantità di B aumenta finché la produzione supera il consumo e diminuisce nel caso contrario. Il massimo corrisponde quindi all’istante in cui le due velocità si equivalgono, k₁A = k₂B. Sostituendo le espressioni trovate, la quantità iniziale A₀ si semplifica e rimane k₁ e^(−k₁t) = k₂ e^(−k₂t).',
   {
     conclusione:
-      'Passando ai logaritmi si trova t* = ln(k₁/k₂) / (k₁ − k₂). L’istante del massimo dipende soltanto dalle due rapidità. Raddoppiando la sostanza di partenza si raddoppia B in ogni momento, e il massimo cade alla stessa ora.',
+      'Passando ai logaritmi si ottiene t* = ln(k₁/k₂) / (k₁ − k₂). L’istante del massimo dipende dunque dalle sole costanti di velocità: raddoppiando la quantità iniziale raddoppia il valore di B in ogni istante, mentre la posizione del massimo rimane invariata.',
   },
-  {titolo: 'Le sostanze che nessuno vede'},
-  'Se la seconda tappa è la metà della prima in rapidità, al culmine B contiene metà di tutta la sostanza. Se è dieci volte più rapida, B non supera mai l’8 per cento. Molti composti intermedi sfuggono all’osservazione per questo motivo: si consumano appena nati. In tal caso la durata dell’intera reazione è decisa dalla tappa più lenta, che i chimici chiamano stadio determinante. Accelerare l’altra non serve a niente.',
+  {titolo: 'Gli intermedi non osservabili'},
+  'Se la costante del secondo stadio è pari alla metà di quella del primo, al massimo B contiene la metà dell’intera sostanza; se è dieci volte maggiore, B non supera mai l’8 per cento. Numerosi intermedi sfuggono all’osservazione per questo motivo, in quanto si consumano appena formati. In tali casi la durata della reazione complessiva è determinata dallo stadio più lento, detto stadio determinante, e un’accelerazione dell’altro non produce effetti apprezzabili.',
 ];
 
 export const nesso = [
-  'La pratica del mattino passa da uno stato iniziale di quiete a uno finale di riposo, attraverso una fase di lavoro. Quanto dura quella fase dipende da quanto in fretta vi si entra e se ne esce, come per la sostanza B.',
-  'Il paragone si ferma alla forma della curva. Fra le posizioni nessuna legge di velocità è all’opera, e i tempi li decide chi pratica.',
+  'La pratica del mattino conduce da uno stato iniziale di quiete a uno finale di riposo attraverso una fase di lavoro, la cui durata dipende, come per la sostanza B, dalla rapidità con cui la si raggiunge e la si abbandona.',
+  'L’analogia è limitata alla forma della curva. Fra le posizioni non opera alcuna legge di velocità, e i tempi sono stabiliti da chi pratica.',
 ];
 
 export const fonti = [
@@ -89,9 +89,9 @@ export function esperimento() {
       scritta(250, 20, 'C', {fill: 'var(--muted)', 'text-anchor': 'end'}),
       scritta(X(tm), 108, 't*'),
     );
-    nota.textContent = `B è massima dopo ${inCifre(tm, 2)} unità di tempo, quando contiene il ${inCifre(bm * 100)} per cento della sostanza iniziale. In quell’istante si forma tanto in fretta quanto si consuma.`;
+    nota.textContent = `B raggiunge il massimo dopo ${inCifre(tm, 2)} unità di tempo, quando contiene il ${inCifre(bm * 100)} per cento della sostanza iniziale. In quell’istante la velocità di formazione uguaglia quella di consumo.`;
   };
-  const K1 = cursore('Prima tappa, k₁', {
+  const K1 = cursore('Primo stadio, k₁', {
     min: 0.2,
     max: 5,
     passo: 0.1,
@@ -99,7 +99,7 @@ export function esperimento() {
     mostra: x => inCifre(x, 1),
     cambia: () => mostra(),
   });
-  const K2 = cursore('Seconda tappa, k₂', {
+  const K2 = cursore('Secondo stadio, k₂', {
     min: 0.2,
     max: 5,
     passo: 0.1,

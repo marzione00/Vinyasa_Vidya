@@ -3,25 +3,25 @@ import {h} from '../../interfaccia/dom.mjs';
 import {cursore, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Nel 1953 la struttura del DNA era nota e il suo linguaggio era un mistero. Si sapeva che la molecola porta una lunga scritta in quattro lettere e che le proteine sono fatte di venti mattoni diversi, gli amminoacidi. In qualche modo la prima scritta doveva stabilire la seconda. George Gamow, un fisico che fino ad allora si era occupato di nuclei e di cosmologia, vide che una parte della risposta si poteva ottenere con un conteggio.',
+  'Nel 1953 la struttura del DNA era nota, mentre il codice in essa contenuto rimaneva ignoto. Si sapeva che la molecola porta una lunga successione di quattro lettere e che le proteine sono composte di venti costituenti diversi, gli amminoacidi; la prima doveva in qualche modo determinare la struttura delle seconde. George Gamow, fisico fino ad allora attivo nello studio dei nuclei e nella cosmologia, comprese che una parte della risposta poteva essere ottenuta mediante un conteggio.',
   {titolo: 'Il conteggio'},
-  'Si supponga che ogni amminoacido sia indicato da una parola di lunghezza fissa, scritta con le quattro lettere A, U, G e C dell’RNA, la copia di lavoro del DNA. Se le parole sono di una lettera ve ne sono 4. Per ogni lettera in più le possibilità si moltiplicano per quattro, cosicché le parole di n lettere sono 4ⁿ.',
-  'Con due lettere si arriva a 16 parole. Gli amminoacidi sono 20 e almeno quattro di essi resterebbero senza nome, oppure lo dividerebbero con un altro, e la cellula non saprebbe quale mettere.',
+  'Si supponga che ogni amminoacido sia designato da una parola di lunghezza fissa, scritta con le quattro lettere A, U, G e C dell’RNA, la molecola che trascrive l’informazione del DNA. Le parole di una lettera sono 4. Poiché ogni lettera aggiuntiva moltiplica per quattro le possibilità, le parole di n lettere sono 4ⁿ.',
+  'Con due lettere si dispone di 16 parole. Gli amminoacidi sono 20: almeno quattro rimarrebbero privi di una designazione, oppure la condividerebbero con altri, rendendo ambigua la sintesi della proteina.',
   {
     conclusione:
-      'Un codice con parole di lunghezza fissa ha quindi bisogno di almeno tre lettere, che danno 64 parole. Il ragionamento fornisce un minimo e lascia aperta la possibilità che la natura ne usi di più.',
+      'Un codice con parole di lunghezza fissa richiede quindi almeno tre lettere, cui corrispondono 64 parole. Il ragionamento fornisce un limite inferiore, senza escludere che in natura le lettere siano in numero maggiore.',
   },
   {titolo: 'L’esperimento del 1961'},
-  'A stabilire che le lettere sono proprio tre furono Crick, Brenner, Barnett e Watts-Tobin, con un esperimento che sfrutta il modo in cui il testo viene letto. Le parole si susseguono senza spazi e senza sovrapporsi, a partire da un punto fissato. Se si cancella una lettera, tutte le parole successive scorrono di un posto e cambiano significato, come accade a una frase in codice quando se ne salta un carattere.',
+  'Che le lettere siano esattamente tre fu stabilito da Crick, Brenner, Barnett e Watts-Tobin con un esperimento fondato sul modo in cui la successione viene letta. Le parole si susseguono senza spazi e senza sovrapposizioni, a partire da un punto fissato. La cancellazione di una lettera fa scorrere di una posizione tutte le parole successive e ne altera il significato, come accade in un messaggio cifrato quando un carattere viene omesso.',
   {esperimento: true},
-  'I quattro ricercatori aggiungevano o toglievano singole lettere a un gene di un virus dei batteri. Con una o due lettere in meno il gene smetteva di funzionare. Con tre riprendeva, perché dopo un breve tratto alterato la lettura tornava in passo. Tre era dunque la lunghezza della parola.',
-  {titolo: 'Più nomi per la stessa cosa'},
-  'Sessantaquattro parole per venti amminoacidi sono molte più del necessario. Tre segnalano la fine della proteina, e le altre sessantuno si distribuiscono fra gli amminoacidi, che in gran parte hanno più di un nome. Un errore di scrittura cade così, spesso, su un sinonimo e passa senza conseguenze. Lo stesso conteggio, applicato alla rovescia, mostra i limiti della [[cassetti|compressione dei dati]]: anche là si confrontano le cose da nominare con i nomi disponibili.',
+  'I quattro ricercatori introdussero o rimossero singole lettere in un gene di un virus dei batteri. L’eliminazione di una o due lettere rendeva il gene inattivo, mentre con l’eliminazione di tre la funzione veniva ripristinata, poiché dopo un breve tratto alterato la lettura ritornava alla suddivisione corretta. La lunghezza della parola era dunque tre.',
+  {titolo: 'La ridondanza del codice'},
+  'Sessantaquattro parole eccedono largamente quanto è richiesto da venti amminoacidi. Tre di esse segnalano il termine della proteina, e le rimanenti sessantuno si distribuiscono fra gli amminoacidi, la maggior parte dei quali dispone di più designazioni. Un errore di trascrizione conduce così, in molti casi, a un sinonimo e rimane privo di conseguenze. Il medesimo conteggio, applicato in senso inverso, determina i limiti della [[cassetti|compressione dei dati]], problema nel quale si confrontano ugualmente gli oggetti da designare e i nomi disponibili.',
 ];
 
 export const nesso = [
-  'Nel saluto al sole ogni movimento cade su un’inspirazione o su un’espirazione, a turno. È una lettura a gruppi di due. Chi salta un movimento la fa scorrere, e da quel punto ogni gesto arriva sulla fase sbagliata del respiro, come le parole dopo la lettera cancellata.',
-  'I cinque respiri in Adho Mukha Śvānāsana interrompono l’alternanza e permettono a chi ha perso il passo di ritrovarlo.',
+  'Nel saluto al sole ogni movimento coincide, in alternanza, con un’inspirazione o con un’espirazione, secondo una lettura a gruppi di due. L’omissione di un movimento ne sposta la suddivisione, e da quel punto ogni gesto coincide con la fase opposta del respiro, analogamente alle parole che seguono la lettera cancellata.',
+  'I cinque respiri in Adho Mukha Śvānāsana interrompono l’alternanza e consentono di ristabilire la corrispondenza.',
 ];
 
 export const fonti = [
@@ -93,8 +93,8 @@ export function esperimento() {
     prima.replaceChildren(...riga(r));
     dopo.replaceChildren(...riga(m, a));
     nota.textContent = n
-      ? `Tolta la lettera ${n}: delle ${b.length} parole rimaste, ${diversi} hanno cambiato significato${a.includes('*') && !b.includes('*') ? ', e il segnale di arresto è scomparso' : ''}.`
-      : 'Nessuna lettera tolta: le due righe coincidono. Sposta il cursore per toglierne una.';
+      ? `Rimossa la lettera ${n}: delle ${b.length} parole rimaste, ${diversi} hanno cambiato significato${a.includes('*') && !b.includes('*') ? ', e il segnale di arresto è scomparso' : ''}.`
+      : 'Nessuna lettera è stata rimossa e le due righe coincidono. Il cursore seleziona la lettera da rimuovere.';
   };
   const testo = h('input', {
     type: 'text',
@@ -111,7 +111,7 @@ export function esperimento() {
       mostra();
     },
   });
-  const T = cursore('Lettera da togliere', {
+  const T = cursore('Lettera da rimuovere', {
     min: 0,
     max: 24,
     v: 0,
@@ -127,7 +127,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Parole possibili: 4 di una lettera, 16 di due, 64 di tre. Gli amminoacidi sono 20. Le parole dopo un segnale di arresto restano non lette.',
+        'Parole possibili: 4 di una lettera, 16 di due, 64 di tre. Gli amminoacidi sono 20. Le parole che seguono un segnale di arresto non vengono lette.',
       ),
     ],
   );

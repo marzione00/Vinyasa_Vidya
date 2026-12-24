@@ -75,7 +75,7 @@ navasana 25; Cinque ripetizioni di cinque respiri, con un sollevamento a gambe i
 bhujapidasana 5
 kurmasana 5
 supta-kurmasana 5
-garbha-pindasana 5; Nove rotolamenti sulla schiena, poi si sale in Kukkuṭāsana.
+garbha-pindasana 5; Nove rotolamenti sulla schiena, seguiti dal passaggio in Kukkuṭāsana.
 kukkutasana 5
 baddha-konasana 10
 upavistha-konasana 5
@@ -148,7 +148,7 @@ hasta-uttanasana i
 padahastasana e
 ashwa-sanchalanasana i ${primo}
 ${luna && `${luna} ${primo}; Nella Scuola di Bihar questa forma si chiama Ardha Candrāsana.\n`}adho-mukha-svanasana e; Nella Scuola di Bihar: Parvatāsana.
-ashtanga-namaskara e; Il respiro resta sospeso a vuoto. Chi comincia respira liberamente.
+ashtanga-namaskara e; Il respiro rimane sospeso a polmoni vuoti. I principianti respirano liberamente.
 bhujangasana i
 adho-mukha-svanasana e
 ashwa-sanchalanasana i ${secondo}
@@ -182,7 +182,7 @@ export const BLOCCHI = [
     figura: 'surya-namaskara',
     uso: 'Nove vinyāsa.',
     testo:
-      'Il primo saluto al sole dell’Ashtanga. Un movimento per ogni inspirazione o espirazione, cinque respiri nel cane a testa in giù.',
+      'Il primo saluto al sole dell’Ashtanga. A ogni inspirazione e a ogni espirazione corrisponde un movimento; Adho Mukha Śvānāsana è tenuta cinque respiri.',
     sezioni: [sezione('Sūrya Namaskāra A', 5, SURYA_A)],
   },
   {
@@ -204,7 +204,8 @@ export const BLOCCHI = [
     titolo: 'Saluto al sole in dodici passi',
     figura: 'ashtanga-namaskara',
     uso: 'La forma della Scuola di Bihar.',
-    testo: 'Una gamba per volta e otto appoggi a terra. Due mezzi giri, uno per lato, formano un giro completo.',
+    testo:
+      'Le gambe sono portate indietro una per volta e la discesa prevede otto appoggi a terra. Due mezzi giri, uno per lato, formano un giro completo.',
     sezioni: [
       sezione('Primo mezzo giro', 3, MEZZO_GIRO('d', 's')),
       sezione('Secondo mezzo giro', 3, MEZZO_GIRO('s', 'd')),
@@ -219,7 +220,7 @@ export const BLOCCHI = [
     figura: 'chandra-namaskara',
     uso: 'Il saluto alla luna in quattordici posizioni.',
     testo:
-      'Deriva dal saluto in dodici passi: dopo ciascun affondo le braccia salgono ad arco. Si pratica lentamente, di preferenza la sera.',
+      'Deriva dal saluto in dodici passi: dopo ciascun affondo le braccia si sollevano ad arco. Si pratica lentamente, di preferenza la sera.',
     sezioni: [
       sezione('Primo mezzo giro', 2, MEZZO_GIRO('d', 's', 'anjaneyasana 1')),
       sezione('Secondo mezzo giro', 2, MEZZO_GIRO('s', 'd', 'anjaneyasana 1')),
@@ -245,7 +246,7 @@ export const BLOCCHI = [
     figura: 'marichyasana-c',
     uso: 'Yoga Cikitsā, dall’apertura al riposo.',
     testo:
-      'Saluti, posizioni in piedi, posizioni sedute e chiusura. La durata non comprende i vinyāsa di passaggio, che la allungano sensibilmente.',
+      'Saluti, posizioni in piedi, posizioni sedute e chiusura. La durata non comprende i vinyāsa di passaggio, che la prolungano sensibilmente.',
     sezioni: [
       sezione('Sūrya Namaskāra A', 5, SURYA_A),
       sezione('Sūrya Namaskāra B', 3, SURYA_B),
@@ -263,9 +264,9 @@ export const BLOCCHI = [
     gruppo: 1,
     titolo: 'Serie intermedia',
     figura: 'kapotasana',
-    uso: 'Nāḍī Śodhana, il solo nucleo centrale.',
+    uso: 'Nāḍī Śodhana, limitatamente al nucleo centrale.',
     testo:
-      'Si pratica dopo i saluti e le posizioni in piedi e si completa con la chiusura. Manca Supta Ūrdhva Pāda Vajrāsana, che nella serie sta fra Gomukhāsana e le verticali.',
+      'Si pratica dopo i saluti e le posizioni in piedi e si completa con la chiusura. È omessa Supta Ūrdhva Pāda Vajrāsana, che nella serie è collocata fra Gomukhāsana e le verticali.',
     sezioni: [sezione('Serie intermedia', 1, SECONDA, PASSAGGIO)],
   },
   {
@@ -286,10 +287,10 @@ export const BLOCCHI = [
     gruppo: 2,
     titolo: 'Pratica breve',
     figura: 'padmasana',
-    uso: 'Una pratica completa per chi ha poco tempo.',
+    uso: 'Una pratica completa di durata contenuta.',
     testo: 'Saluti al sole, posizioni in piedi e sedute, candela e riposo.',
     sezioni: [
-      sezione('Apertura', 1, 'sukhasana 10; Ascolta il respiro prima di cominciare.'),
+      sezione('Apertura', 1, 'sukhasana 10; Osservare il respiro prima di cominciare.'),
       sezione('Sūrya Namaskāra A', 3, SURYA_A),
       sezione(
         'In piedi',
@@ -330,8 +331,8 @@ savasana 5m`,
     gruppo: 2,
     titolo: 'Pratica lenta',
     figura: 'viparita-karani',
-    uso: 'Per la sera o per un giorno di stanchezza.',
-    testo: 'Posizioni a terra, tenute a lungo e sostenute da coperte o cuscini, con un riposo più ampio.',
+    uso: 'Per la sera o per una giornata di affaticamento.',
+    testo: 'Posizioni a terra, tenute a lungo e sostenute da coperte o cuscini, con un riposo più esteso.',
     sezioni: [
       sezione('Apertura', 1, 'supta-baddha-konasana 3m; Un cuscino sotto ciascun ginocchio.'),
       sezione(
@@ -366,7 +367,7 @@ savasana 8m`,
     gruppo: 2,
     titolo: 'Un quarto d’ora al mattino',
     figura: 'virabhadrasana-ii',
-    uso: 'Una pratica breve e in piedi.',
+    uso: 'Una pratica breve, in prevalenza in piedi.',
     testo: 'Mobilità, tre saluti, posizioni in piedi e un breve riposo.',
     sezioni: [
       sezione(
@@ -402,7 +403,7 @@ savasana 4m`,
     titolo: 'Aperture della schiena',
     figura: 'natarajasana',
     uso: 'Dal cobra a Naṭarājāsana.',
-    testo: 'Una progressione di archi, con una posizione di compenso alla fine.',
+    testo: 'Una progressione di archi, seguita da una posizione di compensazione.',
     sezioni: [
       sezione(
         'Aperture della schiena',
@@ -416,7 +417,7 @@ ustrasana 5
 urdhva-dhanurasana 5
 eka-pada-rajakapotasana 5 2
 natarajasana 5 2
-balasana 10; Lascia che la schiena si allunghi.`,
+balasana 10; Consentire il graduale allungamento della schiena.`,
       ),
     ],
   },
@@ -428,7 +429,7 @@ balasana 10; Lascia che la schiena si allunghi.`,
     titolo: 'Verso il loto',
     figura: 'agnistambhasana',
     uso: 'Rotazione delle anche.',
-    testo: 'Una progressione che prepara Padmāsana senza chiedere al ginocchio ciò che spetta all’anca.',
+    testo: 'Una progressione che prepara Padmāsana mediante la rotazione dell’anca, preservando il ginocchio.',
     sezioni: [
       sezione(
         'Verso il loto',
@@ -442,7 +443,7 @@ hindolasana 5 2
 agnistambhasana 8 2
 gomukhasana 5 2
 ardha-padmasana 10 2
-padmasana 10; Chi avverte dolore al ginocchio resta in mezzo loto o a gambe incrociate.
+padmasana 10; In presenza di dolore al ginocchio si mantiene il mezzo loto o la seduta a gambe incrociate.
 dandasana 5`,
       ),
     ],
@@ -454,7 +455,7 @@ dandasana 5`,
     gruppo: 3,
     titolo: 'Torsioni',
     figura: 'ardha-matsyendrasana',
-    uso: 'In piedi, da seduti, da supini.',
+    uso: 'In piedi, in posizione seduta e supina.',
     testo: 'Torsioni in piedi, sedute e supine, ciascuna sui due lati.',
     sezioni: [
       sezione(
@@ -479,7 +480,7 @@ savasana 5m`,
     gruppo: 3,
     titolo: 'Appoggi sulle braccia',
     figura: 'bakasana',
-    uso: 'Dalla tavola alla gru e oltre.',
+    uso: 'Dalla tavola alla gru e agli equilibri asimmetrici.',
     testo: 'Preparazione dei polsi e delle spalle, poi sei equilibri di difficoltà crescente.',
     sezioni: [
       sezione(
@@ -517,7 +518,7 @@ balasana 10`,
     gruppo: 3,
     titolo: 'Respiro e raccoglimento',
     figura: 'dhyana',
-    uso: 'Mezz’ora da seduti.',
+    uso: 'Mezz’ora in posizione seduta.',
     testo: 'Quattro pratiche senza ritenzioni, seguite da un breve riposo.',
     sezioni: [
       sezione(
@@ -541,7 +542,7 @@ savasana 5m`,
     figura: 'mayurasana',
     uso: 'Quattordici posizioni del primo capitolo.',
     testo:
-      'L’ordine segue il testo, composto intorno al 1400, che ne descrive quindici: manca Uttāna Kūrmāsana. Le figure mostrano le forme moderne, che in alcuni casi, come Vīrāsana, Kūrmāsana e Dhanurāsana, differiscono da quelle descritte.',
+      'L’ordine segue il testo, composto intorno al 1400, che ne descrive quindici; è omessa Uttāna Kūrmāsana. Le figure rappresentano le forme moderne, che in alcuni casi, come Vīrāsana, Kūrmāsana e Dhanurāsana, differiscono da quelle descritte.',
     sezioni: [
       sezione(
         'Haṭhapradīpikā, capitolo I',

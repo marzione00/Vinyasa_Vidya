@@ -4,30 +4,30 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'La relatività ha fama di teoria per pochi. Il suo risultato più noto, il rallentamento degli orologi in moto, si dimostra in poche righe a chi conosce il teorema di Pitagora. Occorre accettare un fatto: la luce ha la stessa velocità per chiunque la misuri. Chi le corre incontro e chi sta fermo trovano entrambi trecentomila chilometri al secondo. Einstein lo pose alla base della teoria nel 1905, insieme al principio che le leggi della fisica sono le stesse per tutti gli osservatori in moto uniforme.',
+  'Il rallentamento degli orologi in moto, che della relatività ristretta costituisce il risultato più noto, si dimostra in poche righe con il solo teorema di Pitagora, purché si accolga un fatto accertato dagli esperimenti: la velocità della luce risulta identica per ogni osservatore, tanto per chi le muove incontro quanto per chi è in quiete, e vale circa trecentomila chilometri al secondo. Nel 1905 Einstein ne fece uno dei due fondamenti della teoria, insieme al principio secondo cui le leggi della fisica hanno la stessa forma per tutti gli osservatori in moto uniforme.',
   {titolo: 'L’orologio'},
-  'Si mettano due specchi uno sopra l’altro, a distanza L, e fra loro un lampo di luce che va e viene. Ogni volta che il lampo raggiunge uno specchio l’orologio batte un colpo. Per chi gli sta accanto, fra due colpi passa un tempo T₀, e la luce percorre la distanza cT₀ = L.',
-  'Si carichi l’orologio su un treno che viaggia a velocità v, e lo si osservi dalla banchina. Mentre la luce sale, lo specchio in alto si sposta. Per raggiungerlo il lampo deve percorrere una strada obliqua, più lunga.',
+  'Si dispongano due specchi paralleli, l’uno sopra l’altro, a distanza L, fra i quali si rifletta di continuo un lampo di luce, e si convenga che l’orologio batta un colpo a ogni riflessione. Per un osservatore solidale con l’apparecchio, fra due colpi successivi trascorre un tempo T₀, durante il quale la luce percorre la distanza cT₀ = L.',
+  'Si collochi ora l’orologio su un treno che viaggia a velocità v e lo si osservi dalla banchina. Poiché durante la salita della luce lo specchio superiore avanza insieme al treno, il lampo deve percorrere, per raggiungerlo, un tragitto obliquo, e dunque più lungo.',
   {esperimento: true},
   {titolo: 'La dimostrazione'},
-  'Si chiami T il tempo fra due colpi misurato dalla banchina. In quel tempo il treno avanza di vT. La strada della luce è l’ipotenusa di un triangolo rettangolo che ha per cateti L e vT. La sua lunghezza è cT, con la stessa c di prima. Il teorema di Pitagora dà',
+  'Sia T il tempo che intercorre fra due colpi secondo l’osservatore sulla banchina. In tale intervallo il treno avanza di vT, cosicché il tragitto della luce è l’ipotenusa di un triangolo rettangolo i cui cateti misurano L e vT; la sua lunghezza è cT, dove c, per ipotesi, ha lo stesso valore di prima. Dal teorema di Pitagora segue',
   {formula: '(cT)²  =  (cT₀)²  +  (vT)²'},
   {
     conclusione:
-      'Portando vT a sinistra si ottiene T²(c² − v²) = c²T₀², da cui T = T₀ / √(1 − v²/c²). Il numero sotto la radice è minore di 1, quindi T è maggiore di T₀. Visto dalla banchina, l’orologio sul treno batte più lentamente.',
+      'Isolando i termini in T si ottiene T²(c² − v²) = c²T₀², da cui T = T₀ / √(1 − v²/c²). Essendo il radicando minore di 1, T risulta maggiore di T₀: all’osservatore sulla banchina l’orologio in moto appare rallentato.',
   },
-  'La dimostrazione usa la stessa distanza L per i due osservatori, e il punto va giustificato. Si immaginino due anelli uguali che si vengono incontro lungo il loro asse. Se il moto rimpicciolisse gli anelli, chi sta su uno vedrebbe l’altro passare all’interno del proprio, e chi sta sull’altro vedrebbe il contrario. Quale anello sia passato dentro è un fatto sul quale i due devono concordare. Le lunghezze perpendicolari al moto sono perciò immutate.',
-  {titolo: 'Tutti gli orologi, compreso il cuore'},
-  'Si potrebbe sospettare un difetto degli orologi di luce. Se ne metta accanto uno meccanico, regolato in modo che i due battano insieme quando il treno è fermo. Se in viaggio andassero fuori passo, il passeggero scoprirebbe di essere in moto senza guardare dal finestrino, e il principio di relatività lo esclude. Rallentano quindi insieme tutti gli orologi, le molle, i cuori e i respiri. Il passeggero non avverte nulla.',
-  'Anche per lui, del resto, sono gli orologi della banchina a rallentare, perché dal treno è la banchina che si muove. I due giudizi sono compatibili: per confrontare due volte gli stessi orologi uno dei due deve tornare indietro, e chi inverte la rotta smette di essere in moto uniforme.',
+  'La dimostrazione attribuisce ai due osservatori la stessa distanza L, e l’assunzione richiede una giustificazione. Si considerino due anelli uguali che avanzano l’uno verso l’altro lungo l’asse comune. Se il moto ne riducesse il diametro, un osservatore solidale con il primo vedrebbe il secondo passare all’interno del proprio, mentre un osservatore solidale con il secondo constaterebbe il contrario; quale dei due anelli sia passato all’interno è però un fatto sul quale entrambi devono concordare. Ne consegue che le lunghezze perpendicolari al moto restano immutate.',
+  {titolo: 'L’estensione a tutti gli orologi'},
+  'Si potrebbe supporre che l’effetto dipenda dalla costruzione particolare dell’orologio a luce. Si affianchi allora a esso un orologio meccanico, regolato in modo che i due battano all’unisono quando il treno è fermo. Se durante il viaggio si producesse uno sfasamento, il passeggero potrebbe stabilire di essere in moto senza alcun riferimento all’esterno, eventualità che il principio di relatività esclude. Il rallentamento riguarda pertanto ogni processo che si svolga sul treno, compresi il battito cardiaco e il respiro, e proprio per questo rimane impercettibile a chi viaggia.',
+  'Dal punto di vista del passeggero, del resto, è la banchina a muoversi, e sono gli orologi della banchina a rallentare. I due giudizi sono compatibili, in quanto un secondo confronto fra i medesimi orologi esigerebbe che uno dei due invertisse la rotta, abbandonando così la condizione di moto uniforme.',
   {titolo: 'Muoni e satelliti'},
-  'I raggi cosmici producono nell’alta atmosfera particelle chiamate muoni, che vivono in media 2,2 milionesimi di secondo. In quel tempo la luce percorre 660 metri, e i muoni dovrebbero sparire molto prima di toccare terra. Al 99,5 per cento della velocità della luce il fattore di rallentamento vale 10, e ne arrivano in abbondanza.',
-  'I satelliti del sistema GPS viaggiano a quattordicimila chilometri l’ora, e per questo i loro orologi perdono 7 milionesimi di secondo al giorno. Ne guadagnano 45 perché la gravità lassù è più debole, un effetto della relatività generale. La differenza, 38 milionesimi, viene corretta. Trascurandola, le posizioni sbaglierebbero di chilometri nel giro di un giorno.',
+  'I raggi cosmici producono nell’alta atmosfera particelle dette muoni, la cui vita media è di 2,2 milionesimi di secondo. In un tempo simile la luce percorre 660 metri, e i muoni dovrebbero pertanto estinguersi molto prima di raggiungere il suolo. Alla velocità con cui viaggiano, pari al 99,5 per cento di quella della luce, il fattore di rallentamento vale 10, il che spiega l’abbondanza con cui vengono rivelati a terra.',
+  'Gli orologi dei satelliti GPS, che si muovono a quattordicimila chilometri l’ora, accumulano per effetto della velocità un ritardo di 7 milionesimi di secondo al giorno; per effetto della gravità, più debole alla loro quota, guadagnano invece 45 milionesimi, come prevede la relatività generale. La differenza, pari a 38 milionesimi, viene corretta, poiché trascurandola l’errore di posizione raggiungerebbe in un solo giorno l’ordine dei chilometri.',
 ];
 
 export const nesso = [
-  'Chi pratica conta il tempo in respiri. Anche il respiro è un orologio, e quando il corpo si calma rallenta.',
-  'Questo rallentamento viene dal corpo, e chiunque gli sieda accanto lo può misurare con un orologio qualsiasi. Quello della relatività riguarda il tempo stesso ed è impercettibile alle nostre velocità: in un’ora di volo su un aereo di linea vale circa un miliardesimo di secondo.',
+  'Nella pratica il tempo si misura in respiri. Anche il respiro costituisce dunque un orologio, il cui ritmo rallenta al diminuire dell’attività del corpo.',
+  'Un rallentamento di questo tipo ha origine fisiologica, e qualunque orologio esterno consente di misurarlo. Quello relativistico concerne invece il tempo stesso e, alle velocità ordinarie, è impercettibile: per un’ora di volo su un aereo di linea ammonta a circa un miliardesimo di secondo.',
 ];
 
 export const fonti = [
@@ -112,8 +112,8 @@ export function esperimento() {
       }),
     );
     nota.textContent = b
-      ? `A una velocità pari al ${inCifre(b * 100)} per cento di quella della luce, fra due colpi dell’orologio in moto ne batte ${inCifre(g, 2)} quello fermo. Un’ora di viaggio dura sulla banchina ${inCifre(Math.floor(g))} ${Math.floor(g) === 1 ? 'ora' : 'ore'} e ${inCifre(Math.floor((g % 1) * 60))} minuti.`
-      : 'I due orologi sono fermi uno rispetto all’altro e battono insieme.';
+      ? `A una velocità pari al ${inCifre(b * 100)} per cento di quella della luce, fra due colpi dell’orologio in moto quello in quiete ne batte ${inCifre(g, 2)}. A un’ora di viaggio corrispondono, sulla banchina, ${inCifre(Math.floor(g))} ${Math.floor(g) === 1 ? 'ora' : 'ore'} e ${inCifre(Math.floor((g % 1) * 60))} minuti.`
+      : 'I due orologi sono in quiete l’uno rispetto all’altro e battono all’unisono.';
   };
   const V = cursore('Velocità, rispetto alla luce', {
     min: 0,
@@ -160,7 +160,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'I due lampi viaggiano alla stessa velocità. Quello in moto deve percorrere la linea tratteggiata, che è più lunga. L’accorciamento degli oggetti nel verso del moto, anch’esso previsto dalla teoria, è trascurato nel disegno.',
+        'I due lampi viaggiano alla stessa velocità, ma quello dell’orologio in moto percorre la linea tratteggiata, che è più lunga. Nel disegno è trascurata la contrazione degli oggetti nella direzione del moto, anch’essa prevista dalla teoria.',
       ),
     ],
   );

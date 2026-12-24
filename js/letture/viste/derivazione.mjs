@@ -129,7 +129,9 @@ export function prova(q, {scala = 3.6, essenziale = false} = {}) {
       [
         'Premesse in ritardo',
         String(p.tardi),
-        p.tardi ? 'preparazioni che arrivano dopo la posizione che le richiede' : 'nessuna preparazione arriva dopo',
+        p.tardi
+          ? 'preparazioni successive alla posizione che le richiede'
+          : 'nessuna preparazione è successiva alla posizione che la richiede',
       ],
     ],
   };
@@ -150,7 +152,7 @@ export function telescopio(q, {scala = 3.6} = {}) {
   const T = fondo + 7;
   const alto = T + 15;
   const C = TONO.matematica;
-  const {svg, host, centra} = scena(W, alto, scala, 'Somma telescopica delle differenze di altezza: torna a zero');
+  const {svg, host, centra} = scena(W, alto, scala, 'Somma telescopica delle differenze di altezza, con totale nullo');
   const num = x => (x > 0 ? '+' : x < 0 ? '−' : '') + arrotonda(Math.abs(x), 1);
   const luce = el('rect', {class: 'here', y: 1, height: alto - 2, width: P, x: -99});
   svg.append(

@@ -3,26 +3,26 @@ import {h, el} from '../../interfaccia/dom.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Un atomo di uranio-238 può restare immutato per miliardi di anni e poi, in un istante che nessuno sa prevedere, trasformarsi in un altro elemento. Anche il nuovo atomo è instabile, e così il successivo. La successione si arresta al piombo-206, che è stabile. Chi l’ha percorsa tutta ha contato quattordici trasformazioni. Lo stesso numero si ottiene restando seduti a un tavolo, purché si conoscano il punto di partenza e quello di arrivo.',
-  {titolo: 'Due soli tipi di passo'},
-  'Un nucleo è fatto di protoni e neutroni, detti insieme nucleoni. Il numero dei nucleoni si indica con A ed è quello che accompagna il nome dell’elemento; il numero dei protoni si indica con Z e stabilisce di quale elemento si tratti. L’uranio ha 92 protoni, il piombo 82.',
-  'Lungo questa catena i nuclei si trasformano in due modi. Nel decadimento α il nucleo espelle un gruppo di due protoni e due neutroni, cosicché A diminuisce di 4 e Z di 2. Nel decadimento β un neutrone si muta in protone ed emette un elettrone: A resta com’è e Z aumenta di 1.',
+  'Un nucleo di uranio-238 può conservarsi immutato per miliardi di anni e trasformarsi poi, in un istante impossibile da prevedere, nel nucleo di un altro elemento. Anche quest’ultimo è instabile, e altrettanto i successivi, fino al piombo-206, con il quale la successione si arresta. L’intera catena comprende quattordici trasformazioni, numero che si può dedurre senza alcuna osservazione, a partire dai soli nuclei estremi.',
+  {titolo: 'I due tipi di decadimento'},
+  'Un nucleo è costituito da protoni e neutroni, detti collettivamente nucleoni. Il numero dei nucleoni si indica con A e accompagna il nome dell’elemento; il numero dei protoni si indica con Z e determina di quale elemento si tratti. L’uranio possiede 92 protoni, il piombo 82.',
+  'Lungo la catena in esame le trasformazioni sono di due tipi. Nel decadimento α il nucleo espelle un gruppo di due protoni e due neutroni, cosicché A diminuisce di 4 e Z di 2. Nel decadimento β un neutrone si converte in protone con emissione di un elettrone: A rimane invariato e Z aumenta di 1.',
   {esperimento: true},
   {titolo: 'Il conteggio'},
-  'Il numero di nucleoni scende da 238 a 206, cioè di 32 unità. I decadimenti β lo lasciano intatto, e tutta la discesa è opera dei decadimenti α, che ne tolgono 4 ciascuno. Devono essere otto.',
-  'Otto decadimenti α abbassano Z di 16 e porterebbero dai 92 protoni dell’uranio a 76, il numero dell’osmio. Il piombo ne ha 82. Le sei unità che mancano possono venire soltanto dai decadimenti β, che ne aggiungono una per volta.',
+  'Il numero dei nucleoni passa da 238 a 206 e diminuisce dunque di 32 unità. Poiché i decadimenti β lo lasciano invariato, l’intera diminuzione è imputabile ai decadimenti α, ciascuno dei quali sottrae 4 unità: ne occorrono perciò otto.',
+  'Otto decadimenti α riducono Z di 16 e porterebbero dai 92 protoni dell’uranio ai 76 dell’osmio, mentre il piombo ne possiede 82. Le sei unità mancanti possono derivare soltanto dai decadimenti β, ciascuno dei quali ne aggiunge una.',
   {
     conclusione:
-      'Qualunque cammino dall’uranio-238 al piombo-206 composto di questi due passi contiene quindi otto decadimenti α e sei β, quattordici in tutto. L’argomento usa due sole somme e non fa alcuna ipotesi sull’ordine.',
+      'Qualunque successione di questi due tipi di decadimento che conduca dall’uranio-238 al piombo-206 comprende quindi otto decadimenti α e sei β, per un totale di quattordici. L’argomento si fonda su due sole somme e prescinde da ogni ipotesi sull’ordine.',
   },
-  {titolo: 'Quello che il conteggio lascia aperto'},
-  'L’ordine effettivo dipende dalle forze che agiscono nel nucleo, e i tempi sono i più disparati. Metà dell’uranio-238 si trasforma in 4,5 miliardi di anni, metà del polonio-214 in meno di due decimillesimi di secondo. A un certo punto la strada si divide. Il bismuto-214 emette di solito prima una particella β e poi una α, e due volte su diecimila segue l’ordine inverso. I due rami si ricongiungono subito dopo, come il conteggio impone.',
-  'Lo stesso ragionamento esclude alcuni arrivi. Poiché A cambia soltanto di quattro in quattro, il resto della sua divisione per 4 è uguale lungo tutta la catena. Per l’uranio-238 è 2, e anche per il piombo-206. I piombi 207 e 208, che danno resto 3 e 0, sono anch’essi stabili e si trovano in natura, ma discendono da altri capostipiti. Una quantità che attraversa inalterata ogni passo si chiama invariante, ed è lo strumento con cui si risolve anche il problema della [[scacchiera|scacchiera senza due angoli]].',
+  {titolo: 'Le questioni che il conteggio non risolve'},
+  'L’ordine effettivo dipende dalle forze nucleari, e i tempi di decadimento presentano una grande varietà: per l’uranio-238 il dimezzamento richiede 4,5 miliardi di anni, per il polonio-214 meno di due decimillesimi di secondo. In un punto la catena si ramifica, poiché il bismuto-214 emette di norma prima una particella β e poi una α, ma in due casi su diecimila segue l’ordine inverso. I due rami si ricongiungono immediatamente, come il conteggio impone.',
+  'Il medesimo ragionamento consente di escludere alcuni prodotti finali. Poiché A varia soltanto di quattro unità per volta, il resto della divisione di A per 4 si mantiene uguale lungo l’intera catena; per l’uranio-238 e per il piombo-206 vale 2. I piombi 207 e 208, che danno rispettivamente resto 3 e 0, sono anch’essi stabili e presenti in natura, ma discendono da altri capostipiti. Una quantità che si conserva a ogni passo prende il nome di invariante, ed è lo strumento con cui si risolve anche il problema della [[scacchiera|scacchiera priva di due angoli]].',
 ];
 
 export const nesso = [
-  'Anche in una sequenza vi sono conti che dipendono dai soli estremi. Sūrya Namaskāra A comincia e finisce in piedi, e la somma dei dislivelli del baricentro è zero in qualunque ordine si dispongano le posizioni intermedie, come mostra la [[#lettura-surya-a|lettura del saluto]].',
-  'Per tutto il resto l’ordine è decisivo. Nella catena radioattiva lo stabiliscono le leggi del nucleo, nel saluto il respiro e la possibilità di passare da una posizione all’altra.',
+  'Anche in una sequenza alcune grandezze dipendono dai soli estremi. Sūrya Namaskāra A comincia e termina nella stazione eretta, e la somma dei dislivelli del baricentro è nulla qualunque sia l’ordine delle posizioni intermedie, come mostra la [[#lettura-surya-a|lettura del saluto]].',
+  'Per ogni altro aspetto l’ordine è determinante. Nella catena radioattiva lo stabiliscono le leggi del nucleo; nel saluto, il respiro e la possibilità di passare da una posizione alla successiva.',
 ];
 
 export const fonti = [
@@ -133,7 +133,7 @@ export function esperimento() {
     );
     nota.textContent = !n
       ? 'Uranio-238: 92 protoni, 238 nucleoni. Ogni passo è un decadimento α oppure β.'
-      : `Passo ${n}: ${nome(v[n])}. Finora ${na} α e ${n - na} β.${n === 14 ? ` Arrivo al piombo-206${ordine === URANIO ? '' : ', anche con quest’ordine inventato'}.` : ''}`;
+      : `Passo ${n}: ${nome(v[n])}. Decadimenti compiuti: ${na} α e ${n - na} β.${n === 14 ? ` La catena termina con il piombo-206${ordine === URANIO ? '' : ', anche nell’ordine casuale'}.` : ''}`;
   };
   const P = cursore('Passi', {min: 0, max: 14, v: 0, mostra: String, cambia: () => mostra()});
   const caso = () => {
@@ -159,7 +159,7 @@ export function esperimento() {
         },
         true,
       ),
-      tasto('Ordine a caso', caso),
+      tasto('Ordine casuale', caso),
       tasto('Ordine naturale', () => {
         ordine = URANIO;
         P.metti(0);
@@ -171,7 +171,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In orizzontale il numero di protoni, in verticale il numero di nucleoni. In oro i decadimenti α, nel colore della materia i β. L’ordine a caso è inventato: serve a mostrare che l’arrivo è lo stesso.',
+        'In ascissa il numero di protoni, in ordinata il numero di nucleoni; in oro i decadimenti α, nel colore della materia i β. L’ordine casuale è fittizio e ha il solo scopo di mostrare che il nucleo finale rimane lo stesso.',
       ),
     ],
   );

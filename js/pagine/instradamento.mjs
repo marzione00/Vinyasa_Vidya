@@ -85,7 +85,7 @@ async function riceviSequenza(testo) {
   }
   stato.apri(q);
   mostraVista('componi', {area: 'sequenza'});
-  avviso('Sequenza ricevuta e aggiunta alle tue.');
+  avviso('Sequenza ricevuta e aggiunta a quelle conservate.');
 }
 
 export async function vaiAllIndirizzo() {

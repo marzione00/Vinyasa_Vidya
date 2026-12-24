@@ -3,25 +3,25 @@ import {h, el} from '../../interfaccia/dom.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Un tornello della metropolitana può essere bloccato o sbloccato. Il biglietto lo sblocca, il passaggio di una persona lo blocca di nuovo. In ogni istante gli basta sapere in quale delle due condizioni si trova, e tutto ciò che è accaduto prima è dimenticato. L’informatica teorica chiama automa a stati finiti ogni macchina di questo genere: legge un simbolo alla volta e passa da uno stato all’altro, fra un numero di stati fissato quando è stata costruita.',
-  'Con pochi stati si fanno molte cose. Un automa controlla che inspirazioni ed espirazioni si alternino, riconosce una parola in un testo, verifica che un numero sia divisibile per tre. Gli si affidi ora un compito che sembra altrettanto modesto: accettare le sequenze formate da un certo numero di passi di andata seguiti da altrettanti passi di ritorno, e rifiutare tutte le altre.',
+  'Un tornello della metropolitana può essere bloccato oppure sbloccato: la convalida di un biglietto lo sblocca, il passaggio di una persona lo blocca nuovamente. In ogni istante il suo comportamento dipende soltanto da quale delle due condizioni sia attuale, indipendentemente dagli eventi precedenti. L’informatica teorica chiama automa a stati finiti ogni macchina di questo genere, che legge un simbolo alla volta e passa da uno stato all’altro, entro un numero di stati fissato all’atto della costruzione.',
+  'Anche con pochi stati si possono svolgere compiti di vario genere, quali verificare l’alternanza fra inspirazioni ed espirazioni, riconoscere una parola in un testo o stabilire la divisibilità di un numero per tre. Si affidi ora all’automa un compito in apparenza altrettanto modesto: accettare le sequenze formate da un certo numero di passi di andata seguiti da altrettanti passi di ritorno, e rifiutare tutte le altre.',
   {esperimento: true},
   {titolo: 'La dimostrazione'},
-  'Si supponga che un automa sappia farlo per qualunque numero di passi, e sia k il numero dei suoi stati. Gli si facciano leggere, in prove separate, soltanto passi di andata: prima nessuno, poi uno, poi due, e così via fino a k. Le prove sono k + 1. Al termine di ciascuna l’automa si trova in uno dei suoi k stati, e poiché le prove sono più degli stati, due di esse devono averlo lasciato nello stesso. Siano quelle con i passi e con j passi.',
-  'Da quel momento l’automa ha un solo ricordo, lo stato in cui si trova, e nei due casi è identico. Qualunque cosa legga in seguito, si comporterà allo stesso modo.',
+  'Si supponga che un automa svolga il compito per qualunque numero di passi, e sia k il numero dei suoi stati. Gli si sottopongano, in prove separate, sequenze di soli passi di andata: nessuno, uno, due, e così via fino a k. Le prove sono k + 1. Al termine di ciascuna l’automa si trova in uno dei k stati e, poiché le prove sono più numerose degli stati, almeno due di esse devono averlo condotto nello stesso. Siano quelle con i passi e con j passi.',
+  'Da quel momento l’unica informazione di cui l’automa dispone è lo stato in cui si trova, identico nei due casi. Qualunque sia il seguito della lettura, il suo comportamento sarà dunque lo stesso.',
   {
     conclusione:
-      'Gli si diano allora i passi di ritorno. Nella prima prova andata e ritorno si pareggiano e l’automa deve accettare. Accetterà anche nella seconda, dove l’andata era di j passi e il ritorno di i, e commetterà un errore. L’ipotesi iniziale era falsa: con un numero finito di stati il compito è impossibile, per quanto grande sia quel numero.',
+      'Si aggiungano ora i passi di ritorno. Nella prima prova andata e ritorno si equivalgono, e l’automa deve accettare. Accetterà allora anche nella seconda, dove i passi di andata sono j e quelli di ritorno i, commettendo un errore. L’ipotesi iniziale è pertanto falsa: con un numero finito di stati, per quanto grande, il compito è impossibile.',
   },
-  'Sulla costruzione dell’automa non si è supposto niente. Nell’esperimento la macchina è un semplice contatore che arriva fino a k − 1, e si potrebbe pensare che un progetto più ingegnoso se la caverebbe. La dimostrazione esclude anche quello, con lo stesso principio dei cassetti che pone un limite alla [[cassetti|compressione]].',
-  {titolo: 'Una pila di gettoni'},
-  'Per riuscirci serve una memoria che possa crescere, e ne basta una molto semplice. Si dia all’automa una pila di gettoni, con la regola che si può soltanto posare un gettone in cima o togliere quello che sta in cima. A ogni passo di andata ne posa uno, a ogni passo di ritorno ne toglie uno. Se alla fine la pila è vuota, i passi erano in numero uguale.',
-  'La pila sa fare di più. Scrivendo su ogni gettone quale passo è stato compiuto, al ritorno essa li restituisce in ordine inverso, l’ultimo per primo. Permette così di controllare che un’espressione come [(a + b) · c] chiuda le parentesi nell’ordine giusto. Ogni programma che legge un linguaggio di programmazione contiene una pila, e le macchine di questo tipo, chiamate automi a pila, riconoscono i linguaggi che i linguisti e gli informatici dicono liberi dal contesto.',
+  'Sulla costruzione dell’automa non è stata formulata alcuna ipotesi. Nell’esperimento la macchina è un semplice contatore con valore massimo k − 1, e si potrebbe supporre che un progetto più ingegnoso consenta di superare la difficoltà. La dimostrazione esclude anche questa possibilità, in virtù dello stesso principio dei cassetti che impone un limite alla [[cassetti|compressione]].',
+  {titolo: 'La memoria a pila'},
+  'Il compito richiede una memoria capace di crescere, che può essere tuttavia molto semplice. Si doti l’automa di una pila di gettoni, con la regola che è consentito soltanto deporre un gettone sulla sommità o rimuovere quello che la occupa. A ogni passo di andata ne depone uno, a ogni passo di ritorno ne rimuove uno; se al termine la pila è vuota, i passi delle due specie erano in ugual numero.',
+  'La pila possiede capacità ulteriori. Se su ogni gettone si annota il passo compiuto, al ritorno le annotazioni vengono restituite in ordine inverso, dall’ultima alla prima. Diviene così possibile verificare che in un’espressione come [(a + b) · c] le parentesi siano chiuse nell’ordine corretto. Una pila è presente in ogni programma che legga un linguaggio di programmazione, e le macchine di questo tipo, dette automi a pila, riconoscono i linguaggi che in linguistica e in informatica si chiamano liberi dal contesto.',
 ];
 
 export const nesso = [
-  'In Sūrya Namaskāra A le prime quattro posizioni ritornano alla fine in ordine inverso. Chi esegue il ritorno a memoria usa la mente come una pila: l’ultima posizione incontrata scendendo è la prima che ritrova risalendo.',
-  'Per quattro posizioni un automa abbastanza grande basterebbe. La pila serve a chi volesse un saluto di profondità qualsiasi.',
+  'In Sūrya Namaskāra A le prime quattro posizioni ritornano al termine in ordine inverso. L’esecuzione a memoria del ritorno impiega la mente come una pila, poiché l’ultima posizione incontrata nella discesa è la prima della risalita.',
+  'Per quattro posizioni sarebbe sufficiente un automa con un numero adeguato di stati. La pila diviene necessaria per un saluto di profondità arbitraria.',
 ];
 
 export const fonti = [
@@ -98,7 +98,7 @@ export function esperimento() {
       );
     }
     svg.replaceChildren(...pezzi);
-    nota.textContent = `Andata ${n}, ritorno ${m}: la sequenza è ${vero ? 'da accettare' : 'da rifiutare'}. La pila ${vero ? 'torna vuota e accetta' : m > n ? 'si svuota troppo presto e rifiuta' : 'resta carica e rifiuta'}. L’automa a ${k} stati ${aut ? 'accetta' : 'rifiuta'}${aut === vero ? '.' : `: sbaglia, perché oltre ${k - 1} passi di andata smette di distinguerli.`}`;
+    nota.textContent = `Andata ${n}, ritorno ${m}: la sequenza è ${vero ? 'da accettare' : 'da rifiutare'}. La pila ${vero ? 'ritorna vuota e accetta' : m > n ? 'si svuota prematuramente e rifiuta' : 'conserva dei gettoni e rifiuta'}. L’automa a ${k} stati ${aut ? 'accetta' : 'rifiuta'}${aut === vero ? '.' : `, commettendo un errore, poiché oltre ${k - 1} passi di andata non è più in grado di distinguerli.`}`;
   };
   const N = cursore('Passi di andata', {min: 0, max: 9, v: 4, mostra: String, cambia: () => mostra()});
   const M = cursore('Passi di ritorno', {min: 0, max: 9, v: 4, mostra: String, cambia: () => mostra()});
@@ -111,7 +111,7 @@ export function esperimento() {
       M.host,
       K.host,
       tasto(
-        'Inganna l’automa',
+        'Induci in errore l’automa',
         () => {
           N.metti(Math.min(9, K.v + 1));
           M.metti(K.v - 1);
@@ -125,7 +125,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In oro l’andata, nel colore della materia il ritorno. I gettoni tratteggiati sono quelli tolti durante il ritorno; il cerchio pieno è lo stato dell’automa alla fine dell’andata.',
+        'In oro l’andata, nel colore della materia il ritorno. I gettoni tratteggiati sono quelli rimossi durante il ritorno; il cerchio pieno indica lo stato dell’automa al termine dell’andata.',
       ),
     ],
   );

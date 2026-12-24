@@ -3,30 +3,30 @@ import {h} from '../../interfaccia/dom.mjs';
 import {tasto, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Una scacchiera ha 64 caselle e si ricopre facilmente con 32 tessere del domino, ciascuna grande quanto due caselle vicine. Si taglino via due angoli opposti. Restano 62 caselle, lo spazio esatto per 31 tessere, e il filosofo Max Black propose nel 1946 di provare a disporle.',
-  'Conviene tentare davvero, prima di proseguire. Di solito si arriva a 30 tessere e avanzano due caselle lontane fra loro. Si ricomincia, e avanzano di nuovo due caselle lontane. Dopo una decina di prove nasce il sospetto che l’impresa sia impossibile, ma un sospetto lascia aperta la porta a un tentativo più abile. I modi di disporre le tessere sono milioni.',
+  'Una scacchiera di 64 caselle può essere ricoperta con 32 tessere del domino, ciascuna delle quali occupa due caselle adiacenti. Si eliminino due angoli opposti. Rimangono 62 caselle, lo spazio esatto per 31 tessere, e nel 1946 il filosofo Max Black propose il problema di stabilire se il ricoprimento sia ancora possibile.',
+  'È opportuno compiere qualche tentativo prima di proseguire. Di norma si collocano 30 tessere e rimangono scoperte due caselle lontane fra loro, e la ripetizione della prova conduce allo stesso esito. Ne nasce il sospetto che il ricoprimento sia impossibile; il solo sospetto non esclude tuttavia che un tentativo più accorto possa riuscire, e le disposizioni possibili sono milioni.',
   {esperimento: true},
-  {titolo: 'Guardare i colori'},
-  'La soluzione sta in un particolare che il testo del problema non menziona, perché sembra ornamentale. Le caselle sono di due colori alternati. Due caselle vicine hanno sempre colori diversi, e una tessera copre due caselle vicine. Ogni tessera ne copre quindi una chiara e una scura, dovunque la si metta e comunque la si giri.',
-  'I due angoli tagliati stanno sulla stessa diagonale e hanno lo stesso colore. La scacchiera intera aveva 32 caselle per colore. Quella mutilata ne ha 32 di un colore e 30 dell’altro.',
+  {titolo: 'Il ruolo dei colori'},
+  'La soluzione dipende da un elemento che l’enunciato del problema omette, poiché in apparenza ornamentale. Le caselle sono di due colori alternati. Due caselle adiacenti hanno sempre colori diversi, e una tessera, comunque collocata e orientata, ne copre dunque una chiara e una scura.',
+  'I due angoli eliminati appartengono alla stessa diagonale e hanno quindi lo stesso colore. La scacchiera intera contava 32 caselle per colore; quella mutilata ne conta 32 di un colore e 30 dell’altro.',
   {
     conclusione:
-      'Si segua ora la differenza fra le caselle scoperte dei due colori. All’inizio vale 2. Ogni tessera toglie una casella a ciascun colore e la lascia uguale. A lavoro finito, con tutte le caselle coperte, dovrebbe valere 0. Nessuna successione di mosse porta da 2 a 0, e il ricoprimento non esiste. Le due caselle che avanzavano a ogni tentativo avevano infatti sempre lo stesso colore.',
+      'Si consideri ora la differenza fra le caselle scoperte dei due colori. All’inizio il suo valore è 2. Ogni tessera sottrae una casella a ciascun colore e la lascia invariata, mentre a ricoprimento completato dovrebbe essere 0. Poiché nessuna successione di mosse conduce da 2 a 0, il ricoprimento è impossibile. Ciò spiega inoltre perché le due caselle rimaste scoperte in ogni tentativo abbiano sempre lo stesso colore.',
   },
-  {titolo: 'Un argomento e il suo rovescio'},
-  'Viene da chiedersi se l’ostacolo dei colori sia l’unico. Si tolgano allora due caselle di colore diverso, scelte a piacere. Il conteggio torna in parità, e questo da solo non garantisce che le tessere si possano sistemare. Una seconda dimostrazione, attribuita a Ralph Gomory, mostra che si può sempre.',
-  'Si disegni sulla scacchiera un percorso chiuso che passa da una casella alla vicina e le visita tutte una volta. Ne esistono molti: per esempio si scende lungo la prima colonna e si risale a serpentina attraverso le altre sette. Lungo il percorso i colori si alternano. Togliendo una casella chiara e una scura il percorso si spezza in due tratti, oppure in uno solo se le caselle erano consecutive.',
+  {titolo: 'Il teorema inverso'},
+  'È naturale domandarsi se la differenza fra i colori sia l’unico ostacolo. Si eliminino allora due caselle di colore diverso, scelte ad arbitrio. I due colori tornano a essere rappresentati in ugual numero, condizione che di per sé non garantisce l’esistenza del ricoprimento. Una seconda dimostrazione, attribuita a Ralph Gomory, mostra che esso è sempre possibile.',
+  'Si tracci sulla scacchiera un percorso chiuso che proceda da una casella a una adiacente e le attraversi tutte una sola volta. Ne esistono molti; per esempio, si può discendere lungo la prima colonna e risalire a serpentina attraverso le altre sette. Lungo il percorso i colori si alternano. L’eliminazione di una casella chiara e di una scura lo suddivide in due tratti, oppure in uno solo quando le caselle sono consecutive.',
   {
     conclusione:
-      'Ogni tratto comincia con un colore e finisce con l’altro, e contiene perciò un numero pari di caselle. Basta posare le tessere una dopo l’altra lungo il tratto per ricoprirlo. La parità dei colori, che prima impediva il ricoprimento, risulta così anche sufficiente ogni volta che le caselle tolte sono due.',
+      'Ogni tratto comincia con un colore e termina con l’altro, e contiene perciò un numero pari di caselle: per ricoprirlo è sufficiente disporre le tessere in successione. L’uguaglianza fra i colori, che è condizione necessaria al ricoprimento, risulta dunque anche sufficiente ogni volta che le caselle eliminate sono due.',
   },
-  {titolo: 'Le quantità che non cambiano'},
-  'Una grandezza che resta uguale mentre tutto il resto si trasforma si dice invariante. Trovarne una permette di escludere in poche righe un numero sterminato di casi. In fisica hanno questa funzione le leggi di conservazione, e in questa raccolta un conteggio analogo stabilisce quanti passi separano l’[[uranio|uranio dal piombo]].',
+  {titolo: 'Il concetto di invariante'},
+  'Si dice invariante una grandezza che si conserva mentre ogni altro elemento si trasforma. La sua individuazione permette di escludere in poche righe un numero sterminato di casi. In fisica svolgono questa funzione le leggi di conservazione; in questa raccolta un conteggio analogo stabilisce quanti decadimenti separino l’[[uranio|uranio dal piombo]].',
 ];
 
 export const nesso = [
-  'Le quattro forme di Prasārita Pādottānāsana si distinguono per la presa delle mani. Nel modello del corpo la flessione della schiena è la stessa in tutte e quattro, ed è un invariante del gruppo.',
-  'Cercare che cosa rimane uguale passando da una posizione all’altra è un buon esercizio di osservazione. Nel corpo reale la costanza sarà soltanto approssimativa, e lo scarto è la parte che insegna qualcosa.',
+  'Le quattro forme di Prasārita Pādottānāsana si distinguono per la presa delle mani. Nel modello del corpo la flessione della schiena è identica in tutte e quattro e costituisce un invariante del gruppo.',
+  'Ricercare che cosa rimanga costante nel passaggio da una posizione all’altra è un utile esercizio di osservazione. Nel corpo reale la costanza sarà soltanto approssimativa, e proprio lo scarto offre le informazioni più significative.',
 ];
 
 export const fonti = [
@@ -87,7 +87,7 @@ export function esperimento() {
           onkeydown: freccia,
         }),
   );
-  const campo = h('div', {class: 'chess', role: 'group', 'aria-label': 'Scacchiera senza due angoli'}, celle);
+  const campo = h('div', {class: 'chess', role: 'group', 'aria-label': 'Scacchiera priva di due angoli'}, celle);
   const mostra = () => {
     let a = 0;
     let b = 0;
@@ -104,7 +104,7 @@ export function esperimento() {
       if (!lato) chiara(i) ? a++ : b++;
     });
     const n = tessere.size / 2;
-    nota.textContent = `Tessere ${n} su 31. Scoperte: ${a} chiare e ${b} scure. Differenza ${b - a}.${n === 30 ? ' Le ultime due caselle hanno lo stesso colore: nessuna tessera può coprirle.' : giocata ? '' : ' Tocca una casella e poi una vicina per posare una tessera; tocca una tessera per toglierla.'}`;
+    nota.textContent = `Tessere ${n} su 31. Caselle scoperte: ${a} chiare e ${b} scure. Differenza ${b - a}.${n === 30 ? ' Le ultime due caselle hanno lo stesso colore e nessuna tessera può coprirle.' : giocata ? '' : ' Per collocare una tessera si toccano due caselle adiacenti; per rimuoverla si tocca la tessera.'}`;
   };
   // Fills as far as possible: chooses each time a free square with the fewest free neighbours.
   const riempi = () => {
@@ -132,8 +132,8 @@ export function esperimento() {
   return pannello(
     campo,
     [
-      tasto('Riempi fin dove si può', riempi, true),
-      tasto('Togli tutto', () => {
+      tasto('Ricopri quanto possibile', riempi, true),
+      tasto('Rimuovi le tessere', () => {
         tessere.clear();
         presa = -1;
         mostra();

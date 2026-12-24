@@ -9,15 +9,15 @@ python3 -m playwright install chromium
 npm run avvia          # http://localhost:8000
 ```
 
-| Comando                | Che cosa fa                                                                                           |
-| ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| `npm run formatta`     | Mette in forma JavaScript, CSS e documenti. Per Python: `ruff format`.                                |
-| `npm run controlla`    | Forma, regole di scrittura e tipi. Per Python: `npm run controlla:python`.                            |
-| `npm test`             | Test unitari: calcoli, contenuti, compatibilità, struttura. Pochi secondi.                            |
-| `npm run test:browser` | Test in un browser vero. Un minuto circa. Con `VINYASA_FOTO=cartella` salva le immagini delle pagine. |
-| `npm run tutto`        | Tutti i controlli insieme, da eseguire prima di pubblicare.                                           |
+| Comando                | Funzione                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run formatta`     | Uniforma JavaScript, CSS e documenti. Per Python: `ruff format`.                                       |
+| `npm run controlla`    | Forma, regole di scrittura e tipi. Per Python: `npm run controlla:python`.                             |
+| `npm test`             | Test unitari: calcoli, contenuti, compatibilità, struttura. Pochi secondi.                             |
+| `npm run test:browser` | Test in un browser reale. Un minuto circa. Con `VINYASA_FOTO=cartella` salva le immagini delle pagine. |
+| `npm run tutto`        | Tutti i controlli insieme, da eseguire prima di pubblicare.                                            |
 
-Gli stessi controlli partono su GitHub a ogni modifica del ramo `main`.
+Gli stessi controlli vengono eseguiti su GitHub a ogni modifica del ramo `main`.
 
 ## Aggiungere una dimostrazione o un algoritmo
 
@@ -26,7 +26,7 @@ Gli stessi controlli partono su GitHub a ogni modifica del ramo `main`.
 3. Il file `js/idee/<campo>/<id>.mjs`, che esporta `testo`, `nesso`, `fonti` ed `esperimento`. All'inizio di `indice.mjs` è spiegata la notazione; `js/idee/strumenti.mjs` offre cursori, tasti e animazioni.
 4. Se l'esperimento contiene un calcolo, lo si esporta e lo si verifica in `tests/unita/idee.test.mjs`.
 
-I test segnalano una voce senza file, un collegamento che non porta a nulla, una fonte senza indirizzo.
+I test segnalano una voce senza file, un collegamento privo di destinazione, una fonte senza indirizzo.
 
 ## Aggiungere una sequenza pronta
 

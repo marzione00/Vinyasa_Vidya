@@ -42,7 +42,7 @@ export function pannelloAsana(host) {
       h(
         'p',
         {class: 'empty'},
-        'Scegli un’āsana della sequenza per regolarne durata, lato e nota. Le āsana si spostano trascinandole; sul telefono tieni premuto prima di trascinare.',
+        'Seleziona un’āsana della sequenza per regolarne durata, lato e nota. L’ordine si modifica trascinando le figure; sul telefono occorre una pressione prolungata prima del trascinamento.',
       ),
     );
     return;

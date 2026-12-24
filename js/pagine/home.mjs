@@ -107,26 +107,26 @@ function entra() {
 
 /* ---------- five views of the same salutation ---------- */
 const LENTI = {
-  partitura: ['Partitura', '', 'La linea sale inspirando e scende espirando.'],
+  partitura: ['Partitura', '', 'La linea sale durante l’inspirazione e scende durante l’espirazione.'],
   fisica: [
     'Moto',
     'fisica',
-    'La linea segue l’altezza del baricentro. Il saluto finisce in piedi come era cominciato, e torna all’energia di partenza.',
+    'La linea rappresenta l’altezza del baricentro. Il saluto comincia e termina nella stazione eretta, e l’energia finale è uguale a quella iniziale.',
   ],
   chimica: [
     'Molecola',
     'chimica',
-    'Le prime quattro āsana ritornano alla fine in ordine inverso, e la sequenza si ripiega come una forcina di RNA, con un gambo di quattro coppie e un’ansa di tre.',
+    'Le prime quattro āsana ritornano al termine in ordine inverso, e la sequenza si ripiega come una forcina di RNA, con un gambo di quattro coppie e un’ansa di tre.',
   ],
   matematica: [
     'Dimostrazione',
     'matematica',
-    'In un giro del saluto il lavoro del peso è nullo. Sommando i dislivelli Δh le altezze intermedie si cancellano e la somma S torna a zero.',
+    'In un giro del saluto il lavoro del peso è nullo. Nella somma dei dislivelli Δh le altezze intermedie si elidono, e il totale S è zero.',
   ],
   informatica: [
     'Messaggio',
     'informatica',
-    'Con sette simboli e dieci passaggi il saluto disegna una passeggiata che si chiude al punto di partenza.',
+    'Con sette simboli e dieci passaggi il saluto descrive un cammino chiuso, che ritorna al punto di partenza.',
   ],
 };
 // Each view answers {host, illumina(n), muovi?(n, u, t)}: figure n, fraction u of the way to the next one, time t.

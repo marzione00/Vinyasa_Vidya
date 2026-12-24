@@ -100,15 +100,15 @@ def test_ogni_idea(visita):
 def test_esperimenti_con_le_mani(visita):
     p = visita.vai('idea-scacchiera', 250)
     riga = p.locator('#idea .reading-line')
-    p.get_by_role('button', name='Riempi').click()
+    p.get_by_role('button', name='Ricopri').click()
     assert 'Differenza 2' in riga.inner_text()
-    p.get_by_role('button', name='Togli').click()
+    p.get_by_role('button', name='Rimuovi le tessere').click()
     p.locator('.chess button').nth(0).click()
     p.locator('.chess button').nth(1).click()
     assert 'Tessere 1 ' in riga.inner_text()
     visita.vai('idea-ordine', 250)
     p.get_by_role('button', name='Padmāsana').click()
-    assert 'cerchio' in riga.inner_text()
+    assert 'ciclo' in riga.inner_text()
     assert p.get_by_role('button', name='Apri nel compositore').is_disabled()
 
 

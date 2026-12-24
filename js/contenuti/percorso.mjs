@@ -12,14 +12,14 @@ export const TAPPE = [
     id: 'tappa-1',
     titolo: 'Il saluto',
     testo:
-      'Il primo saluto al sole insegna a legare un movimento a ogni metà del respiro. Si comincia con poche ripetizioni e si chiude da seduti, poi distesi.',
+      'Il primo saluto al sole insegna ad associare un movimento a ciascuna fase del respiro. Si comincia con un numero ridotto di ripetizioni e si termina in posizione seduta, poi distesa.',
     sezioni: [A(), riposo()],
   },
   {
     id: 'tappa-2',
     titolo: 'Prime posizioni in piedi',
     testo:
-      'Si aggiungono il secondo saluto e sei posizioni in piedi, tenute cinque respiri. La sequenza si impara a memoria, una posizione dopo l’altra.',
+      'Si aggiungono il secondo saluto e sei posizioni in piedi, tenute cinque respiri. La sequenza viene memorizzata gradualmente, una posizione dopo l’altra.',
     sezioni: [
       A(),
       B(),
@@ -34,7 +34,8 @@ export const TAPPE = [
   {
     id: 'tappa-3',
     titolo: 'Chiusura breve',
-    testo: 'La pratica acquista una fine: una flessione seduta, la candela con le sue compensazioni, il riposo.',
+    testo:
+      'La pratica acquisisce una conclusione: una flessione seduta, la candela con le relative compensazioni, il riposo.',
     sezioni: [
       A(),
       B(),
@@ -51,12 +52,12 @@ export const TAPPE = [
     id: 'tappa-4',
     titolo: 'Tutte le posizioni in piedi',
     testo:
-      'Entrano le torsioni, le altre forme di Prasārita Pādottānāsana, gli equilibri e i guerrieri. Da qui in avanti questa parte non cambia più.',
+      'Si introducono le torsioni, le altre forme di Prasārita Pādottānāsana, gli equilibri e i guerrieri. Nelle tappe successive questa parte rimane invariata.',
     sezioni: [A(), B(), sezione('Posizioni in piedi', 1, IN_PIEDI), breve(), riposo()],
   },
   {
     id: 'tappa-5',
-    titolo: 'Mezza prima serie',
+    titolo: 'La prima metà della prima serie',
     testo:
       'Le posizioni sedute fino a Nāvāsana, con la chiusura completa. Fra un lato e l’altro si inserisce il vinyāsa.',
     sezioni: [
@@ -73,7 +74,7 @@ export const TAPPE = [
     id: 'tappa-6',
     titolo: 'Prima serie completa',
     testo:
-      'Da Bhujapīḍāsana a Setu Bandhāsana la serie arriva alla fine. Si aggiunge una posizione per volta, quando la precedente è stabile.',
+      'La serie si completa con le posizioni da Bhujapīḍāsana a Setu Bandhāsana. Se ne aggiunge una per volta, quando la precedente è stabile.',
     sezioni: [
       A(),
       B(),

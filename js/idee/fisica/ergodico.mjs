@@ -4,33 +4,33 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Un termometro appeso in una stanza riceve per qualche secondo gli urti di miliardi di molecole, e ne segna la media nel tempo. La meccanica statistica calcola un’altra cosa. Immagina tutti gli stati in cui l’aria della stanza potrebbe trovarsi e fa la media su di essi. Maxwell e Boltzmann supposero che i due numeri coincidessero. Fra il 1931 e il 1932 George Birkhoff e John von Neumann dimostrarono, in due forme diverse, a quali condizioni è vero.',
-  {titolo: 'Gli ingredienti'},
-  'Si rappresenti lo stato del sistema con un punto in uno spazio, e il passare del tempo con una regola che sposta il punto, un passo dopo l’altro. Sia A una regione dello spazio, per esempio quella degli stati in cui uno strumento segna più di venti gradi. La media nel tempo è la frazione dei passi che il punto trascorre in A. La media sullo spazio è il volume di A, che indichiamo con |A|, avendo posto uguale a 1 il volume totale.',
-  'Le condizioni sono due. La prima è che la regola conservi i volumi: un insieme di punti si può stirare e piegare, e occupa sempre lo stesso spazio. Per i sistemi della meccanica lo assicura un teorema di Joseph Liouville. La seconda è che lo spazio sia indivisibile. Se lo si potesse dividere in due parti dalle quali i punti non escono mai, chi parte nella prima ignorerebbe la seconda, e la sua media nel tempo racconterebbe solo metà della storia. Una regola senza divisioni di questo genere si dice ergodica.',
+  'Un termometro collocato in una stanza è soggetto, per la durata della misura, agli urti di miliardi di molecole, e ne registra la media temporale. La meccanica statistica calcola una grandezza diversa, la media sull’insieme di tutti gli stati che l’aria della stanza potrebbe assumere. Maxwell e Boltzmann supposero che i due valori coincidessero; fra il 1931 e il 1932 George Birkhoff e John von Neumann dimostrarono, in due forme distinte, a quali condizioni l’ipotesi è valida.',
+  {titolo: 'Le definizioni e le ipotesi'},
+  'Lo stato del sistema sia rappresentato da un punto in uno spazio, e l’evoluzione temporale da una trasformazione che a ogni passo sposta il punto. Sia A una regione dello spazio, per esempio quella degli stati nei quali uno strumento segna più di venti gradi. La media temporale è la frazione dei passi che il punto trascorre in A; la media spaziale è il volume di A, che si indica con |A|, posto uguale a 1 il volume totale.',
+  'Le condizioni sono due. La prima richiede che la trasformazione conservi i volumi: un insieme di punti può deformarsi, ma occupa sempre lo stesso volume. Per i sistemi meccanici la proprietà è garantita da un teorema di Joseph Liouville. La seconda richiede che lo spazio sia indecomponibile. Se fosse divisibile in due parti dalle quali i punti non escono mai, una traiettoria iniziata nella prima non conterrebbe alcuna informazione sulla seconda, e la relativa media temporale sarebbe parziale. Una trasformazione che non ammette suddivisioni di questo genere si dice ergodica.',
   {esperimento: true},
-  {titolo: 'Un numero uguale quasi ovunque'},
-  'Si parta da un punto x e si segua la frazione di tempo trascorsa in A, mentre i passi aumentano. In principio potrebbe oscillare senza fine. Si chiami m(x) il valore più alto a cui continua a riavvicinarsi. Aggiungere o togliere un passo all’inizio è irrilevante quando se ne contano milioni, perciò m ha lo stesso valore in un punto e nel successivo.',
-  'I punti in cui m supera un certo valore formano allora una parte dello spazio dalla quale non si esce. Per l’ipotesi di indivisibilità essa occupa tutto il volume oppure un volume nullo. Ciò accade per qualunque valore si scelga, e quindi m è un unico numero, uguale per tutti i punti a parte un insieme di volume nullo.',
+  {titolo: 'La costanza della media quasi ovunque'},
+  'Fissato un punto iniziale x, si consideri la frazione di tempo trascorsa in A al crescere del numero dei passi. In linea di principio essa potrebbe oscillare indefinitamente; si indichi allora con m(x) il valore più alto al quale ritorna ad avvicinarsi infinite volte. Poiché l’aggiunta o la soppressione di un passo iniziale è irrilevante su un numero di passi molto grande, m assume lo stesso valore in un punto e nel successivo.',
+  'I punti nei quali m supera un determinato valore formano di conseguenza una parte dello spazio che la trasformazione non abbandona. Per l’ipotesi di indecomponibilità, tale parte ha volume totale oppure nullo. Poiché ciò si verifica per qualunque valore prescelto, m è un unico numero, comune a tutti i punti a eccezione di un insieme di volume nullo.',
   {titolo: 'La dimostrazione'},
-  'Si vuole provare che m non supera |A|. Si scelga una tolleranza ε, piccola a piacere. Per come è definito m, partendo da qualunque x e aspettando quanto basta, la frazione di tempo trascorsa in A arriva almeno a m − ε. Sia n(x) il numero di passi che occorrono, e si supponga per ora che non superi mai un certo M.',
-  'Si segua una traiettoria per N passi, con N enorme, e la si tagli in blocchi. Il primo parte da x e dura n(x) passi. Il secondo parte dal punto raggiunto e dura quanto occorre a quel punto, e così di seguito. In ogni blocco la frazione dei passi in A è almeno m − ε. In fondo avanza un blocco incompleto, più corto di M. I passi trascorsi in A sono perciò almeno (m − ε)(N − M).',
-  'Si faccia ora la media di questo numero su tutti i punti di partenza. A ogni passo, la parte dei punti che si trova in A ha volume |A|, perché la regola conserva i volumi. Su N passi la media vale esattamente N · |A|. Ne segue',
+  'Si intende dimostrare che m non supera |A|. Sia ε una tolleranza piccola a piacere. Per definizione di m, a partire da qualunque x la frazione di tempo trascorsa in A raggiunge, dopo un numero opportuno di passi, almeno il valore m − ε. Sia n(x) tale numero, e si supponga provvisoriamente che non superi mai un certo M.',
+  'Si consideri una traiettoria di N passi, con N molto grande, e la si suddivida in blocchi. Il primo ha inizio in x e dura n(x) passi; il secondo ha inizio nel punto così raggiunto e dura il numero di passi che gli corrisponde, e così di seguito. In ogni blocco la frazione dei passi in A è almeno m − ε. Al termine rimane un blocco incompleto, di lunghezza inferiore a M. I passi trascorsi in A sono pertanto almeno (m − ε)(N − M).',
+  'Si calcoli ora la media di questo numero su tutti i punti iniziali. A ogni passo l’insieme dei punti che si trovano in A ha volume |A|, poiché la trasformazione conserva i volumi, e su N passi la media è esattamente N · |A|. Ne segue',
   {formula: 'N · |A|  ≥  (m − ε)(N − M)'},
-  'Si divida per N e lo si faccia crescere. Il rapporto M/N svanisce e rimane |A| ≥ m − ε. La tolleranza era arbitraria, quindi m è al più |A|.',
-  'Rimane da togliere l’ipotesi su M. Se lo si prende abbastanza grande, i punti che chiedono più di M passi occupano un volume minore di ε. Li si conta come se appartenessero ad A, ciascuno con un blocco di un solo passo. Il volume di A aumenta così di meno di ε, e la conclusione è la stessa.',
+  'Dividendo per N e facendo crescere N, il rapporto M/N tende a zero e si ottiene |A| ≥ m − ε. Essendo ε arbitrario, m non supera |A|.',
+  'Resta da rimuovere l’ipotesi su M. Scelto M sufficientemente grande, i punti che richiedono più di M passi occupano un volume inferiore a ε. Li si consideri come appartenenti ad A, assegnando a ciascuno un blocco di un solo passo: il volume di A aumenta così di una quantità minore di ε, e la conclusione rimane invariata.',
   {
     conclusione:
-      'Il ragionamento si può ripetere per la regione fuori da A, che ha volume 1 − |A|. Dice che anche il valore più basso a cui la frazione continua a riavvicinarsi è almeno |A|. Il più alto è al più |A|, il più basso è almeno |A|: i due coincidono, le oscillazioni si spengono, e la frazione di tempo trascorsa in A tende al suo volume.',
+      'Lo stesso ragionamento, applicato al complementare di A, il cui volume è 1 − |A|, mostra che il valore più basso al quale la frazione ritorna ad avvicinarsi infinite volte è almeno |A|. Poiché il più alto non supera |A|, i due valori coincidono: le oscillazioni si estinguono e la frazione di tempo trascorsa in A tende al volume di A.',
   },
-  'La prima dimostrazione di Birkhoff era molto più lunga. Questa segue un’idea di Teturo Kamae, che Yitzhak Katznelson e Benjamin Weiss semplificarono nel 1982.',
-  {titolo: 'Che cosa resta aperto'},
-  'Provare che un sistema concreto è ergodico è di solito molto difficile, e ci si è riusciti per pochi modelli, fra cui alcuni biliardi. Il teorema, inoltre, tace sui tempi. Perché un gas visiti anche una piccola parte dei suoi stati l’età dell’universo è troppo breve. I termometri funzionano per una ragione in più: temperatura e pressione hanno quasi lo stesso valore in quasi tutti gli stati, e il gas ci arriva in fretta, come mostra il [[acca|teorema H]].',
+  'La dimostrazione originale di Birkhoff era assai più lunga. Quella qui esposta segue un’idea di Teturo Kamae, semplificata da Yitzhak Katznelson e Benjamin Weiss nel 1982.',
+  {titolo: 'I limiti del teorema'},
+  'Dimostrare l’ergodicità di un sistema concreto è in genere molto difficile, e il risultato è stato ottenuto per pochi modelli, fra i quali alcuni biliardi. Il teorema, inoltre, non fornisce indicazioni sui tempi: perché un gas percorra anche una piccola parte dei propri stati l’età dell’universo è insufficiente. L’affidabilità dei termometri dipende da una ragione ulteriore. Temperatura e pressione assumono quasi lo stesso valore nella quasi totalità degli stati, e il gas vi perviene rapidamente, come mostra il [[acca|teorema H]].',
 ];
 
 export const nesso = [
-  'L’altezza media del baricentro nella prima serie si può ottenere in due modi. Si segue una persona dall’inizio alla fine, oppure si fotografa una sala in cui ciascuno è a un punto diverso della serie. Se i presenti sono sparsi in modo uniforme lungo la sua durata, i due risultati coincidono.',
-  'L’ipotesi essenziale è che tutti percorrano la stessa serie. In una sala dove metà delle persone pratica la prima e metà l’intermedia lo spazio è diviso in due, e seguire una persona sola dà un’idea falsa dell’insieme. Lo stesso errore si commette quando dalla storia di un praticante si traggono conclusioni per chiunque.',
+  'L’altezza media del baricentro nella prima serie può essere determinata in due modi: seguendo una persona dall’inizio alla fine, oppure esaminando in un solo istante una sala nella quale ciascuno si trovi in un punto diverso della serie. Se i praticanti sono distribuiti uniformemente lungo la sua durata, i due risultati coincidono.',
+  'L’ipotesi essenziale è che tutti eseguano la medesima serie. In una sala nella quale metà dei presenti pratichi la prima e metà l’intermedia lo spazio è decomponibile, e l’osservazione di una sola persona fornisce un’immagine distorta dell’insieme. Lo stesso errore si commette quando dall’esperienza di un singolo praticante si traggono conclusioni valide per chiunque.',
 ];
 
 export const fonti = [
@@ -51,21 +51,21 @@ export const REGOLE = {
   deriva: {
     t: 'Passo irrazionale',
     f: ([x, y]) => [(x + Math.SQRT2 - 1) % 1, (y + Math.sqrt(3) - 1) % 1],
-    dice: 'Lo spazio è indivisibile: la traiettoria lo riempie tutto.',
+    dice: 'Lo spazio è indecomponibile e la traiettoria lo ricopre per intero.',
   },
   gatto: {
-    t: 'Stira e ripiega',
+    t: 'Dilata e ripiega',
     f: ([x, y]) => {
       const a = Math.round(x * GRANDE);
       const b = Math.round(y * GRANDE);
       return [((2 * a + b) % GRANDE) / GRANDE, ((a + b) % GRANDE) / GRANDE];
     },
-    dice: 'Il quadrato viene stirato e ripiegato a ogni passo. La traiettoria pare casuale e riempie tutto lo spazio.',
+    dice: 'A ogni passo il quadrato viene dilatato e ripiegato. La traiettoria ha un aspetto casuale e ricopre l’intero spazio.',
   },
   razionale: {
     t: 'Passo razionale',
     f: ([x, y]) => [(x + 0.2) % 1, (y + 0.4) % 1],
-    dice: 'La traiettoria torna su sé stessa dopo cinque passi. Lo spazio è diviso in infinite parti separate, e il risultato dipende dal punto di partenza.',
+    dice: 'La traiettoria si richiude dopo cinque passi. Lo spazio si decompone in infinite parti, e il risultato dipende dal punto iniziale.',
   },
 };
 const RAGGIO = 0.3;
@@ -201,7 +201,7 @@ export function esperimento() {
     [
       chi,
       tasto(
-        'Altro punto di partenza',
+        'Altro punto iniziale',
         () => {
           nuovo();
           corri();
@@ -214,7 +214,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Il quadrato è lo spazio degli stati e ha area 1. Chi esce da un lato rientra da quello opposto. Le tre regole conservano le aree.',
+        'Il quadrato rappresenta lo spazio degli stati e ha area 1; un punto che esce da un lato rientra da quello opposto. Le tre trasformazioni conservano le aree.',
       ),
     ],
   );

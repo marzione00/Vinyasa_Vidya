@@ -73,11 +73,16 @@ export function analizza(q) {
     const scheda = SCHEDE[e.a.k];
     tempi.set(e.z.f, (tempi.get(e.z.f) ?? 0) + e.sec);
     if (!viste.has(e.a.k) && mancaPreparazione(e, fila.slice(0, n))) {
-      avvisi.push({t: `Prima di ${e.z.n} può servire una preparazione.`, k: scheda.p[0], s: e.s, i: e.i});
+      avvisi.push({
+        t: `Prima di ${e.z.n} potrebbe essere necessaria una preparazione.`,
+        k: scheda.p[0],
+        s: e.s,
+        i: e.i,
+      });
     }
     viste.add(e.a.k);
     if (mancaCompenso(e, fila.slice(n + 1, n + 1 + DOPO))) {
-      avvisi.push({t: `Dopo ${e.z.n} manca una posizione di compenso.`, k: scheda.q[0], s: e.s, i: e.i + 1});
+      avvisi.push({t: `Dopo ${e.z.n} manca una posizione di compensazione.`, k: scheda.q[0], s: e.s, i: e.i + 1});
     }
   });
   for (const [k, l] of contaLati(fila)) {
@@ -88,7 +93,7 @@ export function analizza(q) {
   const ultima = fila.at(-1);
   const tot = totale(q);
   if (tot > LUNGA && ultima.a.k !== 'savasana') {
-    const t = 'La sequenza finisce senza un riposo in Śavāsana.';
+    const t = 'La sequenza termina senza un riposo in Śavāsana.';
     avvisi.push({t, k: 'savasana', s: ultima.s, i: ultima.i + 1, m: 5});
   }
   return {

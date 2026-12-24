@@ -5,31 +5,31 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
-  'Nel 1867 James Clerk Maxwell immaginò un essere minuscolo, di guardia a uno sportello fra due stanze piene d’aria. Lascia passare verso destra le molecole veloci e verso sinistra quelle lente. Dopo un poco una stanza è calda e l’altra fredda, e la differenza basterebbe a far girare un motore. Nessuno ha compiuto lavoro, e il secondo principio della termodinamica dichiara impossibile un risultato simile. Trovare l’errore richiese più di un secolo.',
-  {titolo: 'Un motore con una molecola'},
-  'Leo Szilard ridusse la questione all’essenziale. Un recipiente contiene una sola molecola ed è a contatto con un ambiente a temperatura T. Il diavoletto inserisce una parete a metà, guarda da che parte è rimasta la molecola e appoggia un pistone dalla parte vuota. La molecola, urtandolo, lo spinge fino in fondo e solleva un peso. A ogni urto perde un poco di energia, che l’ambiente le restituisce come calore. Alla fine il recipiente è come all’inizio, e si può ricominciare.',
-  'Quanto lavoro si ottiene? Una molecola in un volume V esercita una pressione kT/V, dove k è la costante di Boltzmann. Se il volume cresce di un piccolo tratto s, il lavoro è kT · s/V. Sommando questi contributi mentre il volume raddoppia si trova',
+  'Nel 1867 James Clerk Maxwell immaginò un essere minuscolo, posto a guardia di uno sportello fra due camere piene d’aria, il quale consentisse il passaggio verso destra alle sole molecole veloci e verso sinistra alle sole lente. Dopo un certo tempo una camera risulterebbe calda e l’altra fredda, e la differenza di temperatura sarebbe sufficiente ad azionare un motore senza che alcun lavoro sia stato compiuto, in contrasto con il secondo principio della termodinamica. L’individuazione dell’errore richiese più di un secolo.',
+  {titolo: 'Il motore di Szilard'},
+  'Leo Szilard ricondusse la questione ai termini essenziali. Un recipiente contiene una sola molecola ed è a contatto con un ambiente a temperatura T. Il diavoletto inserisce una parete a metà, osserva in quale parte si trovi la molecola e colloca un pistone nella parte vuota. Gli urti della molecola sospingono il pistone fino all’estremità del recipiente, sollevando un peso; a ogni urto la molecola cede una piccola quantità di energia, che l’ambiente le restituisce sotto forma di calore. Al termine il recipiente si trova nello stato iniziale e il ciclo può ricominciare.',
+  'Il lavoro ottenuto si calcola come segue. Una molecola in un volume V esercita una pressione kT/V, dove k è la costante di Boltzmann; quando il volume aumenta di una piccola quantità s, il lavoro è kT · s/V. La somma di questi contributi, mentre il volume raddoppia, fornisce',
   {formula: 'lavoro di un ciclo  =  kT · ln 2'},
-  'A temperatura ambiente sono circa 3 · 10⁻²¹ joule. È poco, e tuttavia basta a contraddire il secondo principio, secondo cui nessuna macchina ciclica può trasformare in lavoro il calore di un solo ambiente.',
+  'A temperatura ambiente si tratta di circa 3 · 10⁻²¹ joule, quantità esigua e tuttavia sufficiente a contraddire il secondo principio, secondo il quale nessuna macchina ciclica può convertire in lavoro il calore sottratto a un solo ambiente.',
   {esperimento: true},
   {titolo: 'La memoria del diavoletto'},
-  'Nel conto manca il diavoletto. Per sapere dove mettere il pistone ha dovuto annotare «destra» o «sinistra», cioè un bit. A fine ciclo il recipiente è tornato com’era, e la sua memoria contiene un’annotazione in più. Una macchina è ciclica quando tutte le sue parti ritornano allo stato iniziale. Occorre dunque cancellare quel bit, portando la memoria a zero qualunque cosa vi sia scritto.',
+  'Il calcolo precedente trascura il diavoletto stesso, il quale, per sapere da quale parte collocare il pistone, ha dovuto registrare «destra» o «sinistra», vale a dire un bit. Al termine del ciclo il recipiente è ritornato allo stato iniziale, mentre la memoria contiene un’annotazione supplementare. Poiché una macchina è ciclica soltanto se ogni sua parte ritorna allo stato di partenza, quel bit deve essere cancellato, ossia riportato al valore zero indipendentemente dal contenuto.',
   {titolo: 'La dimostrazione'},
-  'Si supponga che cancellare un bit costi un lavoro minore di kT · ln 2. La macchina formata dal recipiente e dalla memoria compirebbe allora l’intero ciclo, cancellazione compresa, e lascerebbe un guadagno, ricavato dal calore di un solo ambiente. Il secondo principio lo esclude. Il costo è almeno kT · ln 2.',
-  'Con questa cifra ci si riesce. Si usi come memoria un altro recipiente con una molecola, che vale 0 quando sta a sinistra e 1 quando sta a destra. Si toglie la parete, e la molecola può essere ovunque. Poi un pistone la comprime lentamente nella metà sinistra. È l’espansione di prima, percorsa al contrario, e costa kT · ln 2, che finiscono nell’ambiente come calore.',
+  'Si supponga che la cancellazione di un bit richieda un lavoro inferiore a kT · ln 2. Il sistema formato dal recipiente e dalla memoria compirebbe allora un ciclo completo, cancellazione compresa, con un guadagno netto ricavato dal calore di un solo ambiente, circostanza che il secondo principio esclude. Il costo non può dunque essere inferiore a kT · ln 2.',
+  'Il valore minimo è effettivamente raggiungibile. Si adotti come memoria un secondo recipiente contenente una molecola, la cui posizione rappresenta 0 nella metà sinistra e 1 nella metà destra. Rimossa la parete, la molecola può occupare l’intero volume; un pistone la comprime poi lentamente nella metà sinistra. L’operazione equivale all’espansione precedente eseguita in senso inverso e richiede un lavoro kT · ln 2, ceduto all’ambiente sotto forma di calore.',
   {
     conclusione:
-      'Il costo minimo di un bit cancellato è perciò kT · ln 2, e pareggia il guadagno del motore. Il diavoletto, contato per intero, lavora per nulla.',
+      'Il costo minimo della cancellazione di un bit è perciò kT · ln 2 e uguaglia il guadagno del motore. Quando si tiene conto dell’intero sistema, il bilancio del diavoletto è nullo.',
   },
-  'Il limite fu enunciato da Rolf Landauer nel 1961. Charles Bennett lo applicò al diavoletto e mostrò che osservare, in linea di principio, è gratuito: si paga quando si dimentica. La dimostrazione prende per buono il secondo principio, e chi volesse servirsene per difenderlo ragionerebbe in circolo. Su questo punto la discussione fra gli specialisti continua.',
-  {titolo: 'La misura'},
-  'Nel 2012 un gruppo di Lione ha usato come memoria una particella microscopica sospesa in un liquido, intrappolata in una di due buche create dalla luce. Spostandola sempre nella stessa buca e misurando il calore ceduto, ha visto che per cancellazioni sempre più lente esso si avvicina a kT · ln 2.',
-  'I calcolatori in commercio dissipano per ogni operazione molto più di così. Il limite riguarda inoltre le sole operazioni che perdono informazione. Un calcolo organizzato in modo da poter essere ripercorso all’indietro ne sarebbe, in teoria, esente.',
+  'Il limite fu enunciato da Rolf Landauer nel 1961. Charles Bennett lo applicò al diavoletto e mostrò che l’osservazione può avvenire, in linea di principio, senza alcun costo, il quale interviene soltanto all’atto della cancellazione. Occorre rilevare che la dimostrazione presuppone il secondo principio, cosicché servirsene per difenderlo costituirebbe un circolo vizioso. Su questo punto il dibattito fra gli specialisti è tuttora aperto.',
+  {titolo: 'La verifica sperimentale'},
+  'Nel 2012 un gruppo di ricerca di Lione utilizzò come memoria una particella microscopica sospesa in un liquido e confinata in una di due buche di potenziale create dalla luce. Riportando la particella sempre nella stessa buca e misurando il calore ceduto, gli autori osservarono che, al crescere della durata della cancellazione, esso tende a kT · ln 2.',
+  'I calcolatori in commercio dissipano per ogni operazione una quantità di energia molto superiore. Il limite riguarda inoltre le sole operazioni che comportano una perdita di informazione; un calcolo interamente reversibile ne sarebbe, in teoria, esente.',
 ];
 
 export const nesso = [
-  'La chiusura termina in Śavāsana, e si sente dire che serve a svuotare la mente. Preso alla lettera, il limite di Landauer assegnerebbe a questa operazione un costo minimo.',
-  'Il conto mostra quanto poco se ne ricavi. Alla temperatura del corpo, cancellare un miliardo di miliardi di bit costa almeno 3 millesimi di joule, mentre un corpo a riposo ne consuma circa ottanta al secondo. Come i ricordi siano scritti nel cervello, del resto, nessuno sa contarlo in bit.',
+  'La chiusura termina in Śavāsana, alla quale si attribuisce talvolta la funzione di svuotare la mente. Qualora l’espressione fosse intesa alla lettera, il limite di Landauer assegnerebbe all’operazione un costo minimo.',
+  'Il calcolo mostra quanto l’osservazione sia priva di conseguenze. Alla temperatura corporea la cancellazione di un miliardo di miliardi di bit richiede almeno 3 millesimi di joule, mentre un corpo a riposo ne consuma circa ottanta al secondo. Non è noto, del resto, come esprimere in bit il contenuto della memoria umana.',
 ];
 
 export const fonti = [
@@ -112,9 +112,9 @@ export function esperimento() {
     );
     nota.textContent =
       memoria.length === POSTI
-        ? 'La memoria è piena: il diavoletto non può annotare altro. Per continuare deve cancellare.'
+        ? 'La memoria è piena e non consente ulteriori annotazioni. Per proseguire occorre cancellarla.'
         : avuto && avuto === speso
-          ? 'La memoria è vuota come all’inizio. Il lavoro ricavato e quello speso per cancellare si pareggiano.'
+          ? 'La memoria è vuota come all’inizio. Il lavoro ricavato e quello richiesto dalla cancellazione si equivalgono.'
           : `A ${inCifre(T.v)} kelvin ogni bit vale almeno ${zl(J)} · 10⁻²¹ joule. ${avuto ? `Cicli compiuti ${inCifre(avuto)}, bit ancora in memoria ${memoria.length}.` : 'La memoria è vuota.'}`;
     nota.replaceChildren(...esponenti(nota.textContent));
   };
@@ -164,7 +164,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Il conto suppone che ogni passaggio sia compiuto nel modo più lento e accurato possibile. Una macchina reale ricava di meno e spende di più. Nella memoria 0 significa sinistra, 1 destra.',
+        'Il calcolo suppone che ogni operazione avvenga in condizioni ideali, ossia con estrema lentezza. Una macchina reale produce un lavoro minore e ne richiede uno maggiore. Nella memoria 0 indica la sinistra, 1 la destra.',
       ),
     ],
   );

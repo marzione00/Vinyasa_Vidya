@@ -35,7 +35,7 @@ function mostraTappa(i) {
       ),
     ),
   );
-  let titolo = `Che cosa si aggiunge: ${nuove.length} āsana`;
+  let titolo = `Elementi aggiunti: ${nuove.length} āsana`;
   if (i === 0) titolo = `${nuove.length} āsana`;
   else if (!nuove.length) titolo = 'Nessuna āsana nuova';
   const segna = e => {
@@ -49,12 +49,7 @@ function mostraTappa(i) {
     h(
       'p',
       {class: 'reach'},
-      h(
-        'label',
-        {},
-        h('input', {type: 'checkbox', checked: i < fatte, onchange: segna}),
-        ' Questa tappa la conosco a memoria',
-      ),
+      h('label', {}, h('input', {type: 'checkbox', checked: i < fatte, onchange: segna}), ' Tappa memorizzata'),
     ),
   );
 }
@@ -91,8 +86,8 @@ const FILTRI = {
   tema: ['Tema', Object.entries(TEMI), (b, v) => b.temi.includes(v)],
 };
 function quante(n) {
-  if (!n) return 'Nessuna sequenza con queste caratteristiche: allarga la ricerca.';
-  return n === 1 ? 'Una sequenza.' : `${n} sequenze. Le durate contano cinque secondi per respiro.`;
+  if (!n) return 'Nessuna sequenza possiede queste caratteristiche. Si consiglia di ampliare la ricerca.';
+  return n === 1 ? 'Una sequenza.' : `${n} sequenze. Le durate sono calcolate con cinque secondi per respiro.`;
 }
 function elenca() {
   const attivi = Object.entries(FILTRI)

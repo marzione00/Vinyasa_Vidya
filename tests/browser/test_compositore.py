@@ -210,7 +210,7 @@ def test_collegamento_della_versione_1(visita):
 
 def test_movimenti_nel_compositore(visita):
     p = visita.vai('asana-janu-sirsasana')
-    p.get_by_role('button', name='Porta questi movimenti').click()
+    p.get_by_role('button', name='Trasferisci questi movimenti').click()
     p.wait_for_selector('.row .tile')
     assert len(nomi(p)) == 22
 

@@ -117,7 +117,7 @@ async function apriFile(e) {
   if (!file) return;
   const q = await daFile(file);
   if (!q) {
-    avviso('Il file non contiene una sequenza di questo sito.');
+    avviso('Il file non contiene una sequenza creata con questo sito.');
     return;
   }
   stato.apri(q);
@@ -127,7 +127,7 @@ async function apriFile(e) {
 async function creaLink() {
   const indirizzo = await inLink(stato.sequenza());
   if (indirizzo.length > MASSIMO_INDIRIZZO) {
-    avviso('La sequenza è troppo lunga per un collegamento: scarica il file.');
+    avviso('La sequenza è troppo lunga per un collegamento: è possibile scaricarne il file.');
     return;
   }
   $('link-testo').value = indirizzo;

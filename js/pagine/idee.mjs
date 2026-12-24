@@ -38,7 +38,7 @@ const PARTI = {
   codice: x => h('pre', {class: 'code', tabindex: 0, 'aria-label': 'L’algoritmo in pseudocodice'}, x),
   conclusione: x =>
     h('p', {}, ricco(x), h('span', {class: 'qed', role: 'img', 'aria-label': 'Fine della dimostrazione'}, ' ∎')),
-  esperimento: (_, fai) => h('section', {class: 'trial', 'aria-label': 'Da provare'}, fai({apri: apriBlocco})),
+  esperimento: (_, fai) => h('section', {class: 'trial', 'aria-label': 'Esperimento'}, fai({apri: apriBlocco})),
 };
 function parte(x, esperimento) {
   if (typeof x === 'string') return h('p', {}, ricco(x));

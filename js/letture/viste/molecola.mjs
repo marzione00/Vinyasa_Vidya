@@ -32,7 +32,7 @@ export function molecola(q, {scala = 3.6} = {}) {
     [
       'Coppie',
       String(cp.length),
-      cp.length ? `${n - 2 * cp.length} posizioni restano libere` : 'nessuna āsana torna a distanza sufficiente',
+      cp.length ? `${n - 2 * cp.length} posizioni rimangono libere` : 'nessuna āsana ricorre a distanza sufficiente',
     ],
     [
       'Isomeri',

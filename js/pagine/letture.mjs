@@ -57,22 +57,24 @@ const TACE = {
     const m = L.moto(q);
     if (m.max - m.min >= 5) return '';
     const quanto = Math.max(1, Math.round(m.max - m.min));
-    return `Moto: il baricentro si sposta di ${quanto} per cento della statura, quindi l’energia è quasi costante.`;
+    return `Moto: l’altezza del baricentro varia di ${quanto} per cento della statura, e l’energia è quasi costante.`;
   },
   chimica: q =>
-    L.piega(L.una(q).map(e => e.a.k)).length ? '' : 'Molecola: nessuna āsana ritorna, quindi la catena non si ripiega.',
+    L.piega(L.una(q).map(e => e.a.k)).length
+      ? ''
+      : 'Molecola: nessuna āsana ricorre a distanza sufficiente, e la catena non si ripiega.',
   matematica(q) {
     const p = L.prova(q);
     const derivate = p.righe.length - p.assunte;
     if (derivate > 2) return '';
-    if (!derivate) return 'Dimostrazione: nessuna posizione poggia su un’altra della sequenza.';
-    const quali = derivate === 1 ? 'una sola posizione poggia' : 'due sole posizioni poggiano';
+    if (!derivate) return 'Dimostrazione: nessuna posizione si fonda su un’altra della sequenza.';
+    const quali = derivate === 1 ? 'una sola posizione si fonda' : 'due sole posizioni si fondano';
     return `Dimostrazione: ${quali} su altre della sequenza.`;
   },
   informatica: q =>
     L.motivo(L.distesa(q).map(a => a.k))
       ? ''
-      : 'Messaggio: nessun passaggio si ripete, quindi non c’è nulla da abbreviare.',
+      : 'Messaggio: nessun passaggio si ripete, e non è possibile alcuna abbreviazione.',
 };
 
 const quarto = (campo, titolo, testo, corpo, dati) => ({campo, titolo, testo, corpo, dati});
@@ -110,7 +112,7 @@ function quattro(q, {ciclo, ridisegna}) {
     quarto(
       'fisica',
       'Il paesaggio di energia',
-      'La linea segue l’altezza del baricentro, calcolata sul modello del corpo. Moltiplicata per il peso, quell’altezza è l’energia potenziale, indicata in joule sotto ogni figura.',
+      'La linea rappresenta l’altezza del baricentro, calcolata sul modello del corpo. Moltiplicata per il peso, tale altezza fornisce l’energia potenziale, indicata in joule sotto ogni figura.',
       h('div', {}, e.host, misureDelCorpo(ridisegna)),
       e.dati,
     ),
@@ -118,8 +120,8 @@ function quattro(q, {ciclo, ridisegna}) {
       'chimica',
       'La catena ripiegata',
       ripiegata
-        ? 'Due āsana uguali si legano quando fra loro ce ne sono almeno tre, come le basi di un filamento di RNA. Il disegno mostra il massimo numero di coppie che si possono formare senza incroci.'
-        : 'Due āsana uguali possono legarsi quando fra loro ce ne sono almeno tre. In questa sequenza nessuna posizione ritorna e la catena resta distesa.',
+        ? 'Due āsana uguali si legano quando sono separate da almeno altre tre, come le basi di un filamento di RNA. Il disegno mostra il massimo numero di coppie che si possono formare senza intersezioni.'
+        : 'Due āsana uguali possono legarsi quando sono separate da almeno altre tre. In questa sequenza nessuna posizione ricorre a distanza sufficiente, e la catena rimane distesa.',
       c.host,
       c.dati,
     ),
@@ -127,15 +129,15 @@ function quattro(q, {ciclo, ridisegna}) {
       'matematica',
       'La derivazione',
       derivata
-        ? `Ogni āsana poggia sulle posizioni che la preparano, quando compaiono prima nella sequenza, e senza preparazioni è assunta come ipotesi. La posizione raggiunta dalla catena più lunga fa da tesi.${stretta ? ' Su uno schermo stretto compare la sola dimostrazione minima.' : ''}`
-        : 'Ogni āsana poggia sulle posizioni che la preparano, quando compaiono prima nella sequenza. Qui nessuna ne ha, e tutte sono assunte come ipotesi.',
+        ? `Ogni āsana si fonda sulle posizioni che la preparano, quando compaiono in precedenza nella sequenza, e in assenza di preparazioni è assunta come ipotesi. La posizione raggiunta dalla catena più lunga assume il ruolo di tesi.${stretta ? ' Su uno schermo stretto è rappresentata la sola dimostrazione minima.' : ''}`
+        : 'Ogni āsana si fonda sulle posizioni che la preparano, quando compaiono in precedenza nella sequenza. In questo caso nessuna ne possiede, e tutte sono assunte come ipotesi.',
       p.host,
       p.dati,
     ),
     quarto(
       'informatica',
       'Il messaggio',
-      'Ogni āsana è un simbolo. Il grafo mostra i passaggi dall’una all’altra, più marcati quando sono frequenti. I numeri indicano quanto la sequenza è varia e quanto si potrebbe abbreviare.',
+      'Ogni āsana è un simbolo. Il grafo rappresenta i passaggi dall’una all’altra, con un tratto più marcato per i più frequenti. I valori numerici esprimono la varietà della sequenza e la misura in cui potrebbe essere abbreviata.',
       a.host,
       a.dati,
     ),
@@ -150,11 +152,11 @@ const sommaChiusa = q =>
     'section',
     {class: 'reading matematica'},
     segnoCampo('matematica'),
-    h('h2', {}, 'La somma che si chiude'),
+    h('h2', {}, 'Una somma nulla'),
     h(
       'p',
       {class: 'under'},
-      'Ogni movimento solleva o abbassa il baricentro di un tratto Δh. S è la somma dei tratti percorsi fino a quel punto, in per cento della statura.',
+      'Ogni movimento innalza o abbassa il baricentro di un tratto Δh. S è la somma dei tratti percorsi fino a quel punto, in per cento della statura.',
     ),
     h('div', {class: 'inout'}, viste.telescopio(q, {scala: 4}).host),
     h(
@@ -163,12 +165,12 @@ const sommaChiusa = q =>
       h(
         'p',
         {},
-        'Sommando le differenze fra altezze vicine, ogni altezza intermedia compare due volte, una con il segno più e una con il segno meno, e si cancella. Rimane la differenza fra l’ultima e la prima. Il saluto finisce in piedi come era cominciato, e la somma è zero.',
+        'Sommando le differenze fra altezze consecutive, ogni altezza intermedia compare due volte, con segni opposti, e si elide. Rimane la differenza fra l’ultima e la prima. Poiché il saluto comincia e termina nella stazione eretta, la somma è nulla.',
       ),
       h(
         'p',
         {},
-        'Il lavoro compiuto dal peso è proporzionale a quella somma ed è nullo a ogni giro. La fatica resta tutta, perché i muscoli spendono energia nel salire e la discesa non la rende.',
+        'Il lavoro compiuto dal peso è proporzionale a tale somma ed è nullo a ogni giro. Ciò non riduce il dispendio muscolare, in quanto l’energia impiegata nella salita non viene restituita nella discesa.',
       ),
     ),
   );
@@ -184,7 +186,7 @@ const orbitaChiusa = ciclo =>
       h(
         'p',
         {},
-        'Nello spazio delle fasi, con l’altezza del baricentro in ascissa e la sua velocità in ordinata, il saluto disegna una curva che torna al punto di partenza. Ripeterlo significa percorrere di nuovo la stessa orbita: è un moto periodico. La curva attraversa l’asse orizzontale otto volte, quante sono le inversioni del baricentro fra salita e discesa.',
+        'Nello spazio delle fasi, con l’altezza del baricentro in ascissa e la sua velocità in ordinata, il saluto descrive una curva che ritorna al punto di partenza. La sua ripetizione equivale a percorrere nuovamente la stessa orbita, e il moto è dunque periodico. La curva interseca l’asse orizzontale otto volte, quante sono le inversioni del moto del baricentro.',
       ),
     ),
   );
@@ -205,15 +207,15 @@ const giudizio = c =>
   h(
     'div',
     {class: 'verdict'},
-    h('div', {}, h('h2', {}, 'Dove regge'), h('p', {}, c.regge)),
-    h('div', {}, h('h2', {}, 'Dove si ferma'), h('p', {}, c.limite)),
-    h('div', {class: 'use'}, h('h2', {}, 'Nella pratica'), h('p', {}, c.pratica)),
+    h('div', {}, h('h2', {}, 'Fondamento'), h('p', {}, c.regge)),
+    h('div', {}, h('h2', {}, 'Limiti'), h('p', {}, c.limite)),
+    h('div', {class: 'use'}, h('h2', {}, 'Indicazioni per la pratica'), h('p', {}, c.pratica)),
   );
 function approfondimenti(id) {
   const idee = ideeDi(id);
   if (!idee.length) return '';
   const voci = idee.flatMap((x, i) => [i ? ', ' : '', h('a', {href: `#idea-${x.id}`}, x.titolo)]);
-  return h('p', {class: 'deeper'}, 'Dimostrazioni e algoritmi su questa sequenza: ', voci, '.');
+  return h('p', {class: 'deeper'}, 'Dimostrazioni e algoritmi collegati a questa sequenza: ', voci, '.');
 }
 function leggiMisure() {
   const salvate = preferenza('corpo', null);
@@ -244,9 +246,9 @@ export async function lettura(id, mia) {
         h(
           'p',
           {},
-          'La sequenza è ancora vuota. ',
-          h('a', {href: '#componi'}, 'Aggiungi qualche āsana'),
-          ' e torna qui.',
+          'La sequenza è vuota. Per ottenerne la lettura è necessario ',
+          h('a', {href: '#componi'}, 'aggiungere almeno un’āsana nel compositore'),
+          '.',
         ),
       );
   }
@@ -281,7 +283,7 @@ export async function lettura(id, mia) {
         ? h(
             'section',
             {class: 'mute'},
-            h('h2', {}, 'Letture che qui aggiungono poco'),
+            h('h2', {}, 'Letture poco significative per questa sequenza'),
             h(
               'ul',
               {},

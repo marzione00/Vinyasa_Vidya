@@ -147,12 +147,12 @@ export function energia(q, {scala = 3.6, ciclo} = {}) {
           ? 'prevale l’estensione'
           : m.curva < -5
             ? 'prevale la flessione'
-            : 'estensione e flessione si compensano',
+            : 'estensione e flessione si equivalgono',
       ],
       [
         'Torsione netta',
         `${arrotonda(Math.abs(m.giro))}°`,
-        m.giro ? 'un lato riceve più dell’altro' : 'destra e sinistra si annullano',
+        m.giro ? 'un lato prevale sull’altro' : 'destra e sinistra si equivalgono',
       ],
     ],
   };

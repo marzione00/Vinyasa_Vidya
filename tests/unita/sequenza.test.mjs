@@ -97,7 +97,7 @@ test('osservazioni sull’equilibrio', () => {
   const testi = analizza(q).avvisi.map(a => a.t);
   assert.ok(testi.some(t => t.startsWith('Prima di Sālamba Śīrṣāsana')));
   assert.ok(testi.includes('Utthita Trikoṇāsana compare più volte a destra.'));
-  assert.ok(testi.includes('La sequenza finisce senza un riposo in Śavāsana.'));
+  assert.ok(testi.includes('La sequenza termina senza un riposo in Śavāsana.'));
   assert.deepEqual(analizza(vuota()).avvisi, []);
   for (const b of BLOCCHI) {
     const q = sequenzaDa(b);

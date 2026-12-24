@@ -6,40 +6,40 @@ import {voce} from '../../nucleo/sequenza.mjs';
 import {cursore, tasto, anima, figurina} from '../strumenti.mjs';
 
 export const testo = [
-  'La città di Königsberg era attraversata da un fiume che vi formava due isole, e sette ponti le univano fra loro e alle rive. Gli abitanti si domandavano se una passeggiata potesse attraversare ogni ponte una e una sola volta. Eulero ne diede la soluzione nel 1736 e con essa inaugurò la teoria dei grafi, cioè delle figure fatte di punti e di linee che li congiungono.',
-  'Lo stesso problema si presenta quando si vogliono esercitare i passaggi fra le posizioni, oltre alle posizioni. Con tre āsana i passaggi da una all’altra sono sei, perché andare da Tāḍāsana a Uttānāsana e fare il contrario sono movimenti diversi. Con k āsana sono k(k − 1). Si cerca una sequenza che li contenga tutti senza ripeterne nessuno.',
+  'La città di Königsberg era attraversata da un fiume che vi formava due isole, collegate fra loro e alle rive da sette ponti. Gli abitanti si domandavano se fosse possibile una passeggiata che attraversasse ogni ponte una e una sola volta. Eulero ne diede la soluzione nel 1736, inaugurando la teoria dei grafi, ossia delle figure costituite da punti e da linee che li congiungono.',
+  'Il medesimo problema si presenta quando si intende esercitare, oltre alle posizioni, anche i passaggi dall’una all’altra. Con tre āsana i passaggi sono sei, dal momento che procedere da Tāḍāsana a Uttānāsana e compiere il percorso inverso costituiscono movimenti diversi; con k āsana sono k(k − 1). Si ricerca una sequenza che li comprenda tutti senza ripeterne alcuno.',
   {esperimento: true},
-  {titolo: 'Quando è impossibile'},
-  'Si disegni un punto per ogni zona della città e una linea per ogni ponte. Durante la passeggiata, ogni volta che si entra in una zona per un ponte se ne esce per un altro. I ponti di una zona si consumano quindi a coppie, e devono essere in numero pari, con la sola possibile eccezione della zona di partenza e di quella di arrivo.',
+  {titolo: 'La condizione necessaria'},
+  'Si rappresenti ogni zona della città con un punto e ogni ponte con una linea. Nel corso della passeggiata, ogni volta che si entra in una zona attraverso un ponte se ne esce attraverso un altro. I ponti di ciascuna zona vengono quindi utilizzati a coppie e devono essere in numero pari, con la sola possibile eccezione della zona di partenza e di quella di arrivo.',
   {
     conclusione:
-      'A Königsberg un’isola aveva cinque ponti e le altre tre zone ne avevano tre ciascuna. Le zone con un numero dispari di ponti erano quattro, e se ne possono ammettere al massimo due. La passeggiata non esiste. Eulero lo stabilì senza provare alcun percorso.',
+      'A Königsberg un’isola aveva cinque ponti e ciascuna delle altre tre zone ne aveva tre. Le zone con un numero dispari di ponti erano dunque quattro, mentre se ne possono ammettere al massimo due: la passeggiata è impossibile. Eulero pervenne alla conclusione senza esaminare alcun percorso.',
   },
-  {titolo: 'Quando è possibile'},
-  'Nel caso delle āsana le linee hanno un verso, e la condizione è che in ogni punto ne entrino tante quante ne escono. Qui è soddisfatta, perché ogni posizione si raggiunge da tutte le altre e si lascia verso tutte le altre. Che la condizione basti lo dimostrò Carl Hierholzer, in un lavoro uscito nel 1873 dopo la sua morte, indicando come costruire il giro.',
-  'Si parta da un punto e si seguano frecce ancora libere finché è possibile. Entrando in un punto diverso da quello di partenza si trova sempre una freccia per uscirne, dato che entrate e uscite sono in pari e una entrata è appena stata usata in più. Ci si può fermare soltanto tornando alla partenza. Si ottiene così un giro chiuso, che forse lascia fuori alcune frecce.',
+  {titolo: 'La condizione sufficiente'},
+  'Nel caso delle āsana le linee sono orientate, e la condizione richiede che in ogni punto il numero delle entrate uguagli quello delle uscite. Essa è soddisfatta, in quanto ogni posizione può essere raggiunta da tutte le altre e può precederle tutte. Che la condizione sia anche sufficiente fu dimostrato da Carl Hierholzer, in un lavoro pubblicato postumo nel 1873, mediante un procedimento per costruire il giro.',
+  'A partire da un punto qualsiasi si seguano linee non ancora percorse finché è possibile. Quando si entra in un punto diverso da quello iniziale esiste sempre una linea libera per uscirne, poiché entrate e uscite sono in ugual numero e la più recente entrata non è stata ancora compensata. Il cammino può dunque arrestarsi soltanto nel punto iniziale. Si ottiene così un giro chiuso, che può non comprendere tutte le linee.',
   {
     conclusione:
-      'Se ne restano, qualcuna parte da un punto già toccato dal giro, perché il disegno è in un pezzo solo. Da quel punto si traccia un secondo giro con le frecce avanzate, dove entrate e uscite sono ancora in pari, e lo si inserisce nel primo. A ogni inserimento le frecce libere diminuiscono. Quando sono finite, il giro le percorre tutte.',
+      'Se rimangono linee non percorse, almeno una di esse ha origine in un punto già appartenente al giro, poiché il grafo è connesso. Da quel punto si costruisce un secondo giro con le linee rimaste, per le quali entrate e uscite sono ancora in ugual numero, e lo si inserisce nel primo. A ogni inserimento le linee libere diminuiscono; quando sono esaurite, il giro le comprende tutte.',
   },
   {
     codice: [
       'pila ← [partenza];  giro ← []',
       'finché pila non è vuota:',
       '    p ← cima della pila',
-      '    se da p esce una freccia libera verso q:',
-      '        segna la freccia;  metti q sulla pila',
+      '    se da p esce una linea libera verso q:',
+      '        segna la linea;  aggiungi q alla pila',
       '    altrimenti:',
       '        togli p dalla pila e scrivilo in giro',
-      'risposta: giro, letto al contrario',
+      'risposta: giro, letto in senso inverso',
     ].join('\n'),
   },
-  {titolo: 'Una domanda che si somiglia soltanto'},
-  'Se si chiede di passare una volta sola per ogni punto, anziché per ogni linea, il problema sembra lo stesso. Eppure per le linee la condizione si controlla in un istante, e per i punti nessuno conosce un metodo che resti rapido su disegni grandi. Con la richiesta aggiuntiva che il percorso sia il più breve si arriva al [[commesso|commesso viaggiatore]].',
+  {titolo: 'Un problema solo in apparenza simile'},
+  'Se si richiede di attraversare una sola volta ogni punto, anziché ogni linea, il problema sembra equivalente. Per le linee, tuttavia, la condizione si verifica immediatamente, mentre per i punti non è noto alcun metodo che rimanga rapido su grafi di grandi dimensioni. Con l’ulteriore richiesta che il percorso sia il più breve si perviene al problema del [[commesso|commesso viaggiatore]].',
 ];
 
 export const nesso = [
-  'Ogni sequenza che termina dove era cominciata è un giro di questo tipo sui propri passaggi. Il saluto alla luna parte e arriva in piedi, e in ciascuna delle sue posizioni si entra tante volte quante se ne esce. Lo si può verificare sul grafo della sua lettura.',
+  'Ogni sequenza che termini nella posizione iniziale costituisce un giro di questo tipo sui propri passaggi. Il saluto alla luna comincia e termina nella stazione eretta, e in ciascuna delle sue posizioni le entrate sono tante quante le uscite, come si può verificare sul grafo della relativa lettura.',
 ];
 
 export const fonti = [
@@ -96,7 +96,7 @@ export function esperimento({apri}) {
     });
     nota.textContent = x
       ? `Passaggio ${x} di ${tot}: da ${asana(seq[x - 1]).n} a ${asana(seq[x]).n}.${x === tot ? ' Il giro è chiuso: ogni coppia ordinata è comparsa una volta.' : ''}`
-      : `${k} posizioni, ${tot} passaggi da una all’altra. Il giro li contiene tutti, una volta ciascuno.`;
+      : `${k} posizioni, ${tot} passaggi dall’una all’altra. Il giro li comprende tutti, una volta ciascuno.`;
   };
   const passi = cursore('Passaggi percorsi', {
     min: 0,
@@ -229,6 +229,6 @@ export function esperimento({apri}) {
     ),
     nota,
     h('div', {class: 'stagebox flat'}, fila),
-    h('p', {class: 'note'}, 'Da due a cinque posizioni. L’ultima casella ripete la prima, perché il giro si chiude.'),
+    h('p', {class: 'note'}, 'Da due a cinque posizioni. L’ultima casella ripete la prima, poiché il giro è chiuso.'),
   );
 }
