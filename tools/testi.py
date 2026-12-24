@@ -1,5 +1,9 @@
 """Builds dati/repertorio.json and dati/schede.json from repertorio.txt, alias.txt and schede.txt.
-python3 tools/testi.py          (costruisci.py calls it too)"""
+python3 tools/testi.py               (costruisci.py calls it too)
+python3 tools/testi.py --verifica    (writes nothing: checks that the JSON files are up to date)"""
+
+import json
+import sys
 
 from percorsi import DATI, STRUMENTI, scrivi_json
 
@@ -11,7 +15,11 @@ def righe(f):
             yield l
 
 
-def scrivi():
+def uguale(percorso, dati):
+    assert json.loads(percorso.read_text(encoding='utf8')) == dati, f'{percorso.name}: python3 tools/testi.py'
+
+
+def scrivi(scrivi_json=scrivi_json):
     fams, asana, alias = [], [], dict(l.split('|') for l in righe('alias.txt'))
     for l in righe('repertorio.txt'):
         if l[0] == '[':
@@ -54,4 +62,4 @@ def scrivi():
 
 
 if __name__ == '__main__':
-    scrivi()
+    scrivi(uguale if '--verifica' in sys.argv[1:] else scrivi_json)

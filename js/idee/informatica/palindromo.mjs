@@ -68,8 +68,8 @@ export function esperimento() {
         stroke: 'var(--campo)',
         'stroke-width': 1.4,
       }),
-      scritta(218, 109, tr`pila`),
-      scritta(246, 109, tr`stati`),
+      scritta(211, 109, tr`pila`),
+      scritta(243, 109, tr`stati`),
     ];
     for (let i = 0; i < n; i++) {
       pezzi.push(

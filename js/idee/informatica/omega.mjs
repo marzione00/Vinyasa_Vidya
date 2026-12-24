@@ -103,7 +103,7 @@ export const cifreBinarie = (x, n) => {
 export function esperimento() {
   const PASSI = [0, 1, 3, 5, 8, 12, 20, 35, 60, 100, 1000];
   const svg = el('svg', {
-    viewBox: '0 0 260 62',
+    viewBox: '0 -5 260 67',
     class: 'few',
     role: 'img',
     'aria-label': tr`I programmi, ciascuno di larghezza pari al proprio peso, e la somma di quelli arrestati`,
@@ -121,7 +121,7 @@ export function esperimento() {
     for (let i = 0; i < 12 && ca[i] === cb[i]; i++) certe += ca[i];
     const conta = s => PROGRAMMI.filter(q => q.ora === s).length;
     svg.replaceChildren(
-      scritta(6, 7, tr`i programmi, con larghezza pari al peso`, {'text-anchor': 'start'}),
+      scritta(6, 5.5, tr`i programmi, con larghezza pari al peso`, {'text-anchor': 'start'}),
       ...PROGRAMMI.map(q =>
         el('rect', {
           x: X(q.inizio),

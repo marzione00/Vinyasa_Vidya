@@ -1,4 +1,4 @@
-// The rules of the architecture described in docs/ARCHITETTURA.md.
+// The rules of the architecture described in docs/LINEE_GUIDA.md.
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';

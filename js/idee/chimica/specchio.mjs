@@ -98,7 +98,7 @@ export function esperimento() {
     ['tadasana', tr`Figura simmetrica`],
   ];
   const svg = el('svg', {
-    viewBox: '-80 -76 160 176',
+    viewBox: '-80 -76 160 178',
     role: 'img',
     'aria-label': tr`Una figura e la sua immagine speculare, sottoposta a rotazione`,
   });
@@ -123,8 +123,8 @@ export function esperimento() {
       'stroke-width': 0.4,
       'stroke-dasharray': '1 2',
     }),
-    scritta(74, 71.4, '100%', {'text-anchor': 'end', 'font-size': 3.4, y: 68.6}),
-    scritta(-72, 98, tr`area comune, al variare dell’angolo`, {'text-anchor': 'start', 'font-size': 3.6}),
+    scritta(74, 67.8, '100%', {'text-anchor': 'end', 'font-size': 5.2}),
+    scritta(-72, 99, tr`area comune, al variare dell’angolo`, {'text-anchor': 'start', 'font-size': 5.2}),
     curva,
     punto,
   );

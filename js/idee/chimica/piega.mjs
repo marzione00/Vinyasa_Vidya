@@ -197,7 +197,7 @@ export function esperimento() {
     );
     svg.append(archi);
     const segno = (k, x, y) => {
-      if (modo === 'rna') return scritta(x, y - 1.6, k, {'font-size': 5.4, fill: 'var(--bright)'});
+      if (modo === 'rna') return scritta(x, y - 1.6, k, {'font-size': 6, fill: 'var(--bright)'});
       const G = GLIFI.g[k];
       const z = 8 / GLIFI.h;
       return el('g', {transform: `translate(${x} ${y}) scale(${z})`, fill: 'var(--gold)'}, el('path', {d: G.a}));
@@ -207,7 +207,7 @@ export function esperimento() {
         segno(k, X(i) + P / 2, su - 0.6),
         segno(k, 6, Y(i) + P - 1),
         el('rect', {x: X(i), y: Y(i), width: P, height: P, fill: 'var(--line-2)', 'fill-opacity': 0.25}),
-        scritta(X(i) + P / 2, Y(i) + P / 2 + 1.4, i + 1, {'font-size': 3.6, fill: 'var(--muted)'}),
+        scritta(X(i) + P / 2, Y(i) + P / 2 + 1.8, i + 1, {'font-size': 5, fill: 'var(--muted)'}),
       ),
     );
     celle = t.fila.map(([i, j]) => {
@@ -221,7 +221,7 @@ export function esperimento() {
         stroke: 'var(--line-2)',
         'stroke-width': 0.25,
       });
-      const s = scritta(X(j) + P / 2, Y(i) + P / 2 + 1.6, '', {'font-size': 4.6, fill: 'var(--bright)'});
+      const s = scritta(X(j) + P / 2, Y(i) + P / 2 + 1.8, '', {'font-size': 5.2, fill: 'var(--bright)'});
       svg.append(r, s);
       return [r, s];
     });

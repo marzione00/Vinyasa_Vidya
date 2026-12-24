@@ -13,7 +13,7 @@
     "avvia": "python3 -m http.server 8000",
     "formatta": "prettier --write . && eslint --fix .",
     "pagine": "python3 tools/pagine.py",
-    "controlla": "prettier --check . && eslint . && tsc -p jsconfig.json && npm run pagine -- --verifica",
+    "controlla": "prettier --check . && eslint . && tsc -p jsconfig.json && python3 tools/pagine.py --verifica && python3 tools/testi.py --verifica",
     "test": "node --test \"tests/unita/*.test.mjs\"",
     "test:browser": "python3 -m pytest tests/browser",
     "tutto": "npm run controlla && npm run controlla:python && npm test && npm run test:browser",

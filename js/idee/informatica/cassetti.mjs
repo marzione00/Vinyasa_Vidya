@@ -52,14 +52,14 @@ export function esperimento() {
     });
     const P = 9;
     const alto = M * P + 14;
-    svg.setAttribute('viewBox', `0 0 200 ${Math.max(60, alto)}`);
-    const pezzi = [scritta(50, 7, tr`messaggi di ${n} bit: ${M}`), scritta(150, 7, tr`più brevi: ${C}`)];
+    svg.setAttribute('viewBox', `0 0 124 ${Math.max(60, alto)}`);
+    const pezzi = [scritta(28, 7, tr`messaggi di ${n} bit: ${M}`), scritta(96, 7, tr`più brevi: ${C}`)];
     for (let i = 0; i < M; i++) {
       const y = 17 + i * P;
       const solo = i === M - 1;
       pezzi.push(
         el('rect', {
-          x: 34,
+          x: 12,
           y: y - 5.4,
           width: 32,
           height: 7.4,
@@ -68,13 +68,13 @@ export function esperimento() {
           stroke: 'var(--campo)',
           'stroke-width': 0.3,
         }),
-        scritta(50, y, i.toString(2).padStart(n, '0'), {fill: solo ? 'var(--deep)' : 'var(--ink)'}),
+        scritta(28, y, i.toString(2).padStart(n, '0'), {fill: solo ? 'var(--deep)' : 'var(--ink)'}),
       );
       if (i < C) {
         pezzi.push(
           el('line', {
-            x1: 67,
-            x2: 133,
+            x1: 45,
+            x2: 79,
             y1: y - 1.6,
             y2: y - 1.6,
             stroke: 'var(--campo)',
@@ -82,7 +82,7 @@ export function esperimento() {
             'stroke-opacity': 0.6,
           }),
           el('rect', {
-            x: 134,
+            x: 80,
             y: y - 5.4,
             width: 32,
             height: 7.4,
@@ -90,10 +90,10 @@ export function esperimento() {
             stroke: 'var(--line-2)',
             'stroke-width': 0.5,
           }),
-          scritta(150, y, breve[i]),
+          scritta(96, y, breve[i]),
         );
       } else {
-        pezzi.push(scritta(70, y, tr`nessun sostituto disponibile`, {'text-anchor': 'start', fill: 'var(--bright)'}));
+        pezzi.push(scritta(48, y, tr`nessun sostituto disponibile`, {'text-anchor': 'start', fill: 'var(--bright)'}));
       }
     }
     svg.replaceChildren(...pezzi);

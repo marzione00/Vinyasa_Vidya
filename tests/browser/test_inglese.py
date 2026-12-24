@@ -9,7 +9,8 @@ PAGINE = [
     'asana-kapotasana', 'asana-paschimottanasana', 'asana-trianga-mukhaikapada-paschimottanasana', 'asana-dhyana',
 ]  # fmt: skip
 ITALIANO = re.compile(
-    r'\b(?:che|con|dei|del|della|delle|degli|di|gli|il|le|nella|nel|dalla|più|perché|una|sono|è|ogni|da|seduti|assunta|ripetuto|bit di)\b', re.I
+    r'\b(?:che|con|dei|del|della|delle|degli|di|gli|il|le|nella|nel|dalla|più|perché|una|sono|è|ogni|da|seduti|assunta|ripetuto|bit di)\b',
+    re.I,
 )
 MANCANTI = "async () => [...(await import(new URL('../js/nucleo/lingua.mjs', location.href))).mancanti]"
 
