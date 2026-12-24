@@ -1,6 +1,6 @@
 """The site in a real browser: a local server for the whole run, a new visitor for every test.
 
-A test fails also when the page writes an error in the console. Pictures are taken only if the variable
+A test fails also when the page writes an error in the console or asks something of another site. Pictures are taken only if the variable
 VINYASA_FOTO names a folder.
 """
 
@@ -47,8 +47,16 @@ class Visita:
         self.sito = sito
         self.nome = nome
         self.errori = []
+        self.solo_interne = True
         self.p.on('pageerror', lambda e: self.errori.append(str(e)))
         self.p.on('console', lambda m: self.errori.append(m.text) if m.type == 'error' else None)
+        self.p.on('request', self.controlla)
+
+    def controlla(self, richiesta):
+        """The site asks nothing of other sites."""
+        origine = '/'.join(self.sito.split('/')[:3])
+        if self.solo_interne and not richiesta.url.startswith((f'{origine}/', 'blob:', 'data:')):
+            self.errori.append(f'request to {richiesta.url}')
 
     def vai(self, indirizzo, attesa=120):
         """Goes to an address of the site. The first time the page is loaded, then only the hash changes."""

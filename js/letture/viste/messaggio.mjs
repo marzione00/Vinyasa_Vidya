@@ -2,9 +2,10 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {figura} from '../../interfaccia/figure.mjs';
 import {GLIFI, asana} from '../../nucleo/repertorio.mjs';
-import {arrotonda} from '../../nucleo/testo.mjs';
+import {inBit, arrotonda} from '../../nucleo/testo.mjs';
 import {TONO} from './comune.mjs';
 import * as L from '../calcolo.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 export function automa(q, {lato = 420} = {}) {
   const d = L.distesa(q).map(a => a.k);
@@ -82,7 +83,7 @@ export function automa(q, {lato = 420} = {}) {
   return {
     host: h(
       'div',
-      {class: 'graph', role: 'img', 'aria-label': `Automa con ${N} stati e ${archi.length} passaggi`},
+      {class: 'graph', role: 'img', 'aria-label': tr`Automa con ${N} stati e ${archi.length} passaggi`},
       svg,
     ),
     illumina(n) {
@@ -92,23 +93,23 @@ export function automa(q, {lato = 420} = {}) {
       });
     },
     dati: [
-      ['Alfabeto', `${N} simboli`, `${d.length} passi eseguiti, ${archi.length} passaggi diversi`],
-      ['Entropia', `${arrotonda(H, 2)} bit`, `per posizione; il massimo, con questo alfabeto, è ${arrotonda(Hm, 2)}`],
+      [tr`Alfabeto`, tr`${N} simboli`, tr`${d.length} passi eseguiti, ${archi.length} passaggi diversi`],
+      [tr`Entropia`, inBit(H, 2), tr`per posizione; il massimo, con questo alfabeto, è ${arrotonda(Hm, 2)}`],
       ...(frasi
         ? [
             [
-              'Frasi nuove',
+              tr`Frasi nuove`,
               String(frasi),
-              `di Lempel e Ziv, su ${d.length} passi: ${frasi / d.length < 0.4 ? 'ripetitività elevata' : frasi / d.length < 0.8 ? 'ripetitività moderata' : 'ripetitività minima'}`,
+              tr`di Lempel e Ziv, su ${d.length} passi: ${frasi / d.length < 0.4 ? tr`ripetitività elevata` : frasi / d.length < 0.8 ? tr`ripetitività moderata` : tr`ripetitività minima`}`,
             ],
           ]
         : []),
       [
-        'Motivo',
-        m ? `${m.chiavi.length} āsana, ${m.dove.length} volte` : 'nessuno',
+        tr`Motivo`,
+        m ? tr`${m.chiavi.length} āsana, ${m.dove.length} volte` : 'nessuno',
         m
-          ? 'il passaggio la cui ripetizione consente il maggiore risparmio'
-          : 'nessun passaggio di due o più āsana ricorre più volte',
+          ? tr`il passaggio la cui ripetizione consente il maggiore risparmio`
+          : tr`nessun passaggio di due o più āsana ricorre più volte`,
       ],
     ],
   };

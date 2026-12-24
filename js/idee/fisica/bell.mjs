@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Due giocatori della stessa squadra, Anna e Bruno, vengono condotti in due stanze lontane, prive di ogni mezzo di comunicazione. A ciascuno un arbitro rivolge una di due domande, estratta a sorte e indicata con 0 oppure 1, alla quale si risponde sì o no. La squadra vince quando le due risposte coincidono, salvo che a entrambi sia stata rivolta la domanda 1: in tal caso vince quando le risposte sono diverse.',
   'Prima della separazione i giocatori possono concordare qualsiasi strategia e portare con sé qualunque appunto. Si tratta di stabilire quale frazione delle partite possano vincere.',
   {esperimento: true},
@@ -25,14 +26,14 @@ export const testo = [
   {titolo: 'La verifica sperimentale'},
   'La prima disuguaglianza di questo tipo fu ricavata da John Bell nel 1964, e si poneva il problema di stabilire quale delle due previsioni fosse corretta. Gli esperimenti via via più accurati di John Clauser, Alain Aspect e Anton Zeilinger diedero ragione alla meccanica quantistica e valsero ai tre autori il premio Nobel nel 2022. Nel 2015, a Delft, le misure su due elettroni distanti 1,3 chilometri furono eseguite in un intervallo così breve da escludere anche uno scambio di segnali alla velocità della luce. Il risultato, tradotto nei termini del gioco, fu dell’80 per cento circa su 245 prove.',
   'Il fenomeno non consente in alcun modo la trasmissione di messaggi. Considerate isolatamente, le risposte di Bruno formano una successione casuale di sì e di no, indipendente dalle scelte di Anna; la correlazione si manifesta soltanto quando i due elenchi vengono confrontati.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'A ogni torsione verso destra ne corrisponde una verso sinistra, con lo stesso angolo e il verso opposto. La conoscenza di un lato determina quella dell’altro, e la correlazione è perfetta.',
   'Si tratta di una correlazione stabilita in anticipo da chi ha composto la sequenza, dunque di una strategia concordata, che nel gioco di Anna e Bruno non supererebbe il 75 per cento. Il criterio ha una portata più generale: quando un legame fra mente e corpo viene definito «quantistico», è legittimo domandare quale esperimento abbia oltrepassato quella soglia.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'B. Hensen e altri, Experimental loophole-free violation of a Bell inequality, 2015',
     'https://arxiv.org/abs/1508.05949',
@@ -42,7 +43,7 @@ export const fonti = [
     'https://www.scientificamerican.com/article/explorers-of-quantum-entanglement-win-2022-nobel-prize-in-physics/',
   ],
   ['Voce «Bell test», Wikipedia', 'https://en.wikipedia.org/wiki/Bell_test'],
-];
+]);
 
 /* ---------- a game for two ---------- */
 export const vince = (x, y, a, b) => (a === b) === !(x && y);
@@ -67,10 +68,15 @@ export const fotoni = (x, y, caso) => {
 };
 export function esperimento() {
   const r = [1, 1, 1, 1];
-  const CHI = ['Anna, domanda 0', 'Anna, domanda 1', 'Bruno, domanda 0', 'Bruno, domanda 1'];
+  const CHI = [tr`Anna, domanda 0`, tr`Anna, domanda 1`, tr`Bruno, domanda 0`, tr`Bruno, domanda 1`];
   const tasti = h('div', {class: 'answers'});
   const griglia = h('ol', {class: 'programs four'});
-  const barre = el('svg', {viewBox: '0 0 260 48', class: 'few', role: 'img', 'aria-label': 'Percentuale di vittorie'});
+  const barre = el('svg', {
+    viewBox: '0 0 260 48',
+    class: 'few',
+    role: 'img',
+    'aria-label': tr`Percentuale di vittorie`,
+  });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const esiti = [null, null];
   const mostra = () => {
@@ -80,7 +86,7 @@ export function esperimento() {
           'button',
           {
             type: 'button',
-            'aria-label': `${t}: risponde ${r[i] ? 'sì' : 'no'}. Cambia`,
+            'aria-label': tr`${t}: risponde ${r[i] ? tr`sì` : tr`no`}. Cambia`,
             onclick: () => {
               r[i] = 1 - r[i];
               esiti[0] = null;
@@ -88,7 +94,7 @@ export function esperimento() {
             },
           },
           h('span', {}, t),
-          h('strong', {}, r[i] ? 'sì' : 'no'),
+          h('strong', {}, r[i] ? tr`sì` : tr`no`),
         ),
       ),
     );
@@ -104,17 +110,17 @@ export function esperimento() {
         h(
           'li',
           {class: ok[i] ? 'fermo' : ''},
-          h('code', {}, `${x} e ${y}`),
-          h('span', {}, `${r[x] ? 'sì' : 'no'} e ${r[2 + y] ? 'sì' : 'no'}`),
-          h('span', {class: 'how'}, ok[i] ? 'vincono' : 'perdono'),
+          h('code', {}, tr`${x} e ${y}`),
+          h('span', {}, tr`${r[x] ? tr`sì` : tr`no`} e ${r[2 + y] ? tr`sì` : tr`no`}`),
+          h('span', {class: 'how'}, ok[i] ? tr`vincono` : tr`perdono`),
         ),
       ),
     );
     const X = p => 62 + p * 190;
     barre.replaceChildren(
       ...[
-        ['accordo', esiti[0], 'var(--gold)'],
-        ['fotoni', esiti[1], 'var(--campo)'],
+        [tr`accordo`, esiti[0], 'var(--gold)'],
+        [tr`fotoni`, esiti[1], 'var(--campo)'],
       ].flatMap(([t, p, c], i) => [
         scritta(58, 13 + i * 14, t, {'text-anchor': 'end'}),
         el('rect', {
@@ -140,21 +146,21 @@ export function esperimento() {
         'stroke-width': 0.7,
         'stroke-dasharray': '2 1.5',
       }),
-      scritta(X(0.75) + 4, 42, 'limite delle strategie, 75%', {'text-anchor': 'end'}),
+      scritta(X(0.75) + 4, 42, tr`limite delle strategie, 75%`, {'text-anchor': 'end'}),
     );
     const v = ok.filter(Boolean).length;
-    nota.textContent = `La strategia vince con ${v} coppie di domande su 4. ${v === 3 ? 'È il massimo possibile.' : 'Modificando una risposta si raggiunge il valore 3.'}${esiti[1] === null ? '' : ` Con i fotoni è stato vinto ${conArticolo('il', esiti[1] * 100, 1)} per cento delle partite; la previsione è 85,4.`}`;
+    nota.textContent = tr`La strategia vince con ${v} coppie di domande su 4. ${v === 3 ? tr`È il massimo possibile.` : tr`Modificando una risposta si raggiunge il valore 3.`}${esiti[1] === null ? '' : tr` Con i fotoni è stato vinto ${conArticolo('il', esiti[1] * 100, 1)} per cento delle partite; la previsione è 85,4.`}`;
   };
   mostra();
   return pannello(
     h('div', {}, tasti, griglia, barre),
     [
-      tasto('Mille partite con la strategia', () => {
+      tasto(tr`Mille partite con la strategia`, () => {
         esiti[0] = partite(1000, accordo(r));
         mostra();
       }),
       tasto(
-        'Mille partite con i fotoni',
+        tr`Mille partite con i fotoni`,
         () => {
           esiti[1] = partite(1000, fotoni);
           mostra();
@@ -167,7 +173,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Le risposte si modificano toccandole. Le strategie possibili sono sedici e possono essere esaminate tutte. I fotoni sono simulati al calcolatore secondo le probabilità della meccanica quantistica: il programma conosce entrambe le domande, informazione che ad Anna e a Bruno è preclusa.',
+        tr`Le risposte si modificano toccandole. Le strategie possibili sono sedici e possono essere esaminate tutte. I fotoni sono simulati al calcolatore secondo le probabilità della meccanica quantistica: il programma conosce entrambe le domande, informazione che ad Anna e a Bruno è preclusa.`,
       ),
     ],
   );

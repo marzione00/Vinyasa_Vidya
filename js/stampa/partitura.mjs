@@ -4,6 +4,7 @@
 import {GLIFI, asana} from '../nucleo/repertorio.mjs';
 import {dettaglio, respiri} from '../nucleo/tempi.mjs';
 import {PT, T6, M5, larghezza, righe} from './caratteri.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const ONDA = 4.2;
 const INCRESPO = 1.1;
@@ -107,7 +108,7 @@ export function partitura(q, {largo = Infinity, u = 1, col, nomi = true}) {
       e.py = y(e.x);
       n++;
       if (primo || j === 0) {
-        const t = primo ? e.s.t + (e.s.n > 1 ? `, ${e.s.n} volte` : '') : '';
+        const t = primo ? e.s.t + (e.s.n > 1 ? tr`, ${e.s.n} volte` : '') : '';
         if (t) {
           segni.push({
             q: 't',

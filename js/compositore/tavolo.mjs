@@ -6,6 +6,7 @@ import {glifo} from '../interfaccia/figure.mjs';
 import {asana} from '../nucleo/repertorio.mjs';
 import {quante, LIMITI} from '../nucleo/sequenza.mjs';
 import {durata, dettaglio, secondiSezione, totale} from '../nucleo/tempi.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const {cambia, ridisegna, scegli, scelta, sequenza} = stato;
 
@@ -16,7 +17,8 @@ export function intestazione() {
   const q = sequenza();
   if (document.activeElement !== $('titolo')) $('titolo').value = q.titolo;
   $('tempo').textContent = durata(totale(q));
-  $('conto').textContent = `${quante(q)} āsana in ${q.sezioni.length} ${q.sezioni.length === 1 ? 'parte' : 'parti'}`;
+  $('conto').textContent =
+    tr`${quante(q)} āsana in ${q.sezioni.length} ${q.sezioni.length === 1 ? tr`parte` : tr`parti`}`;
   $('annulla').disabled = !stato.siAnnulla();
   $('ripeti').disabled = !stato.siRipete();
 }
@@ -39,24 +41,24 @@ function testata(s, si) {
   return h(
     'header',
     {},
-    h('input', {type: 'text', value: s.t, maxlength: 120, 'aria-label': 'Titolo della parte', oninput: cambiaTitolo}),
+    h('input', {type: 'text', value: s.t, maxlength: 120, 'aria-label': tr`Titolo della parte`, oninput: cambiaTitolo}),
     h(
       'label',
       {},
-      'volte',
+      tr`volte`,
       h('input', {
         type: 'number',
         min: 1,
         max: LIMITI.ripetizioni,
         value: s.n,
-        'aria-label': 'Quante volte si ripete',
+        'aria-label': tr`Quante volte si ripete`,
         onchange: cambiaVolte,
       }),
     ),
     h('span', {class: 'time'}, durata(secondiSezione(s, sequenza().ritmo))),
-    comando('Sposta in su', '↑', () => azioni.spostaParte(si, si - 1), si === 0),
-    comando('Sposta in giù', '↓', () => azioni.spostaParte(si, si + 1), si === sequenza().sezioni.length - 1),
-    comando('Togli la parte', 'Togli', () => azioni.togliParte(si)),
+    comando(tr`Sposta in su`, '↑', () => azioni.spostaParte(si, si - 1), si === 0),
+    comando(tr`Sposta in giù`, '↓', () => azioni.spostaParte(si, si + 1), si === sequenza().sezioni.length - 1),
+    comando(tr`Togli la parte`, tr`Togli`, () => azioni.togliParte(si)),
   );
 }
 
@@ -74,7 +76,7 @@ export function disegnaTavolo() {
     t.append(
       h('span', {class: 'n'}, numero),
       h('span', {class: 'd'}, dettaglio(a)),
-      a.n ? h('span', {class: 'm', title: 'Ha una nota'}) : '',
+      a.n ? h('span', {class: 'm', title: tr`Ha una nota`}) : '',
     );
     return h('li', {}, t);
   };
@@ -88,21 +90,21 @@ export function disegnaTavolo() {
     ...sequenza().sezioni.map((s, si) =>
       h(
         'section',
-        {class: 'section', 'aria-label': s.t || 'Parte'},
+        {class: 'section', 'aria-label': s.t || tr`Parte`},
         testata(s, si),
         h(
           'ol',
           {class: 'row', 'data-s': si},
           s.a.length
             ? s.a.map((a, i) => casella(a, si, i))
-            : h('li', {class: 'hint'}, 'Scegli un’āsana dal repertorio, oppure trascinala qui.'),
+            : h('li', {class: 'hint'}, tr`Scegli un’āsana dal repertorio, oppure trascinala qui.`),
         ),
         s.x
           ? h('textarea', {
               rows: 2,
               maxlength: LIMITI.testoParte,
               value: s.x,
-              'aria-label': 'Testo della parte',
+              'aria-label': tr`Testo della parte`,
               oninput: cambiaTesto(s, si),
             })
           : null,
@@ -153,7 +155,7 @@ export function avviaTavolo({alTocco}) {
   };
   $('titolo').onchange = e => {
     if (e.target.value.trim()) return;
-    sequenza().titolo = 'Senza titolo';
+    sequenza().titolo = tr`Senza titolo`;
     stato.conserva();
     intestazione();
   };

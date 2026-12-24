@@ -2,6 +2,7 @@
 import {GLIFI} from '../nucleo/repertorio.mjs';
 import {el} from '../interfaccia/dom.mjs';
 import {PT} from './caratteri.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const FAMIGLIA = {title: 'Vidya Title', sans: 'Vidya Sans', mono: 'Vidya Mono'};
 /** The pages as SVG drawings. */
@@ -12,7 +13,7 @@ export const fogli = ({pagine, L, A}) =>
         viewBox: `0 0 ${L} ${A}`,
         role: 'img',
         class: L > A ? 'wide' : 'tall',
-        'aria-label': `Pagina ${i + 1} di ${pagine.length}`,
+        'aria-label': tr`Pagina ${i + 1} di ${pagine.length}`,
       }),
       segni,
     ),

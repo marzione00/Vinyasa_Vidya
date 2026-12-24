@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Dato un numero intero, lo si divida per due se è pari, lo si moltiplichi per tre e si aggiunga uno se è dispari, e si ripeta l’operazione sul risultato fino a ottenere 1. A partire da 6 si incontrano 3, 10, 5, 16, 8, 4, 2, e il procedimento termina in otto passi; a partire da 27 ne occorrono 111, e i valori intermedi raggiungono 9232.',
   'Il calcolo è stato eseguito per tutti i numeri inferiori a 2⁷¹, oltre duemila miliardi di miliardi, e ha sempre condotto a 1. Che ciò accada in ogni caso è l’enunciato della congettura di Collatz, tuttora priva di dimostrazione. Se un numero costituisse un’eccezione, il relativo programma proseguirebbe indefinitamente, e dalla sola osservazione dell’esecuzione non si potrebbe distinguere un’attesa lunga da un’attesa infinita.',
   {esperimento: true},
@@ -20,14 +21,14 @@ export const testo = [
   'L’idea di costruire un oggetto che differisca da ciascun elemento di un elenco in almeno un punto si deve a Georg Cantor, che se ne servì per dimostrare che i numeri reali sono più numerosi degli interi. Nel 1936 Alan Turing la applicò alle macchine. L’enunciato sulla fermata viene di solito attribuito a lui, ma uno studio recente ha precisato la vicenda: Turing dimostrò l’indecidibilità di due problemi equivalenti, mentre la denominazione e la forma qui riportata sono successive. Dallo stesso risultato si ricavano i [[godel|teoremi di incompletezza]] e il [[omega|numero Omega]].',
   {titolo: 'Le risposte parziali'},
   'Il teorema esclude un metodo valido per tutti i programmi e lascia aperta la possibilità di risposte parziali. Un programma che contenga soltanto ripetizioni in numero prestabilito si arresta sempre, e la proprietà è riconoscibile dal testo. Anche sulla congettura di Collatz esistono risultati parziali: nel 2019 Terence Tao ha dimostrato che quasi tutti i numeri, in un senso statistico preciso, scendono al di sotto di qualunque soglia che cresca all’infinito, per quanto lentamente. Fra «quasi tutti» e «tutti» la distanza rimane tuttavia incolmata.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Le sequenze del sito sono programmi della specie più semplice. Ogni parte si ripete un numero di volte stabilito in anticipo, cosicché la pratica termina sempre e la sua durata può essere calcolata prima dell’inizio.',
   'Non è prevista un’istruzione del tipo «ripeti finché il respiro è calmo», quale un insegnante può impartire a voce. La durata di una sequenza che la contenesse non sarebbe determinabile in anticipo.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'J. D. Hamkins, T. Nenu, Did Turing prove the undecidability of the halting problem?, 2024',
     'https://arxiv.org/pdf/2407.00680',
@@ -40,7 +41,7 @@ export const fonti = [
     'V. Angeltveit, An improved algorithm for checking the Collatz Conjecture, 2026',
     'https://arxiv.org/html/2602.10466v1',
   ],
-];
+]);
 
 /* ---------- does it stop? ---------- */
 export function grandine(n) {
@@ -56,14 +57,14 @@ export function esperimento() {
     viewBox: '0 0 260 112',
     class: 'few',
     role: 'img',
-    'aria-label': 'I valori della sequenza, passo dopo passo',
+    'aria-label': tr`I valori della sequenza, passo dopo passo`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const fila = h('p', {class: 'note'});
   const mostra = () => {
     const n = Math.floor(+campo.value);
     if (!(n >= 1 && n <= 999999)) {
-      nota.textContent = 'Inserisci un numero intero fra 1 e 999 999.';
+      nota.textContent = tr`Inserisci un numero intero fra 1 e 999 999.`;
       return;
     }
     const v = grandine(n);
@@ -83,9 +84,9 @@ export function esperimento() {
       ...(v.length <= 40 ? v.map((x, i) => el('circle', {cx: X(i), cy: Y(x), r: 1.3, fill: 'var(--campo)'})) : []),
       scritta(10, 109, '1', {'text-anchor': 'start'}),
       scritta(10, 10, inCifre(max), {'text-anchor': 'start'}),
-      scritta(250, 10, 'scala logaritmica', {'text-anchor': 'end'}),
+      scritta(250, 10, tr`scala logaritmica`, {'text-anchor': 'end'}),
     );
-    nota.textContent = `Da ${inCifre(n)} si raggiunge 1 in ${inCifre(v.length - 1)} ${v.length === 2 ? 'passo' : 'passi'}; il valore massimo è ${inCifre(max)}.`;
+    nota.textContent = tr`Da ${inCifre(n)} si raggiunge 1 in ${inCifre(v.length - 1)} ${v.length === 2 ? tr`passo` : tr`passi`}; il valore massimo è ${inCifre(max)}.`;
     fila.textContent =
       v
         .slice(0, 14)
@@ -99,7 +100,7 @@ export function esperimento() {
     step: 1,
     value: 27,
     inputmode: 'numeric',
-    'aria-label': 'Numero di partenza',
+    'aria-label': tr`Numero di partenza`,
     oninput: () => mostra(),
   });
   const lento = () => {
@@ -124,16 +125,16 @@ export function esperimento() {
   return pannello(
     svg,
     [
-      h('label', {class: 'slide text'}, h('span', {}, 'Partenza'), campo),
+      h('label', {class: 'slide text'}, h('span', {}, tr`Partenza`), campo),
       tasto(
-        'Più uno',
+        tr`Più uno`,
         () => {
           campo.value = Math.min(999999, Math.floor(+campo.value || 0) + 1);
           mostra();
         },
         true,
       ),
-      tasto('Il più lento sotto 10 000', lento),
+      tasto(tr`Il più lento sotto 10 000`, lento),
     ],
     [nota, fila],
   );

@@ -11,6 +11,7 @@ import {FORMATI, INCHIOSTRI, impagina} from '../../stampa/impagina.mjs';
 import {fogli} from '../../stampa/disegno.mjs';
 import {pdf} from '../../stampa/pdf.mjs';
 import {latex} from '../../stampa/latex.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 const COLONNE = {4: '4', 5: '5', 6: '6'};
 let stampa = {formato: 'scheda', colonne: 5, inchiostro: 'terra', schede: true};
@@ -29,16 +30,16 @@ export function caricaPreferenze() {
 export async function creaPdf() {
   const q = stato.sequenza();
   if (!quante(q)) {
-    avviso('La sequenza è vuota.');
+    avviso(tr`La sequenza è vuota.`);
     return;
   }
   try {
     const file = await pdf(impagina(q, stampa), {titolo: q.titolo, autore: q.autore});
     await scarica(`${nomeFile(q.titolo)}.pdf`, file);
-    avviso('PDF pronto.');
+    avviso(tr`PDF pronto.`);
   } catch (e) {
     console.error(e);
-    avviso('Il PDF non è stato creato. Ricarica la pagina e ripeti l’operazione.');
+    avviso(tr`Il PDF non è stato creato. Ricarica la pagina e ripeti l’operazione.`);
   }
 }
 function creaLatex() {
@@ -67,14 +68,14 @@ export function pannelloAnteprima(host) {
   const secondoCampo = {
     commentata: () =>
       campo(
-        'Testo delle schede',
-        menu({si: 'stampato', no: 'escluso'}, stampa.schede ? 'si' : 'no', v => cambia({schede: v === 'si'})),
+        tr`Testo delle schede`,
+        menu({si: tr`stampato`, no: tr`escluso`}, stampa.schede ? 'si' : 'no', v => cambia({schede: v === 'si'})),
       ),
     partitura: () => null,
   }[stampa.formato];
   const colonne = () =>
     campo(
-      'Figure per riga',
+      tr`Figure per riga`,
       menu(COLONNE, stampa.colonne, v => cambia({colonne: +v})),
     );
   const inchiostri = Object.fromEntries(Object.entries(INCHIOSTRI).map(([k, v]) => [k, v[0]]));
@@ -84,12 +85,12 @@ export function pannelloAnteprima(host) {
       'div',
       {class: 'fields'},
       campo(
-        'Formato',
+        tr`Formato`,
         menu(FORMATI, stampa.formato, v => cambia({formato: v})),
       ),
       (secondoCampo ?? colonne)(),
       campo(
-        'Inchiostro',
+        tr`Inchiostro`,
         menu(inchiostri, stampa.inchiostro, v => cambia({inchiostro: v})),
       ),
     ),
@@ -97,15 +98,15 @@ export function pannelloAnteprima(host) {
       ? h(
           'p',
           {class: 'note'},
-          `Questi segni non sono compresi nei caratteri del sito e nel PDF sono sostituiti da un punto interrogativo: ${ignoti}`,
+          tr`Questi segni non sono compresi nei caratteri del sito e nel PDF sono sostituiti da un punto interrogativo: ${ignoti}`,
         )
       : '',
     h('div', {class: 'preview'}, fogli(impagina(q, stampa))),
     h(
       'div',
       {class: 'tools'},
-      h('button', {type: 'button', class: 'primary', onclick: creaPdf}, 'Crea PDF'),
-      h('button', {type: 'button', onclick: creaLatex}, 'Sorgente LaTeX'),
+      h('button', {type: 'button', class: 'primary', onclick: creaPdf}, tr`Crea PDF`),
+      h('button', {type: 'button', onclick: creaLatex}, tr`Sorgente LaTeX`),
     ),
   );
 }

@@ -4,6 +4,7 @@ import {asana} from '../nucleo/repertorio.mjs';
 import {dettaglio} from '../nucleo/tempi.mjs';
 import {partitura} from '../stampa/partitura.mjs';
 import {disegna} from '../stampa/disegno.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 const COL = {
   ink: 'var(--gold)',
   nero: 'var(--ink)',
@@ -12,7 +13,7 @@ const COL = {
   spento: 'var(--spento)',
 };
 // tocca(n): a figure was chosen; verso: figure to bring to the middle; scala: pixels for a unit
-export function scorri(q, {tocca, scala = 3.6, verso = 0, nome = 'Partitura della sequenza'} = {}) {
+export function scorri(q, {tocca, scala = 3.6, verso = 0, nome = tr`Partitura della sequenza`} = {}) {
   const p = partitura(q, {u: 1, col: COL});
   const L = p.largo + 2;
   const svg = el('svg', {

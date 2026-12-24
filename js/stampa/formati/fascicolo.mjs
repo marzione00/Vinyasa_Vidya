@@ -4,6 +4,8 @@ import {quante} from '../../nucleo/sequenza.mjs';
 import {durata, secondiSezione, totale} from '../../nucleo/tempi.mjs';
 import {M5, S4, S6, T6, T7, larghezza, righe} from '../caratteri.mjs';
 import {A4, Foglio, GRIGIO} from '../foglio.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
+import {arrotonda} from '../../nucleo/testo.mjs';
 
 function intestazione(f, q) {
   const {sinistra, destra, giustezza} = f;
@@ -22,8 +24,8 @@ function intestazione(f, q) {
   f.y += 0.6;
   f.filetto(0.5, f.inchiostro);
   f.y += 5;
-  const ritmo = `${String(q.ritmo).replace('.', ',')} s per respiro`;
-  const dati = [q.autore, `${quante(q)} āsana`, durata(totale(q)), ritmo].filter(Boolean).join('  ·  ');
+  const ritmo = tr`${arrotonda(q.ritmo, 2)} s per respiro`;
+  const dati = [q.autore, tr`${quante(q)} āsana`, durata(totale(q)), ritmo].filter(Boolean).join('  ·  ');
   f.testo(dati, sinistra, f.y, M5, 8.2, GRIGIO);
   f.y += 4;
   if (!q.epigrafe) return;
@@ -54,7 +56,7 @@ function titoloParte(f, s, ritmo, dopo) {
     [sinistra, f.y - 1.8],
   ];
   f.segni.push({q: 'p', d: angolo, col: inchiostro});
-  const tempi = [s.n > 1 ? `${s.n} volte` : '', durata(secondiSezione(s, ritmo))].filter(Boolean).join(' · ');
+  const tempi = [s.n > 1 ? tr`${s.n} volte` : '', durata(secondiSezione(s, ritmo))].filter(Boolean).join(' · ');
   const libero = giustezza - larghezza(tempi, M5, 8.2) - 8;
   let titolo = s.t;
   while (titolo.length > 4 && larghezza(titolo, T6, 13.5) > libero) titolo = `${titolo.slice(0, -2)}…`;

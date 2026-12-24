@@ -1,8 +1,9 @@
 // La scacchiera senza due angoli.
 import {h} from '../../interfaccia/dom.mjs';
 import {tasto, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Una scacchiera di 64 caselle può essere ricoperta con 32 tessere del domino, ciascuna delle quali occupa due caselle adiacenti. Si eliminino due angoli opposti. Rimangono 62 caselle, lo spazio esatto per 31 tessere, e nel 1946 il filosofo Max Black propose il problema di stabilire se il ricoprimento sia ancora possibile.',
   'È opportuno compiere qualche tentativo prima di proseguire. Di norma si collocano 30 tessere e rimangono scoperte due caselle lontane fra loro, e la ripetizione della prova conduce allo stesso esito. Ne nasce il sospetto che il ricoprimento sia impossibile; il solo sospetto non esclude tuttavia che un tentativo più accorto possa riuscire, e le disposizioni possibili sono milioni.',
   {esperimento: true},
@@ -22,14 +23,14 @@ export const testo = [
   },
   {titolo: 'Il concetto di invariante'},
   'Si dice invariante una grandezza che si conserva mentre ogni altro elemento si trasforma. La sua individuazione permette di escludere in poche righe un numero sterminato di casi. In fisica svolgono questa funzione le leggi di conservazione; in questa raccolta un conteggio analogo stabilisce quanti decadimenti separino l’[[uranio|uranio dal piombo]].',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Le quattro forme di Prasārita Pādottānāsana si distinguono per la presa delle mani. Nel modello del corpo la flessione della schiena è identica in tutte e quattro e costituisce un invariante del gruppo.',
   'Ricercare che cosa rimanga costante nel passaggio da una posizione all’altra è un utile esercizio di osservazione. Nel corpo reale la costanza sarà soltanto approssimativa, e proprio lo scarto offre le informazioni più significative.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Voce «Mutilated chessboard problem», con il teorema di Gomory, Wikipedia',
     'https://en.wikipedia.org/wiki/Mutilated_chessboard_problem',
@@ -38,7 +39,7 @@ export const fonti = [
     'L. C. Paulson, A Simple Formalization and Proof for the Mutilated Chess Board, 1996',
     'https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-394.pdf',
   ],
-];
+]);
 
 /* ---------- the chessboard ---------- */
 export function esperimento() {
@@ -87,7 +88,7 @@ export function esperimento() {
           onkeydown: freccia,
         }),
   );
-  const campo = h('div', {class: 'chess', role: 'group', 'aria-label': 'Scacchiera priva di due angoli'}, celle);
+  const campo = h('div', {class: 'chess', role: 'group', 'aria-label': tr`Scacchiera priva di due angoli`}, celle);
   const mostra = () => {
     let a = 0;
     let b = 0;
@@ -99,12 +100,12 @@ export function esperimento() {
       e.setAttribute('aria-pressed', i === presa);
       e.setAttribute(
         'aria-label',
-        `riga ${(i >> 3) + 1}, colonna ${(i % 8) + 1}, ${chiara(i) ? 'chiara' : 'scura'}${lato ? ', coperta' : ''}`,
+        tr`riga ${(i >> 3) + 1}, colonna ${(i % 8) + 1}, ${chiara(i) ? tr`chiara` : tr`scura`}${lato ? tr`, coperta` : ''}`,
       );
       if (!lato) chiara(i) ? a++ : b++;
     });
     const n = tessere.size / 2;
-    nota.textContent = `Tessere ${n} su 31. Caselle scoperte: ${a} chiare e ${b} scure. Differenza ${b - a}.${n === 30 ? ' Le ultime due caselle hanno lo stesso colore e nessuna tessera può coprirle.' : giocata ? '' : ' Per collocare una tessera si toccano due caselle adiacenti; per rimuoverla si tocca la tessera.'}`;
+    nota.textContent = tr`Tessere ${n} su 31. Caselle scoperte: ${a} chiare e ${b} scure. Differenza ${b - a}.${n === 30 ? tr` Le ultime due caselle hanno lo stesso colore e nessuna tessera può coprirle.` : giocata ? '' : tr` Per collocare una tessera si toccano due caselle adiacenti; per rimuoverla si tocca la tessera.`}`;
   };
   // Fills as far as possible: chooses each time a free square with the fewest free neighbours.
   const riempi = () => {
@@ -132,8 +133,8 @@ export function esperimento() {
   return pannello(
     campo,
     [
-      tasto('Ricopri quanto possibile', riempi, true),
-      tasto('Rimuovi le tessere', () => {
+      tasto(tr`Ricopri quanto possibile`, riempi, true),
+      tasto(tr`Rimuovi le tessere`, () => {
         tessere.clear();
         presa = -1;
         mostra();

@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Due persone sedute l’una accanto all’altra cominciano a inspirare nello stesso istante. La prima completa un respiro ogni 10 secondi, la seconda ogni 6, e si intende stabilire dopo quanto tempo le due inspirazioni torneranno a coincidere. Occorre determinare il più piccolo multiplo comune a 10 e a 6. Per numeri così piccoli il risultato, 30, è immediato; per numeri grandi si dispone di un procedimento descritto da Euclide nel settimo libro degli Elementi, che i calcolatori eseguono tuttora, per esempio nei protocolli crittografici che proteggono gli acquisti in rete.',
   {titolo: 'Il massimo comune divisore'},
   'Il procedimento determina il più grande numero che divide entrambi, dal quale il multiplo si ricava immediatamente. Si divide il maggiore per il minore, quindi il minore per il resto, e si ripete l’operazione finché il resto è nullo.',
@@ -25,19 +26,19 @@ export const testo = [
   },
   {titolo: 'L’efficienza'},
   'Dopo due passi il numero maggiore si è ridotto a meno della metà. Il resto r è infatti minore di b, e se b non supera la metà di a la proprietà è immediata; se la supera, b è contenuto in a una sola volta e il resto a − b è minore della metà di a. Per due numeri di cento cifre sono quindi sufficienti meno di settecento divisioni, laddove la ricerca dei divisori uno per uno richiederebbe un tempo superiore all’età dell’universo.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Nella conduzione di un gruppo i respiri dei partecipanti hanno durate diverse. Con durate di 4 e 6 secondi le inspirazioni coincidono ogni 12, con durate di 5 e 7 soltanto ogni 35.',
   'Poiché la respirazione non ha la regolarità di un orologio, nella realtà la coincidenza è approssimativa. Il calcolo spiega tuttavia perché alcune coppie di ritmi appaiano concordi e altre discordanti.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Euclide, Elementi, libro VII, proposizione 2, edizione di D. E. Joyce',
     'https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html',
   ],
-];
+]);
 
 /* ---------- Euclid ---------- */
 export function euclide(a, b) {
@@ -49,8 +50,8 @@ export function euclide(a, b) {
   return {passi: v, mcd: a};
 }
 export function esperimento() {
-  const svg = el('svg', {viewBox: '0 0 260 118', role: 'img', 'aria-label': 'Rettangolo diviso in quadrati'});
-  const onde = el('svg', {viewBox: '0 0 260 44', class: 'few', role: 'img', 'aria-label': 'Due respiri a confronto'});
+  const svg = el('svg', {viewBox: '0 0 260 118', role: 'img', 'aria-label': tr`Rettangolo diviso in quadrati`});
+  const onde = el('svg', {viewBox: '0 0 260 44', class: 'few', role: 'img', 'aria-label': tr`Due respiri a confronto`});
   const conti = h('ol', {class: 'sums'});
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const mostra = () => {
@@ -127,10 +128,10 @@ export function esperimento() {
       scritta(6, 42, '0 s', {'text-anchor': 'start'}),
       scritta(254, 42, `${inCifre(m)} s`, {'text-anchor': 'end'}),
     );
-    nota.textContent = `Massimo comune divisore ${mcd}, minimo comune multiplo ${inCifre(m)}. Le due inspirazioni coincidono nuovamente dopo ${inCifre(m)} secondi, corrispondenti a ${inCifre(m / A.v)} ${m / A.v === 1 ? 'respiro' : 'respiri'} della prima persona e a ${inCifre(m / B.v)} della seconda.`;
+    nota.textContent = tr`Massimo comune divisore ${mcd}, minimo comune multiplo ${inCifre(m)}. Le due inspirazioni coincidono nuovamente dopo ${inCifre(m)} secondi, corrispondenti a ${inCifre(m / A.v)} ${m / A.v === 1 ? tr`respiro` : tr`respiri`} della prima persona e a ${inCifre(m / B.v)} della seconda.`;
   };
-  const A = cursore('Primo respiro', {min: 2, max: 30, v: 10, mostra: x => `${x} s`, cambia: () => mostra()});
-  const B = cursore('Secondo respiro', {min: 2, max: 30, v: 6, mostra: x => `${x} s`, cambia: () => mostra()});
+  const A = cursore(tr`Primo respiro`, {min: 2, max: 30, v: 10, mostra: x => `${x} s`, cambia: () => mostra()});
+  const B = cursore(tr`Secondo respiro`, {min: 2, max: 30, v: 6, mostra: x => `${x} s`, cambia: () => mostra()});
   mostra();
   return pannello(h('div', {}, svg, onde), [A.host, B.host], [nota, conti]);
 }

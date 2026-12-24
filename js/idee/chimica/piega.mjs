@@ -5,8 +5,9 @@ import {inCifre} from '../../nucleo/testo.mjs';
 import {blocco} from '../../contenuti/blocchi.mjs';
 import {una} from '../../letture/calcolo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Una molecola di RNA è un filamento lungo e sottile, che raramente si presenta disteso. Alcune delle sue basi si attraggono a coppie, A con U e G con C, e i legami così formati ripiegano il filamento su sé stesso. Dalla forma risultante dipende la funzione della molecola. Poiché la successione delle basi si determina con relativa facilità, mentre la forma è difficile da osservare, risulta di grande interesse poterla calcolare.',
   'Un primo criterio consiste nel ricercare la forma con il massimo numero di coppie. Un’elencazione completa è impraticabile: per una catena di 76 basi, quante ne contiene un piccolo RNA di trasporto, se ogni base potesse legarsi con ogni altra le forme sarebbero dell’ordine di un milione di miliardi di miliardi. Nel 1978 Ruth Nussinov, con Pieczenik, Griggs e Kleitman, dimostrò che sono sufficienti alcune centinaia di migliaia di operazioni.',
   {titolo: 'La scomposizione in sottoproblemi'},
@@ -30,13 +31,13 @@ export const testo = [
   {titolo: 'Il costo del calcolo'},
   'La tabella contiene una casella per ogni tratto, e il numero dei tratti è circa la metà del quadrato della lunghezza. Per calcolare una casella occorre esaminare un numero di suddivisioni non superiore a quello delle basi. Il numero delle operazioni cresce pertanto come il cubo della lunghezza: al raddoppiare della catena si moltiplica per otto, laddove il numero delle forme si moltiplicherebbe per miliardi. Il metodo, che consiste nel risolvere una sola volta ogni sottoproblema conservandone il risultato, prende il nome di programmazione dinamica. Vi ricorrono anche il calcolo dei [[metri|metri sanscriti]] e quello dell’[[commesso|ordine più breve]].',
   'I programmi attualmente impiegati in biologia mantengono lo schema e ne modificano il criterio: anziché rendere massimo il numero delle coppie, rendono minima l’energia, con valori determinati sperimentalmente per ogni tipo di legame e di ansa. Una delle regole è tuttavia già presente in questa versione: fra due basi legate devono rimanerne almeno tre libere, poiché la curvatura del filamento richiede uno spazio minimo.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Il sito applica lo stesso algoritmo alle sequenze, associando due āsana uguali quando ne siano separate almeno altre tre. In Sūrya Namaskāra A si ottengono quattro coppie annidate attorno a tre posizioni libere, configurazione che in biologia prende il nome di forcina.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'R. Nussinov, G. Pieczenik, J. R. Griggs, D. J. Kleitman, Algorithms for Loop Matchings, 1978',
     'https://doi.org/10.1137/0135006',
@@ -49,7 +50,7 @@ export const fonti = [
     'Regole per le anse a forcina, Università di Rochester',
     'https://rna.urmc.rochester.edu/NNDB/rna_1999/rna_1999_hairpin_loops.html',
   ],
-];
+]);
 
 /* ---------- Nussinov, one box at a time ---------- */
 export function tabella(n, lega, ansa = 3) {
@@ -63,19 +64,19 @@ export function tabella(n, lega, ansa = 3) {
       const j = i + l;
       const si = l > ansa && lega(i, j);
       let m = v(i + 1, j);
-      let come = [`la base ${i + 1} rimane libera`];
+      let come = [tr`la base ${i + 1} rimane libera`];
       if (v(i, j - 1) > m) {
         m = v(i, j - 1);
-        come = [`la base ${j + 1} rimane libera`];
+        come = [tr`la base ${j + 1} rimane libera`];
       }
       if (si && v(i + 1, j - 1) + 1 > m) {
         m = v(i + 1, j - 1) + 1;
-        come = [`le basi ${i + 1} e ${j + 1} si legano`];
+        come = [tr`le basi ${i + 1} e ${j + 1} si legano`];
       }
       for (let k = i + 1; k < j - 1; k++) {
         if (v(i, k) + v(k + 1, j) > m) {
           m = v(i, k) + v(k + 1, j);
-          come = [`il tratto si suddivide dopo la base ${k + 1}`];
+          come = [tr`il tratto si suddivide dopo la base ${k + 1}`];
         }
       }
       N[i][j] = m;
@@ -125,7 +126,7 @@ export function esperimento() {
     maxlength: 22,
     spellcheck: false,
     autocapitalize: 'characters',
-    'aria-label': 'Sequenza di RNA',
+    'aria-label': tr`Sequenza di RNA`,
     oninput: () => {
       testo.value = testo.value
         .toUpperCase()
@@ -134,9 +135,9 @@ export function esperimento() {
       if (testo.value.length > 4) prepara();
     },
   });
-  const campo = h('label', {class: 'slide text'}, h('span', {}, 'Basi'), testo);
-  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': 'Catena'});
-  const avanti = cursore('Caselle riempite', {
+  const campo = h('label', {class: 'slide text'}, h('span', {}, tr`Basi`), testo);
+  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Catena`});
+  const avanti = cursore(tr`Caselle riempite`, {
     min: 0,
     max: 10,
     v: 0,
@@ -160,14 +161,13 @@ export function esperimento() {
     archi.setAttribute('visibility', x === t.fila.length ? 'visible' : 'hidden');
     avanti.metti(x);
     if (!x) {
-      nota.textContent =
-        'Ogni casella corrisponde a un tratto della catena, del quale la riga indica l’inizio e la colonna la fine.';
+      nota.textContent = tr`Ogni casella corrisponde a un tratto della catena, del quale la riga indica l’inizio e la colonna la fine.`;
     } else {
       const [i, j, v, come] = t.fila[x - 1];
       nota.textContent =
         x === t.fila.length
-          ? `Tabella completa: ${v} ${v === 1 ? 'coppia' : 'coppie'} al massimo. Gli archi rappresentano una delle forme che le contengono.`
-          : `Tratto da ${i + 1} a ${j + 1}: ${v} ${v === 1 ? 'coppia' : 'coppie'}, perché ${come}.`;
+          ? tr`Tabella completa: ${v} ${v === 1 ? tr`coppia` : tr`coppie`} al massimo. Gli archi rappresentano una delle forme che le contengono.`
+          : tr`Tratto da ${i + 1} a ${j + 1}: ${v} ${v === 1 ? tr`coppia` : tr`coppie`}, perché ${come}.`;
     }
   };
   const prepara = () => {
@@ -181,7 +181,7 @@ export function esperimento() {
     const svg = el('svg', {
       viewBox: `0 0 ${n * P + 16} ${n * P + su + 6}`,
       role: 'img',
-      'aria-label': `Tabella di ${n} per ${n} caselle`,
+      'aria-label': tr`Tabella di ${n} per ${n} caselle`,
     });
     const X = j => 12 + j * P;
     const Y = i => su + i * P;
@@ -197,7 +197,7 @@ export function esperimento() {
     );
     svg.append(archi);
     const segno = (k, x, y) => {
-      if (modo === 'rna') return scritta(x, y - 1.6, k, {'font-size': 5.4, fill: 'var(--bright)'});
+      if (modo === 'rna') return scritta(x, y - 1.6, k, {'font-size': 6, fill: 'var(--bright)'});
       const G = GLIFI.g[k];
       const z = 8 / GLIFI.h;
       return el('g', {transform: `translate(${x} ${y}) scale(${z})`, fill: 'var(--gold)'}, el('path', {d: G.a}));
@@ -207,7 +207,7 @@ export function esperimento() {
         segno(k, X(i) + P / 2, su - 0.6),
         segno(k, 6, Y(i) + P - 1),
         el('rect', {x: X(i), y: Y(i), width: P, height: P, fill: 'var(--line-2)', 'fill-opacity': 0.25}),
-        scritta(X(i) + P / 2, Y(i) + P / 2 + 1.4, i + 1, {'font-size': 3.6, fill: 'var(--muted)'}),
+        scritta(X(i) + P / 2, Y(i) + P / 2 + 1.8, i + 1, {'font-size': 5, fill: 'var(--muted)'}),
       ),
     );
     celle = t.fila.map(([i, j]) => {
@@ -221,14 +221,14 @@ export function esperimento() {
         stroke: 'var(--line-2)',
         'stroke-width': 0.25,
       });
-      const s = scritta(X(j) + P / 2, Y(i) + P / 2 + 1.6, '', {'font-size': 4.6, fill: 'var(--bright)'});
+      const s = scritta(X(j) + P / 2, Y(i) + P / 2 + 1.8, '', {'font-size': 5.2, fill: 'var(--bright)'});
       svg.append(r, s);
       return [r, s];
     });
     riquadro.replaceChildren(svg);
     const i = avanti.host.querySelector('input');
     i.max = t.fila.length;
-    conto.textContent = `Le forme ammesse per questa catena sono ${inCifre(t.forme)}; le caselle da calcolare ${inCifre(t.fila.length)}. All’aumentare della lunghezza le prime crescono in modo esponenziale, le seconde come il quadrato.`;
+    conto.textContent = tr`Le forme ammesse per questa catena sono ${inCifre(t.forme)}; le caselle da calcolare ${inCifre(t.fila.length)}. All’aumentare della lunghezza le prime crescono in modo esponenziale, le seconde come il quadrato.`;
     scelta.replaceChildren(
       ...[
         ['rna', 'RNA'],
@@ -258,7 +258,7 @@ export function esperimento() {
       campo,
       avanti.host,
       tasto(
-        'Riempi',
+        tr`Riempi`,
         () => {
           ferma?.();
           if (quieto()) return riempi(t.fila.length);
@@ -275,7 +275,7 @@ export function esperimento() {
         },
         true,
       ),
-      tasto('Un passo', () => {
+      tasto(tr`Un passo`, () => {
         ferma?.();
         riempi(Math.min(t.fila.length, fatte + 1));
       }),

@@ -2,6 +2,7 @@
 import {SCHEDE, asana} from './repertorio.mjs';
 import {quante} from './sequenza.mjs';
 import {secondi, totale} from './tempi.mjs';
+import {tr} from './lingua.mjs';
 
 const RIPOSI = [
   'balasana',
@@ -74,7 +75,7 @@ export function analizza(q) {
     tempi.set(e.z.f, (tempi.get(e.z.f) ?? 0) + e.sec);
     if (!viste.has(e.a.k) && mancaPreparazione(e, fila.slice(0, n))) {
       avvisi.push({
-        t: `Prima di ${e.z.n} potrebbe essere necessaria una preparazione.`,
+        t: tr`Prima di ${e.z.n} potrebbe essere necessaria una preparazione.`,
         k: scheda.p[0],
         s: e.s,
         i: e.i,
@@ -82,18 +83,18 @@ export function analizza(q) {
     }
     viste.add(e.a.k);
     if (mancaCompenso(e, fila.slice(n + 1, n + 1 + DOPO))) {
-      avvisi.push({t: `Dopo ${e.z.n} manca una posizione di compensazione.`, k: scheda.q[0], s: e.s, i: e.i + 1});
+      avvisi.push({t: tr`Dopo ${e.z.n} manca una posizione di compensazione.`, k: scheda.q[0], s: e.s, i: e.i + 1});
     }
   });
   for (const [k, l] of contaLati(fila)) {
     if (l.d === l.s) continue;
-    const dove = l.d > l.s ? 'più volte a destra' : 'più volte a sinistra';
-    avvisi.push({t: `${asana(k).n} compare ${dove}.`, k, s: l.prima.s, i: l.prima.i + 1, l: l.d > l.s ? 's' : 'd'});
+    const dove = l.d > l.s ? tr`più volte a destra` : tr`più volte a sinistra`;
+    avvisi.push({t: tr`${asana(k).n} compare ${dove}.`, k, s: l.prima.s, i: l.prima.i + 1, l: l.d > l.s ? 's' : 'd'});
   }
   const ultima = fila.at(-1);
   const tot = totale(q);
   if (tot > LUNGA && ultima.a.k !== 'savasana') {
-    const t = 'La sequenza termina senza un riposo in Śavāsana.';
+    const t = tr`La sequenza termina senza un riposo in Śavāsana.`;
     avvisi.push({t, k: 'savasana', s: ultima.s, i: ultima.i + 1, m: 5});
   }
   return {

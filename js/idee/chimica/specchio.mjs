@@ -3,8 +3,9 @@ import {h, el} from '../../interfaccia/dom.mjs';
 import {GLIFI} from '../../nucleo/repertorio.mjs';
 import {conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Nel 1848 Louis Pasteur, allora venticinquenne, esaminava con una lente i cristalli di un sale dell’acido tartarico. Constatò che erano di due specie, identiche in tutto fuorché nel verso, essendo gli uni l’immagine speculare degli altri. Dopo averli separati uno per uno con una pinzetta, sciolse in acqua i due campioni e osservò che le soluzioni facevano ruotare la luce polarizzata in versi opposti. Ne concluse che la differenza risiedeva nelle molecole stesse.',
   'Si dice oggi chirale, dal greco cheir, «mano», un oggetto non sovrapponibile alla propria immagine speculare. Le due forme di una molecola chirale si chiamano enantiomeri. Pur possedendo gli stessi atomi e gli stessi legami, esse vengono distinte dagli organismi viventi: una delle forme del carvone ha odore di menta, l’altra di cumino dei prati.',
   'Che una mano destra non possa trasformarsi in una sinistra appare evidente; meno agevole è dimostrarlo, poiché i movimenti possibili sono infiniti e non possono essere esaminati uno per uno. Conviene affrontare dapprima il problema nel piano, considerando una figura ritagliata nella carta che può scorrere e ruotare sul tavolo senza essere capovolta.',
@@ -20,13 +21,13 @@ export const testo = [
   },
   {titolo: 'Dal piano alle molecole'},
   'Nello spazio il ragionamento procede in modo analogo e conduce a una condizione più ampia. Un oggetto è chirale quando è privo di piani di simmetria, di centri di inversione e di assi di rotoriflessione, ossia di ogni simmetria che inverta il verso. È questa la definizione adottata dalla IUPAC, l’unione internazionale dei chimici. La soddisfano una mano, una vite e l’acido tartarico di Pasteur, mentre non la soddisfano una sfera o una comune forchetta.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Il saluto della Scuola di Bihar si compone di due mezzi giri, nei quali è portata indietro prima l’una e poi l’altra gamba. Ciascun mezzo giro è assimilabile a una figura priva di asse di simmetria, della quale il secondo costituisce l’immagine speculare. Poiché nessuno dei due può sostituire l’altro, il giro è completo soltanto quando sono stati eseguiti entrambi.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Pasteur’s Discovery of Enantiomers, OpenStax, Organic Chemistry',
     'https://openstax.org/books/organic-chemistry/pages/5-4-pasteurs-discovery-of-enantiomers',
@@ -36,7 +37,7 @@ export const fonti = [
     'Stereoisomerism and Smell, LibreTexts',
     'https://chem.libretexts.org/Ancillary_Materials/Exemplars_and_Case_Studies/Exemplars/Foods/Stereoisomerism_and_Smell',
   ],
-];
+]);
 
 /* ---------- a figure and its mirror image ---------- */
 const LATO = 150;
@@ -93,13 +94,13 @@ function sagoma(k) {
 }
 export function esperimento() {
   const FIG = [
-    ['trikonasana', 'Figura asimmetrica'],
-    ['tadasana', 'Figura simmetrica'],
+    ['trikonasana', tr`Figura asimmetrica`],
+    ['tadasana', tr`Figura simmetrica`],
   ];
   const svg = el('svg', {
-    viewBox: '-80 -76 160 176',
+    viewBox: '-80 -76 160 178',
     role: 'img',
-    'aria-label': 'Una figura e la sua immagine speculare, sottoposta a rotazione',
+    'aria-label': tr`Una figura e la sua immagine speculare, sottoposta a rotazione`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   let s;
@@ -122,8 +123,8 @@ export function esperimento() {
       'stroke-width': 0.4,
       'stroke-dasharray': '1 2',
     }),
-    scritta(74, 71.4, '100%', {'text-anchor': 'end', 'font-size': 3.4, y: 68.6}),
-    scritta(-72, 98, 'area comune, al variare dell’angolo', {'text-anchor': 'start', 'font-size': 3.6}),
+    scritta(74, 67.8, '100%', {'text-anchor': 'end', 'font-size': 5.2}),
+    scritta(-72, 99, tr`area comune, al variare dell’angolo`, {'text-anchor': 'start', 'font-size': 5.2}),
     curva,
     punto,
   );
@@ -133,10 +134,10 @@ export function esperimento() {
     punto.setAttribute('cx', X(a));
     punto.setAttribute('cy', Y(v));
     const m = Math.max(...s.giri);
-    nota.textContent = `Con un angolo di ${a} gradi l’area comune alle due figure è pari ${conArticolo('al', v * 100)} per cento. Il massimo, su tutti gli angoli, è ${conArticolo('il', m * 100)} per cento${m > 0.97 ? ': la figura possiede un asse di simmetria e coincide con la propria immagine.' : ': la sovrapposizione completa è impossibile.'}`;
+    nota.textContent = tr`Con un angolo di ${a} gradi l’area comune alle due figure è pari ${conArticolo('al', v * 100)} per cento. Il massimo, su tutti gli angoli, è ${conArticolo('il', m * 100)} per cento${m > 0.97 ? tr`: la figura possiede un asse di simmetria e coincide con la propria immagine.` : tr`: la sovrapposizione completa è impossibile.`}`;
   };
-  const ang = cursore('Rotazione', {min: -180, max: 180, passo: 3, v: 0, mostra: a => `${a}°`, cambia: gira});
-  const sceglie = h('div', {class: 'chips', role: 'group', 'aria-label': 'Figura'});
+  const ang = cursore(tr`Rotazione`, {min: -180, max: 180, passo: 3, v: 0, mostra: a => `${a}°`, cambia: gira});
+  const sceglie = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Figura`});
   const scegli = k => {
     s = sagoma(k);
     for (const g of [A, B]) g.replaceChildren(...[s.G.a, s.G.b].filter(Boolean).map(d => el('path', {d})));
@@ -156,7 +157,7 @@ export function esperimento() {
     [
       sceglie,
       ang.host,
-      tasto('Determina l’angolo ottimale', () => {
+      tasto(tr`Determina l’angolo ottimale`, () => {
         const i = s.giri.indexOf(Math.max(...s.giri));
         const a = i * 3 - 180;
         ang.metti(a);
@@ -168,7 +169,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In oro la figura, a contorno la sua immagine speculare, con i baricentri sovrapposti. È sufficiente esaminare questa disposizione, poiché due figure coincidenti hanno necessariamente lo stesso baricentro.',
+        tr`In oro la figura, a contorno la sua immagine speculare, con i baricentri sovrapposti. È sufficiente esaminare questa disposizione, poiché due figure coincidenti hanno necessariamente lo stesso baricentro.`,
       ),
     ],
   );

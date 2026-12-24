@@ -1,6 +1,7 @@
 // The repertoire: names, families, figures and cards of the asanas, from the files that tools/ generates.
 import {leggiJson} from './config.mjs';
 import {piega} from './testo.mjs';
+import {caricaParole, tr} from './lingua.mjs';
 
 /** @type {import('../tipi').Asana[]} */
 export let REP;
@@ -12,21 +13,21 @@ export let FAMIGLIE;
 export let SCHEDE;
 
 export const DRSTI = {
-  N: ['nāsāgre', 'punta del naso'],
-  B: ['bhrūmadhye', 'fra le sopracciglia'],
-  P: ['pādayoragre', 'dita dei piedi'],
-  H: ['hastāgre', 'mano'],
-  L: ['pārśva', 'di lato'],
-  U: ['ūrdhvā', 'in alto'],
-  A: ['aṅguṣṭhamadhye', 'pollici'],
-  V: ['nābhicakre', 'ombelico'],
+  N: ['nāsāgre', tr`punta del naso`],
+  B: ['bhrūmadhye', tr`fra le sopracciglia`],
+  P: ['pādayoragre', tr`dita dei piedi`],
+  H: ['hastāgre', tr`mano`],
+  L: ['pārśva', tr`di lato`],
+  U: ['ūrdhvā', tr`in alto`],
+  A: ['aṅguṣṭhamadhye', tr`pollici`],
+  V: ['nābhicakre', tr`ombelico`],
 };
-export const LIVELLI = {1: 'base', 2: 'intermedio', 3: 'avanzato'};
+export const LIVELLI = {1: tr`base`, 2: tr`intermedio`, 3: tr`avanzato`};
 export const SERIE = {
-  p: 'Ashtanga, posizioni in piedi',
-  1: 'Ashtanga, prima serie',
-  2: 'Ashtanga, serie intermedia',
-  F: 'Ashtanga, chiusura',
+  p: tr`Ashtanga, posizioni in piedi`,
+  1: tr`Ashtanga, prima serie`,
+  2: tr`Ashtanga, serie intermedia`,
+  F: tr`Ashtanga, chiusura`,
 };
 
 /** @type {Map<string, import('../tipi').Asana>} */
@@ -56,6 +57,15 @@ export function installa({repertorio, glifi, schede}) {
     g.a = distendi(g.a);
     if (g.b) g.b = distendi(g.b);
   }
+  // The names and the cards in the language of the page.
+  FAMIGLIE = FAMIGLIE.map(f => tr(f));
+  for (const a of REP) {
+    a.i = tr(a.i);
+    const s = SCHEDE[a.k];
+    s.s = tr(s.s);
+    s.c = tr(s.c);
+    if (s.o) s.o = tr(s.o);
+  }
   indice.clear();
   REP.forEach(a => indice.set(a.k, a));
 }
@@ -64,6 +74,7 @@ export async function caricaRepertorio() {
   const [repertorio, glifi, schede] = await Promise.all(
     ['repertorio.json', 'glifi.json', 'schede.json'].map(leggiJson),
   );
+  await caricaParole('repertorio');
   installa({repertorio, glifi, schede});
 }
 

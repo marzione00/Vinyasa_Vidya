@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Si lanci ripetutamente una moneta, annotando 1 per la testa e 0 per la croce, fino a quando la successione di cifre costituisca un programma completo per un determinato calcolatore, e si avvii il programma così ottenuto. Alcuni programmi si arrestano, altri proseguono senza fine. La probabilità che il programma ottenuto si arresti è un numero compreso fra 0 e 1, che Gregory Chaitin definì nel 1975 e chiamò Omega.',
   'La definizione è univoca e il numero esiste, con le sue infinite cifre, ciascuna delle quali è 0 oppure 1. Nessun programma può tuttavia generarle, e nessun sistema di assiomi può stabilirne più di una quantità finita.',
   {titolo: 'Il peso di un programma'},
@@ -36,14 +37,14 @@ export const testo = [
   'Si ritrova in questo modo l’[[godel|incompletezza di Gödel]]. Mentre Gödel costruisce un singolo enunciato che si sottrae agli assiomi, Omega ne fornisce infiniti e ne rende manifesta la ragione: gli assiomi contengono una quantità limitata di informazione, e le cifre di Omega ne richiedono una quantità illimitata.',
   {titolo: 'Sessantaquattro cifre'},
   'L’incalcolabilità di Omega non preclude la conoscenza delle prime cifre. Nel 2002 Calude, Dinneen e Shu, per un linguaggio di loro scelta, esaminarono uno per uno i programmi più brevi, dimostrarono quali si arrestano e ricavarono le prime 64 cifre, che cominciano con 0000001000000100. La determinazione delle successive richiede dimostrazioni sempre nuove e, oltre un certo punto, assiomi ulteriori rispetto a quelli di cui si dispone.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Le diciassette posizioni in piedi sono tutte diverse, e per un programma di compressione costituirebbero un messaggio non abbreviabile. Chi conosce l’Ashtanga le riassume in poche parole, «le posizioni in piedi della prima serie», in quanto l’elenco è reperibile in un libro.',
   'La misura introdotta da Chaitin tiene conto di ogni possibile riassunto, purché eseguibile da un programma. In questo senso nessuna sequenza di āsana è casuale, mentre Omega lo è.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   ['Voce «Chaitin’s constant», Wikipedia', 'https://en.wikipedia.org/wiki/Chaitin%27s_constant'],
   [
     'C. S. Calude, M. J. Dinneen, C.-K. Shu, Computing a Glimpse of Randomness, 2002',
@@ -51,7 +52,7 @@ export const fonti = [
   ],
   ['C. S. Calude, M. A. Stay, From Heisenberg to Gödel via Chaitin', 'https://arxiv.org/pdf/quant-ph/0402197'],
   ['Successione A232711, la regola 5x + 1, OEIS', 'https://oeis.org/A232711'],
-];
+]);
 
 /* ---------- the halting probability of a toy language ---------- */
 // A program is k ones, a zero and k more digits b; it starts from n = 2^k + b. No program begins another and the weights add up to 1.
@@ -102,10 +103,10 @@ export const cifreBinarie = (x, n) => {
 export function esperimento() {
   const PASSI = [0, 1, 3, 5, 8, 12, 20, 35, 60, 100, 1000];
   const svg = el('svg', {
-    viewBox: '0 0 260 62',
+    viewBox: '0 -5 260 67',
     class: 'few',
     role: 'img',
-    'aria-label': 'I programmi, ciascuno di larghezza pari al proprio peso, e la somma di quelli arrestati',
+    'aria-label': tr`I programmi, ciascuno di larghezza pari al proprio peso, e la somma di quelli arrestati`,
   });
   const elenco = h('ol', {class: 'programs'});
   const nota = h('p', {class: 'reading-line', role: 'status'});
@@ -120,7 +121,7 @@ export function esperimento() {
     for (let i = 0; i < 12 && ca[i] === cb[i]; i++) certe += ca[i];
     const conta = s => PROGRAMMI.filter(q => q.ora === s).length;
     svg.replaceChildren(
-      scritta(6, 7, 'i programmi, con larghezza pari al peso', {'text-anchor': 'start'}),
+      scritta(6, 5.5, tr`i programmi, con larghezza pari al peso`, {'text-anchor': 'start'}),
       ...PROGRAMMI.map(q =>
         el('rect', {
           x: X(q.inizio),
@@ -144,7 +145,7 @@ export function esperimento() {
       el('line', {x1: X(0), x2: X(a), y1: 42, y2: 42, stroke: 'var(--campo)', 'stroke-width': 2.4}),
       scritta(6, 55, '0', {'text-anchor': 'start'}),
       scritta(254, 55, '1', {'text-anchor': 'end'}),
-      scritta(X((a + b) / 2), 55, 'Ω appartiene a questo intervallo', {
+      scritta(X((a + b) / 2), 55, tr`Ω appartiene a questo intervallo`, {
         fill: 'var(--gold)',
         'text-anchor': (a + b) / 2 > 0.8 ? 'end' : 'middle',
       }),
@@ -155,18 +156,18 @@ export function esperimento() {
           'li',
           {class: q.ora},
           h('code', {}, q.testo),
-          h('span', {}, `valore iniziale ${q.n}`),
+          h('span', {}, tr`valore iniziale ${q.n}`),
           h(
             'span',
             {class: 'how'},
-            q.ora === 'fermo' ? `arrestato dopo ${q.fato[1]}` : q.ora === 'ciclo' ? 'in un ciclo' : 'in corso',
+            q.ora === 'fermo' ? tr`arrestato dopo ${q.fato[1]}` : q.ora === 'ciclo' ? tr`in un ciclo` : tr`in corso`,
           ),
         ),
       ),
     );
-    nota.textContent = `Con ${inCifre(p)} passi per ciascun programma, su ${inCifre(PROGRAMMI.length)} programmi ${inCifre(conta('fermo'))} si sono arrestati, ${inCifre(conta('ciclo'))} sono entrati in un ciclo e ${inCifre(conta('corso'))} sono in esecuzione. Omega è compreso fra ${inCifre(a, 4)} e ${inCifre(b, 4)}. ${certe ? `In base due comincia con 0,${certe}, e le cifre seguenti sono ancora ignote.` : 'Nessuna cifra è ancora certa.'}`;
+    nota.textContent = tr`Con ${inCifre(p)} passi per ciascun programma, su ${inCifre(PROGRAMMI.length)} programmi ${inCifre(conta('fermo'))} si sono arrestati, ${inCifre(conta('ciclo'))} sono entrati in un ciclo e ${inCifre(conta('corso'))} sono in esecuzione. Omega è compreso fra ${inCifre(a, 4)} e ${inCifre(b, 4)}. ${certe ? tr`In base due comincia con 0,${certe}, e le cifre seguenti sono ancora ignote.` : tr`Nessuna cifra è ancora certa.`}`;
   };
-  const P = cursore('Passi concessi', {
+  const P = cursore(tr`Passi concessi`, {
     min: 0,
     max: PASSI.length - 1,
     v: 4,
@@ -182,7 +183,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Le aree piene rappresentano i programmi arrestati, quelle attenuate i programmi in un ciclo, quelle vuote i programmi in esecuzione. I programmi più lunghi di 19 cifre sono inclusi fra gli incerti. Un linguaggio così limitato non può esprimere ogni programma, e il suo Omega ha con quello autentico una somiglianza soltanto esteriore.',
+        tr`Le aree piene rappresentano i programmi arrestati, quelle attenuate i programmi in un ciclo, quelle vuote i programmi in esecuzione. I programmi più lunghi di 19 cifre sono inclusi fra gli incerti. Un linguaggio così limitato non può esprimere ogni programma, e il suo Omega ha con quello autentico una somiglianza soltanto esteriore.`,
       ),
     ],
   );

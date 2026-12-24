@@ -3,6 +3,7 @@ import * as stato from '../stato.mjs';
 import {h} from '../../interfaccia/dom.mjs';
 import {campo} from '../../interfaccia/campi.mjs';
 import {LIMITI} from '../../nucleo/sequenza.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 function scritto(nome, chiave, {max, righe, largo}) {
   const cambiato = e => {
@@ -37,17 +38,17 @@ export function pannelloTesti(host) {
     h(
       'div',
       {class: 'fields'},
-      scritto('Sottotitolo', 'sottotitolo', {max: LIMITI.sottotitolo, largo: true}),
-      scritto('Insegnante o autore', 'autore', {max: LIMITI.autore}),
-      campo('Secondi per un respiro', ritmo),
-      scritto('Epigrafe', 'epigrafe', {max: LIMITI.epigrafe, righe: 3, largo: true}),
-      scritto('Fonte dell’epigrafe', 'fonte', {max: LIMITI.fonte, largo: true}),
-      scritto('Nota finale', 'nota', {max: LIMITI.notaFinale, righe: 4, largo: true}),
+      scritto(tr`Sottotitolo`, 'sottotitolo', {max: LIMITI.sottotitolo, largo: true}),
+      scritto(tr`Insegnante o autore`, 'autore', {max: LIMITI.autore}),
+      campo(tr`Secondi per un respiro`, ritmo),
+      scritto(tr`Epigrafe`, 'epigrafe', {max: LIMITI.epigrafe, righe: 3, largo: true}),
+      scritto(tr`Fonte dell’epigrafe`, 'fonte', {max: LIMITI.fonte, largo: true}),
+      scritto(tr`Nota finale`, 'nota', {max: LIMITI.notaFinale, righe: 4, largo: true}),
     ),
     h(
       'p',
       {class: 'note'},
-      'Il titolo si inserisce sopra la sequenza. La durata, calcolata dai respiri, ha valore indicativo.',
+      tr`Il titolo si inserisce sopra la sequenza. La durata, calcolata dai respiri, ha valore indicativo.`,
     ),
   );
 }

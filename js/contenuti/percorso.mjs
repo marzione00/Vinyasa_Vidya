@@ -1,5 +1,6 @@
 // The path: six stages, each a whole practice that keeps the one before and adds something.
 import {SURYA_A, SURYA_B, IN_PIEDI, PRIMA, PASSAGGIO, sezione, ARCHI, INVERSIONI, LOTO} from './blocchi.mjs';
+import {traduci} from '../nucleo/lingua.mjs';
 const A = () => sezione('Sūrya Namaskāra A', 5, SURYA_A);
 const B = () => sezione('Sūrya Namaskāra B', 3, SURYA_B);
 const riposo = () => sezione('Riposo', 1, 'sukhasana 10\nsavasana 5m');
@@ -7,7 +8,7 @@ const breve = () => sezione('Chiusura breve', 1, 'paschimottanasana 10\nsarvanga
 const meta = PRIMA.split('\n')
   .slice(0, PRIMA.split('\n').findIndex(r => r.startsWith('navasana')) + 1)
   .join('\n');
-export const TAPPE = [
+export const TAPPE = traduci([
   {
     id: 'tappa-1',
     titolo: 'Il saluto',
@@ -85,7 +86,7 @@ export const TAPPE = [
       LOTO(),
     ],
   },
-];
+]);
 
 // nuove: the asanas that a stage adds to those before it.
 const viste = new Set();

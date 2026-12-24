@@ -1,4 +1,4 @@
-// The rules of the architecture described in docs/ARCHITETTURA.md.
+// The rules of the architecture described in docs/LINEE_GUIDA.md.
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';
@@ -72,12 +72,14 @@ test('nessun modulo dimenticato', () => {
   );
 });
 
-test('la pagina usa file che esistono, e nulla da altri siti', () => {
-  const pagina = readFileSync(join(RADICE, 'index.html'), 'utf8');
-  for (const [, , indirizzo] of pagina.matchAll(/<(?:script|link|img)[^>]*? (src|href)="([^"#]+)"/g)) {
-    if (indirizzo.startsWith('https://creativecommons.org/')) continue;
-    assert.ok(!/^\w+:/.test(indirizzo), indirizzo);
-    assert.ok(existsSync(join(RADICE, indirizzo)), indirizzo);
+test('le pagine usano file che esistono, e nulla da altri siti', () => {
+  for (const cartella of ['', 'en']) {
+    const pagina = readFileSync(join(RADICE, cartella, 'index.html'), 'utf8');
+    for (const [riga, , indirizzo] of pagina.matchAll(/<(?:script|link|img)[^>]*? (src|href)="([^"#]+)"/g)) {
+      if (/ rel="(?:license|canonical|alternate)"/.test(riga)) continue; // for reference, the browser loads nothing
+      assert.ok(!/^\w+:/.test(indirizzo), indirizzo);
+      assert.ok(existsSync(join(RADICE, cartella, indirizzo)), indirizzo);
+    }
   }
   for (const f of readdirSync(join(RADICE, 'css'))) {
     for (const [, u] of readFileSync(join(RADICE, 'css', f), 'utf8').matchAll(/url\(([^)]+)\)/g)) {
@@ -85,6 +87,8 @@ test('la pagina usa file che esistono, e nulla da altri siti', () => {
       if (!pulito.startsWith('data:')) assert.ok(existsSync(join(RADICE, 'css', pulito)), `${f}: ${pulito}`);
     }
   }
-  const icone = JSON.parse(readFileSync(join(RADICE, 'manifest.webmanifest'), 'utf8')).icons;
-  for (const i of icone) assert.ok(existsSync(join(RADICE, i.src)), i.src);
+  for (const cartella of ['', 'en']) {
+    const {icons} = JSON.parse(readFileSync(join(RADICE, cartella, 'manifest.webmanifest'), 'utf8'));
+    for (const i of icons) assert.ok(existsSync(join(RADICE, cartella, i.src)), i.src);
+  }
 });

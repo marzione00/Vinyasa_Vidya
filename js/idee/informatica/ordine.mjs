@@ -4,8 +4,9 @@ import {glifo} from '../../interfaccia/figure.mjs';
 import {SCHEDE, asana} from '../../nucleo/repertorio.mjs';
 import {voce} from '../../nucleo/sequenza.mjs';
 import {tasto, anima} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Nel vestirsi è necessario indossare i calzini prima delle scarpe e la camicia prima della giacca, mentre fra i calzini e la camicia l’ordine è indifferente. Un piano di studi, il montaggio di un mobile e la costruzione di un edificio presentano lo stesso problema con centinaia di voci. Alla fine degli anni Cinquanta le grandi opere di ingegneria comportavano reti di attività così estese da rendere gravoso l’ordinamento manuale. Nel 1962 A. B. Kahn pubblicò un algoritmo che lo affida al calcolatore.',
   'In questa pagina le voci sono le āsana e i vincoli sono le preparazioni indicate nelle schede. Data una posizione, se ne raccolgono le preparazioni, le preparazioni di queste ultime e così via, e si cerca un ordine nel quale ciascuna segua quelle che richiede.',
   {esperimento: true},
@@ -33,19 +34,19 @@ export const testo = [
   {titolo: 'Due esempi tratti dalle schede'},
   'Per Kapotāsana le posizioni da ordinare sono diciotto, e l’algoritmo perviene a un ordine completo. Per Padmāsana non può nemmeno cominciare, poiché le schede indicano Sukhāsana come preparazione di Baddha Koṇāsana e Baddha Koṇāsana come preparazione di Sukhāsana. Nella pratica la reciprocità è sensata, in quanto ciascuna delle due posizioni agevola l’altra; un programma esige invece che si stabilisca da quale delle due cominciare.',
   'Ogni posizione e ogni vincolo vengono esaminati una sola volta, e il numero delle operazioni è proporzionale al loro numero complessivo. L’algoritmo ha per questo una diffusione larghissima, dai fogli di calcolo, che devono determinare l’ordine di aggiornamento delle celle, ai programmi per l’installazione di altri programmi.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La sequenza ottenuta può essere aperta nel compositore. Rispetta le preparazioni e prescinde da ogni altro criterio: durata, compensazioni, riposo, transizioni.',
   'Va dunque considerata una struttura di partenza. Quando più posizioni sono eseguibili nello stesso momento l’algoritmo ne sceglie una per convenzione, mentre nella composizione la scelta può fondarsi su criteri migliori.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'A. B. Kahn, Topological sorting of large networks, Communications of the ACM, 1962',
     'https://doi.org/10.1145/368996.369025',
   ],
-];
+]);
 
 /* ---------- Kahn on the preparations of the cards ---------- */
 export function antenati(k) {
@@ -84,13 +85,13 @@ export function esperimento({apri}) {
   const METE = ['hanumanasana', 'pincha-mayurasana', 'kapotasana', 'padmasana'];
   const griglia = h('ol', {class: 'kahn'});
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': 'Posizione da preparare'});
+  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Posizione da preparare`});
   let r;
   let n = 0;
   let meta;
   let ferma = null;
-  const crea = tasto('Apri nel compositore', () => {
-    apri({titolo: `Verso ${asana(meta).n}`, sezioni: [{t: 'Preparazione', n: 1, x: '', a: r.ordine.map(voce)}]});
+  const crea = tasto(tr`Apri nel compositore`, () => {
+    apri({titolo: tr`Verso ${asana(meta).n}`, sezioni: [{t: tr`Preparazione`, n: 1, x: '', a: r.ordine.map(voce)}]});
     location.hash = '#componi';
   });
   const mostra = () => {
@@ -106,7 +107,11 @@ export function esperimento({apri}) {
           {class: stato + (k === meta ? ' goal' : '')},
           glifo(k, true),
           h('span', {class: 'who'}, asana(k).n),
-          h('span', {class: 'how'}, i >= 0 ? `${i + 1}ª` : !m ? 'pronta' : m === 1 ? 'manca 1' : `mancano ${m}`),
+          h(
+            'span',
+            {class: 'how'},
+            i >= 0 ? tr`${i + 1}ª` : !m ? tr`pronta` : m === 1 ? tr`manca 1` : tr`mancano ${m}`,
+          ),
         );
       }),
     );
@@ -114,12 +119,12 @@ export function esperimento({apri}) {
     const u = st.ordine.at(-1);
     nota.textContent =
       !n && !fine
-        ? `Per ${asana(meta).n} occorrono ${r.v.length - 1} posizioni, comprese le preparazioni indirette. Eseguibili: ${st.pronte.length}.`
+        ? tr`Per ${asana(meta).n} occorrono ${r.v.length - 1} posizioni, comprese le preparazioni indirette. Eseguibili: ${st.pronte.length}.`
         : !fine
-          ? `Passo ${n}: ${asana(u).n}. Eseguibili: ${st.pronte.length ? st.pronte.map(k => asana(k).n).join(', ') : 'nessuna'}.`
+          ? tr`Passo ${n}: ${asana(u).n}. Eseguibili: ${st.pronte.length ? st.pronte.map(k => asana(k).n).join(', ') : tr`nessuna`}.`
           : r.resto.length
             ? cerchio()
-            : `Ordinamento completato: ${r.ordine.length} posizioni, ciascuna successiva alle proprie preparazioni.`;
+            : tr`Ordinamento completato: ${r.ordine.length} posizioni, ciascuna successiva alle proprie preparazioni.`;
   };
   const cerchio = () => {
     let k = r.resto[0];
@@ -129,7 +134,7 @@ export function esperimento({apri}) {
       k = SCHEDE[k].p.find(p => r.resto.includes(p));
     }
     const c = via.slice(via.indexOf(k));
-    return `Nessuna posizione è eseguibile: l’algoritmo ${n ? 'si arresta' : 'non può cominciare'}, e ne rimangono ${r.resto.length}. Le dipendenze contengono un ciclo: ${c.map((x, i) => `${asana(x).n} richiede ${asana(c[(i + 1) % c.length]).n}`).join(', ')}.`;
+    return tr`Nessuna posizione è eseguibile: l’algoritmo ${n ? tr`si arresta` : tr`non può cominciare`}, e ne rimangono ${r.resto.length}. Le dipendenze contengono un ciclo: ${c.map((x, i) => tr`${asana(x).n} richiede ${asana(c[(i + 1) % c.length]).n}`).join(', ')}.`;
   };
   const scegli = k => {
     ferma?.();
@@ -152,7 +157,7 @@ export function esperimento({apri}) {
       'div',
       {class: 'controls'},
       tasto(
-        'Un passo',
+        tr`Un passo`,
         () => {
           ferma?.();
           if (n < r.stati.length - 1) {
@@ -162,7 +167,7 @@ export function esperimento({apri}) {
         },
         true,
       ),
-      tasto('Fino al termine', () => {
+      tasto(tr`Fino al termine`, () => {
         ferma?.();
         if (quieto()) {
           n = r.stati.length - 1;
@@ -181,7 +186,7 @@ export function esperimento({apri}) {
           return n < r.stati.length - 1;
         });
       }),
-      tasto('Ricomincia', () => {
+      tasto(tr`Ricomincia`, () => {
         ferma?.();
         n = 0;
         mostra();

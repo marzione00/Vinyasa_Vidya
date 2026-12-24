@@ -5,6 +5,7 @@ import {asana} from '../../nucleo/repertorio.mjs';
 import {arrotonda} from '../../nucleo/testo.mjs';
 import {TONO, testo, parole, scena} from './comune.mjs';
 import * as L from '../calcolo.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 export function prova(q, {scala = 3.6, essenziale = false} = {}) {
   const p = L.prova(q);
@@ -43,8 +44,8 @@ export function prova(q, {scala = 3.6, essenziale = false} = {}) {
     alto,
     scala,
     p.tesi < 0
-      ? `${n} posizioni assunte, nessuna derivata`
-      : `Derivazione di ${asana(p.righe[p.tesi].k).n} in ${p.alto} passaggi`,
+      ? tr`${n} posizioni assunte, nessuna derivata`
+      : tr`Derivazione di ${asana(p.righe[p.tesi].k).n} in ${p.alto} passaggi`,
   );
   const luce = el('rect', {class: 'here', y: 1, height: alto - 2, width: P, x: -99});
   svg.append(luce);
@@ -95,7 +96,7 @@ export function prova(q, {scala = 3.6, essenziale = false} = {}) {
       testo(
         x,
         y + 3.4 + t.length * 2.7,
-        `${i + 1}. ${r.da.length ? `da ${r.da.map(j => j + 1).join(', ')}` : 'assunta'}`,
+        `${i + 1}. ${r.da.length ? tr`da ${r.da.map(j => j + 1).join(', ')}` : tr`assunta`}`,
         1.9,
         r.da.length ? C : 'var(--muted)',
         'middle',
@@ -116,22 +117,28 @@ export function prova(q, {scala = 3.6, essenziale = false} = {}) {
     },
     dati: [
       [
-        'Tesi',
-        z || 'nessuna',
+        tr`Tesi`,
+        z || tr`nessuna`,
         z
-          ? `la posizione più profonda: ${p.alto === 1 ? 'un passaggio' : `${p.alto} passaggi`} dalle ipotesi`
-          : 'ogni posizione è assunta',
+          ? tr`la posizione più profonda: ${p.alto === 1 ? tr`un passaggio` : tr`${p.alto} passaggi`} dalle ipotesi`
+          : tr`ogni posizione è assunta`,
       ],
       ...(z
-        ? [['Dimostrazione minima', `${p.minima.size} āsana`, `la tesi e le posizioni da cui dipende, su ${n} diverse`]]
+        ? [
+            [
+              tr`Dimostrazione minima`,
+              tr`${p.minima.size} āsana`,
+              tr`la tesi e le posizioni da cui dipende, su ${n} diverse`,
+            ],
+          ]
         : []),
-      ['Derivate', String(n - p.assunte), `le altre ${p.assunte} sono assunte`],
+      [tr`Derivate`, String(n - p.assunte), tr`le altre ${p.assunte} sono assunte`],
       [
-        'Premesse in ritardo',
+        tr`Premesse in ritardo`,
         String(p.tardi),
         p.tardi
-          ? 'preparazioni successive alla posizione che le richiede'
-          : 'nessuna preparazione è successiva alla posizione che la richiede',
+          ? tr`preparazioni successive alla posizione che le richiede`
+          : tr`nessuna preparazione è successiva alla posizione che la richiede`,
       ],
     ],
   };
@@ -152,7 +159,12 @@ export function telescopio(q, {scala = 3.6} = {}) {
   const T = fondo + 7;
   const alto = T + 15;
   const C = TONO.matematica;
-  const {svg, host, centra} = scena(W, alto, scala, 'Somma telescopica delle differenze di altezza, con totale nullo');
+  const {svg, host, centra} = scena(
+    W,
+    alto,
+    scala,
+    tr`Somma telescopica delle differenze di altezza, con totale nullo`,
+  );
   const num = x => (x > 0 ? '+' : x < 0 ? '−' : '') + arrotonda(Math.abs(x), 1);
   const luce = el('rect', {class: 'here', y: 1, height: alto - 2, width: P, x: -99});
   svg.append(

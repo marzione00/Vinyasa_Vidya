@@ -2,8 +2,9 @@
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Con un poco di esercizio quasi chiunque riesce a mantenere una scopa in equilibrio verticale sul palmo della mano; con una matita, invece, la prova fallisce sistematicamente. Si sarebbe portati ad attribuire la differenza al peso, dal momento che la scopa è il più pesante dei due oggetti, ma il calcolo dimostra che la massa è ininfluente e che la durata della caduta dipende dalla sola lunghezza.',
   'Un’asta appoggiata sul palmo è in equilibrio soltanto nella posizione esattamente verticale. A ogni minima inclinazione il peso tende ad accrescerla, e la mano deve spostarsi per ricondurre l’appoggio sotto il baricentro. Fra la percezione visiva dell’inclinazione e l’inizio del movimento trascorrono circa due decimi di secondo, durante i quali la caduta prosegue senza correzione. Il controllo riesce, di conseguenza, soltanto se in tale intervallo l’inclinazione rimane contenuta.',
   {esperimento: true},
@@ -23,14 +24,14 @@ export const testo = [
   'A partire da un’inclinazione di tre gradi, una matita di 18 centimetri raggiunge il suolo in 0,46 secondi, un manico di scopa di 1,30 metri in 1,23. Un ritardo di due decimi equivale quindi a quasi metà della caduta nel primo caso e a un sesto nel secondo.',
   {titolo: 'La verifica sperimentale'},
   'Dal calcolo discende una previsione. Se il controllo richiede che la caduta duri almeno un certo multiplo del ritardo di reazione, la lunghezza minima dell’asta deve crescere con il quadrato di tale ritardo. La proporzionalità è stata confermata da uno studio condotto con aste simulate al calcolatore, nelle quali il ritardo può essere aumentato a piacere.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Negli appoggi sulle mani il corpo si trova nella condizione dell’asta corta. In Bakāsana l’altezza del baricentro è pari al 30 per cento della statura, contro il 57 della stazione eretta; se si suppone l’intera massa concentrata nel baricentro, il tempo di caduta si riduce al 72 per cento e la correzione deve intervenire con maggiore prontezza.',
   'Il modello trascura la larghezza dell’appoggio, esaminata in un’[[appoggio|altra pagina]], e l’azione delle dita, che spostano di continuo il centro di pressione.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   ['B. A. Kovacs, T. Insperger, Virtual stick balancing, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8889188'],
   [
     'Lunghezza minima dell’asta e ritardo di reazione, studio con aste virtuali, 2019',
@@ -40,7 +41,7 @@ export const fonti = [
     'T. Insperger, J. Milton, ritardo di reazione negli esperti, 2017',
     'https://hbrg.mm.bme.hu/publications/2017_Insperger-Milton_jerk-limitation_IUTAM.pdf',
   ],
-];
+]);
 
 /* ---------- two rods ---------- */
 // In the clock of the rod, s = t sqrt(3g / 2L), every rod obeys the same equation: one table is enough.
@@ -62,7 +63,7 @@ const CADUTA = (() => {
 export const orologio = l => Math.sqrt((3 * 9.80665) / (2 * l));
 export const tempoCaduta = l => CADUTA.s / orologio(l);
 export function esperimento() {
-  const svg = el('svg', {viewBox: '0 0 260 118', class: 'few', role: 'img', 'aria-label': 'Due aste che cadono'});
+  const svg = el('svg', {viewBox: '0 0 260 118', class: 'few', role: 'img', 'aria-label': tr`Due aste che cadono`});
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const K = 32;
   const X = [22, 142];
@@ -90,7 +91,7 @@ export function esperimento() {
     nomi.forEach((e, i) => {
       e.textContent = `${inCifre(l[i].v, 2)} m, ${inCifre([a, b][i], 2)} s`;
     });
-    nota.textContent = `Durata della caduta a partire da 3 gradi: ${inCifre(a, 2)} secondi e ${inCifre(b, 2)} secondi. Rapporto fra i tempi ${inCifre(b / a, 2)}; radice del rapporto fra le lunghezze ${inCifre(Math.sqrt(l[1].v / l[0].v), 2)}.`;
+    nota.textContent = tr`Durata della caduta a partire da 3 gradi: ${inCifre(a, 2)} secondi e ${inCifre(b, 2)} secondi. Rapporto fra i tempi ${inCifre(b / a, 2)}; radice del rapporto fra le lunghezze ${inCifre(Math.sqrt(l[1].v / l[0].v), 2)}.`;
   };
   const azzera = () => {
     ferma?.();
@@ -99,20 +100,20 @@ export function esperimento() {
     dillo();
   };
   l.push(
-    cursore('Prima asta', {
+    cursore(tr`Prima asta`, {
       min: 0.15,
       max: 3,
       passo: 0.05,
       v: 0.7,
-      mostra: x => `${inCifre(x, 2)} m`,
+      mostra: x => tr`${inCifre(x, 2)} m`,
       cambia: () => azzera(),
     }),
-    cursore('Seconda asta', {
+    cursore(tr`Seconda asta`, {
       min: 0.15,
       max: 3,
       passo: 0.05,
       v: 2.8,
-      mostra: x => `${inCifre(x, 2)} m`,
+      mostra: x => tr`${inCifre(x, 2)} m`,
       cambia: () => azzera(),
     }),
   );
@@ -132,10 +133,14 @@ export function esperimento() {
   azzera();
   return pannello(
     svg,
-    [l[0].host, l[1].host, tasto('Avvia la caduta', via, true), tasto('Posizione iniziale', azzera)],
+    [l[0].host, l[1].host, tasto(tr`Avvia la caduta`, via, true), tasto(tr`Posizione iniziale`, azzera)],
     [
       nota,
-      h('p', {class: 'note'}, 'Il moto è rallentato di tre volte e le due aste sono rappresentate nella stessa scala.'),
+      h(
+        'p',
+        {class: 'note'},
+        tr`Il moto è rallentato di tre volte e le due aste sono rappresentate nella stessa scala.`,
+      ),
     ],
   );
 }

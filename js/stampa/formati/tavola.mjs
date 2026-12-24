@@ -5,6 +5,7 @@ import {durata, totale} from '../../nucleo/tempi.mjs';
 import {M5, S4, T7, larghezza} from '../caratteri.mjs';
 import {A3, Foglio, GRIGIO, NERO} from '../foglio.mjs';
 import {partitura} from '../partitura.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 const CAPO = 25; // height of the heading
 const PIEDE = 6;
@@ -23,7 +24,7 @@ function intestazione(f, q) {
   while (corpo > 12 && larghezza(q.titolo, T7, corpo) > giustezza * 0.68) corpo--;
   f.testo(q.titolo, M, M + 9, T7, corpo, inchiostro);
   f.testo(q.sottotitolo, M, M + 16, S4, 12, NERO);
-  const dati = [q.autore, `${quante(q)} āsana`, durata(totale(q))].filter(Boolean).join('  ·  ');
+  const dati = [q.autore, tr`${quante(q)} āsana`, durata(totale(q))].filter(Boolean).join('  ·  ');
   f.testo(dati, destra, M + 9, M5, 9, GRIGIO, 'r');
   f.linea(M, M + 19, destra, M + 19, 0.4, inchiostro);
 }
@@ -56,7 +57,7 @@ export function tavola(q, {inchiostro}) {
     }
     f.testo(NOME, M, f.alto - 8, M5, 7.5, GRIGIO);
     const numero = fogli > 1 ? `  ·  ${i + 1} / ${fogli}` : '';
-    const legenda = `Mezza onda, un movimento; un’onda piccola, un respiro${numero}`;
+    const legenda = tr`Mezza onda, un movimento; un’onda piccola, un respiro${numero}`;
     f.testo(legenda, f.destra, f.alto - 8, M5, 7.5, GRIGIO, 'r');
   }
   return f.finito();

@@ -6,9 +6,10 @@
 //   esperimento  a function that returns the element to try; it receives {apri}, which opens a sequence in the composer
 // In the texts [[id|words]] links to another idea and [[#hash|words]] to any page of the site.
 // sequenza is the ready sequence to which the idea returns; altre are others whose reading leads here.
+import {traduci} from '../nucleo/lingua.mjs';
 
 /** @type {import('../tipi').Idea[]} */
-export const IDEE = [
+export const IDEE = traduci([
   {
     id: 'asta',
     campo: 'fisica',
@@ -270,6 +271,6 @@ export const IDEE = [
     sommario: 'Il teorema no free lunch e le ipotesi necessarie a un algoritmo di apprendimento.',
     sequenza: 'dolce',
   },
-];
+]);
 
 export const ideeDi = sequenza => IDEE.filter(x => x.sequenza === sequenza || x.altre?.includes(sequenza));

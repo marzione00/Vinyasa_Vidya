@@ -100,8 +100,8 @@ test('catena: massimo della sostanza di passaggio', async () => {
   vicino(massimo(1, 1)[1], Math.exp(-1));
 });
 test('codoni: traduzione', async () => {
-  const {traduci} = await chimica('codoni');
-  assert.equal(traduci('AUGGCUAUCGUUAAAGGUCUGUAA').join(''), 'MAIVKGL*');
+  const {amminoacidi} = await chimica('codoni');
+  assert.equal(amminoacidi('AUGGCUAUCGUUAAAGGUCUGUAA').join(''), 'MAIVKGL*');
 });
 test('piega: la tabella e la lettura trovano le stesse coppie', async () => {
   const {tabella} = await chimica('piega');

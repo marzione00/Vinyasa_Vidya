@@ -9,6 +9,7 @@ import {CAMPI} from '../contenuti/corrispondenze.mjs';
 import {IDEE} from '../idee/indice.mjs';
 import {segno} from '../idee/segni.mjs';
 import {apriBlocco} from '../compositore/compositore.mjs';
+import {caricaParole, tr} from '../nucleo/lingua.mjs';
 
 const NELLA_PAGINA_INIZIALE = ['asta', 'specchio', 'triangolo', 'fermata'];
 
@@ -35,10 +36,10 @@ export function avviaIdee() {
 const PARTI = {
   titolo: x => h('h2', {}, x),
   formula: x => h('p', {class: 'formula-line'}, esponenti(x)),
-  codice: x => h('pre', {class: 'code', tabindex: 0, 'aria-label': 'L’algoritmo in pseudocodice'}, x),
+  codice: x => h('pre', {class: 'code', tabindex: 0, 'aria-label': tr`L’algoritmo in pseudocodice`}, x),
   conclusione: x =>
-    h('p', {}, ricco(x), h('span', {class: 'qed', role: 'img', 'aria-label': 'Fine della dimostrazione'}, ' ∎')),
-  esperimento: (_, fai) => h('section', {class: 'trial', 'aria-label': 'Esperimento'}, fai({apri: apriBlocco})),
+    h('p', {}, ricco(x), h('span', {class: 'qed', role: 'img', 'aria-label': tr`Fine della dimostrazione`}, ' ∎')),
+  esperimento: (_, fai) => h('section', {class: 'trial', 'aria-label': tr`Esperimento`}, fai({apri: apriBlocco})),
 };
 function parte(x, esperimento) {
   if (typeof x === 'string') return h('p', {}, ricco(x));
@@ -49,12 +50,13 @@ const vicina = x => x && {href: `#idea-${x.id}`, testo: x.titolo};
 
 /** Loads the file of an idea and returns the function that draws its page. */
 export async function paginaIdea(idea) {
+  await caricaParole(`idee/${idea.id}`);
   const {testo, nesso, fonti, esperimento} = await import(`../idee/${idea.campo}/${idea.id}.mjs`);
   return () => {
     const i = IDEE.indexOf(idea);
     const b = blocco(idea.sequenza);
     $('idea').replaceChildren(
-      h('p', {class: 'path'}, h('a', {href: '#idee'}, 'Dimostrazioni e algoritmi'), ' / ', CAMPI[idea.campo].nome),
+      h('p', {class: 'path'}, h('a', {href: '#idee'}, tr`Dimostrazioni e algoritmi`), ' / ', CAMPI[idea.campo].nome),
       etichette(idea),
       h('h1', {}, idea.titolo),
       h('p', {class: 'ask'}, idea.sommario),
@@ -70,13 +72,13 @@ export async function paginaIdea(idea) {
         h(
           'div',
           {},
-          h('h2', {}, 'Nella sequenza'),
+          h('h2', {}, tr`Nella sequenza`),
           nesso.map(t => h('p', {}, ricco(t))),
-          h('p', {}, h('a', {href: `#lettura-${b.id}`}, `La lettura di «${b.titolo}»`)),
+          h('p', {}, h('a', {href: `#lettura-${b.id}`}, tr`La lettura di «${b.titolo}»`)),
         ),
       ),
-      h('div', {class: 'prose'}, h('h2', {}, 'Fonti'), elencoFonti(fonti)),
-      voltaPagina('Altre pagine', vicina(IDEE[i - 1]), vicina(IDEE[i + 1])),
+      h('div', {class: 'prose'}, h('h2', {}, tr`Fonti`), elencoFonti(fonti)),
+      voltaPagina(tr`Altre pagine`, vicina(IDEE[i - 1]), vicina(IDEE[i + 1])),
     );
   };
 }

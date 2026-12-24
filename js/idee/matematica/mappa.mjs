@@ -2,8 +2,9 @@
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Si distenda sul pavimento di una stanza di Milano una carta della Lombardia. Esiste un punto della carta che si trova esattamente al di sopra del luogo che rappresenta. Ruotando o spostando la carta il punto cambia, ma ne esiste sempre uno, e uno soltanto. L’affermazione è valida per qualunque carta esatta distesa all’interno del territorio raffigurato e costituisce un caso particolare di un teorema pubblicato da Stefan Banach nel 1922.',
   {esperimento: true},
   {titolo: 'La carta come trasformazione'},
@@ -19,17 +20,17 @@ export const testo = [
   },
   {titolo: 'Un metodo di calcolo'},
   'La dimostrazione fornisce anche un metodo per determinare il punto fisso: si sceglie un valore iniziale qualsiasi e si ripete l’operazione. Se su una calcolatrice regolata in radianti si inserisce un numero e si preme più volte il tasto del coseno, il risultato si stabilizza su 0,739085, indipendentemente dal valore iniziale. Si tratta del punto fisso del coseno, l’unico numero uguale al proprio coseno. Numerosi programmi risolvono in questo modo equazioni per le quali non è disponibile una formula.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Un respiro lento e ripetuto a lungo presenta un’affinità con questo procedimento: a ogni ciclo il corpo ritorna pressoché nella stessa posizione, e lo scarto si riduce fino a divenire trascurabile.',
   'L’accostamento ha il valore di un’immagine. Il fattore k di una seduta non è mai stato misurato, e il torace continua comunque a muoversi.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   ['K. Conrad, The Contraction Mapping Theorem', 'https://kconrad.math.uconn.edu/blurbs/analysis/contraction.pdf'],
   ['Voce «Banach fixed-point theorem», Wikipedia', 'https://en.wikipedia.org/wiki/Banach_fixed-point_theorem'],
-];
+]);
 
 /* ---------- a map laid on its territory ---------- */
 export function fisso(k, a, x, y) {
@@ -42,7 +43,7 @@ export function esperimento() {
   const svg = el('svg', {
     viewBox: '0 0 260 150',
     role: 'img',
-    'aria-label': 'Una carta distesa ripetutamente all’interno del territorio che rappresenta',
+    'aria-label': tr`Una carta distesa ripetutamente all’interno del territorio che rappresenta`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const LARGO = 200;
@@ -120,10 +121,10 @@ export function esperimento() {
       el('circle', {cx: 130 + z[0], cy: 75 + z[1], r: 3, fill: 'none', stroke: 'var(--bright)', 'stroke-width': 1}),
     );
     nota.textContent = N
-      ? `Dopo ${N} ${N === 1 ? 'applicazione' : 'applicazioni'} la distanza del punto iniziale, in alto a sinistra, dal punto fisso, segnato dal cerchio, si è ridotta ${conArticolo('al', (100 * Math.hypot(p[0] - z[0], p[1] - z[1])) / D, 1)} per cento del valore di partenza.`
-      : 'Il territorio, con una casa e una strada. Il cerchio indica il luogo che, una volta distesa la carta, coinciderà con il punto che lo rappresenta.';
+      ? tr`Dopo ${N} ${N === 1 ? tr`applicazione` : tr`applicazioni`} la distanza del punto iniziale, in alto a sinistra, dal punto fisso, segnato dal cerchio, si è ridotta ${conArticolo('al', (100 * Math.hypot(p[0] - z[0], p[1] - z[1])) / D, 1)} per cento del valore di partenza.`
+      : tr`Il territorio, con una casa e una strada. Il cerchio indica il luogo che, una volta distesa la carta, coinciderà con il punto che lo rappresenta.`;
   };
-  const P = cursore('Ripetizioni', {
+  const P = cursore(tr`Ripetizioni`, {
     min: 0,
     max: 12,
     v: 1,
@@ -133,9 +134,9 @@ export function esperimento() {
       mostra();
     },
   });
-  const K = cursore('Scala', {min: 30, max: 70, v: 55, mostra: x => `${x}%`, cambia: () => mostra()});
-  const R = cursore('Rotazione', {min: -60, max: 60, v: 22, mostra: x => `${x}°`, cambia: () => mostra()});
-  const X = cursore('Posizione', {min: -100, max: 100, v: 60, mostra: x => String(x), cambia: () => mostra()});
+  const K = cursore(tr`Scala`, {min: 30, max: 70, v: 55, mostra: x => `${x}%`, cambia: () => mostra()});
+  const R = cursore(tr`Rotazione`, {min: -60, max: 60, v: 22, mostra: x => `${x}°`, cambia: () => mostra()});
+  const X = cursore(tr`Posizione`, {min: -100, max: 100, v: 60, mostra: x => String(x), cambia: () => mostra()});
   mostra();
   return pannello(
     svg,
@@ -145,7 +146,7 @@ export function esperimento() {
       R.host,
       X.host,
       tasto(
-        'Ripeti',
+        tr`Ripeti`,
         () => {
           ferma?.();
           if (quieto()) {

@@ -1,6 +1,8 @@
 // The idea that each ready sequence borrows from a field, with the judgement on it: this is the file to correct.
 // The numbers can be checked on the page of the reading.
-export const CAMPI = {
+import {traduci} from '../nucleo/lingua.mjs';
+
+export const CAMPI = traduci({
   fisica: {
     nome: 'Fisica',
     lettura: 'Moto',
@@ -23,8 +25,8 @@ export const CAMPI = {
     lettura: 'Messaggio',
     descrizione: 'La sequenza considerata come una successione di simboli, più o meno varia e più o meno ripetitiva.',
   },
-};
-export const GRADI = {
+});
+export const GRADI = traduci({
   esatta: {
     nome: 'Esatta',
     descrizione: 'La struttura è effettivamente presente nella sequenza, come risulta da un conteggio.',
@@ -34,11 +36,11 @@ export const GRADI = {
     descrizione: 'Coincide una sola relazione o una sola grandezza, mentre il resto differisce.',
   },
   immagine: {nome: 'Immagine', descrizione: 'La somiglianza ha funzione mnemonica ed è priva di valore probatorio.'},
-};
+});
 
 /** regge: where the comparison holds; limite: where it stops; pratica: what it suggests in practice.
  * @type {Record<string, import('../tipi').Corrispondenza>} */
-export const CORRISPONDENZE = {
+export const CORRISPONDENZE = traduci({
   'surya-a': {
     campo: 'chimica',
     titolo: 'Forcina di RNA',
@@ -221,4 +223,4 @@ export const CORRISPONDENZE = {
     pratica:
       'Un assioma viene scelto in funzione di ciò che consente di costruire. Analogamente, si può adottare una sola di queste posizioni come base del lavoro sul respiro.',
   },
-};
+});

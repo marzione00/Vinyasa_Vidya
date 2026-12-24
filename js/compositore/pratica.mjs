@@ -4,6 +4,7 @@ import {glifo} from '../interfaccia/figure.mjs';
 import {preferenza, ricorda} from '../nucleo/archivio.mjs';
 import {asana} from '../nucleo/repertorio.mjs';
 import {LATI, durata, passi, tempo} from '../nucleo/tempi.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 /** Shows the practice in host and returns {ferma}. */
 export function avviaPratica(host, q) {
@@ -34,7 +35,7 @@ export function avviaPratica(host, q) {
     }
   };
   if (!P.length) {
-    host.replaceChildren(h('p', {class: 'empty'}, 'La sequenza è vuota. Aggiungi un’āsana dal repertorio.'));
+    host.replaceChildren(h('p', {class: 'empty'}, tr`La sequenza è vuota. Aggiungi un’āsana dal repertorio.`));
     return {ferma() {}};
   }
   const stand = h('span', {class: 'stand'});
@@ -44,19 +45,19 @@ export function avviaPratica(host, q) {
   const poi = h('p', {class: 'next'});
   const nt = h('p');
   const dove = h('p', {class: 'eyebrow'});
-  const avvia = h('button', {type: 'button', class: 'primary', onclick: () => (via ? ferma() : parti())}, 'Comincia');
+  const avvia = h('button', {type: 'button', class: 'primary', onclick: () => (via ? ferma() : parti())}, tr`Comincia`);
   const mostra = () => {
     const p = P[i];
     const z = asana(p.a.k);
     const n = P[i + 1];
     stand.replaceChildren(glifo(p.a.k, true));
-    dove.textContent = p.s.t + (p.s.n > 1 ? `, ${p.g} di ${p.s.n}` : '');
+    dove.textContent = p.s.t + (p.s.n > 1 ? tr`, ${p.g} di ${p.s.n}` : '');
     ora.textContent = z.n + (p.l === 'd' || p.l === 's' ? `, ${LATI[p.l]}` : '');
     nt.textContent = p.a.n;
     nt.hidden = !p.a.n;
     poi.textContent = n
-      ? `Poi: ${asana(n.a.k).n}${n.l === 'd' || n.l === 's' ? `, ${LATI[n.l]}` : ''}`
-      : 'È l’ultima posizione.';
+      ? tr`Poi: ${asana(n.a.k).n}${n.l === 'd' || n.l === 's' ? `, ${LATI[n.l]}` : ''}`
+      : tr`È l’ultima posizione.`;
     segna();
   };
   const segna = () => {
@@ -70,7 +71,7 @@ export function avviaPratica(host, q) {
     } else {
       const x = t / q.ritmo;
       const n = Math.min(a.r, Math.floor(x) + 1);
-      conta.textContent = `Respiro ${n} di ${a.r}${via ? (x % 1 < 0.5 ? ' · inspira' : ' · espira') : ''}`;
+      conta.textContent = tr`Respiro ${n} di ${a.r}${via ? (x % 1 < 0.5 ? tr` · inspira` : tr` · espira`) : ''}`;
     }
   };
   const vai = n => {
@@ -86,7 +87,7 @@ export function avviaPratica(host, q) {
     if (t >= P[i].sec) {
       if (i === P.length - 1) {
         ferma();
-        conta.textContent = 'Fine della sequenza';
+        conta.textContent = tr`Fine della sequenza`;
         nota(262);
         return;
       }
@@ -98,7 +99,7 @@ export function avviaPratica(host, q) {
   const parti = () => {
     if (i === P.length - 1 && t >= P[i].sec) vai(0);
     ultimo = performance.now();
-    avvia.textContent = 'Pausa';
+    avvia.textContent = tr`Pausa`;
     nota(523);
     via = requestAnimationFrame(giro);
     navigator.wakeLock?.request('screen').then(
@@ -112,7 +113,7 @@ export function avviaPratica(host, q) {
   const ferma = () => {
     cancelAnimationFrame(via);
     via = 0;
-    avvia.textContent = 'Riprendi';
+    avvia.textContent = tr`Riprendi`;
     blocco?.release?.();
     blocco = null;
     segna();
@@ -142,17 +143,17 @@ export function avviaPratica(host, q) {
         h(
           'div',
           {class: 'tools'},
-          h('button', {type: 'button', onclick: () => vai(i - 1)}, 'Precedente'),
+          h('button', {type: 'button', onclick: () => vai(i - 1)}, tr`Precedente`),
           avvia,
-          h('button', {type: 'button', onclick: () => vai(i + 1)}, 'Successiva'),
+          h('button', {type: 'button', onclick: () => vai(i + 1)}, tr`Successiva`),
         ),
         nt,
         poi,
-        h('p', {}, h('label', {for: 'suono'}, h('span', {}, spunta, ' Segnale acustico a ogni cambio di posizione'))),
+        h('p', {}, h('label', {for: 'suono'}, h('span', {}, spunta, tr` Segnale acustico a ogni cambio di posizione`))),
         h(
           'p',
           {class: 'note'},
-          `${P.length} passaggi, ${durata(P.reduce((s, p) => s + p.sec, 0))}. Una pratica guidata da uno schermo non sostituisce un insegnante.`,
+          tr`${P.length} passaggi, ${durata(P.reduce((s, p) => s + p.sec, 0))}. Una pratica guidata da uno schermo non sostituisce un insegnante.`,
         ),
       ),
     ),

@@ -34,5 +34,5 @@ export default [
     },
   },
   {files: ['js/*.js'], languageOptions: {sourceType: 'script', globals: globals.browser}},
-  {files: ['tests/**/*.mjs', '*.mjs'], languageOptions: {globals: globals.node}},
+  {files: ['tests/**/*.mjs', 'tools/*.mjs', '*.mjs'], languageOptions: {globals: globals.node}},
 ];

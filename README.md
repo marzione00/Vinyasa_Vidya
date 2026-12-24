@@ -2,7 +2,7 @@
 
 Il sito interpreta una sequenza di āsana come moto, molecola, dimostrazione e messaggio, e consente di comporla mediante le figure, di praticarla seguendo lo schermo e di stamparla in PDF. È utilizzabile dal browser su computer, tablet e telefono, senza account e senza server.
 
-Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
+Sito: <https://marzione00.github.io/Vinyasa_Vidya/> · in inglese: <https://marzione00.github.io/Vinyasa_Vidya/en/> · [README in English](README.en.md)
 
 _Vinyāsa_ è la disposizione ordinata, _vidyā_ il sapere di un’arte. Il nome riprende il modello di [Ars Programmandi](https://marzione00.github.io/R_Lab/), da cui derivano l’aspetto e l’impianto delle pagine. Autore: Marzio De Corato, 2026. Licenza: [CC BY-NC-SA 4.0](LICENSE.md), non commerciale.
 
@@ -23,6 +23,7 @@ _Vinyāsa_ è la disposizione ordinata, _vidyā_ il sapere di un’arte. Il nome
 - **Partitura.** Le figure sono disposte su una linea ascendente nell’inspirazione e discendente nell’espirazione, con un’onda per ogni respiro nelle posizioni tenute. È consultabile nel sito e stampabile su un foglio A3.
 - **PDF.** Scheda a griglia, sequenza commentata con il testo delle schede, partitura, sole figure. Vettoriale, con caratteri incorporati e testo ricercabile, uguale all’anteprima.
 - **LaTeX.** La stessa sequenza come sorgente, con `latex/vinyasa.sty`.
+- **Due lingue.** Italiano e inglese, per tutte le pagine, le schede, il compositore, il PDF e il LaTeX. Il passaggio da una lingua all’altra conserva la pagina aperta.
 - **Pratica guidata.** Una figura alla volta, con respiri, lati e ripetizioni.
 
 ## Come si calcolano le letture
@@ -40,11 +41,12 @@ La regola di accoppiamento, la lettura delle preparazioni come premesse e le dic
 
 Il sito è statico e non ha una fase di compilazione. A ogni modifica di `main` GitHub Actions esegue i controlli e, soltanto se sono superati, pubblica il sito (`.github/workflows/controlli.yml`). In _Settings → Pages_ la voce _Source_ deve essere _GitHub Actions_. In locale: `npm run avvia`, oppure `python3 -m http.server`, poi <http://localhost:8000>.
 
-## Struttura
+## Struttura e regole
 
 ```
-index.html      la struttura delle pagine
+index.html      la struttura delle pagine      en/   la stessa pagina in inglese, generata
 js/             il codice: nucleo, contenuti, interfaccia, letture, idee, stampa, compositore, pagine
+lingue/         le traduzioni
 css/            fogli di stile
 dati/           figure e schede (generate da tools/)
 caratteri/  immagini/  latex/
@@ -52,5 +54,4 @@ tools/          testi sorgente e programmi che generano i dati
 tests/          test unitari e nel browser
 ```
 
-- [Architettura](docs/ARCHITETTURA.md): strati del codice, stato, compatibilità di file e collegamenti, sicurezza.
-- [Lavorare sul sito](docs/CONTRIBUIRE.md): comandi, e come aggiungere una dimostrazione, una sequenza, una figura.
+Le [linee guida](docs/LINEE_GUIDA.md) stabiliscono struttura, qualità del codice, regole per le figure, lingue, compatibilità, sicurezza e pubblicazione, e descrivono come aggiungere una dimostrazione, un’āsana, una sequenza. Le vulnerabilità si segnalano secondo [SECURITY.md](SECURITY.md).
