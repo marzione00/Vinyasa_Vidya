@@ -13,7 +13,11 @@ with sync_playwright() as w:
     b = w.chromium.launch(); c = b.new_context(viewport=dict(width=1280, height=860), accept_downloads=True); p = c.new_page()
     p.on('pageerror', lambda e: errori.append(str(e))); p.on('console', lambda m: errori.append(m.text) if m.type == 'error' else None)
     p.goto(U); p.wait_for_selector('body[data-pronto]'); foto(p, 'home', full_page=True)
-    assert p.locator('#scelta li').count() == 10
+    # the moving figure: it moves, it stops, a place on the score sets the pose
+    impronta = lambda: p.evaluate("(() => { const c = document.getElementById('saluto'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 97) s = (s * 31 + d[i]) >>> 0; return s; })()")
+    p.wait_for_timeout(300); x1 = impronta(); p.wait_for_timeout(400); assert impronta() != x1; p.click('#ferma-saluto'); x1 = impronta(); p.wait_for_timeout(300); assert impronta() == x1
+    p.locator('#spartito .touch').nth(6).click(); p.wait_for_timeout(100); assert p.inner_text('#posa') == 'Adho Mukha Śvānāsana' and impronta() != x1; foto(p, 'home_adho')
+    assert p.locator('#porte li').count() == 3 and p.locator('#tempi button').count() == 5; p.locator('#tempi button').last.click(); assert 'Prima serie completa' in p.inner_text('#proposta'); p.locator('#tempi button').nth(1).click()
     p.goto(U + '#repertorio'); p.wait_for_timeout(200); foto(p, 'repertorio'); assert p.locator('#famiglie .gallery li').count() == 222
     p.select_option('#r-serie', '2'); p.select_option('#r-evita', 'i'); assert 0 < p.locator('#famiglie .gallery li').count() < 30; p.select_option('#r-serie', ''); p.select_option('#r-evita', ''); p.fill('#r-cerca', 'warrior'); assert p.locator('#famiglie .gallery li').count() >= 4
     # every card, every lesson, the ready sequences
@@ -22,7 +26,7 @@ with sync_playwright() as w:
     p.goto(U + '#lezioni'); p.wait_for_timeout(150); foto(p, 'lezioni', full_page=True); assert p.locator('#indice li').count() == 10
     for k in p.eval_on_selector_all('#indice a', 'v => v.map(a => a.getAttribute("href"))'): p.goto(U + k); p.wait_for_selector('#lezione .sources a'); foto(p, 'l_' + k[9:], full_page=True)
     p.goto(U + '#sequenze'); p.wait_for_timeout(150); foto(p, 'sequenze', full_page=True); assert p.locator('#gruppi li').count() == 18
-    p.goto(U + '#home'); p.locator('#scelta').get_by_role('link', name='Pratica breve').click(); p.wait_for_selector('.row .tile'); n = p.locator('.row .tile').count(); assert n == 30, n
+    p.get_by_role('link', name='Pratica breve').click(); p.wait_for_selector('.row .tile'); n = p.locator('.row .tile').count(); assert n == 30, n
     foto(p, 'componi')
     # search without diacritics, insertion after the chosen asana, undo
     p.fill('#cerca', 'triangolo'); assert p.locator('#elenco .tile').count() == 2; p.fill('#cerca', 'sirsasana ii'); assert p.locator('#elenco .tile').count() == 1
@@ -39,10 +43,11 @@ with sync_playwright() as w:
     # details, texts, preview
     p.locator('.row .tile').nth(13).click(); p.locator('#pannello textarea').fill('Il ginocchio resta sopra la caviglia.'); foto(p, 'asana')
     p.get_by_role('tab', name='Equilibrio').click(); p.wait_for_selector('.bars li'); foto(p, 'equilibrio')
+    p.get_by_role('tab', name='Partitura').click(); p.wait_for_selector('#pannello .score'); assert p.locator('#pannello .touch').count() == n; p.locator('#pannello .touch').nth(2).click(); assert p.locator('.row [aria-pressed=true]').get_attribute('data-i') == '1'; foto(p, 'partitura')
     p.get_by_role('tab', name='Testi').click()
     for et, v in (('Sottotitolo', 'Per il gruppo del mattino'), ('Insegnante o autore', 'Marzio De Corato'), ('Epigrafe', 'La posizione è stabile e comoda.'), ('Fonte dell’epigrafe', 'Patañjali, Yogasūtra II, 46'), ('Nota finale', 'Resta in Śavāsana almeno cinque minuti.')): p.get_by_label(et, exact=True).fill(v)
     foto(p, 'testi'); p.get_by_role('tab', name='Anteprima').click(); p.wait_for_selector('.preview svg'); p.click('#largo'); p.wait_for_timeout(300); foto(p, 'anteprima', full_page=True)
-    for i, f in enumerate(('scheda', 'commentata', 'figure')):
+    for i, f in enumerate(('scheda', 'commentata', 'partitura', 'figure')):
         p.get_by_label('Formato').select_option(f)
         with p.expect_download() as d: p.locator('#pannello .primary').click()
         if OUT: d.value.save_as(f'{OUT}/{f}.pdf')
@@ -57,9 +62,10 @@ with sync_playwright() as w:
     p.reload(); p.wait_for_selector('.row .tile'); assert p.locator('.row .tile').count() == n and p.input_value('#titolo') == 'Pratica breve'
     c2 = b.new_context(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True, device_scale_factor=2); m = c2.new_page(); m.on('pageerror', lambda e: errori.append('m ' + str(e))); m.goto(link); m.wait_for_selector('.row .tile'); assert m.locator('.row .tile').count() == n
     foto(m, 'm_sequenza'); m.click('.areas-bar button >> nth=0'); foto(m, 'm_repertorio'); m.locator('#elenco .tile').nth(7).click(); assert m.locator('.row .tile').count() == n + 1; m.click('.areas-bar button >> nth=1'); m.locator('.row .tile').nth(3).click(); foto(m, 'm_asana')
+    m.goto(U + '#home'); m.wait_for_timeout(600); foto(m, 'm_home', full_page=True)
     for v in ('home', 'repertorio', 'crediti', 'componi', 'sequenze', 'lezioni', 'lezione-nomi', 'lezione-serie', 'asana-trianga-mukhaikapada-paschimottanasana'):
         m.goto(U + '#' + v); m.wait_for_timeout(150); assert m.evaluate('document.documentElement.scrollWidth') <= 390, v; foto(m, 'm_' + v)
-    m.goto(U + '#home'); m.wait_for_timeout(200); foto(m, 'm_home')
+    m.goto(U + '#home'); m.wait_for_timeout(200)
     # hostile content: a link that tries to carry markup stays text
     q = p.evaluate("""async () => { const {inLink} = await import('/assets/archivio.mjs'); return inLink({titolo: '<img src=x onerror=alert(1)>', sezioni: [{t: '<b>x</b>', n: 1e9, a: [{k: 'padmasana', r: -5, u: 'r', n: '<script>1</script>'}, {k: '__proto__'}, {k: 'inesistente'}]}]}); }""")
     x = c2.new_page(); x.goto(q); x.wait_for_selector('.row .tile'); assert x.locator('.row .tile').count() == 1 and x.locator('#componi img, #componi b').count() == 0 and x.input_value('.section header input[type=number]') == '108'

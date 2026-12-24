@@ -1,7 +1,7 @@
 """Builds every drawing of the site from one source: assets/glifi.json, assets/glifi.svg and
 latex/vinyasa.sty; it also calls tools/testi.py. Needs numpy, scipy and shapely.
   python3 tools/glifi/costruisci.py"""
-import json, os, sys
+import json, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
@@ -33,7 +33,16 @@ sys.path.insert(0, os.path.join(HERE, '..')); import testi
 asana = testi.scrivi()
 assert {a['k'] for a in asana} == set(G), set(G) ^ {a['k'] for a in asana}
 out = lambda p, d: open(os.path.join(ROOT, 'assets', p), 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
-out('glifi.json', dict(w=W, h=H, floor=FLOOR, g={a['k']: G[a['k']] for a in asana}))
+def stretto(d):
+    out, cur = '', (0, 0)
+    for c, r in re.findall(r'([MLCZ])([^MLCZ]*)', d):
+        n = [round(float(v) * 100) for v in re.findall(r'-?(?:\d+\.?\d*|\.\d+)', r)]; step = 6 if c == 'C' else 2; out += c.lower(); first = True
+        for i in range(0, len(n), step):
+            for j, v in enumerate(n[i:i + step]):
+                t = str(v - cur[j % 2]); out += t if first or t[0] == '-' else ' ' + t; first = False
+            cur = (n[i + step - 2], n[i + step - 1])
+    return out
+out('glifi.json', dict(w=W, h=H, floor=FLOOR, g={a['k']: {x: stretto(v) if x in 'ab' else v for x, v in G[a['k']].items()} for a in asana}))
 sym = lambda k, g: f'<symbol id="{k}" viewBox="{-W/2:g} {-(H-FLOOR):g} {W} {H}">' + (f'<path fill="currentColor" fill-opacity=".5" d="{g["b"]}"/>' if 'b' in g else '') + f'<path fill="currentColor" d="{g["a"]}"/></symbol>'
 open(os.path.join(ROOT, 'assets', 'glifi.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg">\n' + '\n'.join(sym(k, G[k]) for k in STY) + '\n</svg>\n')
 

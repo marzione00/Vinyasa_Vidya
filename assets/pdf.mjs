@@ -31,10 +31,11 @@ export async function pdf({pagine, L, A}, {titolo, autore, creato = new Date()},
         for (const x of m.t) { const c = x.codePointAt(0), [id, w] = tab[c] ?? tab[63]; u.g.set(id, [tab[c] ? c : 63, w]); h += id.toString(16).padStart(4, '0'); }
         o.push(`BT /${u.n} ${f(m.c)} Tf ${rgb(m.col)} rg ${f(m.x * K)} ${f((A - m.y) * K)} Td <${h}> Tj ET`);
       } else if (m.q === 'l') o.push(`${rgb(m.col)} RG ${f(m.w * K)} w ${f(m.x1 * K)} ${f((A - m.y1) * K)} m ${f(m.x2 * K)} ${f((A - m.y2) * K)} l S`);
+      else if (m.q === 'o') o.push(`${rgb(m.col)} RG ${f(m.w * K)} w 1 J 1 j ` + m.d.map(([x, y], i) => `${f(x * K)} ${f((A - y) * K)} ${i ? 'l' : 'm'}`).join(' ') + ' S 0 J 0 j');
       else if (m.q === 'p') o.push(`${rgb(m.col)} rg ` + m.d.map(([x, y], i) => `${f(x * K)} ${f((A - y) * K)} ${i ? 'l' : 'm'}`).join(' ') + ' h f');
       else {
         const g = GLIFI.g[m.k], z = m.z * K; o.push(`q ${z.toFixed(5)} 0 0 ${z.toFixed(5)} ${f(m.x * K)} ${f((A - m.y) * K)} cm`);
-        if (g.b) o.push(`${rgb(chiaro(m.col))} rg\n${tracciato(g.b)}\nf`); if (g.s) o.push(`${rgb(m.col)} RG ${GLIFI.bar} w 1 J 1 j\n${tracciato(g.s)}\nS`); if (g.a) o.push(`${rgb(m.col)} rg\n${tracciato(g.a)}\nf`);
+        if (g.b) o.push(`${rgb(chiaro(m.col))} rg\n${tracciato(g.b)}\nf`); if (g.a) o.push(`${rgb(m.col)} rg\n${tracciato(g.a)}\nf`);
         o.push('Q');
       }
     }

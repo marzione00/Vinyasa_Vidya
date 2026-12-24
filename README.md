@@ -14,7 +14,9 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 - **Sequenze pronte.** Diciotto, fra cui la prima serie completa, la serie intermedia, l’avanzata A, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
 - **Compositore.** Parti con titolo e ripetizioni; per ogni āsana respiri, minuti oppure un solo movimento del respiro, lato e nota. Si trascina con mouse, dito e tastiera. Ogni modifica si annulla.
 - **Equilibrio.** Distribuzione del tempo fra famiglie e parti; segnala preparazioni, compensi, lati e riposi mancanti e propone che cosa inserire.
-- **PDF.** Scheda a griglia, sequenza commentata con il testo delle schede, sole figure. Vettoriale, con caratteri incorporati e testo ricercabile, uguale all’anteprima.
+- **Apertura.** Una figura esegue Sūrya Namaskāra A al ritmo del respiro; il movimento viene dallo stesso modello del corpo che genera i disegni.
+- **Partitura.** Le figure stanno su una linea che sale inspirando e scende espirando, con un’onda per ogni respiro nelle posizioni tenute. Si legge nel sito e si stampa su un foglio A3.
+- **PDF.** Scheda a griglia, sequenza commentata con il testo delle schede, partitura, sole figure. Vettoriale, con caratteri incorporati e testo ricercabile, uguale all’anteprima.
 - **LaTeX.** La stessa sequenza come sorgente, con `latex/vinyasa.sty`.
 - **Pratica guidata.** Una figura alla volta, con respiri, lati e ripetizioni.
 
@@ -35,6 +37,10 @@ assets/foglio.mjs          impaginazione, comune ad anteprima e PDF
 assets/pdf.mjs             scrittura del PDF, senza librerie esterne
 assets/latex.mjs           esportazione in LaTeX
 assets/pratica.mjs         pratica guidata
+assets/inizio.mjs          pagina iniziale
+assets/movimento.mjs       figura in movimento
+assets/movimento.json      campioni del movimento (generato)
+assets/partitura.mjs       partitura sullo schermo
 assets/archivio.mjs        salvataggio nel browser, file, collegamenti
 assets/glifi.json, .svg    figure (generate)
 assets/repertorio.json     nomi e famiglie (generato)
@@ -59,4 +65,4 @@ python3 tests/prova.py                # playwright
 
 `python3 tools/glifi/vedi.py prova.png padmasana bakasana` disegna soltanto le pose indicate. Per i soli testi basta `python3 tools/testi.py`.
 
-Il comando rigenera insieme sito e pacchetto LaTeX.
+Il comando rigenera insieme sito e pacchetto LaTeX. Il movimento dell’apertura si rigenera con `python3 tools/glifi/movimento.py`; le pose chiave sono all’inizio di quel file.

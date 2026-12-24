@@ -3,11 +3,11 @@ import {GLIFI} from './sequenza.mjs';
 export const h = (nome, attr = {}, ...figli) => {
   const e = document.createElement(nome);
   for (const [k, v] of Object.entries(attr || {})) {
-    if (v === undefined || v === null || v === false) continue;
+    if (v === undefined || v === null || (v === false && !k.startsWith('aria-'))) continue;
     if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else if (k === 'class') e.className = v;
     else if (k === 'value') e.value = v;
-    else e.setAttribute(k, v === true ? '' : v);
+    else e.setAttribute(k, v === true && !k.startsWith('aria-') ? '' : v);
   }
   e.append(...figli.flat().filter(x => x !== null && x !== undefined && x !== false));
   return e;
