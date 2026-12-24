@@ -49,13 +49,13 @@ function mostra() {
 const sigle = t => t.split(/(?<![\p{L}])(DU|PŚV|AS|GŚ|VM|ŚS|HYP|GhS|HR|BH|HAP|ŚT|YS|TK|TB|LoY|V)(?![\p{L}])/u).map((x, i) => i % 2 ? h('abbr', {title: SIGLE[x]}, x) : x);
 // The numbered movements of an asana as a sequence: the pose is held five breaths, the rest follows the breath.
 export function conVinyasa(k, scritto) {
-  const m = movimenti(k); if (!m) return null;
-  return {ritmo: 5, sezioni: [{t: `${asana(k).n}, dall’inizio alla fine`, n: 1, x: '', a: m.map(x => { const b = {k: x.k, u: x.posa ? 'r' : 'v', r: x.posa ? 5 : 1, f: x.posa ? '' : x.f, l: 'n', n: scritto ? `${x.n}. ${x.t || 'posizione'}` : ''}; return scritto ? b : {...b, nome: x.posa ? asana(x.k).n + (x.t ? ', ' + x.t : '') : maiuscola(x.t), et: `${x.n} ${x.f === 'i' ? 'inspira' : 'espira'}${x.posa ? ', 5 respiri' : ''}`, spento: !x.posa}; })}]};
+  const m = movimenti(k), lato = x => /^(destra|sinistra)$/.test(x.t); if (!m) return null;
+  return {ritmo: 5, sezioni: [{t: `${asana(k).n}, dall’inizio alla fine`, n: 1, x: '', a: m.map(x => { const b = {k: x.k, u: x.posa ? 'r' : 'v', r: x.posa ? 5 : 1, f: x.posa ? '' : x.f, l: 'n', n: scritto ? `${x.n}. ${x.t || 'posizione'}` : ''}; return scritto ? b : {...b, nome: x.posa ? asana(x.k).n + (x.t && !lato(x) ? ', ' + x.t : '') : maiuscola(x.t), et: `${x.n} ${x.f === 'i' ? 'inspira' : 'espira'}${lato(x) ? ', ' + x.t : ''}`, spento: !x.posa}; })}]};
 }
 function entrare(k, componi) {
   const q = conVinyasa(k); if (!q) return [];
   const p = scorri(q, {scala: 3.7, verso: q.sezioni[0].a.findIndex(a => !a.spento), nome: 'Movimenti per entrare e uscire'}), n = q.sezioni[0].a.length;
-  return [h('h2', {}, 'Entrare e uscire'), h('p', {class: 'under'}, `${n} movimenti numerati, da un respiro in piedi al successivo; in oro la posizione. Fra due numeri possono trovarsi respiri che il conteggio non comprende.`), h('div', {class: 'inout'}, p.host),
+  return [h('h2', {}, 'Entrare e uscire'), h('p', {class: 'under'}, `${n} movimenti numerati, dalla stazione eretta al ritorno. In oro la posizione, tenuta cinque respiri. Fra due numeri possono trovarsi respiri che il conteggio non comprende.`), h('div', {class: 'inout'}, p.host),
     h('p', {class: 'note'}, NOTE[k] ? NOTE[k] + ' ' : '', 'Conteggio di ', h('a', {href: 'https://www.ashtangayoga.info/', rel: 'noopener'}, 'AshtangaYoga.info'), '. '), h('div', {class: 'tools'}, h('button', {type: 'button', onclick: () => componi(k)}, 'Porta questi movimenti nel compositore'))];
 }
 export function schedaAsana(k, aggiungi, componi) {
