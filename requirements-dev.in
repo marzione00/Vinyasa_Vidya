@@ -2,12 +2,12 @@
 #     pip-compile --generate-hashes --strip-extras --no-emit-index-url -o requirements-dev.txt requirements-dev.in
 
 # Tests in the browser and checks of the Python code.
-playwright==1.63.0
-pytest==9.1.1
+playwright==1.66.1
+pytest==9.2.0
 ruff==0.17.8
 # Only for tools/glifi, which draws the figures again, and tools/caratteri.py.
 cairosvg==2.9.1
-fonttools==4.67.0
-numpy==2.5.3
+fonttools==4.69.1
+numpy==2.5.5
 scipy==1.18.1
 shapely==2.2.0
