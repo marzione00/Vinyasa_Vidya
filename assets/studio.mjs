@@ -10,7 +10,7 @@ import {scorri} from './partitura.mjs';
 import {preferenza, ricorda} from './archivio.mjs';
 import {LEZIONI, SIGLE} from './lezioni.mjs';
 
-export const SERIE = {p: 'Ashtanga, posizioni in piedi', 1: 'Ashtanga, prima serie', 2: 'Ashtanga, serie intermedia', 3: 'Ashtanga, serie avanzata A', F: 'Ashtanga, chiusura'};
+export const SERIE = {p: 'Ashtanga, posizioni in piedi', 1: 'Ashtanga, prima serie', 2: 'Ashtanga, serie intermedia', F: 'Ashtanga, chiusura'};
 const CAUTELE = {
   i: ['Inversione', 'In caso di glaucoma o altre malattie dell’occhio, ipertensione o disturbi cerebrovascolari occorre prima un parere medico.'],
   t: ['Torsione', 'Si ruota dalla parte alta della schiena, con il bacino stabile. In gravidanza si scelgono torsioni aperte.'],

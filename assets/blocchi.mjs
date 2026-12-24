@@ -112,30 +112,6 @@ gomukhasana 10 2
 sirsasana-ii 5; Prima delle sette verticali sulla testa: Mukta Hasta Śīrṣāsana A.
 mukta-hasta-sirsasana 10; Forme B e C.
 baddha-hasta-sirsasana 20; Forme A, B, C e D.`;
-const TERZA = `vasisthasana 5 2
-visvamitrasana 5 2
-kasyapasana 5 2
-chakorasana 5 2
-bhairavasana 5 2
-durvasasana 5 2
-urdhva-kukkutasana 15; Tre ingressi, A, B e C.
-galavasana 5 2
-eka-pada-bakasana 10 2; Forme A e B.
-eka-pada-koundinyasana-i 5 2
-eka-pada-koundinyasana-ii 5 2
-astavakrasana 10 2; Forme A e B.
-paripurna-matsyendrasana 5 2
-viranchyasana 10 2; Forme A e B.
-dwi-pada-viparita-dandasana 5
-eka-pada-viparita-dandasana 5 2
-viparita-salabhasana 5
-ganda-bherundasana 5
-hanumanasana 5 2
-supta-trivikramasana 5 2
-trivikramasana 5 2
-natarajasana 5 2
-rajakapotasana 5
-eka-pada-rajakapotasana 5 2`;
 export const ARCHI = () => sezione('Archi', 3, 'urdhva-dhanurasana 5');
 export const INVERSIONI = () => sezione('Inversioni', 1, `paschimottanasana 10
 sarvangasana 15
@@ -177,7 +153,6 @@ export const BLOCCHI = [
   {id: 'in-piedi', l: 2, tema: 'piedi', gr: 1, t: 'Posizioni in piedi', g: 'trikonasana', uso: 'La sequenza fondamentale dell’Ashtanga.', testo: 'Da Pādāṅguṣṭhāsana a Vīrabhadrāsana II, nell’ordine della prima serie.', s: [sezione('Posizioni in piedi', 1, IN_PIEDI)]},
   {id: 'serie-1', l: 2, tema: 'piedi flessioni torsioni inversioni', gr: 1, casa: 1, t: 'Prima serie completa', g: 'marichyasana-c', uso: 'Yoga Cikitsā, dall’apertura al riposo.', testo: 'Saluti, posizioni in piedi, posizioni sedute e chiusura. La durata non comprende i vinyāsa di passaggio, che la allungano sensibilmente.', s: [sezione('Sūrya Namaskāra A', 5, SURYA_A), sezione('Sūrya Namaskāra B', 3, SURYA_B), sezione('Posizioni in piedi', 1, IN_PIEDI), sezione('Prima serie', 1, PRIMA, PASSAGGIO), ARCHI(), INVERSIONI(), LOTO()]},
   {id: 'serie-2', l: 3, tema: 'estensioni torsioni braccia inversioni', gr: 1, casa: 1, t: 'Serie intermedia', g: 'kapotasana', uso: 'Nāḍī Śodhana, il solo nucleo centrale.', testo: 'Si pratica dopo i saluti e le posizioni in piedi e si completa con la chiusura. Manca Supta Ūrdhva Pāda Vajrāsana, che nella serie sta fra Gomukhāsana e le verticali.', s: [sezione('Serie intermedia', 1, SECONDA, PASSAGGIO)]},
-  {id: 'serie-3', l: 3, tema: 'braccia estensioni', gr: 1, t: 'Serie avanzata A', g: 'eka-pada-koundinyasana-i', uso: 'Sthira Bhāga, materiale di studio.', testo: 'Per chi pratica già le due serie precedenti con un insegnante. Mancano Skandāsana e Dighāsana, che non hanno ancora una figura nella forma di questa serie.', s: [sezione('Serie avanzata A', 1, TERZA, PASSAGGIO)]},
   {id: 'chiusura', l: 2, tema: 'inversioni', gr: 1, t: 'Sequenza di chiusura', g: 'sarvangasana', uso: 'Archi, inversioni e riposo.', testo: 'Da Ūrdhva Dhanurāsana a Śavāsana, con la candela e la verticale sulla testa.', s: [ARCHI(), INVERSIONI(), LOTO()]},
   {id: 'breve', l: 1, tema: 'piedi flessioni inversioni', gr: 2, casa: 1, t: 'Pratica breve', g: 'padmasana', uso: 'Una pratica completa per chi ha poco tempo.', testo: 'Saluti al sole, posizioni in piedi e sedute, candela e riposo.', s: [
     sezione('Apertura', 1, 'sukhasana 10; Ascolta il respiro prima di cominciare.'),

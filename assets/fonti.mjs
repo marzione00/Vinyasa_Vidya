@@ -21,7 +21,7 @@ export const FONTI = [
     ['Scuola di Bihar, Sūrya e Candra Namaskāra', 'manuali della scuola', 'La forma in dodici passi, qui secondo la descrizione di uno studio in PubMed Central.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8814407/']]},
   {t: 'Elenchi di riferimento', p: 'Compilazioni utili per orientarsi, da verificare sulle opere che citano.', v: [
     ['Voce «List of asanas», Wikipedia', 'elenco', 'Da qui viene la maggior parte delle attestazioni riportate nelle schede. Alcune date sono state corrette sulla Gheraṇḍasaṃhitā.', 'https://en.wikipedia.org/wiki/List_of_asanas'],
-    ['Elenchi delle serie, «Ashtanga Vinyasa Krama Yoga at Home»', 'diario di pratica', 'Ordine delle āsana nelle serie intermedia e avanzata.', 'https://grimmly1997.blogspot.com/2012/12/lists-lists-and-more-lists-plus-tan.html']]},
+    ['Elenchi delle serie, «Ashtanga Vinyasa Krama Yoga at Home»', 'diario di pratica', 'Ordine delle āsana nella serie intermedia.', 'https://grimmly1997.blogspot.com/2012/12/lists-lists-and-more-lists-plus-tan.html']]},
   {t: 'Letture', p: 'Le opere da cui vengono i dati e i metodi delle quattro letture. L’accostamento con le āsana è una scelta di questo sito.', v: [
     ['D. A. Winter, masse dei segmenti corporei', 'tabella', 'Le frazioni di massa usate per il baricentro, nella documentazione di Visual3D.', 'https://wiki.has-motion.com/Segment_Mass'],
     ['Regole per le anse a forcina', 'banca dati', 'Il limite di tre posizioni per l’ansa. Nearest Neighbor Database, Università di Rochester.', 'https://rna.urmc.rochester.edu/NNDB/rna_1999/rna_1999_hairpin_loops.html'],

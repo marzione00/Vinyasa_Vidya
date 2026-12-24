@@ -9,14 +9,14 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 ## Che cosa contiene
 
 - **Letture.** Ogni sequenza pronta prende in prestito un’idea dalla fisica, dalla chimica, dalla matematica o dall’informatica. La pagina mostra dove l’accostamento regge, dove si ferma, che cosa suggerisce nella pratica, e lo giudica esatto, parziale o semplice immagine. Le letture che per una sequenza non dicono nulla sono escluse, con il motivo. Le stesse quattro letture valgono per qualunque sequenza aperta nel compositore.
-- **Dimostrazioni e algoritmi.** Ventitré pagine divulgative, ciascuna con il problema, un esperimento, la dimostrazione svolta per intero, le fonti e il ritorno a una sequenza. Fisica: caduta di un’asta, stabilità sull’appoggio, catena dell’uranio, ricottura simulata. Chimica: chiralità, reazioni consecutive, codice a triplette, ripiegamento dell’RNA. Matematica: scacchiera senza due angoli, infinità dei primi, angoli del triangolo e parallele, teoremi di incompletezza di Gödel, punto fisso, successione di Thue e Morse, metri di Hemacandra, algoritmo di Euclide. Informatica teorica: limiti della compressione, automi e pile, problema della fermata, Omega di Chaitin, ordinamento topologico, giri di Eulero, commesso viaggiatore. Due di esse costruiscono una sequenza da aprire nel compositore.
+- **Dimostrazioni e algoritmi.** Trentadue pagine divulgative, ciascuna con il problema, un esperimento, la dimostrazione svolta per intero, le fonti e il ritorno a una sequenza. Fisica: caduta di un’asta, stabilità sull’appoggio, catena dell’uranio, ricottura simulata, rifrazione e principio di Fermat, teorema di Noether, dilatazione del tempo, teorema H di Boltzmann, teorema ergodico, limite di Landauer, disuguaglianza di Bell. Chimica: chiralità, reazioni consecutive, codice a triplette, ripiegamento dell’RNA. Matematica: scacchiera senza due angoli, infinità dei primi, angoli del triangolo e parallele, teoremi di incompletezza di Gödel, punto fisso, successione di Thue e Morse, metri di Hemacandra, algoritmo di Euclide. Informatica teorica: limiti della compressione, automi e pile, problema della fermata, complessità di Kolmogorov, Omega di Chaitin, ordinamento topologico, giri di Eulero, commesso viaggiatore, teorema no free lunch. Due di esse costruiscono una sequenza da aprire nel compositore.
 - **Repertorio.** 222 voci in tredici famiglie, con nome in traslitterazione, nome italiano, ricerca senza segni diacritici e filtri per famiglia, livello, serie, dṛṣṭi e attenzioni. Tutte le figure nascono dallo stesso modello del corpo.
 - **Schede.** Per ogni āsana: significato del nome, forma, dṛṣṭi, posto nelle serie dell’Ashtanga con il conteggio dei vinyāsa, attestazione, attenzioni, posizioni che preparano e che compensano.
 - **Entrare e uscire.** Per 61 āsana delle prime due serie, i movimenti numerati del vinyāsa come partitura, da portare anche nel compositore.
 - **Percorso.** Sei tappe, dal primo saluto alla prima serie completa.
 - **Testi e fonti.** Testi sanscriti, studi, manuali ed elenchi, distinti per natura.
 - **Lezioni.** Undici, con le fonti: lettura di una sequenza come processo, respiro, dṛṣṭi, bandha, serie, composizione, saluti, nomi, storia, prāṇāyāma, prudenza.
-- **Sequenze pronte.** Diciotto, con filtri per livello, durata e tema, fra cui la prima serie completa, la serie intermedia, l’avanzata A, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
+- **Sequenze pronte.** Diciassette, con filtri per livello, durata e tema, fra cui la prima serie completa, la serie intermedia, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
 - **Compositore.** Parti con titolo e ripetizioni; per ogni āsana respiri, minuti oppure un solo movimento del respiro, lato e nota. Si trascina con mouse, dito e tastiera. Ogni modifica si annulla.
 - **Equilibrio.** Distribuzione del tempo fra famiglie e parti; segnala preparazioni, compensi, lati e riposi mancanti e propone che cosa inserire.
 - **Apertura.** Una figura esegue Sūrya Namaskāra A al ritmo del respiro; il movimento viene dallo stesso modello del corpo che genera i disegni. Sotto la figura scorrono, in sincronia, partitura, moto, molecola, dimostrazione e messaggio.
@@ -34,7 +34,7 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 | Dimostrazione | Ogni āsana è una proposizione; le premesse sono le preparazioni della sua scheda che compaiono prima nella sequenza. La tesi è il nodo più profondo del grafo, la dimostrazione minima l’insieme delle posizioni da cui dipende. |
 | Messaggio | Entropia di Shannon, frasi di Lempel e Ziv, motivo la cui ripetizione fa risparmiare di più, grafo dei passaggi. |
 
-La regola di accoppiamento, la lettura delle preparazioni come premesse e le diciotto associazioni sono scelte di questo sito e non hanno un riscontro nella letteratura.
+La regola di accoppiamento, la lettura delle preparazioni come premesse e le diciassette associazioni sono scelte di questo sito e non hanno un riscontro nella letteratura.
 
 ## Pubblicazione
 
@@ -58,7 +58,7 @@ assets/viste.mjs           disegni delle quattro letture
 assets/pagina-letture.mjs  pagine delle letture
 assets/idee-testi.mjs      testi di dimostrazioni e algoritmi: si correggono qui
 assets/idee.mjs            loro pagine
-assets/esperimenti.mjs     loro esperimenti
+assets/esperimenti.mjs     loro esperimenti; quelli di fisica in esperimenti-fisica.mjs, gli strumenti comuni in esperimenti-base.mjs
 assets/meccanica.json      baricentro, curvatura, torsione (generato)
 assets/foglio.mjs          impaginazione, comune ad anteprima e PDF
 assets/pdf.mjs             scrittura del PDF, senza librerie esterne

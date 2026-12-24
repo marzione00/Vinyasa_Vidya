@@ -1,49 +1,11 @@
-// The experiments of the ideas. Every function returns an element; what moves stops when the element leaves the page.
+// The experiments of the ideas. Those of physics are in esperimenti-fisica.mjs, what all of them share in esperimenti-base.mjs.
 import {h, s as el, glifo} from './dom.mjs';
 import {BLOCCHI} from './blocchi.mjs';
 import {GLIFI, SCHEDE, asana, voce} from './sequenza.mjs';
 import {una, MECC} from './letture.mjs';
-const it = (x, d = 0) => x.toLocaleString('it-IT', {maximumFractionDigits: d, minimumFractionDigits: d});
-const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cursore = (nome, {min, max, passo = 1, v, mostra = x => x, cambia}) => { const o = h('output', {}, mostra(v)), i = h('input', {type: 'range', min, max, step: passo, value: v, oninput: () => { o.textContent = mostra(+i.value); cambia(+i.value); }}); return {host: h('label', {class: 'slide'}, h('span', {}, nome), i, o), get v() { return +i.value; }, metti(x) { i.value = x; o.textContent = mostra(x); }}; };
-const tasto = (t, f, primo) => h('button', {type: 'button', class: primo ? 'primary' : null, onclick: f}, t);
-const scritta = (x, y, t, a = {}) => el('text', {x, y, 'font-size': 4, fill: 'var(--soft)', 'text-anchor': 'middle', 'font-family': 'Vidya Mono', ...a}, t);
-// Calls f once per frame while the element is in the page and f answers true.
-function anima(host, f) { let prima = 0, vivo = true; const giro = t => { if (!vivo || !host.isConnected) return; const d = prima ? Math.min(.05, (t - prima) / 1000) : 0; prima = t; if (f(d)) requestAnimationFrame(giro); }; requestAnimationFrame(giro); return () => { vivo = false; }; }
-const pannello = (figura, comandi, nota) => h('div', {}, h('div', {class: 'stagebox'}, figura), h('div', {class: 'controls'}, comandi), nota);
-
-/* ---------- two rods ---------- */
-// In the clock of the rod, s = t sqrt(3g / 2L), every rod obeys the same equation: one table is enough.
-const CADUTA = (() => { let a = 3 * Math.PI / 180, w = 0; const v = [a], ds = .002; while (a < Math.PI / 2) { const k1 = Math.sin(a), am = a + w * ds / 2, wm = w + k1 * ds / 2; a += wm * ds; w += Math.sin(am) * ds; v.push(a); } return {v, ds, s: (v.length - 1) * ds}; })();
-export const orologio = l => Math.sqrt(3 * 9.80665 / (2 * l));
-export const tempoCaduta = l => CADUTA.s / orologio(l);
-function asta() {
-  const svg = el('svg', {viewBox: '0 0 260 118', class: 'few', role: 'img', 'aria-label': 'Due aste che cadono'}), nota = h('p', {class: 'reading-line', role: 'status'}), K = 32, X = [22, 142], aste = X.map(x => el('line', {x1: x, y1: 102, x2: x, y2: 60, stroke: 'var(--campo)', 'stroke-width': 3, 'stroke-linecap': 'round'})), nomi = X.map(x => scritta(x + 2, 114, '', {'text-anchor': 'start', 'font-size': 5})); let ferma = null, t = 0;
-  svg.append(el('line', {x1: 4, x2: 256, y1: 103.6, y2: 103.6, stroke: 'var(--edge)', 'stroke-width': .6}), ...aste, ...nomi);
-  const l = [], posa = () => aste.forEach((e, i) => { const n = Math.min(CADUTA.v.length - 1, Math.floor(t * orologio(l[i].v) / CADUTA.ds)), a = CADUTA.v[n]; e.setAttribute('x2', X[i] + Math.sin(a) * l[i].v * K); e.setAttribute('y2', 102 - Math.cos(a) * l[i].v * K); });
-  const dillo = () => { const [a, b] = l.map(x => tempoCaduta(x.v)); nomi.forEach((e, i) => { e.textContent = `${it(l[i].v, 2)} m, ${it([a, b][i], 2)} s`; }); nota.textContent = `Da 3 gradi fino a terra: ${it(a, 2)} secondi e ${it(b, 2)} secondi. Rapporto dei tempi ${it(b / a, 2)}; radice del rapporto delle lunghezze ${it(Math.sqrt(l[1].v / l[0].v), 2)}.`; };
-  const azzera = () => { ferma?.(); t = 0; posa(); dillo(); };
-  l.push(cursore('Prima asta', {min: .15, max: 3, passo: .05, v: .7, mostra: x => it(x, 2) + ' m', cambia: () => azzera()}), cursore('Seconda asta', {min: .15, max: 3, passo: .05, v: 2.8, mostra: x => it(x, 2) + ' m', cambia: () => azzera()}));
-  const via = () => { azzera(); const fine = Math.max(...l.map(x => tempoCaduta(x.v))); if (quieto()) { t = fine; return posa(); } ferma = anima(svg, d => { t += d / 3; posa(); return t < fine; }); };
-  azzera(); return pannello(svg, [l[0].host, l[1].host, tasto('Lascia cadere', via, true), tasto('Rialza', azzera)], [nota, h('p', {class: 'note'}, 'Il moto è rallentato tre volte. Le aste sono in scala fra loro.')]);
-}
-
-/* ---------- a valley in the fog ---------- */
-const PUNTI = 240, TERRA = Array.from({length: PUNTI}, (_, i) => { const x = i / (PUNTI - 1), g = (c, w, a) => a * Math.exp(-(((x - c) / w) ** 2)); return 1 - g(.17, .11, .35) - g(.47, .07, .3) - g(.8, .085, .95) + .04 * Math.cos(x * 50) + .9 * Math.max(0, .06 - x) * 9 + .9 * Math.max(0, x - .94) * 9; });
-const FONDO = TERRA.indexOf(Math.min(...TERRA));
-const passoCaso = (x, T, caso = Math.random) => { const y = x + Math.round((caso() * 2 - 1) * 14); if (y < 0 || y >= PUNTI) return x; const d = TERRA[y] - TERRA[x]; return d <= 0 || (T > 0 && caso() < Math.exp(-d / T)) ? y : x; };
-const T0 = .25, T1 = .02;
-export function corsa(passi, freddo, caso = Math.random) { let x = Math.floor(caso() * PUNTI); for (let i = 0; i < passi; i++) x = passoCaso(x, freddo ? 0 : T0 * (T1 / T0) ** (i / passi), caso); return Math.abs(x - FONDO) <= 9; }
-function ricottura() {
-  const svg = el('svg', {viewBox: '0 0 260 112', class: 'few', role: 'img', 'aria-label': 'Un paesaggio con tre valli e una pallina'}), X = i => 8 + i / (PUNTI - 1) * 244, basso = Math.min(...TERRA), alto = Math.max(...TERRA), Y = i => 14 + (alto - TERRA[i]) / (alto - basso) * 80, palla = el('circle', {r: 3.4, fill: 'var(--bright)', stroke: 'var(--campo)', 'stroke-width': 1.4}), caldo = el('rect', {x: 8, y: 3, height: 3, width: 0, fill: 'var(--campo)'}), nota = h('p', {class: 'reading-line', role: 'status'}, 'La pallina parte dalla valle di sinistra. La più profonda è a destra.'); let ferma = null, x = 40;
-  const d = TERRA.map((_, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(i).toFixed(1)}`).join(''); svg.append(el('path', {d: d + 'L252 110L8 110Z', fill: 'var(--campo)', 'fill-opacity': .1}), el('path', {d, fill: 'none', stroke: 'var(--campo)', 'stroke-width': 1.2, 'stroke-linejoin': 'round'}), scritta(X(FONDO), 107, 'minimo assoluto'), caldo, scritta(8, 11, 'temperatura', {'text-anchor': 'start', 'font-size': 3.6}), palla);
-  const posa = () => { palla.setAttribute('cx', X(x)); palla.setAttribute('cy', Y(x) - 3.4); }, passi = cursore('Durata del raffreddamento', {min: 200, max: 8000, passo: 200, v: 4000, mostra: v => it(v) + ' passi', cambia: () => {}});
-  const via = freddo => { ferma?.(); x = 12; const N = freddo ? 600 : passi.v; let i = 0; const avanza = m => { for (let j = 0; j < m && i < N; j++, i++) x = passoCaso(x, freddo ? 0 : T0 * (T1 / T0) ** (i / N)); caldo.setAttribute('width', freddo ? 0 : 244 * (T1 / T0) ** (i / N)); posa(); };
-    const fine = () => { nota.textContent = Math.abs(x - FONDO) <= 9 ? 'La pallina ha trovato la valle più profonda.' : freddo ? 'Scendendo soltanto, la pallina resta nella prima conca che incontra.' : 'Questa volta il raffreddamento l’ha fermata in una valle secondaria. Con una durata maggiore accade meno spesso.'; };
-    nota.textContent = freddo ? 'La pallina accetta soltanto le discese.' : 'La pallina accetta anche qualche salita, sempre più di rado.'; if (quieto()) { avanza(N); return fine(); } const per = Math.max(1, Math.round(N / 420)); ferma = anima(svg, () => { avanza(per); if (i < N) return true; fine(); return false; }); };
-  const prova = () => { ferma?.(); const N = passi.v, conta = f => { let k = 0; for (let i = 0; i < 200; i++) k += corsa(N, f); return k; }, a = conta(true), b = conta(false); nota.textContent = `Su 200 partenze a caso il minimo assoluto è raggiunto ${a} volte dalla sola discesa e ${b} volte dalla ricottura di ${it(N)} passi.`; };
-  x = 12; posa(); return pannello(svg, [passi.host, tasto('Ricottura', () => via(false), true), tasto('Sola discesa', () => via(true)), tasto('Ripeti 200 volte', prova)], nota);
-}
+import {it, quieto, cursore, tasto, scritta, anima, pannello} from './esperimenti-base.mjs';
+import {FISICA} from './esperimenti-fisica.mjs';
+export * from './esperimenti-fisica.mjs';
 
 /* ---------- a figure and its mirror image ---------- */
 const LATO = 150;
@@ -145,32 +107,6 @@ function ordine({apri}) {
 
 // A drawing centred on a point.
 const sagomina = (k, x, y, alto, col = 'var(--gold)') => { const G = GLIFI.g[k], z = alto / GLIFI.h, e = el('g', {transform: `translate(${x.toFixed(1)} ${(y + G.h * z / 2).toFixed(1)}) scale(${z.toFixed(4)})`, fill: col}); if (G.b) e.append(el('path', {d: G.b, 'fill-opacity': .5})); e.append(el('path', {d: G.a})); return e; };
-
-/* ---------- tipping ---------- */
-export const critico = (b, a) => Math.atan(b / (2 * a)) * 180 / Math.PI;
-function appoggio() {
-  const svg = el('svg', {viewBox: '0 0 260 132', role: 'img', 'aria-label': 'Un corpo rigido inclinato sul bordo della base'}), nota = h('p', {class: 'reading-line', role: 'status'}), PRE = [['vrksasana', 10, 'Su un piede'], ['tadasana', 20, 'Piedi uniti'], ['prasarita-padottanasana-a', 110, 'Gambe larghe']];
-  const mostra = () => { const b = B.v, a = A.v, t = T.v * Math.PI / 180, s = .5, px = 150, py = 122, R = (x, y) => [px + (x * Math.cos(t) + y * Math.sin(t)) * s, py - (-x * Math.sin(t) + y * Math.cos(t)) * s], c = R(-b / 2, a), fuori = c[0] > px + 1e-9, sale = Math.hypot(a, b / 2) - a;
-    svg.replaceChildren(el('line', {x1: 6, x2: 254, y1: py + .6, y2: py + .6, stroke: 'var(--edge)', 'stroke-width': .6}), el('line', {x1: px - b * s, x2: px, y1: py + 2.6, y2: py + 2.6, stroke: 'var(--gold)', 'stroke-width': 2}), el('polygon', {points: [R(0, 0), R(-b, 0), R(-b, 2 * a), R(0, 2 * a)].map(p => p.map(x => x.toFixed(1)).join(',')).join(' '), fill: 'var(--campo)', 'fill-opacity': .12, stroke: 'var(--campo)', 'stroke-width': 1}), el('line', {x1: c[0], x2: c[0], y1: c[1], y2: py, stroke: fuori ? 'var(--red)' : 'var(--bright)', 'stroke-width': .8, 'stroke-dasharray': '2 2'}), el('circle', {cx: c[0], cy: c[1], r: 2.6, fill: fuori ? 'var(--red)' : 'var(--bright)'}));
-    nota.textContent = `Angolo critico ${it(critico(b, a), 1)}°. Con un’inclinazione di ${T.v}° la verticale del baricentro cade ${fuori ? 'fuori dalla base: il corpo si rovescia' : 'dentro la base: il corpo torna in piedi'}. Per rovesciarlo il baricentro deve salire di ${it(sale, 1)} centimetri, cioè ${it(70 * 9.80665 * sale / 100)} joule per 70 chili.`; };
-  const B = cursore('Larghezza della base', {min: 5, max: 120, passo: 5, v: 20, mostra: x => x + ' cm', cambia: () => mostra()}), A = cursore('Altezza del baricentro', {min: 20, max: 110, v: 100, mostra: x => x + ' cm', cambia: () => mostra()}), T = cursore('Inclinazione', {min: 0, max: 60, v: 4, mostra: x => x + '°', cambia: () => mostra()});
-  mostra(); return pannello(svg, [h('div', {class: 'chips', role: 'group', 'aria-label': 'Esempi'}, PRE.map(([k, b, t]) => h('button', {type: 'button', onclick: () => { B.metti(b); A.metti(Math.round(MECC[k][0] * 1.75)); mostra(); }}, t))), B.host, A.host, T.host], [nota, h('p', {class: 'note'}, 'Negli esempi l’altezza del baricentro viene dal modello del corpo, per una statura di 1,75 metri; la larghezza della base è indicativa. In oro la base.')]);
-}
-
-/* ---------- from uranium to lead ---------- */
-const SIMB = ['Os', 'Ir', 'Pt', 'Au', 'Hg', 'Tl', 'Pb', 'Bi', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Pu', 'Am', 'Cm', 'Bk', 'Cf'];   // from Z = 76
-export const URANIO = 'abbaaaaabbabba';
-export const nuclei = passi => { let Z = 92, A = 238; const o = [[Z, A]]; for (const p of passi) { if (p === 'a') { Z -= 2; A -= 4; } else Z += 1; o.push([Z, A]); } return o; };
-function uranio() {
-  const svg = el('svg', {viewBox: '0 0 260 130', class: 'few', role: 'img', 'aria-label': 'La catena di decadimenti nel piano di protoni e nucleoni'}), nota = h('p', {class: 'reading-line', role: 'status'}); let ordine = URANIO;
-  const mostra = () => { const n = P.v, v = nuclei(ordine), zs = v.map(x => x[0]), z0 = Math.min(...zs) - 1, z1 = Math.max(...zs) + 1, X = z => 26 + (z - z0) / (z1 - z0) * 222, Y = a => 14 + (238 - a) / 32 * 100, largo = z1 - z0 <= 14, nome = ([z, a]) => `${SIMB[z - 76]}-${a}`, na = [...ordine.slice(0, n)].filter(x => x === 'a').length;
-    svg.replaceChildren(...[238, 230, 222, 214, 206].flatMap(a => [el('line', {x1: 22, x2: 252, y1: Y(a), y2: Y(a), stroke: 'var(--line)', 'stroke-width': .3}), scritta(3, Y(a) + 1.5, a, {'text-anchor': 'start'})]),
-      ...v.slice(1).map((q, i) => el('line', {x1: X(v[i][0]), y1: Y(v[i][1]), x2: X(q[0]), y2: Y(q[1]), stroke: ordine[i] === 'a' ? 'var(--gold)' : 'var(--campo)', 'stroke-width': 1.5, 'stroke-linecap': 'round', opacity: i < n ? 1 : .16})),
-      ...v.flatMap((q, i) => [el('circle', {cx: X(q[0]), cy: Y(q[1]), r: i === n ? 2.8 : 1.7, fill: i <= n ? 'var(--bright)' : 'var(--muted)', opacity: i <= n ? 1 : .4}), i <= n && (largo || !i || i === v.length - 1) ? scritta(X(q[0]) + (i && ordine[i - 1] === 'b' ? 0 : -4), Y(q[1]) + (i && ordine[i - 1] === 'b' ? -3.4 : 1.4), SIMB[q[0] - 76], {'text-anchor': i && ordine[i - 1] === 'b' ? 'middle' : 'end'}) : '']));
-    nota.textContent = !n ? 'Uranio-238: 92 protoni, 238 nucleoni. Ogni passo è un decadimento α oppure β.' : `Passo ${n}: ${nome(v[n])}. Finora ${na} α e ${n - na} β.` + (n === 14 ? ` Arrivo al piombo-206${ordine === URANIO ? '' : ', anche con quest’ordine inventato'}.` : ''); };
-  const P = cursore('Passi', {min: 0, max: 14, v: 0, mostra: String, cambia: () => mostra()}), caso = () => { const a = [...URANIO]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } ordine = a.join(''); P.metti(14); mostra(); };
-  mostra(); return pannello(svg, [P.host, tasto('Un passo', () => { P.metti(Math.min(14, P.v + 1)); mostra(); }, true), tasto('Ordine a caso', caso), tasto('Ordine naturale', () => { ordine = URANIO; P.metti(0); mostra(); })], [nota, h('p', {class: 'note'}, 'In orizzontale il numero di protoni, in verticale il numero di nucleoni. In oro i decadimenti α, nel colore della materia i β. L’ordine a caso è inventato: serve a mostrare che l’arrivo è lo stesso.')]);
-}
 
 /* ---------- A -> B -> C ---------- */
 export const massimo = (k1, k2) => Math.abs(k1 - k2) < 1e-9 ? [1 / k1, Math.exp(-1)] : [Math.log(k1 / k2) / (k1 - k2), (k1 / k2) ** (k2 / (k2 - k1))];
@@ -351,4 +287,45 @@ function omega() {
   const P = cursore('Passi concessi', {min: 0, max: PASSI.length - 1, v: 4, mostra: i => it(PASSI[i]), cambia: () => mostra()});
   mostra(); return pannello(h('div', {}, svg, elenco), [P.host], [nota, h('p', {class: 'note'}, 'Pieni i programmi che si sono fermati, spenti quelli che girano in tondo, vuoti quelli in corso. I programmi più lunghi di 19 cifre sono contati fra gli incerti. Un linguaggio così povero non può esprimere ogni programma, e il suo Omega ha soltanto l’aspetto di quello vero.')]);
 }
-export const ESPERIMENTI = {godel, omega, asta, appoggio, uranio, ricottura, specchio, catena, codoni, piega, scacchiera, primi, triangolo, mappa, thue, metri: ritmi, euclide: rettangoli, cassetti, palindromo, fermata, ordine, eulero, commesso};
+/* ---------- the shortest program for a thousand digits ---------- */
+// The text shown on the page is the source of the function that wrote the digits.
+export const FILE = {
+  periodo: ['142857 ripetuto', () => '142857'.repeat(167).slice(0, 1000)],
+  interi: ['Tutti i numeri in fila', () => { let s = ''; for (let i = 1; s.length < 1000; i++) s += i; return s.slice(0, 1000); }],
+  pi: ['Pi greco', () => { const z = 10n ** 1010n, f = x => { let s = 0n, t = z / x, n = 1n, g = 1n; while (t) { s += g * t / n; t /= x * x; n += 2n; g = -g; } return s; }; return String(4n * (4n * f(5n) - f(239n))).slice(0, 1000); }],
+  caso: ['Cifre a caso', null],
+};
+async function comprimi(t) { const c = await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return c.byteLength; }
+function kolmogorov() {
+  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': 'File'}), testo = h('p', {class: 'digits-text'}), prog = h('pre', {class: 'code wrap', tabindex: 0, 'aria-label': 'Il programma'}), svg = el('svg', {viewBox: '0 0 260 52', class: 'few', role: 'img', 'aria-label': 'Lunghezza dell’elenco, del file compresso e del programma'}), nota = h('p', {class: 'reading-line', role: 'status'}), TUTTO = Math.ceil(1000 * Math.log2(10) / 8); let giro = 0;
+  const scegli = async k => { const io = ++giro, [nome, f] = FILE[k], s = f ? f() : Array.from(crypto.getRandomValues(new Uint32Array(1000)), x => x % 10).join(''), src = f ? String(f) : null;
+    chi.replaceChildren(...Object.entries(FILE).map(([q, [t]]) => h('button', {type: 'button', 'aria-pressed': q === k, onclick: () => scegli(q)}, t))); testo.textContent = s.slice(0, 180) + '…'; prog.textContent = src || `() => '${s.slice(0, 60)}…'   // e così via, per tutte le mille cifre`;
+    let zip = null; try { zip = await comprimi(s); } catch { /* the browser has no compressor: the other two lengths are enough */ } if (io !== giro) return;
+    const righe = [['elenco', TUTTO], ...(zip ? [['compresso', zip]] : []), ['programma', src ? src.length : TUTTO]], max = Math.max(...righe.map(r => r[1])), X = v => v / max * 138;
+    svg.replaceChildren(...righe.flatMap(([t, v], i) => [scritta(56, 13 + i * 15, t, {'text-anchor': 'end'}), el('rect', {x: 60, y: 7 + i * 15, width: X(v), height: 9, fill: t === 'programma' ? 'var(--campo)' : 'var(--gold)', 'fill-opacity': t === 'elenco' ? .4 : .8}), scritta(64 + X(v), 13.5 + i * 15, `${it(v)} byte`, {'text-anchor': 'start', fill: 'var(--bright)'})]));
+    nota.textContent = {periodo: 'Il compressore e il programma si accorgono entrambi della ripetizione. Il programma è un poco più lungo, perché spende caratteri per le parole del linguaggio.', interi: 'La regola è semplicissima da enunciare. Il compressore ne coglie soltanto una parte.', pi: 'Per il compressore queste cifre valgono quanto cifre a caso. Il programma le calcola tutte, e scriverne un milione richiederebbe soltanto di cambiare due numeri.', caso: 'Nessuno dei due riesce ad accorciarle: il programma migliore che si conosca contiene l’elenco. Che non ne esista uno più breve è quasi certo, e in generale impossibile da dimostrare.'}[k]; };
+  scegli('periodo'); return pannello(h('div', {}, testo, prog, svg), [chi], [nota, h('p', {class: 'note'}, 'Il programma mostrato è quello che ha prodotto le cifre su questa pagina, scritto in JavaScript. Mille cifre decimali, senza alcuna compressione, si possono scrivere in 416 byte.')]);
+}
+
+/* ---------- all the worlds ---------- */
+export const METODI = {
+  vicino: ['Copia l’esempio più vicino', 'vicino', (es, i) => { let m = null; for (const [j, v] of es) if (m === null || Math.abs(j - i) < Math.abs(m[0] - i)) m = [j, v]; return m ? m[1] : 1; }],
+  maggioranza: ['Segue la maggioranza', 'maggioranza', es => es.reduce((s, [, v]) => s + (v ? 1 : -1), .5) > 0 ? 1 : 0],
+  contrario: ['Fa il contrario del vicino', 'contrario', (es, i) => 1 - METODI.vicino[2](es, i)],
+};
+export const REGOLE8 = Array.from({length: 256}, (_, n) => Array.from({length: 8}, (_, i) => n >> i & 1));
+export const ordinate = r => r.slice(1).filter((x, i) => x !== r[i]).length <= 1;
+export function precisione(metodo, visti, regole) { let ok = 0, tot = 0; for (const r of regole) { const es = visti.map(i => [i, r[i]]); for (let i = 0; i < 8; i++) if (!visti.includes(i)) { tot++; if (METODI[metodo][2](es, i) === r[i]) ok++; } } return tot ? ok / tot : null; }
+function nofree() {
+  let visti = [1, 4, 6], tutte = true, r = REGOLE8[0b01110110]; const tab = h('table', {class: 'worlds'}), svg = el('svg', {viewBox: '0 0 260 52', class: 'few', role: 'img', 'aria-label': 'Precisione media di ciascun metodo'}), nota = h('p', {class: 'reading-line', role: 'status'}), chi = h('div', {class: 'chips', role: 'group', 'aria-label': 'Regole considerate'});
+  const insieme = () => tutte ? REGOLE8 : REGOLE8.filter(ordinate), si = v => v ? 'sì' : 'no';
+  const mostra = () => { const es = visti.map(i => [i, r[i]]), R = insieme();
+    tab.replaceChildren(h('tbody', {}, h('tr', {}, h('th', {scope: 'row'}, 'Regola vera'), r.map((v, i) => h('td', {}, h('button', {type: 'button', 'aria-pressed': visti.includes(i), 'aria-label': `Caso ${i + 1}, ${si(v)}, ${visti.includes(i) ? 'mostrato' : 'nascosto'}`, onclick: () => { visti = visti.includes(i) ? visti.filter(j => j !== i) : [...visti, i].sort((a, b) => a - b); if (visti.length > 7) visti = visti.filter(j => j !== i); mostra(); }}, si(v))))), Object.values(METODI).map(([t, , f]) => h('tr', {}, h('th', {scope: 'row'}, t), r.map((v, i) => { const p = f(es, i); return visti.includes(i) ? h('td', {class: 'seen'}, '·') : h('td', {class: p === v ? 'right' : 'wrong'}, si(p)); })))));
+    chi.replaceChildren(...[[true, 'Tutte le 256 regole'], [false, 'Soltanto le 16 regole ordinate']].map(([q, t]) => h('button', {type: 'button', 'aria-pressed': q === tutte, onclick: () => { tutte = q; altra(); }}, t)));
+    svg.replaceChildren(...Object.entries(METODI).flatMap(([k, [, t]], i) => { const p = precisione(k, visti, R); return [scritta(66, 13 + i * 15, t, {'text-anchor': 'end'}), el('rect', {x: 70, y: 7 + i * 15, width: 140, height: 9, fill: 'none', stroke: 'var(--line-2)', 'stroke-width': .4}), el('rect', {x: 70, y: 7 + i * 15, width: 140 * p, height: 9, fill: 'var(--campo)', 'fill-opacity': .8}), scritta(214, 13.5 + i * 15, it(p * 100, 1) + '%', {'text-anchor': 'start', fill: 'var(--bright)'})]; }), el('line', {x1: 140, x2: 140, y1: 4, y2: 49, stroke: 'var(--bright)', 'stroke-width': .6, 'stroke-dasharray': '2 1.5'}));
+    nota.textContent = tutte ? 'In media su tutte le regole i tre metodi indovinano metà dei casi nuovi, quali che siano gli esempi mostrati.' : 'Se la regola cambia risposta al massimo una volta lungo la fila, la vicinanza diventa un buon indizio, e i metodi si separano.'; };
+  const altra = () => { const R = insieme(); r = R[Math.floor(Math.random() * R.length)]; mostra(); };
+  mostra(); return pannello(h('div', {}, h('div', {class: 'scroll'}, tab), svg), [chi, tasto('Un’altra regola', altra, true)], [nota, h('p', {class: 'note'}, 'Tocca un caso della prima riga per mostrarlo o nasconderlo ai metodi. Quelli mostrati sono evidenziati. La tabella riguarda una regola sola; le barre sono la media esatta su tutte quelle scelte, calcolata sui soli casi nascosti.')]);
+}
+
+export const ESPERIMENTI = {...FISICA, godel, omega, kolmogorov, nofree, specchio, catena, codoni, piega, scacchiera, primi, triangolo, mappa, thue, metri: ritmi, euclide: rettangoli, cassetti, palindromo, fermata, ordine, eulero, commesso};

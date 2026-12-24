@@ -15,7 +15,7 @@ utkatasana|utkaṭa, possente, intenso|Ginocchia flesse e unite, bacino basso co
 parivrtta-utkatasana|parivṛtta, ruotato; utkaṭa, intenso|Dalla sedia il busto ruota e il gomito opposto preme all’esterno della coscia; ginocchia allineate.|L|||gt|utkatasana|uttanasana
 utkata-konasana|utkaṭa, intenso; koṇa, angolo|Gambe divaricate, piedi e ginocchia ruotati in fuori, bacino che scende sulla verticale.|N|||g|malasana baddha-konasana|prasarita-padottanasana-a
 malasana|mālā, ghirlanda|Accosciata profonda a piedi vicini, busto fra le cosce, palmi uniti o braccia attorno alle gambe.|N||LoY|g|utkata-konasana baddha-konasana|uttanasana
-skandasana|Skanda, dio guerriero figlio di Śiva|Nell’uso odierno, affondo laterale: una gamba flessa in accosciata, l’altra tesa. Nella serie avanzata A lo stesso nome indica una flessione con la gamba dietro la testa.|N|||gf|prasarita-padottanasana-a malasana|uttanasana
+skandasana|Skanda, dio guerriero figlio di Śiva|Nell’uso odierno, affondo laterale: una gamba flessa in accosciata, l’altra tesa. Nell’Ashtanga lo stesso nome indica una flessione con la gamba dietro la testa.|N|||gf|prasarita-padottanasana-a malasana|uttanasana
 anjaneyasana|Āñjaneya, figlio di Añjanā: Hanumān|Affondo con il ginocchio posteriore a terra, bacino che avanza, braccia in alto.|U||XX secolo|ge|ashwa-sanchalanasana|adho-mukha-svanasana
 parivrtta-anjaneyasana|parivṛtta, ruotato; Āñjaneya, Hanumān|Affondo basso con torsione: il gomito aggancia l’esterno del ginocchio anteriore, palmi uniti.|L|||gt|anjaneyasana parivrtta-utkatasana|adho-mukha-svanasana
 ashwa-sanchalanasana|aśva, cavallo; sañcalana, movimento|Un piede fra le mani, l’altra gamba lontana all’indietro; il petto si solleva e lo sguardo avanza.|B||XX secolo|g|adho-mukha-svanasana|adho-mukha-svanasana
@@ -36,7 +36,7 @@ parsvottanasana|pārśva, fianco; uttāna, allungato|Piedi sulla stessa linea, g
 parighasana|parigha, sbarra che chiude una porta|In ginocchio con una gamba tesa di lato; il busto si inclina sulla gamba tesa, il braccio superiore scorre oltre il capo.|U|2:22:8,15|TK|g|trikonasana parivrtta-janu-sirsasana|balasana
 vrksasana|vṛkṣa, albero|In equilibrio su una gamba, l’altra pianta contro la coscia interna, braccia in alto o palmi al petto.|N||GhS|qg|tadasana baddha-konasana|uttanasana
 garudasana|Garuḍa, l’aquila cavalcatura di Viṣṇu|Gambe avvolte l’una attorno all’altra con lieve flessione, avambracci intrecciati davanti al volto.|H||GhS, fra le trentadue; ŚT|qg|utkatasana gomukhasana|tadasana
-natarajasana|Naṭarāja, Śiva signore della danza|In equilibrio su una gamba, la mano afferra il piede sollevato alle spalle, l’altro braccio avanza.|H|3|TK|qe|dhanurasana virabhadrasana-iii|uttanasana
+natarajasana|Naṭarāja, Śiva signore della danza|In equilibrio su una gamba, la mano afferra il piede sollevato alle spalle, l’altro braccio avanza.|H||TK|qe|dhanurasana virabhadrasana-iii|uttanasana
 ardha-chandrasana|ardha, mezza; candra, luna|In equilibrio su una gamba e su una mano, l’altra gamba orizzontale, bacino e petto aperti di lato.|H||LoY|q|trikonasana virabhadrasana-iii|uttanasana
 parivrtta-ardha-chandrasana|parivṛtta, ruotato; ardha candra, mezza luna|Come la mezza luna, con la mano opposta a terra e il petto ruotato verso la gamba d’appoggio.|H|||qt|ardha-chandrasana parivrtta-trikonasana|uttanasana
 utthita-hasta-padangusthasana|utthita, esteso; hasta, mano; pādāṅguṣṭha, alluce|In equilibrio su una gamba, la mano aggancia l’alluce della gamba tesa in avanti.|P|1:14|TK|qf|supta-padangusthasana vrksasana|tadasana
@@ -47,8 +47,8 @@ ardha-baddha-padma-vrksasana|ardha baddha padma, mezzo loto legato; vṛkṣa, a
 ardha-baddha-padmottanasana|ardha baddha padma, mezzo loto legato; uttāna, allungato|Dal mezzo loto legato in piedi il busto si flette sulla gamba d’appoggio, una mano a terra.|N|1:9|TK|qgf|ardha-baddha-padma-vrksasana uttanasana|tadasana
 vatayanasana|vātāyana, cavallo; alla lettera, che va come il vento|Una gamba in mezzo loto con il ginocchio a terra, l’altro piede piantato, braccia intrecciate.|U|2:20:7,12|TK|gq|ardha-padmasana garudasana|dandasana
 svarga-dvijasana|svarga, paradiso; dvija, nato due volte, uccello|Braccia legate attorno a una coscia; dalla presa ci si alza su una gamba e si distende l’altra.|N|||qf|utthita-hasta-padangusthasana malasana|uttanasana
-trivikramasana|Trivikrama, Viṣṇu dei tre passi|In equilibrio su una gamba, l’altra distesa in verticale contro il fianco, mani al piede.|N|3|statue di danza, XIII–XVIII secolo|qf|supta-trivikramasana utthita-hasta-padangusthasana|uttanasana
-durvasasana|Durvāsas, veggente celebre per l’ira|In equilibrio su una gamba con l’altra dietro la nuca, palmi uniti al petto.|U|3|ŚT|qcf|eka-pada-sirsasana chakorasana|uttanasana
+trivikramasana|Trivikrama, Viṣṇu dei tre passi|In equilibrio su una gamba, l’altra distesa in verticale contro il fianco, mani al piede.|N||statue di danza, XIII–XVIII secolo|qf|supta-trivikramasana utthita-hasta-padangusthasana|uttanasana
+durvasasana|Durvāsas, veggente celebre per l’ira|In equilibrio su una gamba con l’altra dietro la nuca, palmi uniti al petto.|U||ŚT|qcf|eka-pada-sirsasana chakorasana|uttanasana
 sukhasana|sukha, agio|Gambe incrociate con i piedi sotto le ginocchia, bacino eventualmente rialzato, schiena eretta.|N||DU||baddha-konasana|dandasana
 svastikasana|svastika, segno di buon augurio|A gambe incrociate, con ciascun piede raccolto fra coscia e polpaccio opposti.|N||PŚV|g|sukhasana|dandasana
 dandasana|daṇḍa, bastone|Seduti a gambe tese e unite, busto verticale, mani a terra accanto al bacino.|N|1|PŚV||uttanasana|paschimottanasana
@@ -100,37 +100,37 @@ navasana|paripūrṇa, completo; nāva, barca|Equilibrio sugli ischi, gambe tese
 ardha-navasana|ardha, metà; nāva, barca|Equilibrio sul sacro con gambe e busto bassi, dita intrecciate dietro la nuca.|P||LoY|c|navasana|setu-bandha-sarvangasana
 parivrtta-surya-yantrasana|parivṛtta, ruotato; sūrya yantra, strumento solare|Una spalla passa sotto il ginocchio sollevato; la mano opposta tiene il piede e distende la gamba mentre il petto si apre.|U|||tf|hindolasana parivrtta-janu-sirsasana|dandasana
 ardha-matsyendrasana|ardha, metà; Matsyendra, signore dei pesci|Un piede oltre la coscia opposta, l’altra gamba raccolta; il braccio blocca il ginocchio e il busto ruota.|L|2:20:8,14|HYP; GhS|t|marichyasana-c bharadvajasana|paschimottanasana
-paripurna-matsyendrasana|paripūrṇa, completo; Matsyendra, signore dei pesci|Torsione completa con una gamba in mezzo loto e l’altro piede oltre il ginocchio.|L|3|HYP|tg|ardha-matsyendrasana marichyasana-d|dandasana
+paripurna-matsyendrasana|paripūrṇa, completo; Matsyendra, signore dei pesci|Torsione completa con una gamba in mezzo loto e l’altro piede oltre il ginocchio.|L||HYP|tg|ardha-matsyendrasana marichyasana-d|dandasana
 bharadvajasana|Bharadvāja, uno dei sette veggenti|Una gamba in mezzo loto e l’altra flessa all’indietro, torsione con presa del piede da dietro.|L|2:20:8,14|LoY|tg|virasana ardha-padmasana|paschimottanasana
 bharadvajasana-ii|Bharadvāja, uno dei sette veggenti|Variante della torsione vista dal lato opposto, con la mano sotto il ginocchio e la presa dietro la schiena.|L||LoY|tg|bharadvajasana|paschimottanasana
 pasasana|pāśa, laccio|Accosciata a piedi uniti, busto ruotato, braccia che cingono le gambe e si legano dietro la schiena.|L|2:14:7,8|ŚT, in altra forma|tg|marichyasana-c malasana|uttanasana
 supta-matsyendrasana|supta, disteso; Matsyendra, signore dei pesci|Supini, un ginocchio attraversa il corpo verso terra, braccia aperte, sguardo dalla parte opposta.|L|||t|apanasana|savasana
 jathara-parivartanasana|jaṭhara, addome; parivartana, rotazione|Supini a braccia aperte, le gambe unite e tese scendono di lato senza toccare il suolo.|L||LoY|t|supta-matsyendrasana urdhva-prasarita-padasana|apanasana
-eka-pada-rajakapotasana|eka pāda, un piede; rāja kapota, re dei piccioni|Una gamba flessa davanti, l’altra distesa indietro con il piede avvicinato al capo dalle mani.|B|3|LoY|eg|adho-mukha-kapotasana anjaneyasana|balasana
+eka-pada-rajakapotasana|eka pāda, un piede; rāja kapota, re dei piccioni|Una gamba flessa davanti, l’altra distesa indietro con il piede avvicinato al capo dalle mani.|B||LoY|eg|adho-mukha-kapotasana anjaneyasana|balasana
 adho-mukha-kapotasana|adho mukha, a faccia in giù; kapota, piccione|Una gamba flessa davanti e l’altra distesa indietro; il busto si adagia in avanti.|N|||g|agnistambhasana anjaneyasana|adho-mukha-svanasana
 eka-pada-rajakapotasana-ii|eka pāda, un piede; rāja kapota, re dei piccioni|Affondo con il piede anteriore piantato; il piede posteriore sale verso il capo e le mani lo afferrano dall’alto.|B||LoY|egq|eka-pada-rajakapotasana anjaneyasana|balasana
-rajakapotasana|rāja, re; kapota, piccione|Proni, tronco sollevato in estensione completa finché il capo incontra i piedi.|B|3|LoY|egc|kapotasana bhujangasana|balasana
+rajakapotasana|rāja, re; kapota, piccione|Proni, tronco sollevato in estensione completa finché il capo incontra i piedi.|B||LoY|egc|kapotasana bhujangasana|balasana
 naginyasana|nāginī, donna serpente|Posizione del piccione con il piede posteriore nell’incavo del gomito e le mani congiunte dietro il capo.|H|||eg|eka-pada-rajakapotasana|adho-mukha-kapotasana
-hanumanasana|Hanumān, che con un balzo raggiunse Laṅkā|Spaccata sagittale, bacino orientato in avanti, braccia in alto.|U|3|TK|f|ardha-hanumanasana anjaneyasana|adho-mukha-svanasana
+hanumanasana|Hanumān, che con un balzo raggiunse Laṅkā|Spaccata sagittale, bacino orientato in avanti, braccia in alto.|U||TK|f|ardha-hanumanasana anjaneyasana|adho-mukha-svanasana
 ardha-hanumanasana|ardha, metà; Hanumān|Ginocchio posteriore a terra, gamba anteriore tesa sul tallone, busto allungato in avanti.|P|||f|anjaneyasana|adho-mukha-svanasana
 samakonasana|sama, uguale; koṇa, angolo|Spaccata frontale con le gambe su una sola linea, busto eretto.|N||TK|fg|upavistha-konasana|baddha-konasana
 utthan-pristhasana|utthāna, sollevamento; pṛṣṭha, dorso|Affondo con entrambi gli avambracci a terra all’interno del piede anteriore.|N|||f|anjaneyasana|adho-mukha-svanasana
 eka-pada-sirsasana|eka pāda, un piede; śīrṣa, testa|Seduti con una gamba dietro la nuca, busto eretto, palmi uniti.|N|2:22:8,15|HR|cf|hindolasana supta-kurmasana|purvottanasana
 dwi-pada-sirsasana|dvi pāda, due piedi; śīrṣa, testa|Entrambe le gambe dietro la testa con le caviglie incrociate, equilibrio sul sacro.|N|2:14:7||cf|eka-pada-sirsasana|purvottanasana
-viranchyasana|Virañci, epiteto di Brahmā|Una gamba nel mezzo loto e l’altra dietro la testa, palmi uniti.|N|3|LoY|cgf|eka-pada-sirsasana padmasana|dandasana
+viranchyasana|Virañci, epiteto di Brahmā|Una gamba nel mezzo loto e l’altra dietro la testa, palmi uniti.|N||LoY|cgf|eka-pada-sirsasana padmasana|dandasana
 yoganidrasana|yoga nidrā, sonno dello yoga|Supini con entrambe le gambe dietro la nuca e le mani congiunte sotto la schiena.|N|2:13:8|HR 3.70; GhS 3.84|cf|dwi-pada-sirsasana|setu-bandha-sarvangasana
-bhairavasana|Bhairava, il terribile, forma di Śiva|Supini con una gamba dietro la testa e l’altra distesa.|U|3|ŚT|cf|eka-pada-sirsasana|setu-bandha-sarvangasana
+bhairavasana|Bhairava, il terribile, forma di Śiva|Supini con una gamba dietro la testa e l’altra distesa.|U||ŚT|cf|eka-pada-sirsasana|setu-bandha-sarvangasana
 anantasana|Ananta, serpente su cui riposa Viṣṇu|Distesi su un fianco, capo sostenuto dalla mano, gamba superiore verticale con presa dell’alluce.|U||LoY|f|supta-padangusthasana|apanasana
 supta-padangusthasana|supta, disteso; pādāṅguṣṭha, alluce|Supini, una gamba tesa si avvicina al busto con la presa dell’alluce, l’altra resta a terra.|P|1:28:11,19|TK|f|ardha-apanasana|apanasana
 supta-parsvasahita|supta, disteso; pārśva, fianco; sahita, congiunto|Seconda fase della presa supina: la gamba tesa si apre di lato, sguardo alla spalla opposta.|L|1:28||f|supta-padangusthasana upavistha-konasana|apanasana
-supta-trivikramasana|supta, disteso; Trivikrama, Viṣṇu dei tre passi|Supini in spaccata: una gamba a terra, l’altra portata oltre il capo con le mani al tallone.|N|3||f|supta-padangusthasana hanumanasana|apanasana
+supta-trivikramasana|supta, disteso; Trivikrama, Viṣṇu dei tre passi|Supini in spaccata: una gamba a terra, l’altra portata oltre il capo con le mani al tallone.|N|||f|supta-padangusthasana hanumanasana|apanasana
 bhujangasana|bhujaṅga, serpente|Proni, gambe a terra, il petto si solleva con le mani sotto le spalle e i gomiti vicini.|B||GhS 2.42|e|salamba-bhujangasana|balasana
 salamba-bhujangasana|sālamba, con sostegno; bhujaṅga, serpente|Proni sugli avambracci, gomiti sotto le spalle, sterno che avanza.|N|||e|makarasana|balasana
 urdhva-mukha-svanasana|ūrdhva mukha, a viso in alto; śvāna, cane|Mani e colli dei piedi a terra, braccia tese, cosce e bacino sollevati.|N||TK|ep|bhujangasana|adho-mukha-svanasana
 shalabhasana|śalabha, locusta|Proni, petto e gambe sollevati insieme, braccia lungo i fianchi.|N|2:9:5,6|GhS, fra le trentadue; TB|e|bhujangasana|balasana
 naukasana|naukā, piccola barca|Proni, braccia distese in avanti e sollevate insieme a petto e gambe.|H|||e|shalabhasana|balasana
 purna-salabhasana|pūrṇa, completo; śalabha, locusta|Proni sul mento e sulle spalle, gambe portate alla verticale con la spinta delle braccia.|N|||eci|shalabhasana|balasana
-viparita-salabhasana|viparīta, rovesciato; śalabha, locusta|Dalla locusta completa le gambe superano la verticale e scendono oltre il capo.|N|3||eci|purna-salabhasana vrschikasana|balasana
+viparita-salabhasana|viparīta, rovesciato; śalabha, locusta|Dalla locusta completa le gambe superano la verticale e scendono oltre il capo.|N|||eci|purna-salabhasana vrschikasana|balasana
 bhekasana|bheka, rana|Proni, petto sollevato, le mani premono i piedi verso i lati del bacino.|N|2:9:5|LoY|eg|ardha-bhekasana virasana|balasana
 ardha-bhekasana|ardha, metà; bheka, rana|Un avambraccio sostiene il petto, l’altra mano preme un solo piede accanto al bacino.|N|||eg|salamba-bhujangasana|balasana
 dhanurasana|dhanus, arco|Proni, le mani afferrano le caviglie; gambe e petto si sollevano come un arco teso.|N|2:9:5|HYP 1.27|e|shalabhasana bhekasana|balasana
@@ -140,8 +140,8 @@ eka-pada-urdhva-dhanurasana|eka pāda, un piede; ūrdhva dhanus, arco verso l’
 ustrasana|uṣṭra, cammello|In ginocchio, cosce verticali, petto sollevato in estensione, mani ai talloni.|B|2:15:8|GhS, fra le trentadue, in altra forma; LoY|eg|shalabhasana anjaneyasana|balasana
 laghu-vajrasana|laghu, piccolo, agile; vajra, folgore|Dalle ginocchia il busto arretra fino a posare la sommità del capo, mani sulle ginocchia.|B|2:15:8||egc|ustrasana|balasana
 kapotasana|kapota, piccione|In ginocchio, arco completo con gli avambracci a terra e le mani ai piedi.|B|2:16:8,9|LoY|egc|laghu-vajrasana urdhva-dhanurasana|balasana
-dwi-pada-viparita-dandasana|dvi pāda, due piedi; viparīta, rovesciato; daṇḍa, bastone|Arco sugli avambracci e sul capo, gambe unite e distese in avanti.|N|3|LoY|ecp|urdhva-dhanurasana sirsasana|paschimottanasana
-eka-pada-viparita-dandasana|eka pāda, un piede; viparīta, rovesciato; daṇḍa, bastone|Dal bastone rovesciato una gamba sale verso la verticale.|N|3|LoY|ecp|dwi-pada-viparita-dandasana|paschimottanasana
+dwi-pada-viparita-dandasana|dvi pāda, due piedi; viparīta, rovesciato; daṇḍa, bastone|Arco sugli avambracci e sul capo, gambe unite e distese in avanti.|N||LoY|ecp|urdhva-dhanurasana sirsasana|paschimottanasana
+eka-pada-viparita-dandasana|eka pāda, un piede; viparīta, rovesciato; daṇḍa, bastone|Dal bastone rovesciato una gamba sale verso la verticale.|N||LoY|ecp|dwi-pada-viparita-dandasana|paschimottanasana
 setu-bandhasana|setu, ponte; bandha, costruzione, legame|Ponte sulla sommità del capo e sui piedi, talloni uniti, braccia incrociate al petto.|N|1:15:9||ec|matsyasana|savasana
 setu-bandha-sarvangasana|setu bandha, ponte; sarvāṅga, tutte le membra|Spalle e piedi a terra, bacino sollevato, mani al sacro o intrecciate sotto la schiena.|N||ŚT, come Kāmapīṭhāsana|ec|apanasana|apanasana
 eka-pada-setu-bandhasana|eka pāda, un piede; setu bandha, ponte|Dal ponte una gamba si distende in alto, bacino livellato.|N|||ec|setu-bandha-sarvangasana|apanasana
@@ -153,26 +153,26 @@ anuvittasana|anuvitta, trovato, ottenuto|In piedi, estensione della schiena con 
 phalakasana|phalaka, tavola|Mani sotto le spalle, corpo teso dai talloni alla nuca.|N|||p|bharmanasana|balasana
 chaturanga-dandasana|catur aṅga, quattro membra; daṇḍa, bastone|Corpo teso e parallelo al suolo, gomiti piegati e raccolti ai fianchi.|N||TK|p|phalakasana|adho-mukha-svanasana
 makara-adho-mukha-svanasana|makara, creatura marina; adho mukha śvāna, cane a faccia in giù|Asse sostenuta dagli avambracci, gomiti sotto le spalle.|N|||p|phalakasana|balasana
-vasisthasana|Vasiṣṭha, uno dei sette veggenti|Asse laterale su una mano e sul bordo del piede, braccio superiore in verticale.|H|3|TK|pq|phalakasana|balasana
-visvamitrasana|Viśvāmitra, re divenuto veggente|Una mano a terra, la gamba dello stesso lato passa sopra il braccio e si distende con la presa del piede.|H|3|LoY|pqf|vasisthasana parivrtta-surya-yantrasana|balasana
-kasyapasana|Kaśyapa, veggente vedico|Asse laterale con il piede superiore in mezzo loto trattenuto da dietro la schiena.|H|3|LoY|pqg|vasisthasana ardha-baddha-padmottanasana|balasana
+vasisthasana|Vasiṣṭha, uno dei sette veggenti|Asse laterale su una mano e sul bordo del piede, braccio superiore in verticale.|H||TK|pq|phalakasana|balasana
+visvamitrasana|Viśvāmitra, re divenuto veggente|Una mano a terra, la gamba dello stesso lato passa sopra il braccio e si distende con la presa del piede.|H||LoY|pqf|vasisthasana parivrtta-surya-yantrasana|balasana
+kasyapasana|Kaśyapa, veggente vedico|Asse laterale con il piede superiore in mezzo loto trattenuto da dietro la schiena.|H||LoY|pqg|vasisthasana ardha-baddha-padmottanasana|balasana
 kala-bhairavasana|Kāla Bhairava, Śiva signore del tempo|Asse laterale con una gamba dietro la testa.|H||LoY|pqc|vasisthasana eka-pada-sirsasana|balasana
 bakasana|baka, gru, airone|Equilibrio sulle mani con le ginocchia vicino alle ascelle e le braccia tese.|N|2:13:7|HR; ŚT|pq|kakasana malasana|balasana
 kakasana|kāka, corvo|Come la gru, con i gomiti flessi e le tibie appoggiate sulle braccia.|N|||pq|malasana chaturanga-dandasana|balasana
 parsva-bakasana|pārśva, fianco; baka, gru|Equilibrio sulle mani con entrambe le gambe portate su un solo lato.|N||LoY|pqt|bakasana parivrtta-utkatasana|balasana
-eka-pada-bakasana|eka pāda, un piede; baka, gru|Dalla gru una gamba si distende all’indietro mentre l’altra resta sul braccio.|N|3|LoY|pq|bakasana|balasana
-urdhva-kukkutasana|ūrdhva, sollevato; kukkuṭa, gallo|Gambe nel loto appoggiate alla parte alta delle braccia, corpo sollevato sulle mani.|N|3|LoY|pqg|bakasana padmasana|balasana
+eka-pada-bakasana|eka pāda, un piede; baka, gru|Dalla gru una gamba si distende all’indietro mentre l’altra resta sul braccio.|N||LoY|pq|bakasana|balasana
+urdhva-kukkutasana|ūrdhva, sollevato; kukkuṭa, gallo|Gambe nel loto appoggiate alla parte alta delle braccia, corpo sollevato sulle mani.|N||LoY|pqg|bakasana padmasana|balasana
 bhujapidasana|bhuja, braccio; pīḍā, pressione|Cosce appoggiate alla parte alta delle braccia, piedi incrociati, corpo sollevato sulle mani.|N|1:15:7,8|LoY|pq|malasana bakasana|balasana
 dwi-hasta-bhujasana|dvi hasta, due mani; bhuja, braccio|Cosce sulle braccia e piedi sollevati, corpo in appoggio sulle mani.|N||LoY|pq|bhujapidasana|balasana
 eka-hasta-bhujasana|eka hasta, una mano; bhuja, braccio|Una coscia sul braccio, l’altra gamba tesa in avanti, bacino sollevato.|P||LoY|p|navasana lolasana|purvottanasana
-chakorasana|cakora, pernice che la tradizione vuole si nutra di raggi lunari|Una gamba dietro la testa, l’altra sollevata tesa, corpo in appoggio sulle mani.|N|3|LoY|pcf|eka-pada-sirsasana eka-hasta-bhujasana|purvottanasana
+chakorasana|cakora, pernice che la tradizione vuole si nutra di raggi lunari|Una gamba dietro la testa, l’altra sollevata tesa, corpo in appoggio sulle mani.|N||LoY|pcf|eka-pada-sirsasana eka-hasta-bhujasana|purvottanasana
 tittibhasana|ṭiṭṭibha, pavoncella; la resa «lucciola» è moderna|Equilibrio sulle mani con le cosce sulle braccia e le gambe tese verso l’esterno.|N|2:16:7|ŚT, come Mālāsana|pqf|bhujapidasana kurmasana|balasana
 tittibhasana-b|ṭiṭṭibha, pavoncella|In piedi, flessione con le spalle dietro le ginocchia e le mani congiunte dietro la schiena.|N|2:16:8,9||fp|tittibhasana supta-kurmasana|uttanasana
-astavakrasana|Aṣṭāvakra, il saggio dalle otto deformità|Equilibrio sulle mani con le gambe tese di lato che stringono un braccio, gomiti flessi.|N|3|LoY|pqt|eka-hasta-bhujasana parsva-bakasana|purvottanasana
-eka-pada-koundinyasana-i|Kauṇḍinya, veggente vedico; eka pāda, un piede|Equilibrio con torsione: una gamba sul braccio opposto, l’altra distesa indietro.|N|3|LoY|pqt|parsva-bakasana|balasana
-eka-pada-koundinyasana-ii|Kauṇḍinya, veggente vedico; eka pāda, un piede|Una gamba distesa in avanti sul braccio dello stesso lato, l’altra tesa indietro.|N|3|LoY|pq|eka-hasta-bhujasana chaturanga-dandasana|balasana
+astavakrasana|Aṣṭāvakra, il saggio dalle otto deformità|Equilibrio sulle mani con le gambe tese di lato che stringono un braccio, gomiti flessi.|N||LoY|pqt|eka-hasta-bhujasana parsva-bakasana|purvottanasana
+eka-pada-koundinyasana-i|Kauṇḍinya, veggente vedico; eka pāda, un piede|Equilibrio con torsione: una gamba sul braccio opposto, l’altra distesa indietro.|N||LoY|pqt|parsva-bakasana|balasana
+eka-pada-koundinyasana-ii|Kauṇḍinya, veggente vedico; eka pāda, un piede|Una gamba distesa in avanti sul braccio dello stesso lato, l’altra tesa indietro.|N||LoY|pq|eka-hasta-bhujasana chaturanga-dandasana|balasana
 dwi-pada-koundinyasana|Kauṇḍinya, veggente vedico; dvi pāda, due piedi|Gambe unite e tese di lato, appoggiate sulla parte alta di un braccio.|N||LoY|pqt|parsva-bakasana|balasana
-galavasana|Gālava, discepolo di Viśvāmitra|Una tibia piegata sulle braccia, l’altra gamba distesa all’indietro.|N|3|LoY|pqg|agnistambhasana bakasana|balasana
+galavasana|Gālava, discepolo di Viśvāmitra|Una tibia piegata sulle braccia, l’altra gamba distesa all’indietro.|N||LoY|pqg|agnistambhasana bakasana|balasana
 hamsasana|haṃsa, oca selvatica, cigno|Gomiti contro l’addome, dita delle mani in avanti, corpo orizzontale con le punte dei piedi a terra.|N||LoY|p|mayurasana|balasana
 lolasana|lola, oscillante|Gambe incrociate e raccolte, corpo sollevato sulle mani e sospeso.|N||XX secolo|p|navasana|purvottanasana
 mayurasana|mayūra, pavone|Gomiti contro l’addome, dita rivolte ai piedi, corpo teso e sospeso in orizzontale.|N|2:9:5|V; HYP 1.33|p|hamsasana chaturanga-dandasana|balasana
@@ -197,7 +197,7 @@ pindasana|piṇḍa, embrione|Dal loto in candela le gambe scendono verso il pet
 supta-konasana|supta, disteso; koṇa, angolo|Sulle spalle con le gambe divaricate oltre il capo, mani agli alluci.|N|1:16:8|LoY|icf|halasana upavistha-konasana|matsyasana
 viparita-karani|viparīta, rovesciato; karaṇī, che agisce|Bacino sostenuto dalle mani, gambe in alto e busto inclinato; molte scuole la eseguono con le gambe al muro.|N||VM; ŚS 4.45–47; HYP 3.78–81; GhS 3.33–35|ic|setu-bandha-sarvangasana|savasana
 catur-svanasana|ardha, metà; piñcha mayūra, piuma di pavone|Avambracci a terra, bacino in alto, gambe tese verso il suolo.|N|||p|adho-mukha-svanasana|balasana
-ganda-bherundasana|gaṇḍa bheruṇḍa, uccello mitico a due teste|Proni sul mento e sul petto, corpo rovesciato in arco finché i piedi scendono ai lati del capo.|N|3|LoY|iec|viparita-salabhasana|balasana
+ganda-bherundasana|gaṇḍa bheruṇḍa, uccello mitico a due teste|Proni sul mento e sul petto, corpo rovesciato in arco finché i piedi scendono ai lati del capo.|N||LoY|iec|viparita-salabhasana|balasana
 savasana|śava, corpo senza vita|Supini, braccia e gambe rilasciate, palmi verso l’alto, respiro spontaneo.||F|HYP 1.32|||
 apanasana|apāna, soffio discendente|Supini, ginocchia raccolte al petto dalle mani.|||||ardha-apanasana|savasana
 ardha-apanasana|ardha, metà; apāna, soffio discendente|Supini, un ginocchio raccolto al petto, l’altra gamba distesa.||||||savasana

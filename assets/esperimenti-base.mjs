@@ -1,0 +1,10 @@
+// What the experiments share: numbers in Italian, sliders, buttons, labels, animation, layout.
+import {h, s as el} from './dom.mjs';
+export const it = (x, d = 0) => x.toLocaleString('it-IT', {maximumFractionDigits: d, minimumFractionDigits: d}).replace('-', '−');
+export const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const cursore = (nome, {min, max, passo = 1, v, mostra = x => x, cambia}) => { const o = h('output', {}, mostra(v)), i = h('input', {type: 'range', min, max, step: passo, value: v, oninput: () => { o.textContent = mostra(+i.value); cambia(+i.value); }}); return {host: h('label', {class: 'slide'}, h('span', {}, nome), i, o), get v() { return +i.value; }, metti(x) { i.value = x; o.textContent = mostra(x); }}; };
+export const tasto = (t, f, primo) => h('button', {type: 'button', class: primo ? 'primary' : null, onclick: f}, t);
+export const scritta = (x, y, t, a = {}) => el('text', {x, y, 'font-size': 4, fill: 'var(--soft)', 'text-anchor': 'middle', 'font-family': 'Vidya Mono', ...a}, t);
+// Calls f once per frame while the element is in the page and f answers true.
+export function anima(host, f) { let prima = 0, vivo = true; const giro = t => { if (!vivo || !host.isConnected) return; const d = prima ? Math.min(.05, (t - prima) / 1000) : 0; prima = t; if (f(d)) requestAnimationFrame(giro); }; requestAnimationFrame(giro); return () => { vivo = false; }; }
+export const pannello = (figura, comandi, nota) => h('div', {}, h('div', {class: 'stagebox'}, figura), h('div', {class: 'controls'}, comandi), nota);

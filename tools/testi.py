@@ -23,7 +23,7 @@ def scrivi():
         assert k in keys and k not in S, k; assert set(dr) <= set('NBPHLUAV') and set(caut) <= set('itefgpcq'), k
         assert all(x in keys for x in (prima + ' ' + dopo).split()), k
         d = dict(s=sig, c=forma, d=dr, o=orig, x=caut, p=prima.split(), q=dopo.split())
-        if vin: v = vin.split(':'); assert v[0] in '123F'; d['v'] = [v[0], int(v[1]) if len(v) > 1 else 0, v[2] if len(v) > 2 else '']
+        if vin: v = vin.split(':'); assert v[0] in '12F'; d['v'] = [v[0], int(v[1]) if len(v) > 1 else 0, v[2] if len(v) > 2 else '']
         S[k] = {a: b for a, b in d.items() if b}
     assert set(S) == set(keys), set(keys) - set(S)
     for f, d in (('repertorio.json', dict(famiglie=fams, asana=asana)), ('schede.json', S)):
