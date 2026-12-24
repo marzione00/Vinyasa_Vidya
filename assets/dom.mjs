@@ -24,4 +24,7 @@ export function glifo(k, crop) {
 }
 export const $ = id => document.getElementById(id);
 // Text with links: [[id|words]] leads to an idea, [[#hash|words]] to any page of the site.
-export const ricco = t => t.split(/(\[\[[^\]|]+\|[^\]]+\]\])/).map(x => { const m = /^\[\[([^|]+)\|(.+)\]\]$/.exec(x); return m ? h('a', {href: m[1][0] === '#' ? m[1] : '#idea-' + m[1]}, m[2]) : x; });
+// Raised and lowered characters come from different fonts at different sizes, so they are set as real exponents and indices.
+const ALTI = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵈ', BASSI = '₀₁₂₃₄₅₆₇₈₉ₙ';
+export const esponenti = t => t.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵈ]+|[₀₁₂₃₄₅₆₇₈₉ₙ]+)/).map((x, i) => i % 2 ? ALTI.includes(x[0]) ? h('sup', {}, [...x].map(c => '0123456789+−nd'[ALTI.indexOf(c)]).join('')) : h('sub', {}, [...x].map(c => '0123456789n'[BASSI.indexOf(c)]).join('')) : x);
+export const ricco = t => t.split(/(\[\[[^\]|]+\|[^\]]+\]\])/).map(x => { const m = /^\[\[([^|]+)\|(.+)\]\]$/.exec(x); return m ? h('a', {href: m[1][0] === '#' ? m[1] : '#idea-' + m[1]}, m[2]) : esponenti(x); }).flat();

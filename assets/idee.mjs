@@ -1,5 +1,5 @@
 // The pages of proofs and algorithms: index and single page. The texts are in idee-testi.mjs, the experiments in esperimenti.mjs.
-import {h, $, s as el, glifo, ricco} from './dom.mjs';
+import {h, $, s as el, glifo, ricco, esponenti} from './dom.mjs';
 import {BLOCCHI} from './blocchi.mjs';
 import {CAMPI} from './corrispondenze.mjs';
 import {ESPERIMENTI} from './esperimenti.mjs';
@@ -29,6 +29,8 @@ const SEGNI = {
   fermata: () => [L('M4 42L12 20L18 30L26 8L32 26L40 18L46 36L52 32L60 42')],
   primi: () => [...[2, 3, 5, 7, 11, 13].map((p, i) => L(`M${4 + p * 3.6} ${36}V${14}`, {'stroke-width': 3})), L('M56 25H57M61 25H62', {'stroke-width': 3})],
   triangolo: () => [L('M8 42H56L26 10Z', {'stroke-width': 2.2}), L('M4 10H60', {'stroke-dasharray': '3 3'})],
+  godel: () => [L('M44 14A18 18 0 1 0 50 28'), L('M38 10L45 14L41 21'), L('M26 20C22 20 22 30 26 30M38 20C42 20 42 30 38 30M29 25H35')],
+  omega: () => [L('M14 42H25V37C16 33 13 26 13 21C13 11 21 6 32 6S51 11 51 21C51 26 48 33 39 37V42H50', {'stroke-width': 3})],
   mappa: () => [L('M6 6H58V44H6Z'), L('M20 14L46 18L43 38L17 34Z'), L('M28 21L39 23L37 32L26 30Z'), el('circle', {cx: 32.5, cy: 26.5, r: 1.8, fill: 'currentColor'})],
   ordine: () => [L('M12 12L30 26L12 40M30 26H50'), ...[[12, 12], [12, 40], [30, 26], [52, 26]].map(([cx, cy]) => el('circle', {cx, cy, r: 5, fill: 'currentColor'}))],
 };
@@ -42,7 +44,7 @@ export function indiceIdee(campo = '') {
 }
 export function paginaIdea(id, {apri}) {
   const i = TESTI.findIndex(x => x.id === id), x = TESTI[i], b = BLOCCHI.find(z => z.id === x.seq);
-  const pezzo = p => typeof p === 'string' ? h('p', {}, ricco(p)) : p.h ? h('h2', {}, p.h) : p.f ? h('p', {class: 'formula-line'}, p.f) : p.c ? h('pre', {class: 'code', tabindex: 0, 'aria-label': 'L’algoritmo in pseudocodice'}, p.c) : p.e ? h('section', {class: 'trial', 'aria-label': 'Da provare'}, ESPERIMENTI[id]({apri})) : h('p', {}, ricco(p.z), h('span', {class: 'qed', role: 'img', 'aria-label': 'Fine della dimostrazione'}, ' ∎'));
+  const pezzo = p => typeof p === 'string' ? h('p', {}, ricco(p)) : p.h ? h('h2', {}, p.h) : p.f ? h('p', {class: 'formula-line'}, esponenti(p.f)) : p.c ? h('pre', {class: 'code', tabindex: 0, 'aria-label': 'L’algoritmo in pseudocodice'}, p.c) : p.e ? h('section', {class: 'trial', 'aria-label': 'Da provare'}, ESPERIMENTI[id]({apri})) : h('p', {}, ricco(p.z), h('span', {class: 'qed', role: 'img', 'aria-label': 'Fine della dimostrazione'}, ' ∎'));
   $('idea').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#idee'}, 'Dimostrazioni e algoritmi'), ' / ', CAMPI[x.campo][0]), etichette(x), h('h1', {}, x.t), h('p', {class: 'ask'}, x.d),
     h('div', {class: 'prose ' + x.campo}, x.b.map(pezzo)),
     h('section', {class: 'link'}, h('span', {class: 'figure'}, glifo(b.g, true)), h('div', {}, h('h2', {}, 'Nella sequenza'), x.nesso.map(t => h('p', {}, ricco(t))), h('p', {}, h('a', {href: '#lettura-' + x.seq}, `La lettura di «${b.t}»`)))),
