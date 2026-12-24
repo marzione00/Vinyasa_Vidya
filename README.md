@@ -9,6 +9,7 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 ## Che cosa contiene
 
 - **Letture.** Ogni sequenza pronta prende in prestito un’idea dalla fisica, dalla chimica, dalla matematica o dal calcolo. La pagina mostra dove l’accostamento regge, dove si ferma, che cosa suggerisce nella pratica, e lo giudica esatto, parziale o semplice immagine. Le letture che per una sequenza non dicono nulla sono escluse, con il motivo. Le stesse quattro letture valgono per qualunque sequenza aperta nel compositore.
+- **Dimostrazioni e algoritmi.** Otto idee spiegate per tutti, due per ciascuna materia: la caduta di un’asta, la ricottura simulata, la chiralità, il ripiegamento di Nussinov, la scacchiera senza due angoli, l’algoritmo di Euclide, i limiti della compressione, l’ordinamento topologico. Ciascuna ha un esperimento, il ragionamento, le fonti e il ritorno a una sequenza. L’ultima costruisce, dalle preparazioni delle schede, una sequenza da aprire nel compositore.
 - **Repertorio.** 222 voci in tredici famiglie, con nome in traslitterazione, nome italiano, ricerca senza segni diacritici e filtri per famiglia, livello, serie, dṛṣṭi e attenzioni. Tutte le figure nascono dallo stesso modello del corpo.
 - **Schede.** Per ogni āsana: significato del nome, forma, dṛṣṭi, posto nelle serie dell’Ashtanga con il conteggio dei vinyāsa, attestazione, attenzioni, posizioni che preparano e che compensano.
 - **Entrare e uscire.** Per 61 āsana delle prime due serie, i movimenti numerati del vinyāsa come partitura, da portare anche nel compositore.
@@ -55,6 +56,8 @@ assets/corrispondenze.mjs  processo e teorema di ogni sequenza: si corregge qui
 assets/letture.mjs         calcolo delle quattro letture
 assets/viste.mjs           disegni delle quattro letture
 assets/pagina-letture.mjs  pagine delle letture
+assets/idee.mjs            testi di dimostrazioni e algoritmi: si correggono qui
+assets/esperimenti.mjs     esperimenti delle idee
 assets/meccanica.json      baricentro, curvatura, torsione (generato)
 assets/foglio.mjs          impaginazione, comune ad anteprima e PDF
 assets/pdf.mjs             scrittura del PDF, senza librerie esterne

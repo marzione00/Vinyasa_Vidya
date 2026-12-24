@@ -7,6 +7,7 @@ import * as studio from './studio.mjs';
 import * as inizio from './inizio.mjs';
 import {scorri} from './partitura.mjs';
 import * as letture from './pagina-letture.mjs';
+import {indiceIdee, paginaIdea, eIdea, titoloIdea} from './idee.mjs';
 import {caricaMeccanica, una} from './letture.mjs';
 import * as V from './viste.mjs';
 import {FORMATI, INCHIOSTRI, caricaMetriche, impagina, svg, mancanti} from './foglio.mjs';
@@ -16,7 +17,7 @@ import {latex} from './latex.mjs';
 import {pratica} from './pratica.mjs';
 import {NOME} from './config.mjs';
 
-const VISTE = {home: `${NOME} · Comporre sequenze di āsana`, componi: `Componi · ${NOME}`, repertorio: `Repertorio · ${NOME}`, sequenze: `Pratica · ${NOME}`, lezioni: `Studia · ${NOME}`, testi: `Testi e fonti · ${NOME}`, letture: `Letture · ${NOME}`, crediti: `Licenza e crediti · ${NOME}`};
+const VISTE = {home: `${NOME} · Comporre sequenze di āsana`, componi: `Componi · ${NOME}`, repertorio: `Repertorio · ${NOME}`, sequenze: `Pratica · ${NOME}`, lezioni: `Studia · ${NOME}`, testi: `Testi e fonti · ${NOME}`, letture: `Letture · ${NOME}`, idee: `Dimostrazioni e algoritmi · ${NOME}`, crediti: `Licenza e crediti · ${NOME}`};
 const copia = x => structuredClone(x), {piega, fregio} = studio;
 let destra, archivio, id, Q, sel = null, passato = [], futuro = [], guida = null, stampa = {formato: 'scheda', colonne: 5, inchiostro: 'terra', schede: true}, scheda = 'asana', attesa = 0;
 
@@ -43,11 +44,13 @@ async function indirizzo() {
     return;
   }
   if (t === 'tempo-tuo') { if (document.body.dataset.vista !== 'home') vista('home'); return; }
-  const [, tipo, x] = /^(asana|lezione|sequenza|lettura|letture)-(.+)$/.exec(t) ?? [];
+  const [, tipo, x] = /^(asana|lezione|sequenza|lettura|letture|idea)-(.+)$/.exec(t) ?? [];
   if (tipo === 'asana' && asana(x)) { studio.schedaAsana(x, k => { aggiungi(k); avviso(`${asana(k).n} aggiunta a «${Q.titolo}».`, ['Vedi', () => { location.hash = '#componi'; }]); }, k => { const q = pulita({titolo: `${asana(k).n}, con i vinyāsa`, sezioni: studio.conVinyasa(k, true).sezioni}); apri(q); location.hash = '#componi'; }); return vista('asana', '', asana(x).n, 'repertorio'); }
   if (tipo === 'lezione' && studio.eLezione(x)) return vista('lezione', '', studio.lezione(x, apriBlocco), 'lezioni');
   if (tipo === 'letture') { letture.atlante(CAMPI[x] ? x : ''); return vista('letture'); }
   if (tipo === 'lettura' && letture.eLettura(x)) { await letture.lettura(x, {mia: Q, apri: apriBlocco, pratica: praticaOra}); return vista('lettura', '', x === 'mia' ? Q.titolo : CORRISPONDENZE[x][1], 'letture'); }
+  if (tipo === 'idea' && eIdea(x)) { paginaIdea(x, {apri: apriBlocco}); return vista('idea', '', titoloIdea(x), 'letture'); }
+  if (t === 'idee') return vista(t, '', '', 'letture');
   if (tipo === 'sequenza' && BLOCCHI.some(b => b.id === x)) { vista('sequenze'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(t).scrollIntoView({block: 'center'}))); return; }
   if (t === 'testi') return vista(t, '', '', 'lezioni');
   vista(Object.hasOwn(VISTE, t) ? t : 'home');
@@ -57,7 +60,7 @@ function riprendi() { const x = [...archivio].filter(([, v]) => quante(v.q)).sor
 const daBlocco = b => pulita({titolo: b.t, ritmo: 5, sezioni: copia(b.s)}), apriBlocco = b => { apri(daBlocco(b)); };
 const praticaOra = b => { apriBlocco(b); location.hash = '#componi'; $('pratica').click(); };
 function home() {
-  inizio.spartito(); inizio.tempo(apriBlocco, praticaOra); inizio.porte(); letture.atlante();
+  inizio.spartito(); inizio.tempo(apriBlocco, praticaOra); inizio.porte(); letture.atlante(); indiceIdee();
 }
 
 /* ---------- the sequence and its history ---------- */
