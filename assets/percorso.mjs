@@ -1,0 +1,13 @@
+// The path: six stages, each a whole practice that keeps the one before and adds something.
+import {SURYA_A, SURYA_B, IN_PIEDI, PRIMA, PASSAGGIO, sezione, ARCHI, INVERSIONI, LOTO} from './blocchi.mjs';
+const A = () => sezione('Sūrya Namaskāra A', 5, SURYA_A), B = () => sezione('Sūrya Namaskāra B', 3, SURYA_B), riposo = () => sezione('Riposo', 1, 'sukhasana 10\nsavasana 5m');
+const breve = () => sezione('Chiusura breve', 1, 'paschimottanasana 10\nsarvangasana 10\nhalasana 5\nmatsyasana 5'), meta = PRIMA.split('\n').slice(0, PRIMA.split('\n').findIndex(r => r.startsWith('navasana')) + 1).join('\n');
+export const TAPPE = [
+  {id: 'tappa-1', t: 'Il saluto', testo: 'Il primo saluto al sole insegna a legare un movimento a ogni metà del respiro. Si comincia con poche ripetizioni e si chiude da seduti, poi distesi.', s: [A(), riposo()]},
+  {id: 'tappa-2', t: 'Prime posizioni in piedi', testo: 'Si aggiungono il secondo saluto e sei posizioni in piedi, tenute cinque respiri. La sequenza si impara a memoria, una posizione dopo l’altra.', s: [A(), B(), sezione('In piedi', 1, 'padangusthasana 5\npadahastasana 5\ntrikonasana 5 2\nparsvakonasana 5 2\nprasarita-padottanasana-a 5\nparsvottanasana 5 2'), riposo()]},
+  {id: 'tappa-3', t: 'Chiusura breve', testo: 'La pratica acquista una fine: una flessione seduta, la candela con le sue compensazioni, il riposo.', s: [A(), B(), sezione('In piedi', 1, 'padangusthasana 5\npadahastasana 5\ntrikonasana 5 2\nparsvakonasana 5 2\nprasarita-padottanasana-a 5\nparsvottanasana 5 2'), breve(), riposo()]},
+  {id: 'tappa-4', t: 'Tutte le posizioni in piedi', testo: 'Entrano le torsioni, le altre forme di Prasārita Pādottānāsana, gli equilibri e i guerrieri. Da qui in avanti questa parte non cambia più.', s: [A(), B(), sezione('Posizioni in piedi', 1, IN_PIEDI), breve(), riposo()]},
+  {id: 'tappa-5', t: 'Mezza prima serie', testo: 'Le posizioni sedute fino a Nāvāsana, con la chiusura completa. Fra un lato e l’altro si inserisce il vinyāsa.', s: [A(), B(), sezione('Posizioni in piedi', 1, IN_PIEDI), sezione('Prima serie, fino a Nāvāsana', 1, meta, PASSAGGIO), ARCHI(), INVERSIONI(), LOTO()]},
+  {id: 'tappa-6', t: 'Prima serie completa', testo: 'Da Bhujapīḍāsana a Setu Bandhāsana la serie arriva alla fine. Si aggiunge una posizione per volta, quando la precedente è stabile.', s: [A(), B(), sezione('Posizioni in piedi', 1, IN_PIEDI), sezione('Prima serie', 1, PRIMA, PASSAGGIO), ARCHI(), INVERSIONI(), LOTO()]},
+];
+const viste = new Set(); for (const p of TAPPE) { p.nuove = new Set(); for (const s of p.s) for (const a of s.a) if (!viste.has(a.k)) { viste.add(a.k); p.nuove.add(a.k); } }

@@ -12,6 +12,11 @@ def scrivi():
         if l[0] == '[': fams.append(l[1:-1]); continue
         k, n, it, *due = l.split('|'); asana.append(dict(k=k, n=n, i=it, f=len(fams) - 1, **({'d': 1} if due else {}), **({'e': alias[k]} if k in alias else {})))
     keys = [a['k'] for a in asana]; assert len(set(keys)) == len(keys) and set(alias) <= set(keys), set(alias) - set(keys)
+    G = {}
+    for l in righe('livelli.txt'):
+        n, *ks = l.split(); assert set(ks) <= set(keys), set(ks) - set(keys)
+        for k in ks: assert k not in G, k; G[k] = int(n)
+    for a in asana: a['g'] = G.get(a['k'], 1)
     S = {}
     for l in righe('schede.txt'):
         k, sig, forma, dr, vin, orig, caut, prima, dopo = l.split('|')

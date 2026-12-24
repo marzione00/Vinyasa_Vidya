@@ -8,8 +8,8 @@
 <meta name="author" content="Marzio De Corato">
 <meta name="theme-color" content="#0c0b09">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Comporre sequenze di āsana con le figure, praticarle e stamparle in PDF. Nel browser, senza account.">
-<title>Vinyāsa Vidyā · Comporre sequenze di āsana</title>
+<meta name="description" content="Sequenze di āsana lette come moto, molecola, dimostrazione e messaggio. Si compongono con le figure, si praticano e si stampano in PDF.">
+<title>Vinyāsa Vidyā · Sequenze di āsana fra fisica, chimica, matematica e calcolo</title>
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -20,39 +20,43 @@
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/componi.css">
 <link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/inizio.css">
+<link rel="stylesheet" href="assets/letture.css">
 <link rel="stylesheet" href="assets/signature.css">
 <script type="module" src="assets/app.mjs"></script>
 <script defer src="assets/background.js"></script>
 </head>
 <body data-vista="home">
-<a class="skip" href="#scelta">Vai alla scelta della sequenza</a>
+<a class="skip" href="#tempo-tuo">Vai alla scelta della pratica</a>
 <header class="top">
   <a class="brand" href="#home"><img src="assets/mark.svg" width="32" height="32" alt=""><span>Vinyāsa <strong>Vidyā</strong></span></a>
-  <nav class="languages" aria-label="Pagine"><a href="#componi">Componi</a><a href="#sequenze">Sequenze</a><a href="#repertorio">Repertorio</a><a href="#lezioni">Lezioni</a><a href="#crediti">Crediti</a></nav>
+  <nav class="languages" aria-label="Pagine"><a href="#letture">Letture</a><a href="#sequenze">Pratica</a><a href="#repertorio">Repertorio</a><a href="#componi">Componi</a><a href="#lezioni">Studia</a></nav>
   <button type="button" id="theme" class="quiet">Tema chiaro</button>
 </header>
 <p id="guasto" class="notice" role="alert" hidden>Il sito non si è caricato del tutto. Controlla la connessione e ricarica la pagina.</p>
 
 <main id="home" class="page vista">
-  <div class="opening">
-    <div><h1>Vinyāsa <em>Vidyā</em></h1><p class="ask">Da quale sequenza vuoi cominciare?</p></div>
-    <p class="lead">L’arte di disporre le āsana. Scegli le figure dal repertorio, mettile in ordine, assegna a ciascuna respiri, lato e nota. La sequenza si pratica dallo schermo oppure si stampa in PDF. Tutto resta sul tuo dispositivo, senza account.</p>
-  </div>
-  <p id="again" class="again" hidden><a id="again-link" class="button primary" href="#componi">Riprendi</a></p>
-  <ol id="scelta" class="choices" tabindex="-1"></ol>
-  <p class="again"><a class="button" href="#sequenze">Tutte le <span data-conta="sequenze"></span> sequenze pronte</a></p>
-  <p class="note">Le durate sono calcolate con cinque secondi per respiro; nel compositore il ritmo si può cambiare.</p>
-  <section class="machine-path" aria-labelledby="h-repertorio"><span class="stand" data-glifo="kapotasana"></span><div><h2 id="h-repertorio">Repertorio delle āsana</h2><p><span data-conta="asana"></span> āsana in <span data-conta="famiglie"></span> famiglie. Ogni scheda riporta il significato del nome, la forma, lo sguardo, il posto nelle serie, la prima attestazione, le attenzioni e le posizioni che preparano o compensano. <a href="#repertorio">Apri il repertorio</a>.</p></div></section>
-  <section class="machine-path" aria-labelledby="h-lezioni"><span class="stand" data-glifo="siddhasana"></span><div><h2 id="h-lezioni">Lezioni</h2><p>Dieci letture brevi con le fonti: respiro e vinyāsa, dṛṣṭi, bandha, serie dell’Ashtanga, composizione, saluti, nomi sanscriti, storia, prāṇāyāma, prudenza. <a href="#lezioni">Apri le lezioni</a>.</p></div></section>
-  <section class="machine-path" aria-labelledby="h-stampa"><span class="stand" data-glifo="setu-bandhasana"></span><div><h2 id="h-stampa">Dalla sequenza alla carta</h2><p>Tre formati: scheda a griglia, sequenza commentata con le note, sole figure. Il PDF è vettoriale e viene scritto dal browser. Per un’edizione curata a mano la stessa sequenza si esporta in LaTeX.</p></div></section>
-  <section class="machine-path" aria-labelledby="h-pratica"><span class="stand" data-glifo="sirsasana"></span><div><h2 id="h-pratica">Pratica guidata</h2><p>Una figura alla volta, con il conteggio dei respiri, i lati e le ripetizioni. Lo schermo resta acceso e un suono, se lo vuoi, annuncia il cambio di posizione.</p></div></section>
-  <p class="note">Le sequenze pronte sono materiale di studio. Chi ha dolori, patologie o è in gravidanza chieda prima un parere medico e pratichi con un insegnante.</p>
+  <section id="apertura" class="overture" aria-label="Il saluto al sole">
+    <div><h1>Vinyāsa <em>Vidyā</em></h1><p class="lead">Una sequenza di āsana letta come moto, molecola, dimostrazione e messaggio.</p>
+      <p class="tools"><a class="button primary" href="#letture">Esplora le letture</a><a class="button" href="#tempo-tuo" id="scegli">Pratica</a><a id="again" class="button" href="#componi" hidden>Riprendi</a></p></div>
+    <div class="stage"><canvas id="saluto" width="1024" height="1008" role="img" aria-label="Una figura esegue Sūrya Namaskāra A al ritmo del respiro"></canvas></div>
+    <p class="caption"><a id="posa" href="#asana-tadasana">Samasthiti</a><span id="conteggio">Sūrya Namaskāra A</span><span id="fase"></span><button type="button" id="ferma-saluto" class="quiet">Ferma</button></p>
+  </section>
+  <section class="lenses" aria-label="Il saluto al sole in cinque viste"><div id="lenti" class="chips lens" role="group" aria-label="Vista"></div><div id="spartito"></div><div id="spiega" class="caption-lens"></div></section>
+  <section class="when" aria-labelledby="h-campi"><h2 id="h-campi">Quattro modi di leggere</h2><p class="under">Ogni sequenza prende in prestito un’idea da una di queste materie e la mette alla prova. Il confronto si calcola sulle figure e sull’ordine delle āsana, e un giudizio dice quanto regge.</p><ol id="porte" class="doors four"></ol></section>
+  <section id="tempo-tuo" class="when" aria-labelledby="h-tempo" tabindex="-1"><h2 id="h-tempo">Quanto tempo hai?</h2><div id="tempi" class="chips" role="group" aria-label="Durata"></div><div id="proposta"></div></section>
+  <p class="note">Le durate contano cinque secondi per respiro. Le sequenze sono materiale di studio: chi ha dolori, patologie o è in gravidanza chieda prima un parere medico e pratichi con un insegnante.</p>
 </main>
 
+<main id="letture" class="page vista"><h1>Letture</h1><p>Idee prese dalla fisica, dalla chimica, dalla matematica e dall’informatica, messe alla prova sulle sequenze. Ogni pagina dice dove l’accostamento regge, dove si ferma e che cosa suggerisce nella pratica.</p><p id="gradi" class="degrees"></p><div id="campi" class="chips" role="group" aria-label="Campo"></div><ol id="atlante" class="atlas"></ol><p class="again"><a class="button" href="#lettura-mia">Leggi la sequenza aperta nel compositore</a></p><p class="note">Il metodo è descritto nella lezione <a href="#lezione-processi">Leggere una sequenza come un processo</a>.</p></main>
+<main id="lettura" class="page vista"></main>
 <main id="repertorio" class="page vista"><h1>Repertorio</h1><p>Le figure nascono da un unico modello del corpo, con proporzioni costanti. Le più chiare sono le membra lontane da chi guarda; il profilo di un tappetino indica un corpo disteso visto dall’alto.</p><div id="filtri" class="filters" role="search" aria-label="Filtri del repertorio"></div><p id="quante" class="note" role="status"></p><div id="famiglie"></div></main>
 <main id="asana" class="page vista"></main>
-<main id="sequenze" class="page vista"><h1>Sequenze pronte</h1><p>Ogni sequenza si apre nel compositore come copia, da modificare liberamente. Le durate contano cinque secondi per respiro.</p><div id="gruppi"></div></main>
-<main id="lezioni" class="page vista"><h1>Lezioni</h1><p>Letture brevi, ciascuna con le proprie fonti.</p><ol id="indice" class="index"></ol></main>
+<main id="sequenze" class="page vista"><h1>Pratica</h1><p>Un percorso per chi vuole costruire una pratica nel tempo, e sequenze pronte per chi cerca qualcosa adesso. Ogni sequenza si apre nel compositore come copia, da modificare liberamente.</p>
+  <section id="percorso" aria-labelledby="h-percorso"><h2 id="h-percorso">Il percorso</h2><p class="under">Sei tappe verso la prima serie dell’Ashtanga. Ciascuna è una pratica intera: conserva la precedente e aggiunge le āsana accese in oro.</p><div id="tappe" class="steps" role="group" aria-label="Tappe"></div><div id="tappa"></div></section>
+  <section aria-labelledby="h-pronte"><h2 id="h-pronte">Sequenze pronte</h2><div id="filtri-sequenze" class="filters few" role="search" aria-label="Filtri delle sequenze"></div><p id="quante-sequenze" class="note" role="status"></p><div id="gruppi"></div></section></main>
+<main id="lezioni" class="page vista"><h1>Studia</h1><p>Letture brevi, ciascuna con le proprie fonti, e una guida ai testi su cui si fonda il sito.</p><h2>Lezioni</h2><ol id="indice" class="index"></ol><h2>Testi e fonti</h2><p class="under">Dalle opere sanscrite agli studi recenti, con l’uso che ne fa il sito. <a href="#testi">Apri la pagina dei testi</a>.</p><h2>Repertorio</h2><p class="under">Una scheda per ogni āsana, con i movimenti per entrarne e uscirne. <a href="#repertorio">Apri il repertorio</a>.</p></main>
+<main id="testi" class="page vista"></main>
 <main id="lezione" class="page vista"></main>
 
 <main id="crediti" class="page vista credits">
@@ -91,8 +95,8 @@
       <h2>Guida</h2>
       <h3>Comporre</h3><ul><li>Tocca un’āsana del repertorio: entra dopo quella selezionata, oppure in fondo.</li><li>Trascina le figure per cambiarne l’ordine, anche da una parte all’altra. Sul telefono tieni premuto un istante.</li><li>Con la tastiera: Alt e freccia a sinistra o a destra spostano la figura selezionata, Canc la toglie, Ctrl o ⌘ e Z annulla.</li></ul>
       <h3>Tempi</h3><ul><li>Una posizione tenuta si misura in respiri o in minuti. In un saluto al sole ogni figura vale un’inspirazione oppure un’espirazione.</li><li>«Due lati» raddoppia la durata. Le ripetizioni appartengono alla parte.</li></ul>
-      <h3>Stampare</h3><ul><li>Nella scheda Anteprima scegli formato, figure per riga e inchiostro. Il PDF è uguale all’anteprima.</li><li>Il sorgente LaTeX richiede il pacchetto <a href="latex/vinyasa.sty" download>vinyasa.sty</a>.</li></ul>
-      <h3>Controllare</h3><p>La scheda Equilibrio mostra il tempo dato a ogni famiglia e segnala preparazioni, compensi, lati o riposi mancanti. Dal pannello Āsana si apre la scheda di studio della posizione scelta.</p>
+      <h3>Stampare</h3><ul><li>Nella scheda Anteprima scegli formato, figure per riga e inchiostro. Il PDF è uguale all’anteprima.</li><li>La partitura dispone le figure su una linea che segue il respiro: sale inspirando, scende espirando, e nelle posizioni tenute ha un’onda per ogni respiro. In PDF occupa un foglio A3.</li><li>Il sorgente LaTeX richiede il pacchetto <a href="latex/vinyasa.sty" download>vinyasa.sty</a>.</li></ul>
+      <h3>Leggere</h3><p>La scheda Letture mostra la sequenza come partitura, energia, catena, derivazione e grafo.</p><h3>Controllare</h3><p>La scheda Equilibrio mostra il tempo dato a ogni famiglia e segnala preparazioni, compensi, lati o riposi mancanti. Dal pannello Āsana si apre la scheda di studio della posizione scelta.</p>
     </div>
   </section>
   <section id="sequenza" class="area" aria-label="Sequenza">
@@ -105,6 +109,7 @@
     <div class="tabs"><div role="tablist" id="schede-documento" aria-label="Documento">
       <button type="button" role="tab" data-scheda="asana" aria-controls="pannello" aria-selected="true">Āsana</button>
       <button type="button" role="tab" data-scheda="testi" aria-controls="pannello" aria-selected="false" tabindex="-1">Testi</button>
+      <button type="button" role="tab" data-scheda="partitura" aria-controls="pannello" aria-selected="false" tabindex="-1">Letture</button>
       <button type="button" role="tab" data-scheda="equilibrio" aria-controls="pannello" aria-selected="false" tabindex="-1">Equilibrio</button>
       <button type="button" role="tab" data-scheda="anteprima" aria-controls="pannello" aria-selected="false" tabindex="-1">Anteprima</button>
       <button type="button" role="tab" data-scheda="pratica" aria-controls="pannello" aria-selected="false" tabindex="-1">Pratica</button>

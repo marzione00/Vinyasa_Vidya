@@ -5,7 +5,17 @@ const indice = new Map();
 export const asana = k => indice.get(k);
 export async function carica(base = 'assets/') {
   const [r, g, s] = await Promise.all(['repertorio.json', 'glifi.json', 'schede.json'].map(async f => { const x = await fetch(base + f); if (!x.ok) throw new Error(f); return x.json(); }));
-  REP = r.asana; FAMIGLIE = r.famiglie; GLIFI = g; SCHEDE = s; REP.forEach(a => indice.set(a.k, a));
+  REP = r.asana; FAMIGLIE = r.famiglie; GLIFI = g; for (const x of Object.values(g.g)) { x.a = disteso(x.a); if (x.b) x.b = disteso(x.b); } SCHEDE = s; REP.forEach(a => indice.set(a.k, a));
+}
+// Paths are stored in hundredths of a unit, relative to the end of the segment before; here they become M, L, C, Z.
+function disteso(d) {
+  let x = 0, y = 0;
+  return d.replace(/([mlcz])([^mlcz]*)/g, (_, c, r) => {
+    if (c === 'z') return 'Z';
+    const n = r.match(/-?\d+/g).map(Number), passo = c === 'c' ? 6 : 2, out = [];
+    for (let i = 0; i < n.length; i += passo) { for (let j = 0; j < passo; j += 2) out.push((x + n[i + j]) / 100, (y + n[i + j + 1]) / 100); x += n[i + passo - 2]; y += n[i + passo - 1]; }
+    return c.toUpperCase() + out.join(' ');
+  });
 }
 const testo = (v, max) => typeof v === 'string' ? v.normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, max) : '';
 const numero = (v, min, max, altro) => { const x = Number(v); return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : altro; };
