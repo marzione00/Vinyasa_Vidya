@@ -26,8 +26,7 @@ export const FONTI = [
     ['D. A. Winter, masse dei segmenti corporei', 'tabella', 'Le frazioni di massa usate per il baricentro, nella documentazione di Visual3D.', 'https://wiki.has-motion.com/Segment_Mass'],
     ['Regole per le anse a forcina', 'banca dati', 'Il limite di tre posizioni per l’ansa. Nearest Neighbor Database, Università di Rochester.', 'https://rna.urmc.rochester.edu/NNDB/rna_1999/rna_1999_hairpin_loops.html'],
     ['Durbin e altri, Biological Sequence Analysis', 'manuale', 'L’algoritmo di Nussinov, nel capitolo sull’RNA.', 'https://www.cl.cam.ac.uk/teaching/2324/Bioinfo/papers/RNApredictionDurbin.pdf'],
-    ['P. Selinger, R. Zach, derivazioni in stile Fitch', 'documentazione', 'La forma a righe numerate, con ipotesi e giustificazioni.', 'https://ctan.csail.mit.edu/macros/latex/contrib/fitch/fitchdoc.pdf'],
-    ['P. Wadler, Propositions as Types', '2015', 'La corrispondenza fra dimostrazioni e programmi. Communications of the ACM.', 'https://homepage.cs.uiowa.edu/~jgmorrs/eecs762f19/papers/wadler-ch.pdf']]},
+    ['P. Selinger, R. Zach, derivazioni in stile Fitch', 'documentazione', 'La forma a righe numerate, con ipotesi e giustificazioni.', 'https://ctan.csail.mit.edu/macros/latex/contrib/fitch/fitchdoc.pdf']]},
   {t: 'Sicurezza', p: 'Le ricerche su cui si fondano le attenzioni segnalate nelle schede.', v: [
     ['Cramer, Krucoff, Dobos, «Adverse Events Associated with Yoga»', '2013', 'Rassegna di settantasei casi clinici.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3797727/'],
     ['Cramer e altri, «The Safety of Yoga»', '2015', 'Rassegna di studi controllati.', 'https://doi.org/10.1093/aje/kwv071'],

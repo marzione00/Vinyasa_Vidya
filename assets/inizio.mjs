@@ -35,10 +35,10 @@ const luogo = (t, i, ferma) => { const [fine, inizio] = corpo?.dati.fasi[i] ?? [
 
 const LENTI = {
   partitura: ['Partitura', '', 'La linea sale inspirando e scende espirando.'],
-  fisica: ['Moto', 'fisica', 'L’altezza della linea è quella del baricentro: il saluto è un giro chiuso, che torna all’energia di partenza.'],
-  chimica: ['Molecola', 'chimica', 'Le prime quattro āsana ritornano alla fine in ordine inverso. La sequenza si ripiega come una forcina di RNA: un gambo di quattro coppie e un’ansa di tre.'],
-  matematica: ['Dimostrazione', 'matematica', 'Teorema: in un giro del saluto il lavoro della gravità è nullo. Le differenze di altezza Δh si sommano, i termini intermedi si cancellano e la somma S torna a zero. ∎'],
-  calcolo: ['Messaggio', 'calcolo', 'Sette simboli e dieci passaggi: il saluto è una passeggiata chiusa su un grafo.'],
+  fisica: ['Moto', 'fisica', 'La linea segue l’altezza del baricentro. Il saluto finisce in piedi come era cominciato, e torna all’energia di partenza.'],
+  chimica: ['Molecola', 'chimica', 'Le prime quattro āsana ritornano alla fine in ordine inverso, e la sequenza si ripiega come una forcina di RNA, con un gambo di quattro coppie e un’ansa di tre.'],
+  matematica: ['Dimostrazione', 'matematica', 'In un giro del saluto il lavoro del peso è nullo. Sommando i dislivelli Δh le altezze intermedie si cancellano e la somma S torna a zero.'],
+  informatica: ['Messaggio', 'informatica', 'Con sette simboli e dieci passaggi il saluto disegna una passeggiata che si chiude al punto di partenza.'],
 };
 export function spartito(quale = 'partitura') {
   const s = BLOCCHI.find(b => b.id === 'surya-a').s[0], q = {ritmo: 5, sezioni: [{...s, n: 1}]}, fasi = corpo?.dati.fasi, larga = Math.min(1192, $('spartito').clientWidth || 1000), stretta = larga < 700;
@@ -47,7 +47,7 @@ export function spartito(quale = 'partitura') {
   if (quale === 'fisica') { const e = V.energia(q, {scala: 3.1, ciclo: corpo?.dati}), o = corpo ? V.orbita(corpo.dati, stretta ? 250 : 260) : null; linea = {host: h('div', {class: 'with-orbit'}, e.host, o ? h('div', {class: 'graph'}, o.svg) : ''), illumina: e.illumina, muovi: (n, u, t) => { e.punto(n, u); o?.a(t); }}; }
   if (quale === 'chimica') linea = V.molecola(q, {scala: stretta ? 3 : 3.7});
   if (quale === 'matematica') linea = V.telescopio(q, {scala: stretta ? 3.2 : 4.05});
-  if (quale === 'calcolo') linea = V.automa({ritmo: 5, sezioni: [{...s, n: 1}]}, {lato: stretta ? 330 : 360});
+  if (quale === 'informatica') linea = V.automa({ritmo: 5, sezioni: [{...s, n: 1}]}, {lato: stretta ? 330 : 360});
   voci = s.a; $('spartito').replaceChildren(linea.host); $('spiega').replaceChildren(h('p', {}, LENTI[quale][2]), quale === 'partitura' ? '' : h('a', {href: '#lettura-surya-a'}, 'La lettura completa'));
   $('lenti').replaceChildren(...Object.entries(LENTI).map(([k, [t, c]]) => h('button', {type: 'button', class: c || null, 'aria-pressed': k === quale, onclick: () => spartito(k)}, t))); ultima = -1; if (corpo && !corpo.attivo()) corpo.misura();
 }
@@ -63,6 +63,6 @@ export function tempo(apri, pratica) {
   $('tempi').replaceChildren(...v.map(b => h('button', {type: 'button', 'data-id': b.id, onclick: () => mostra(b.id)}, min(b)))); mostra(scelto);
 }
 export function porte() {
-  const K = {fisica: 'ustrasana', chimica: 'chaturanga-dandasana', matematica: 'virabhadrasana-i', calcolo: 'eka-pada-koundinyasana-i'};
+  const K = {fisica: 'ustrasana', chimica: 'chaturanga-dandasana', matematica: 'virabhadrasana-i', informatica: 'eka-pada-koundinyasana-i'};
   $('porte').replaceChildren(...Object.entries(CAMPI).map(([k, [nome, t, x]]) => { const n = Object.values(CORRISPONDENZE).filter(c => c[0] === k); return h('li', {class: k}, h('span', {class: 'figure'}, glifo(K[k], true)), h('span', {class: 'field ' + k}, nome), h('h3', {}, h('a', {href: '#letture-' + k}, t)), h('p', {}, x), h('p', {class: 'eg'}, n.map(c => c[1]).slice(0, 4).join(', ') + '.')); }));
 }

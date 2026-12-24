@@ -1,5 +1,5 @@
 // The study pages: repertoire with filters, cards of the asanas, ready sequences, lessons, balance of a sequence.
-import {h, $, glifo} from './dom.mjs';
+import {h, $, glifo, ricco} from './dom.mjs';
 import {REP, FAMIGLIE, SCHEDE, DRSTI, asana, durata, totale, secondi, secondiSezione, quante} from './sequenza.mjs';
 import {BLOCCHI, GRUPPI, TEMI} from './blocchi.mjs';
 import {TAPPE} from './percorso.mjs';
@@ -113,7 +113,7 @@ export function lezione(id, apri) {
   const i = LEZIONI.findIndex(l => l.id === id), l = LEZIONI[i], b = BLOCCHI.find(x => x.id === l.blocco); if (!l) return false;
   $('lezione').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#lezioni'}, 'Studia'), ' / Lezione ', String(i + 1)), h('h1', {}, l.t), h('p', {class: 'ask'}, l.s),
     h('ul', {class: 'figures'}, l.f.map(k => h('li', {}, h('a', {href: '#asana-' + k, 'aria-label': asana(k).n, title: asana(k).n}, glifo(k))))),
-    ...l.b.map(x => typeof x === 'string' ? h('p', {}, x) : x.h ? h('h2', {}, x.h) : x.l ? h('ul', {}, x.l.map(y => h('li', {}, y))) : x.t ? tabella(x.t) : h('dl', {class: 'facts'}, Object.entries(SIGLE).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
+    ...l.b.map(x => typeof x === 'string' ? h('p', {}, ricco(x)) : x.h ? h('h2', {}, x.h) : x.l ? h('ul', {}, x.l.map(y => h('li', {}, y))) : x.t ? tabella(x.t) : h('dl', {class: 'facts'}, Object.entries(SIGLE).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
     b ? h('p', {class: 'again'}, h('a', {class: 'button primary', href: '#componi', onclick: () => apri(b)}, `Apri «${b.t}» nel compositore`)) : '',
     h('h2', {}, 'Fonti'), h('ul', {class: 'sources'}, l.fonti.map(([t, u]) => h('li', {}, h('a', {href: u, rel: 'noopener'}, t)))),
     h('nav', {class: 'turn', 'aria-label': 'Altre lezioni'}, i ? h('a', {href: '#lezione-' + LEZIONI[i - 1].id}, '← ' + LEZIONI[i - 1].t) : h('span'), i < LEZIONI.length - 1 ? h('a', {href: '#lezione-' + LEZIONI[i + 1].id}, LEZIONI[i + 1].t + ' →') : h('span')));
