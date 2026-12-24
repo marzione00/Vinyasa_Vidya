@@ -8,10 +8,13 @@ Sito: <https://marzione00.github.io/Vinyasa_Vidya/>
 
 ## Che cosa contiene
 
-- **Repertorio.** 222 voci in tredici famiglie, con nome in traslitterazione, nome italiano, ricerca senza segni diacritici e filtri per famiglia, serie, dṛṣṭi e attenzioni. Tutte le figure nascono dallo stesso modello del corpo.
+- **Repertorio.** 222 voci in tredici famiglie, con nome in traslitterazione, nome italiano, ricerca senza segni diacritici e filtri per famiglia, livello, serie, dṛṣṭi e attenzioni. Tutte le figure nascono dallo stesso modello del corpo.
 - **Schede.** Per ogni āsana: significato del nome, forma, dṛṣṭi, posto nelle serie dell’Ashtanga con il conteggio dei vinyāsa, attestazione, attenzioni, posizioni che preparano e che compensano.
+- **Entrare e uscire.** Per 61 āsana delle prime due serie, i movimenti numerati del vinyāsa come partitura, da portare anche nel compositore.
+- **Percorso.** Sei tappe, dal primo saluto alla prima serie completa.
+- **Testi e fonti.** Testi sanscriti, studi, manuali ed elenchi, distinti per natura.
 - **Lezioni.** Dieci letture con le fonti: respiro, dṛṣṭi, bandha, serie, composizione, saluti, nomi, storia, prāṇāyāma, prudenza.
-- **Sequenze pronte.** Diciotto, fra cui la prima serie completa, la serie intermedia, l’avanzata A, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
+- **Sequenze pronte.** Diciotto, con filtri per livello, durata e tema, fra cui la prima serie completa, la serie intermedia, l’avanzata A, i saluti al sole e alla luna della Scuola di Bihar, le āsana della Haṭhapradīpikā.
 - **Compositore.** Parti con titolo e ripetizioni; per ogni āsana respiri, minuti oppure un solo movimento del respiro, lato e nota. Si trascina con mouse, dito e tastiera. Ogni modifica si annulla.
 - **Equilibrio.** Distribuzione del tempo fra famiglie e parti; segnala preparazioni, compensi, lati e riposi mancanti e propone che cosa inserire.
 - **Apertura.** Una figura esegue Sūrya Namaskāra A al ritmo del respiro; il movimento viene dallo stesso modello del corpo che genera i disegni.
@@ -31,6 +34,9 @@ index.html                 le pagine del sito
 assets/app.mjs             pagine e compositore
 assets/sequenza.mjs        forma della sequenza, controlli sui dati ricevuti, tempi
 assets/blocchi.mjs         sequenze pronte, una riga per āsana
+assets/vinyasa.mjs         movimenti per entrare e uscire
+assets/percorso.mjs        tappe del percorso
+assets/fonti.mjs           testi e fonti
 assets/lezioni.mjs         testo e fonti delle lezioni
 assets/studio.mjs          repertorio, schede, lezioni, equilibrio
 assets/foglio.mjs          impaginazione, comune ad anteprima e PDF
@@ -48,6 +54,7 @@ assets/schede.json         testo delle schede (generato)
 tools/repertorio.txt       nomi delle āsana: si corregge qui
 tools/schede.txt           testo delle schede: si corregge qui
 tools/alias.txt            altri nomi per la ricerca
+tools/livelli.txt          livello delle āsana
 tools/testi.py             porta i tre file di testo nel sito
 tools/glifi/               modello del corpo e pose
 tools/caratteri.py         caratteri con le lettere della traslitterazione

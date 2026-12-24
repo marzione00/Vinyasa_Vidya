@@ -12,7 +12,7 @@ import {latex} from './latex.mjs';
 import {pratica} from './pratica.mjs';
 import {NOME} from './config.mjs';
 
-const VISTE = {home: `${NOME} · Comporre sequenze di āsana`, componi: `Componi · ${NOME}`, repertorio: `Repertorio · ${NOME}`, sequenze: `Sequenze pronte · ${NOME}`, lezioni: `Lezioni · ${NOME}`, crediti: `Licenza e crediti · ${NOME}`};
+const VISTE = {home: `${NOME} · Comporre sequenze di āsana`, componi: `Componi · ${NOME}`, repertorio: `Repertorio · ${NOME}`, sequenze: `Pratica · ${NOME}`, lezioni: `Studia · ${NOME}`, testi: `Testi e fonti · ${NOME}`, crediti: `Licenza e crediti · ${NOME}`};
 const copia = x => structuredClone(x), {piega, fregio} = studio;
 let destra, archivio, id, Q, sel = null, passato = [], futuro = [], guida = null, stampa = {formato: 'scheda', colonne: 5, inchiostro: 'terra', schede: true}, scheda = 'asana', attesa = 0;
 
@@ -32,7 +32,7 @@ function vista(v, zona, titolo, sotto = v) {
   if (v === 'home') riprendi(); inizio.entra();
 }
 async function indirizzo() {
-  const t = location.hash.slice(1);
+  const t = ({pratica: 'sequenze', studia: 'lezioni'})[location.hash.slice(1)] ?? location.hash.slice(1);
   if (t.startsWith('sequenza=')) {
     const q = await daLink(t.slice(9)); history.replaceState(null, '', '#componi');
     if (q) { apri(q); vista('componi', 'sequenza'); avviso('Sequenza ricevuta e aggiunta alle tue.'); } else { vista('home'); avviso('Il collegamento non contiene una sequenza leggibile.'); }
@@ -40,16 +40,18 @@ async function indirizzo() {
   }
   if (t === 'tempo-tuo') { if (document.body.dataset.vista !== 'home') vista('home'); return; }
   const [, tipo, x] = /^(asana|lezione|sequenza)-(.+)$/.exec(t) ?? [];
-  if (tipo === 'asana' && asana(x)) { studio.schedaAsana(x, k => { aggiungi(k); avviso(`${asana(k).n} aggiunta a «${Q.titolo}».`, ['Vedi', () => { location.hash = '#componi'; }]); }); return vista('asana', '', asana(x).n, 'repertorio'); }
+  if (tipo === 'asana' && asana(x)) { studio.schedaAsana(x, k => { aggiungi(k); avviso(`${asana(k).n} aggiunta a «${Q.titolo}».`, ['Vedi', () => { location.hash = '#componi'; }]); }, k => { const q = pulita({titolo: `${asana(k).n}, con i vinyāsa`, sezioni: studio.conVinyasa(k, true).sezioni}); apri(q); location.hash = '#componi'; }); return vista('asana', '', asana(x).n, 'repertorio'); }
   if (tipo === 'lezione' && studio.eLezione(x)) return vista('lezione', '', studio.lezione(x, apriBlocco), 'lezioni');
   if (tipo === 'sequenza' && BLOCCHI.some(b => b.id === x)) { vista('sequenze'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(t).scrollIntoView({block: 'center'}))); return; }
+  if (t === 'testi') return vista(t, '', '', 'lezioni');
   vista(Object.hasOwn(VISTE, t) ? t : 'home');
 }
 const area = z => { $('componi').dataset.area = z; document.querySelectorAll('.areas-bar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === z)); };
 function riprendi() { const x = [...archivio].filter(([, v]) => quante(v.q)).sort((a, b) => b[1].t - a[1].t)[0], a = $('again'); a.hidden = !x; if (x) { a.textContent = 'Riprendi «' + x[1].q.titolo + '»'; a.onclick = () => { passaA(x[0]); }; } }
 const daBlocco = b => pulita({titolo: b.t, ritmo: 5, sezioni: copia(b.s)}), apriBlocco = b => { apri(daBlocco(b)); };
+const praticaOra = b => { apriBlocco(b); location.hash = '#componi'; $('pratica').click(); };
 function home() {
-  inizio.spartito(); inizio.tempo(apriBlocco, b => { apriBlocco(b); location.hash = '#componi'; $('pratica').click(); }); inizio.porte({asana: REP.length, sequenze: BLOCCHI.length});
+  inizio.spartito(); inizio.tempo(apriBlocco, praticaOra); inizio.porte({asana: REP.length, sequenze: BLOCCHI.length});
 }
 
 /* ---------- the sequence and its history ---------- */
@@ -107,7 +109,7 @@ const rimanda = () => { intestazione(); clearTimeout(attesa); attesa = setTimeou
 function elenco() {
   const t = piega($('cerca').value.trim()).split(/\s+/).filter(Boolean), f = $('famiglia').value; const out = []; let ultima = -1;
   for (const a of REP) {
-    if (f[0] === 's' ? studio.serie(a.k) !== f[1] : f !== '' && a.f !== +f) continue; if (!studio.trova(a, t)) continue;
+    if (f[0] === 'l' ? a.g !== +f[1] : f[0] === 's' ? studio.serie(a.k) !== f[1] : f !== '' && a.f !== +f) continue; if (!studio.trova(a, t)) continue;
     if (a.f !== ultima) { ultima = a.f; out.push(h('li', {class: 'title'}, FAMIGLIE[a.f])); }
     const b = tessera({k: a.k}, {'data-k': a.k, 'aria-label': `Aggiungi ${a.n}`}); b.append(h('small', {}, a.i)); out.push(h('li', {}, b));
   }
@@ -211,8 +213,8 @@ async function parti() {
   await Promise.all([carica(), caricaMetriche()]);
   archivio = tutte(); const a = preferenza('attiva', ''), p = preferenza('stampa', null); if (p && FORMATI[p.formato] && INCHIOSTRI[p.inchiostro]) stampa = {formato: p.formato, colonne: [4, 5, 6].includes(p.colonne) ? p.colonne : 5, inchiostro: p.inchiostro, schede: p.schede !== false};
   if (archivio.has(a)) { id = a; Q = archivio.get(a).q; } else if (archivio.size) { id = [...archivio.keys()][0]; Q = archivio.get(id).q; } else { id = nuovoId(); Q = vuota(); }
-  home(); studio.repertorio(); studio.sequenze(apriBlocco); studio.lezioni(); blocchi();
-  $('famiglia').replaceChildren(h('option', {value: ''}, 'Tutte le famiglie'), ...FAMIGLIE.map((f, i) => h('option', {value: i}, f)), h('optgroup', {label: 'Serie'}, Object.entries(studio.SERIE).map(([k, t]) => h('option', {value: 's' + k}, t)))); $('cerca').oninput = $('famiglia').onchange = elenco; elenco();
+  home(); studio.repertorio(); studio.percorso(apriBlocco, praticaOra); studio.sequenze(apriBlocco); studio.lezioni(); studio.testi(); blocchi();
+  $('famiglia').replaceChildren(h('option', {value: ''}, 'Tutte le famiglie'), ...FAMIGLIE.map((f, i) => h('option', {value: i}, f)), h('optgroup', {label: 'Livello'}, Object.entries(studio.GRADI).map(([k, t]) => h('option', {value: 'l' + k}, t))), h('optgroup', {label: 'Serie'}, Object.entries(studio.SERIE).map(([k, t]) => h('option', {value: 's' + k}, t)))); $('cerca').oninput = $('famiglia').onchange = elenco; elenco();
   $('elenco').onclick = e => { const t = e.target.closest('.tile'); if (t) { aggiungi(t.dataset.k); if (matchMedia('(max-width: 900px)').matches) avviso(`${asana(t.dataset.k).n} aggiunta.`, ['Vedi', () => area('sequenza')]); } };
   destra = schede($('schede-documento'), n => { scheda = n; documento(); });
   schede($('schede-studio'), n => document.querySelectorAll('#studio > .panel').forEach(x => { x.hidden = x.id !== 'studio-' + n; }));

@@ -47,6 +47,6 @@ export function tempo(apri, pratica) {
   $('tempi').replaceChildren(...v.map(b => h('button', {type: 'button', 'data-id': b.id, onclick: () => mostra(b.id)}, min(b)))); mostra(scelto);
 }
 export function porte(n) {
-  const P = [['#sequenze', 'Pratica', 'virabhadrasana-ii', `${n.sequenze} sequenze pronte, dal saluto al sole alla prima serie completa, con il conteggio dei respiri sullo schermo.`], ['#componi', 'Componi', 'natarajasana', 'Le figure si dispongono trascinandole. La sequenza si stampa in PDF, anche come partitura in formato A3.'], ['#lezioni', 'Studia', 'padmasana', `Dieci lezioni con le fonti e una scheda per ciascuna delle ${n.asana} voci del repertorio.`]];
+  const P = [['#sequenze', 'Pratica', 'virabhadrasana-ii', `Un percorso in sei tappe, dal primo saluto alla prima serie completa, e ${n.sequenze} sequenze pronte da scegliere per livello, durata e tema.`], ['#componi', 'Componi', 'natarajasana', 'Le figure si dispongono trascinandole. La sequenza si stampa in PDF, anche come partitura in formato A3.'], ['#lezioni', 'Studia', 'padmasana', `Dieci lezioni, i testi e le fonti, una scheda per ciascuna delle ${n.asana} voci del repertorio.`]];
   $('porte').replaceChildren(...P.map(([a, t, k, x]) => h('li', {}, h('span', {class: 'figure'}, glifo(k, true)), h('h2', {}, h('a', {href: a}, t)), h('p', {}, x))));
 }

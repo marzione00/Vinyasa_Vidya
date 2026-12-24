@@ -26,6 +26,13 @@ with sync_playwright() as w:
     p.goto(U + '#lezioni'); p.wait_for_timeout(150); foto(p, 'lezioni', full_page=True); assert p.locator('#indice li').count() == 10
     for k in p.eval_on_selector_all('#indice a', 'v => v.map(a => a.getAttribute("href"))'): p.goto(U + k); p.wait_for_selector('#lezione .sources a'); foto(p, 'l_' + k[9:], full_page=True)
     p.goto(U + '#sequenze'); p.wait_for_timeout(150); foto(p, 'sequenze', full_page=True); assert p.locator('#gruppi li').count() == 18
+    p.select_option('#s-livello', '3'); assert p.locator('#gruppi li').count() == 3; p.select_option('#s-tema', 'riposo'); assert p.locator('#gruppi li').count() == 0; p.select_option('#s-livello', ''); assert p.locator('#gruppi li').count() == 2; p.select_option('#s-tema', '')
+    p.locator('#tappe button').nth(3).click(); assert 'Tutte le posizioni in piedi' in p.inner_text('#tappa'); p.check('.reach input'); assert p.locator('#tappe .done').count() == 4; foto(p, 'percorso', full_page=True); p.uncheck('.reach input'); assert p.locator('#tappe .done').count() == 3
+    p.goto(U + '#testi'); p.wait_for_timeout(100); foto(p, 'testi_fonti', full_page=True); assert p.locator('.texts li').count() > 15
+    # the counted movements: as many as the source declares, and they reach the composer
+    r = p.evaluate("""async () => { const {movimenti, CONTATE} = await import('/assets/vinyasa.mjs'), S = await (await fetch('/assets/schede.json')).json(); return CONTATE.filter(k => movimenti(k).length !== S[k].v?.[1]); }"""); assert r == ['garbha-pindasana', 'upavistha-konasana', 'urdhva-upavistha-konasana'], r
+    p.goto(U + '#asana-janu-sirsasana'); p.get_by_role('button', name='Porta questi movimenti').click(); p.wait_for_selector('.row .tile'); assert p.locator('.row .tile').count() == 22
+    p.goto(U + '#sequenze')
     p.get_by_role('link', name='Pratica breve').click(); p.wait_for_selector('.row .tile'); n = p.locator('.row .tile').count(); assert n == 30, n
     foto(p, 'componi')
     # search without diacritics, insertion after the chosen asana, undo
@@ -63,7 +70,7 @@ with sync_playwright() as w:
     c2 = b.new_context(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True, device_scale_factor=2); m = c2.new_page(); m.on('pageerror', lambda e: errori.append('m ' + str(e))); m.goto(link); m.wait_for_selector('.row .tile'); assert m.locator('.row .tile').count() == n
     foto(m, 'm_sequenza'); m.click('.areas-bar button >> nth=0'); foto(m, 'm_repertorio'); m.locator('#elenco .tile').nth(7).click(); assert m.locator('.row .tile').count() == n + 1; m.click('.areas-bar button >> nth=1'); m.locator('.row .tile').nth(3).click(); foto(m, 'm_asana')
     m.goto(U + '#home'); m.wait_for_timeout(600); foto(m, 'm_home', full_page=True)
-    for v in ('home', 'repertorio', 'crediti', 'componi', 'sequenze', 'lezioni', 'lezione-nomi', 'lezione-serie', 'asana-trianga-mukhaikapada-paschimottanasana'):
+    for v in ('home', 'repertorio', 'crediti', 'componi', 'sequenze', 'lezioni', 'lezione-nomi', 'lezione-serie', 'asana-trianga-mukhaikapada-paschimottanasana', 'testi', 'studia'):
         m.goto(U + '#' + v); m.wait_for_timeout(150); assert m.evaluate('document.documentElement.scrollWidth') <= 390, v; foto(m, 'm_' + v)
     m.goto(U + '#home'); m.wait_for_timeout(200)
     # hostile content: a link that tries to carry markup stays text

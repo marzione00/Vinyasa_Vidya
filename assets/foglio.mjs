@@ -54,10 +54,10 @@ export function partitura(q, {largo = Infinity, u = 1, col, nomi = true}) {
       if (primo || j === 0) { const t = primo ? e.s.t + (e.s.n > 1 ? `, ${e.s.n} volte` : '') : ''; if (t) segni.push({q: 't', t, x: sx + 1.2 * u, y: base - (FIGURA + ONDA + 4.4) * u, f: T6, c: 3.6 * u / PT, col: col.nero, sp: 0}); }
       if (primo && (e.si || e.s.n > 1)) { segni.push({q: 'l', x1: sx + .2 * u, y1: su, x2: sx + .2 * u, y2: giu, w: .3 * u, col: ink}); if (e.s.n > 1) segni.push(...punti(sx + 1.3 * u, base, u, ink)); }
       if (ultimo && e.s.n > 1) segni.push({q: 'l', x1: dx - .3 * u, y1: su, x2: dx - .3 * u, y2: giu, w: .3 * u, col: ink}, ...punti(dx - 1.4 * u, base, u, ink));
-      segni.push({q: 'g', k: e.a.k, x: e.px, y: base - (e.liv * ONDA + (e.liv ? .5 : INCRESPO + .4)) * u, z: FIGURA * u / GLIFI.h, col: ink, n: n - 1});
+      segni.push({q: 'g', k: e.a.k, x: e.px, y: base - (e.liv * ONDA + (e.liv ? .5 : INCRESPO + .4)) * u, z: FIGURA * u / GLIFI.h, col: e.a.spento && col.spento || ink, n: n - 1});
       if (nomi) {
-        const c = 2.35 * u / PT; let ty = base + (ONDA + 4) * u; for (const w of righe(asana(e.a.k).n, T6, c, (e.w - 1.6) * u).slice(0, 3)) { segni.push({q: 't', t: w, x: e.px - larghezza(w, T6, c) / 2, y: ty, f: T6, c, col: col.nero, sp: 0}); ty += 2.7 * u; }
-        const m = dettaglio(e.a), cm = 1.9 * u / PT; segni.push({q: 't', t: m, x: e.px - larghezza(m, M5, cm) / 2, y: ty + .2 * u, f: M5, c: cm, col: col.grigio, sp: 0});
+        const c = 2.35 * u / PT; let ty = base + (ONDA + 4) * u; for (const w of righe(e.a.nome ?? asana(e.a.k).n, T6, c, (e.w - 1.6) * u).slice(0, 3)) { segni.push({q: 't', t: w, x: e.px - larghezza(w, T6, c) / 2, y: ty, f: T6, c, col: col.nero, sp: 0}); ty += 2.7 * u; }
+        const m = e.a.et ?? dettaglio(e.a), cm = 1.9 * u / PT; segni.push({q: 't', t: m, x: e.px - larghezza(m, M5, cm) / 2, y: ty + .2 * u, f: M5, c: cm, col: col.grigio, sp: 0});
       }
     });
   });
