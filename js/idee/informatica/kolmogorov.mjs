@@ -106,16 +106,16 @@ export function esperimento() {
     const X = v => (v / max) * 138;
     svg.replaceChildren(
       ...righe.flatMap(([t, v, piena, tinta = 'var(--gold)'], i) => [
-        scritta(56, 13 + i * 15, t, {'text-anchor': 'end'}),
+        scritta(60, 13 + i * 15, t, {'text-anchor': 'end'}),
         el('rect', {
-          x: 60,
+          x: 64,
           y: 7 + i * 15,
           width: X(v),
           height: 9,
           fill: tinta,
           'fill-opacity': piena,
         }),
-        scritta(64 + X(v), 13.5 + i * 15, tr`${inCifre(v)} byte`, {'text-anchor': 'start', fill: 'var(--bright)'}),
+        scritta(67 + X(v), 13.5 + i * 15, tr`${inCifre(v)} byte`, {'text-anchor': 'start', fill: 'var(--bright)'}),
       ]),
     );
     nota.textContent = {

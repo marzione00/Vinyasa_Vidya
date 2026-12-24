@@ -140,7 +140,7 @@ Regole comuni:
 
 1. Le figure sono vettoriali. Fuori da `js/stampa/` il codice non contiene colori fissi: usa le variabili del tema, valide in chiaro e in scuro **[T]**.
 2. Ogni figura che porta un'informazione ha `role="img"` e un `aria-label` che ne descrive il contenuto; ogni figura ornamentale ha `aria-hidden="true"` **[T]**.
-3. Il testo dentro un esperimento misura almeno 10 pixel su uno schermo largo 390 e non esce dal riquadro, in ogni lingua **[T]**.
+3. Il testo dentro un esperimento misura almeno 10 pixel su uno schermo largo 390 e non esce dal riquadro, in ogni lingua, con un margine dell'8 per cento per i sistemi che disegnano lettere più larghe **[T]**.
 4. Una figura rappresenta un calcolo o un modello. Le quantità mostrate derivano dalla stessa funzione che il test verifica, e le approssimazioni sono dichiarate nella nota.
 5. Non si riproducono figure altrui. Una fonte può fornire l'idea o i dati, citati nella pagina; il disegno è originale.
 

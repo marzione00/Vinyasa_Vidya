@@ -2,7 +2,7 @@
   "Un raggio che passa dall’aria all’acqua e il tempo richiesto al variare del punto di ingresso": "A ray passing from air to water and the time required as the point of entry varies",
   "aria": "air",
   "acqua": "water",
-  "tempo del percorso, per ogni punto di ingresso": "travel time, for each point of entry",
+  "tempo del percorso, per punto di ingresso": "travel time, for each point of entry",
   "È il cammino più rapido. Il rapporto sin i / sin r vale {0}, quanto il rapporto fra le due velocità.": "This is the fastest path. The ratio sin i / sin r is {0}, equal to the ratio of the two speeds.",
   "Questo cammino richiede un tempo superiore al minimo {0} per cento. Il rapporto sin i / sin r è {1}, quello fra le velocità {2}.": "This path requires {0} per cent more time than the minimum. The ratio sin i / sin r is {1}, that of the speeds {2}.",
   "infinito": "infinite",

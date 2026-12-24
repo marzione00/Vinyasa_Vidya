@@ -101,7 +101,7 @@ export function esperimento() {
       ...[TERRA_A, MARE_B].map(([cx, cy]) => el('circle', {cx, cy, r: 3, fill: 'var(--bright)'})),
       el('path', {d: curva, fill: 'none', stroke: 'var(--campo)', 'stroke-width': 1}),
       el('circle', {cx: x, cy: Y(x), r: 2.6, fill: 'var(--bright)', stroke: 'var(--campo)'}),
-      scritta(128, 156, tr`tempo del percorso, per ogni punto di ingresso`),
+      scritta(128, 156, tr`tempo del percorso, per punto di ingresso`),
     );
     const pc = (t / tm - 1) * 100;
     nota.textContent =

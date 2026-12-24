@@ -80,7 +80,7 @@ export function esperimento() {
       fase === 'spinge' ? el('rect', {x: pist - 1.5, y: 16, width: 3, height: 36, fill: 'var(--gold)'}) : '',
       el('circle', {cx: mol, cy: 34, r: 3.4, fill: 'var(--campo)'}),
       scritta(X0 + W / 2, 11, fase === 'spinge' ? tr`la molecola spinge il pistone` : tr`una molecola`),
-      scritta(X0 + W / 2, 66, tr`memoria del diavoletto`),
+      scritta(X0 + W / 2, 66, tr`memoria`),
       ...Array.from({length: POSTI}, (_, i) => [
         el('rect', {
           x: X0 + i * 13,

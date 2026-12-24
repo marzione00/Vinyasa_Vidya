@@ -15,8 +15,13 @@ ESAMINA = """scatola => {
       const m = t.getScreenCTM();
       const alto = parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b);
       const b = t.getBoundingClientRect();
+// Letters are a little wider on some systems, and a text grows away from its anchor.
+      const verso = getComputedStyle(t).textAnchor;
+      const agio = b.width * (verso === 'middle' ? 0.04 : 0.08);
+      const sinistra = b.left - (verso === 'start' ? 0 : agio);
+      const destra = b.right + (verso === 'end' ? 0 : agio);
       if (alto < 10) guasti.push(`${alto.toFixed(1)} px: ${t.textContent}`);
-      if (b.left < bordo.left - 1 || b.right > bordo.right + 1 || b.top < bordo.top - 2 || b.bottom > bordo.bottom + 2)
+      if (sinistra < bordo.left - 1 || destra > bordo.right + 1 || b.top < bordo.top - 2 || b.bottom > bordo.bottom + 2)
         guasti.push('cut off: ' + t.textContent);
     }
   }

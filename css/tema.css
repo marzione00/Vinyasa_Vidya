@@ -79,6 +79,10 @@
 * {
   box-sizing: border-box;
 }
+/* The letters of a drawing keep the same widths at every size and on every system. */
+svg text {
+  text-rendering: geometricPrecision;
+}
 [hidden] {
   display: none !important;
 }
