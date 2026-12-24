@@ -1,0 +1,28 @@
+{
+  "name": "vinyasa-vidya",
+  "version": "1.0.0",
+  "description": "Sito statico per comporre e studiare sequenze di āsana. Nessuna dipendenza in produzione: questi strumenti servono a chi sviluppa.",
+  "private": true,
+  "type": "module",
+  "license": "CC-BY-NC-SA-4.0",
+  "author": "Marzio De Corato",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "avvia": "python3 -m http.server 8000",
+    "formatta": "prettier --write . && eslint --fix .",
+    "controlla": "prettier --check . && eslint . && tsc -p jsconfig.json",
+    "test": "node --test \"tests/unita/*.test.mjs\"",
+    "test:browser": "python3 -m pytest tests/browser",
+    "tutto": "npm run controlla && npm run controlla:python && npm test && npm run test:browser",
+    "controlla:python": "ruff check && ruff format --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

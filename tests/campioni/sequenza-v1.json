@@ -1,0 +1,287 @@
+{
+  "v": 1,
+  "titolo": "Pratica breve",
+  "sottotitolo": "",
+  "autore": "",
+  "epigrafe": "",
+  "fonte": "",
+  "nota": "",
+  "ritmo": 5,
+  "sezioni": [
+    {
+      "t": "Apertura",
+      "n": 1,
+      "x": "",
+      "a": [
+        {
+          "k": "sukhasana",
+          "u": "r",
+          "r": 10,
+          "f": "",
+          "l": "n",
+          "n": "Ascolta il respiro prima di cominciare."
+        }
+      ]
+    },
+    {
+      "t": "Sūrya Namaskāra A",
+      "n": 3,
+      "x": "",
+      "a": [
+        {
+          "k": "tadasana",
+          "u": "r",
+          "r": 1,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "urdhva-vrksasana",
+          "u": "v",
+          "r": 1,
+          "f": "i",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "uttanasana",
+          "u": "v",
+          "r": 1,
+          "f": "e",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "ardha-uttanasana",
+          "u": "v",
+          "r": 1,
+          "f": "i",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "chaturanga-dandasana",
+          "u": "v",
+          "r": 1,
+          "f": "e",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "urdhva-mukha-svanasana",
+          "u": "v",
+          "r": 1,
+          "f": "i",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "adho-mukha-svanasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "ardha-uttanasana",
+          "u": "v",
+          "r": 1,
+          "f": "i",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "uttanasana",
+          "u": "v",
+          "r": 1,
+          "f": "e",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "urdhva-vrksasana",
+          "u": "v",
+          "r": 1,
+          "f": "i",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "tadasana",
+          "u": "v",
+          "r": 1,
+          "f": "e",
+          "l": "n",
+          "n": ""
+        }
+      ]
+    },
+    {
+      "t": "In piedi",
+      "n": 1,
+      "x": "",
+      "a": [
+        {
+          "k": "trikonasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "2",
+          "n": ""
+        },
+        {
+          "k": "parsvakonasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "2",
+          "n": ""
+        },
+        {
+          "k": "prasarita-padottanasana-a",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "parsvottanasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "2",
+          "n": ""
+        },
+        {
+          "k": "vrksasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "2",
+          "n": ""
+        }
+      ]
+    },
+    {
+      "t": "A terra",
+      "n": 1,
+      "x": "",
+      "a": [
+        {
+          "k": "dandasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "paschimottanasana",
+          "u": "r",
+          "r": 10,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "purvottanasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "janu-sirsasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "2",
+          "n": ""
+        },
+        {
+          "k": "marichyasana-c",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "2",
+          "n": ""
+        },
+        {
+          "k": "navasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "baddha-konasana",
+          "u": "r",
+          "r": 10,
+          "f": "",
+          "l": "n",
+          "n": ""
+        }
+      ]
+    },
+    {
+      "t": "Chiusura",
+      "n": 1,
+      "x": "",
+      "a": [
+        {
+          "k": "setu-bandha-sarvangasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "sarvangasana",
+          "u": "r",
+          "r": 15,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "halasana",
+          "u": "r",
+          "r": 8,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "matsyasana",
+          "u": "r",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "padmasana",
+          "u": "r",
+          "r": 10,
+          "f": "",
+          "l": "n",
+          "n": ""
+        },
+        {
+          "k": "savasana",
+          "u": "m",
+          "r": 5,
+          "f": "",
+          "l": "n",
+          "n": ""
+        }
+      ]
+    }
+  ]
+}

@@ -12,4 +12,4 @@ La licenza consente di riprodurre, distribuire e modificare il materiale a tre c
 
 **Attribuzione:** «Vinyāsa Vidyā, di Marzio De Corato, <https://marzione00.github.io/Vinyasa_Vidya/>, licenza CC BY-NC-SA 4.0».
 
-I caratteri in `assets/fonts/` seguono la SIL Open Font License 1.1. La provenienza di ogni parte è descritta in [NOTICE.md](NOTICE.md).
+I caratteri in `caratteri/` seguono la SIL Open Font License 1.1. La provenienza di ogni parte è descritta in [NOTICE.md](NOTICE.md).

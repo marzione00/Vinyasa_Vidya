@@ -1,0 +1,8 @@
+# Tests in the browser and checks of the Python code.
+playwright>=1.50
+pytest>=8
+ruff>=0.9
+# Only for tools/glifi, which draws the figures again.
+numpy>=2
+scipy>=1.14
+shapely>=2.0

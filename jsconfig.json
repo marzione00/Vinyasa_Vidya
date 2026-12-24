@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": [
+    "js/tipi.d.ts",
+    "js/nucleo/*.mjs",
+    "js/contenuti/*.mjs",
+    "js/idee/indice.mjs",
+    "js/letture/calcolo.mjs",
+    "js/compositore/stato.mjs"
+  ]
+}

@@ -1,0 +1,29 @@
+// The document in one of its formats. To add a format: a name in FORMATI and a function in IMPAGINA, which receives the
+// sequence and {inchiostro, colonne, schede} and returns {pagine, L, A}: lists of marks, width and height of the sheet.
+import {commentata} from './formati/commentata.mjs';
+import {griglia} from './formati/griglia.mjs';
+import {tavola} from './formati/tavola.mjs';
+
+export const FORMATI = {
+  scheda: 'Scheda a griglia',
+  commentata: 'Sequenza commentata',
+  figure: 'Solo figure',
+  partitura: 'Partitura, foglio A3',
+};
+const IMPAGINA = {
+  scheda: griglia,
+  commentata,
+  figure: (q, scelte) => griglia(q, {...scelte, soloFigure: true}),
+  partitura: tavola,
+};
+export const INCHIOSTRI = {
+  terra: ['Terracotta', '#7a3e2a'],
+  ambra: ['Ambra scura', '#7d5200'],
+  ciano: ['Ciano scuro', '#0a5c6c'],
+  nero: ['Nero', '#1c1a16'],
+};
+
+export function impagina(q, {formato = 'scheda', colonne = 5, inchiostro = 'terra', schede = true} = {}) {
+  const [, colore] = INCHIOSTRI[inchiostro] ?? INCHIOSTRI.terra;
+  return (IMPAGINA[formato] ?? griglia)(q, {inchiostro: colore, colonne, schede});
+}

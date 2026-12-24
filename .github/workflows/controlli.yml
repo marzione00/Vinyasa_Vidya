@@ -1,0 +1,29 @@
+name: Controlli
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: npm ci
+      - run: pip install -r requirements-dev.txt
+      - run: npm run controlla
+      - run: npm run controlla:python
+      - run: npm test
+      - run: python -m playwright install --with-deps chromium
+      - run: npm run test:browser

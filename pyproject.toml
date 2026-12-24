@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 120
+include = ["tools/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+# E402: the tools add their own folder to the path before importing from it. E731: short helpers are written as lambdas.
+# E741: l and I are lengths and matrices here. E501: the formatter decides where lines break.
+ignore = ["E402", "E501", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# The poses are data written as code: they share the vocabulary of the body model, and each function is found by its key.
+"tools/glifi/*.py" = ["F403", "F405", "F811", "B023", "B903", "E701", "E702"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/browser"]

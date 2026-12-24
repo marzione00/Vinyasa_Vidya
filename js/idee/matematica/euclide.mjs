@@ -1,0 +1,136 @@
+// Due respiri che si ritrovano.
+import {h, el} from '../../interfaccia/dom.mjs';
+import {inCifre} from '../../nucleo/testo.mjs';
+import {cursore, scritta, pannello} from '../strumenti.mjs';
+
+export const testo = [
+  'Due persone siedono una accanto all’altra e cominciano a inspirare nello stesso istante. La prima completa un respiro ogni 10 secondi, la seconda ogni 6. Dopo quanto tempo inspireranno di nuovo insieme? Serve il più piccolo numero di secondi che sia multiplo tanto di 10 quanto di 6. Per numeri così piccoli lo si trova a occhio, ed è 30. Per numeri grandi c’è un procedimento che Euclide descrisse nel settimo libro degli Elementi e che i calcolatori eseguono ancora oggi, per esempio nelle operazioni che proteggono gli acquisti in rete.',
+  {titolo: 'Il massimo comune divisore'},
+  'Euclide cerca il più grande numero che divide entrambi, dal quale il multiplo si ricava subito. Si divide il maggiore per il minore, poi il minore per il resto, e si ripete finché il resto è zero.',
+  {codice: ['finché b ≠ 0:', '    (a, b) ← (b, a mod b)', 'risposta: a'].join('\n')},
+  'Con 10 e 6 si ha 10 = 1 · 6 + 4, poi 6 = 1 · 4 + 2, poi 4 = 2 · 2 + 0. L’ultimo divisore, 2, è la risposta.',
+  {esperimento: true},
+  'Il disegno mostra il calcolo come lo avrebbe visto un geometra greco. Da un rettangolo di 10 per 6 si toglie il quadrato più grande possibile, e dal rettangolo che avanza si toglie di nuovo il quadrato più grande. Il lato dell’ultimo quadrato è il massimo comune divisore, e con piastrelle di quella misura si pavimenta esattamente tutto il rettangolo.',
+  {titolo: 'Perché funziona'},
+  'Si scriva la divisione a = q · b + r. Un numero che divide a e b divide anche r, perché r = a − q · b. Un numero che divide b e r divide anche a, per la stessa uguaglianza letta nell’altro verso. Le coppie (a, b) e (b, r) hanno quindi esattamente gli stessi divisori comuni, e in particolare lo stesso massimo. A ogni passo i numeri cambiano e la risposta resta la stessa.',
+  {
+    conclusione:
+      'Il procedimento finisce, perché ogni resto è minore del precedente e gli interi non negativi non possono diminuire per sempre. Alla fine il resto è zero e la coppia è (g, 0). Il più grande numero che divide g e zero è g, ed è perciò anche il massimo comune divisore dei numeri di partenza.',
+  },
+  {titolo: 'Dal divisore al multiplo'},
+  'Resta da tornare ai due respiri. Si dividano a e b per il loro massimo comune divisore g, ottenendo a = g · u e b = g · v, con u e v privi di divisori comuni. Un multiplo di a ha la forma k · g · u. Perché sia anche multiplo di b occorre che k · u sia multiplo di v, e siccome v non ha nulla in comune con u deve dividere k.',
+  {
+    conclusione:
+      'Il più piccolo k ammesso è v, e il minimo comune multiplo è g · u · v, che equivale ad a · b diviso per g. Con 10 e 6 si trova 60 diviso 2, cioè 30 secondi: tre respiri per la prima persona e cinque per la seconda.',
+  },
+  {titolo: 'La rapidità'},
+  'Dopo due passi il numero maggiore si è ridotto a meno della metà. Il resto r è infatti minore di b, e se b non supera metà di a la cosa è evidente. Se la supera, b entra in a una volta sola e il resto a − b è minore di metà di a. Per due numeri di cento cifre bastano quindi meno di settecento divisioni, mentre cercarne i divisori uno per uno richiederebbe più tempo dell’età dell’universo.',
+];
+
+export const nesso = [
+  'Chi guida un gruppo ha davanti a sé respiri di durata diversa. Con 4 e 6 secondi ci si ritrova ogni 12, con 5 e 7 soltanto ogni 35.',
+  'Nessuno respira con la regolarità di un orologio, e nella realtà l’incontro è approssimativo. Il conto spiega perché alcune coppie di ritmi sembrino accordarsi e altre no.',
+];
+
+export const fonti = [
+  [
+    'Euclide, Elementi, libro VII, proposizione 2, edizione di D. E. Joyce',
+    'https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html',
+  ],
+];
+
+/* ---------- Euclid ---------- */
+export function euclide(a, b) {
+  const v = [];
+  while (b) {
+    v.push([a, b, Math.floor(a / b), a % b]);
+    [a, b] = [b, a % b];
+  }
+  return {passi: v, mcd: a};
+}
+export function esperimento() {
+  const svg = el('svg', {viewBox: '0 0 260 118', role: 'img', 'aria-label': 'Rettangolo diviso in quadrati'});
+  const onde = el('svg', {viewBox: '0 0 260 44', class: 'few', role: 'img', 'aria-label': 'Due respiri a confronto'});
+  const conti = h('ol', {class: 'sums'});
+  const nota = h('p', {class: 'reading-line', role: 'status'});
+  const mostra = () => {
+    const a = Math.max(A.v, B.v);
+    const b = Math.min(A.v, B.v);
+    const {passi, mcd} = euclide(a, b);
+    const m = (a * b) / mcd;
+    const z = Math.min(244 / a, 104 / b);
+    const x0 = (260 - a * z) / 2;
+    const q = [];
+    let x = 0;
+    let y = 0;
+    let w = a;
+    let k = b;
+    let n = 0;
+    while (w > 0 && k > 0) {
+      const l = Math.min(w, k);
+      q.push(
+        el('rect', {
+          x: x0 + x * z,
+          y: 7 + y * z,
+          width: l * z,
+          height: l * z,
+          fill: 'var(--campo)',
+          'fill-opacity': l === mcd ? 0.75 : 0.08 + 0.1 * (n % 4),
+          stroke: 'var(--campo)',
+          'stroke-width': 0.5,
+        }),
+      );
+      if (l * z > 9) {
+        q.push(
+          scritta(x0 + (x + l / 2) * z, 7 + (y + l / 2) * z + 2, l, {
+            'font-size': Math.min(9, (l * z) / 2.6),
+            fill: l === mcd ? 'var(--deep)' : 'var(--ink)',
+          }),
+        );
+      }
+      if (w >= k) {
+        x += l;
+        w -= l;
+      } else {
+        y += l;
+        k -= l;
+      }
+      n++;
+    }
+    svg.replaceChildren(...q);
+    conti.replaceChildren(...passi.map(([a, b, q, r]) => h('li', {}, `${a} = ${q} · ${b} + ${r}`)));
+    const T = m;
+    const P = t => 6 + (t / T) * 248;
+    const onda = (p, y, c) => {
+      let d = '';
+      const N = Math.min(1500, Math.max(300, (T / p) * 14));
+      for (let i = 0; i <= N; i++) {
+        const t = (T * i) / N;
+        d += `${i ? 'L' : 'M'}${P(t).toFixed(2)} ${(y - (6 * (1 - Math.cos((2 * Math.PI * t) / p))) / 2).toFixed(2)}`;
+      }
+      return el('path', {d, fill: 'none', stroke: c, 'stroke-width': 0.8});
+    };
+    onde.replaceChildren(
+      ...[0, T].map(t =>
+        el('line', {
+          x1: P(t),
+          x2: P(t),
+          y1: 3,
+          y2: 36,
+          stroke: 'var(--bright)',
+          'stroke-width': 0.5,
+          'stroke-dasharray': '1 1.5',
+        }),
+      ),
+      onda(A.v, 16, 'var(--gold)'),
+      onda(B.v, 31, 'var(--campo)'),
+      scritta(6, 42, '0 s', {'text-anchor': 'start'}),
+      scritta(254, 42, `${inCifre(m)} s`, {'text-anchor': 'end'}),
+    );
+    nota.textContent = `Massimo comune divisore ${mcd}, minimo comune multiplo ${inCifre(m)}. Le due persone inspirano di nuovo insieme dopo ${inCifre(m)} secondi: ${inCifre(m / A.v)} ${m / A.v === 1 ? 'respiro' : 'respiri'} per la prima, ${inCifre(m / B.v)} per la seconda.`;
+  };
+  const A = cursore('Primo respiro', {min: 2, max: 30, v: 10, mostra: x => `${x} s`, cambia: () => mostra()});
+  const B = cursore('Secondo respiro', {min: 2, max: 30, v: 6, mostra: x => `${x} s`, cambia: () => mostra()});
+  mostra();
+  return pannello(h('div', {}, svg, onde), [A.host, B.host], [nota, conti]);
+}

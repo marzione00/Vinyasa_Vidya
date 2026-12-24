@@ -1,0 +1,331 @@
+/* Entry page, repertoire and credits. Derived from assets/entry.css of Ars Programmandi. */
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(14px, 3vw, 24px) 48px;
+}
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 14px 40px;
+  align-items: end;
+}
+.opening h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.1rem);
+  line-height: 1.04;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.opening h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--gold);
+  text-shadow: 0 0 34px var(--glow);
+}
+.ask {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--cyan);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.lead {
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+.again {
+  margin-top: 22px;
+}
+.again .button {
+  min-height: 48px;
+  padding: 0 22px;
+}
+.choices {
+  list-style: none;
+  padding: 0;
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+.choices li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 5fr) minmax(0, 8fr);
+  gap: 8px 26px;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+.choices li:hover,
+.choices li:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px var(--glow);
+  background:
+    linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    var(--raised);
+}
+.stand {
+  width: 96px;
+  height: 96px;
+}
+.stand svg {
+  width: 78px;
+  height: 84px;
+  color: #f2bd59;
+}
+.choices h2 {
+  font-size: 1.6rem;
+}
+.choices h2 a {
+  color: var(--bright);
+  text-decoration: none;
+}
+.choices h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.choices h2 a:focus-visible {
+  outline: none;
+}
+.choices li:has(a:focus-visible) {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 3px;
+}
+.choices p {
+  color: var(--soft);
+  max-width: 54ch;
+}
+.choices .use {
+  color: var(--ink);
+  font-weight: 600;
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 2px;
+  padding: 10px 12px;
+  min-height: 76px;
+  align-content: center;
+  color: var(--soft);
+  background: var(--deep) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  border: 1px solid var(--line);
+}
+.strip svg {
+  width: 48px;
+  height: 55px;
+}
+.strip .more {
+  align-self: center;
+  margin-left: 8px;
+  font: 500 0.8rem var(--mono);
+  color: var(--gold);
+}
+.machine-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px 26px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--cyan);
+  background: var(--surface);
+}
+.machine-path h2 {
+  font-size: 1.45rem;
+}
+.machine-path p {
+  margin-top: 4px;
+  max-width: 84ch;
+  color: var(--soft);
+}
+.note {
+  max-width: 80ch;
+  margin-top: 18px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+/* The background is drawn by background.js on wide screens; the veil keeps the text legible. */
+#sfondo,
+#sfondo-velo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+#sfondo-velo {
+  background: linear-gradient(
+    90deg,
+    rgb(12 11 9 / 0) 0,
+    rgb(12 11 9 / 0.78) 22%,
+    rgb(12 11 9 / 0.78) 78%,
+    rgb(12 11 9 / 0) 100%
+  );
+}
+:root[data-theme='chiaro'] #sfondo,
+:root[data-theme='chiaro'] #sfondo-velo,
+body[data-vista='componi'] #sfondo,
+body[data-vista='componi'] #sfondo-velo {
+  display: none;
+}
+/* Repertoire */
+.page > h1 {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+}
+.page > h1 + p {
+  margin-top: 8px;
+  max-width: 74ch;
+  color: var(--soft);
+}
+.family {
+  margin-top: 34px;
+}
+.family h2 {
+  font-size: 1.45rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-2);
+}
+.family h2 small {
+  font: 500 0.8rem var(--mono);
+  color: var(--gold);
+  margin-left: 10px;
+}
+.gallery {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.gallery li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 8px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.gallery li:hover {
+  border-color: var(--gold);
+}
+.gallery svg {
+  width: 110px;
+  height: 126px;
+  color: var(--gold);
+}
+.gallery strong {
+  font: 600 1rem/1.25 var(--title);
+  color: var(--bright);
+}
+.gallery span {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+/* Credits */
+.credits {
+  max-width: 900px;
+}
+.credits h2 {
+  margin: 30px 0 8px;
+  font-size: 1.45rem;
+}
+.credits p {
+  max-width: 74ch;
+}
+.credits p + p {
+  margin-top: 12px;
+}
+.credits .licence {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border: 1px solid var(--gold);
+  background:
+    linear-gradient(135deg, var(--gold) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    var(--raised);
+}
+.licence strong {
+  font: 600 1.25rem var(--title);
+  color: var(--bright);
+}
+@media (max-width: 899.98px), print {
+  #sfondo,
+  #sfondo-velo {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .choices li {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 12px 14px;
+  }
+  .stand {
+    width: 56px;
+    height: 56px;
+  }
+  .stand svg {
+    width: 46px;
+    height: 50px;
+  }
+  .choices h2 {
+    font-size: 1.3rem;
+  }
+  .choices p,
+  .machine-path p {
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+  .choices .strip {
+    grid-column: 1 / -1;
+    padding: 6px 8px;
+    min-height: 0;
+  }
+  .strip svg {
+    width: 38px;
+    height: 44px;
+  }
+  .machine-path {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 12px 14px;
+  }
+  .machine-path h2 {
+    font-size: 1.2rem;
+  }
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 6px;
+  }
+  .gallery svg {
+    width: 78px;
+    height: 90px;
+  }
+  .gallery strong {
+    font-size: 0.86rem;
+  }
+  .gallery span {
+    font-size: 0.78rem;
+  }
+  .gallery li {
+    padding: 6px 4px 8px;
+  }
+}
