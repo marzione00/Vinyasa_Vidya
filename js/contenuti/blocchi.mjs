@@ -3,6 +3,7 @@
 //   options:  2 = both sides, d = right side, s = left side; the rest of the line after «;» is the note
 import {pulita} from '../nucleo/sequenza.mjs';
 import {RITMO, comeSequenza, durata, totale} from '../nucleo/tempi.mjs';
+import {tr, traduci} from '../nucleo/lingua.mjs';
 
 const riga = testo => {
   const [capo, nota = ''] = testo.split(';').map(x => x.trim());
@@ -156,8 +157,8 @@ ${luna && `${luna} ${secondo}\n`}padahastasana e
 hasta-uttanasana i
 pranamasana e`;
 
-export const GRUPPI = ['Saluti', 'Serie dell’Ashtanga', 'Pratiche complete', 'Temi', 'Dai testi'];
-export const TEMI = {
+export const GRUPPI = traduci(['Saluti', 'Serie dell’Ashtanga', 'Pratiche complete', 'Temi', 'Dai testi']);
+export const TEMI = traduci({
   saluti: 'saluti',
   piedi: 'posizioni in piedi',
   flessioni: 'flessioni',
@@ -169,10 +170,10 @@ export const TEMI = {
   riposo: 'riposo',
   respiro: 'respiro',
   testi: 'dai testi',
-};
+});
 /** The groups are places in GRUPPI, the themes keys of TEMI, the levels keys of LIVELLI.
  * @type {import('../tipi').Blocco[]} */
-export const BLOCCHI = [
+export const BLOCCHI = traduci([
   {
     id: 'surya-a',
     livello: 1,
@@ -564,10 +565,10 @@ bhadrasana 5`,
       ),
     ],
   },
-];
+]);
 
 export const blocco = id => BLOCCHI.find(b => b.id === id);
 export const chiavi = b => b.sezioni.flatMap(s => s.a.map(a => a.k));
-export const misura = b => `${chiavi(b).length} passaggi, ${durata(totale(comeSequenza(b.sezioni)))}`;
+export const misura = b => tr`${chiavi(b).length} passaggi, ${durata(totale(comeSequenza(b.sezioni)))}`;
 /** A copy that can be changed freely. */
 export const sequenzaDa = b => pulita({titolo: b.titolo, ritmo: RITMO, sezioni: structuredClone(b.sezioni)});

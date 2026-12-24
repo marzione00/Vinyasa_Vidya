@@ -3,12 +3,13 @@
 import {commentata} from './formati/commentata.mjs';
 import {griglia} from './formati/griglia.mjs';
 import {tavola} from './formati/tavola.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 export const FORMATI = {
-  scheda: 'Scheda a griglia',
-  commentata: 'Sequenza commentata',
-  figure: 'Solo figure',
-  partitura: 'Partitura, foglio A3',
+  scheda: tr`Scheda a griglia`,
+  commentata: tr`Sequenza commentata`,
+  figure: tr`Solo figure`,
+  partitura: tr`Partitura, foglio A3`,
 };
 const IMPAGINA = {
   scheda: griglia,
@@ -17,10 +18,10 @@ const IMPAGINA = {
   partitura: tavola,
 };
 export const INCHIOSTRI = {
-  terra: ['Terracotta', '#7a3e2a'],
-  ambra: ['Ambra scura', '#7d5200'],
-  ciano: ['Ciano scuro', '#0a5c6c'],
-  nero: ['Nero', '#1c1a16'],
+  terra: [tr`Terracotta`, '#7a3e2a'],
+  ambra: [tr`Ambra scura`, '#7d5200'],
+  ciano: [tr`Ciano scuro`, '#0a5c6c'],
+  nero: [tr`Nero`, '#1c1a16'],
 };
 
 export function impagina(q, {formato = 'scheda', colonne = 5, inchiostro = 'terra', schede = true} = {}) {

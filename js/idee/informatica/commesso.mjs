@@ -4,8 +4,9 @@ import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {blocco} from '../../contenuti/blocchi.mjs';
 import {MECC, una} from '../../letture/calcolo.mjs';
 import {tasto, scritta, pannello, figurina} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Un commesso viaggiatore deve visitare un insieme di città, una sola volta ciascuna, lungo il percorso più breve possibile. Il problema si presenta, in forma identica, nella consegna dei pacchi e nella programmazione di un trapano che debba forare un circuito in mille punti. In questa pagina le città sono le posizioni di una sequenza, rappresentate su un piano secondo la curvatura della schiena e l’altezza del baricentro, e la lunghezza del percorso è misurata sul disegno.',
   {esperimento: true},
   {titolo: 'L’enumerazione completa'},
@@ -34,14 +35,14 @@ export const testo = [
   'Il procedimento termina, poiché la lunghezza diminuisce a ogni passo e gli ordini possibili sono in numero finito. Può tuttavia arrestarsi in un percorso che nessuna inversione migliora e che non è il più breve in assoluto, analogamente all’escursionista che, accettando le sole discese, si ferma nella [[ricottura|prima valle]].',
   {titolo: 'Una questione aperta'},
   'Nel 1972 Richard Karp dimostrò che il problema appartiene alla classe detta NP-difficile. I problemi di questa famiglia sono centinaia, provengono da ambiti lontani e sono legati fra loro in modo tale che un metodo rapido per uno solo di essi consentirebbe di risolverli tutti. Un simile metodo non è stato trovato, né è stato dimostrato che sia impossibile. La questione, nota come P contro NP, è fra i maggiori problemi aperti della matematica.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Per le dieci aperture della schiena il percorso più breve misura 295 unità del disegno, quello della sequenza 466. La sequenza ritorna frequentemente su posizioni vicine alle precedenti per ragioni di preparazione, di compensazione e di riposo.',
   'La distanza sul disegno non tiene conto di queste ragioni. Il confronto ne misura il costo, e la decisione di sostenerlo compete a chi insegna.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'D. Eppstein, Graph Algorithms, lezione 5b: Exact TSP algorithm',
     'https://www.ics.uci.edu/~eppstein/163/lecture5b.pdf',
@@ -50,7 +51,7 @@ export const fonti = [
     'Traveling salesman problem, Cornell University Computational Optimization Open Textbook',
     'https://optimization.cbe.cornell.edu/index.php/Traveling_salesman_problem',
   ],
-];
+]);
 
 /* ---------- the shortest order ---------- */
 export const lungo = (D, o) => o.reduce((s, x, i) => (i ? s + D[o[i - 1]][x] : 0), 0);
@@ -120,11 +121,11 @@ export function esperimento() {
     viewBox: '0 0 260 150',
     class: 'few',
     role: 'img',
-    'aria-label': 'Le posizioni nel piano di curvatura e altezza, unite da un percorso',
+    'aria-label': tr`Le posizioni nel piano di curvatura e altezza, unite da un percorso`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': 'Sequenza'});
-  const esatto = tasto('Il più breve', () => {
+  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Sequenza`});
+  const esatto = tasto(tr`Il più breve`, () => {
     modo = 'esatto';
     mostra();
   });
@@ -147,7 +148,7 @@ export function esperimento() {
       });
     let f = 1;
     for (let i = 3; i <= n; i++) f *= i;
-    const ordini = n <= 12 ? inCifre(f) : `circa 10 alla ${Math.round(Math.log10(f))}`;
+    const ordini = n <= 12 ? inCifre(f) : tr`circa 10 alla ${Math.round(Math.log10(f))}`;
     svg.replaceChildren(
       el('line', {
         x1: 22 + (90 / 240) * 230,
@@ -159,9 +160,9 @@ export function esperimento() {
         'stroke-dasharray': '1 2',
       }),
       el('line', {x1: 20, x2: 254, y1: 136, y2: 136, stroke: 'var(--edge)', 'stroke-width': 0.5}),
-      scritta(22, 146, 'flessione', {'text-anchor': 'start'}),
-      scritta(252, 146, 'estensione', {'text-anchor': 'end'}),
-      scritta(4, 9, 'altezza del baricentro', {'text-anchor': 'start'}),
+      scritta(22, 146, tr`flessione`, {'text-anchor': 'start'}),
+      scritta(252, 146, tr`estensione`, {'text-anchor': 'end'}),
+      scritta(4, 9, tr`altezza del baricentro`, {'text-anchor': 'start'}),
       modo === 'base' ? '' : via(base, {stroke: 'var(--muted)', 'stroke-width': 0.4, 'stroke-dasharray': '1.5 1.5'}),
       via(o, {stroke: 'var(--campo)', 'stroke-width': 1.1}),
       ...k.map((q, i) => figurina(q, P[i][0], P[i][1], n > 20 ? 11 : 15)),
@@ -175,10 +176,10 @@ export function esperimento() {
     esatto.disabled = n > 12;
     nota.textContent =
       modo === 'base'
-        ? `${n} posizioni nell’ordine della sequenza: la lunghezza del percorso è di ${inCifre(l0)} unità del disegno. Gli ordini possibili sono ${ordini}.${n > 12 ? ' Il loro numero eccede le possibilità della tabella esatta; rimane applicabile l’eliminazione degli incroci.' : ''}`
+        ? tr`${n} posizioni nell’ordine della sequenza: la lunghezza del percorso è di ${inCifre(l0)} unità del disegno. Gli ordini possibili sono ${ordini}.${n > 12 ? tr` Il loro numero eccede le possibilità della tabella esatta; rimane applicabile l’eliminazione degli incroci.` : ''}`
         : modo === 'opt'
-          ? `Eliminati gli incroci, la lunghezza del percorso è ${inCifre(l)}, con una riduzione ${conArticolo('del', (1 - l / l0) * 100)} per cento. Nessuna inversione lo abbrevia ulteriormente, sebbene possa esistere un ordine migliore.`
-          : `La lunghezza minima fra tutti gli ordini è ${inCifre(l)}, inferiore ${conArticolo('del', (1 - l / l0) * 100)} per cento a quella della sequenza. Il risultato è garantito dalla tabella di Held e Karp, con ${inCifre(n * n * 2 ** n)} operazioni in luogo di ${ordini} tentativi.`;
+          ? tr`Eliminati gli incroci, la lunghezza del percorso è ${inCifre(l)}, con una riduzione ${conArticolo('del', (1 - l / l0) * 100)} per cento. Nessuna inversione lo abbrevia ulteriormente, sebbene possa esistere un ordine migliore.`
+          : tr`La lunghezza minima fra tutti gli ordini è ${inCifre(l)}, inferiore ${conArticolo('del', (1 - l / l0) * 100)} per cento a quella della sequenza. Il risultato è garantito dalla tabella di Held e Karp, con ${inCifre(n * n * 2 ** n)} operazioni in luogo di ${ordini} tentativi.`;
   };
   const prepara = id => {
     quale = id;
@@ -191,12 +192,12 @@ export function esperimento() {
     svg,
     [
       scelta,
-      tasto('Ordine della sequenza', () => {
+      tasto(tr`Ordine della sequenza`, () => {
         modo = 'base';
         mostra();
       }),
       tasto(
-        'Elimina gli incroci',
+        tr`Elimina gli incroci`,
         () => {
           modo = 'opt';
           mostra();
@@ -210,7 +211,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In ascissa la curvatura della schiena, in ordinata l’altezza del baricentro, secondo il modello del corpo. I punti chiari sono gli estremi del percorso; la linea tratteggiata rappresenta l’ordine della sequenza.',
+        tr`In ascissa la curvatura della schiena, in ordinata l’altezza del baricentro, secondo il modello del corpo. I punti chiari sono gli estremi del percorso; la linea tratteggiata rappresenta l’ordine della sequenza.`,
       ),
     ],
   );

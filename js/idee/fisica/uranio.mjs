@@ -1,8 +1,9 @@
 // Quattordici passi dall’uranio al piombo.
 import {h, el} from '../../interfaccia/dom.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Un nucleo di uranio-238 può conservarsi immutato per miliardi di anni e trasformarsi poi, in un istante impossibile da prevedere, nel nucleo di un altro elemento. Anche quest’ultimo è instabile, e altrettanto i successivi, fino al piombo-206, con il quale la successione si arresta. L’intera catena comprende quattordici trasformazioni, numero che si può dedurre senza alcuna osservazione, a partire dai soli nuclei estremi.',
   {titolo: 'I due tipi di decadimento'},
   'Un nucleo è costituito da protoni e neutroni, detti collettivamente nucleoni. Il numero dei nucleoni si indica con A e accompagna il nome dell’elemento; il numero dei protoni si indica con Z e determina di quale elemento si tratti. L’uranio possiede 92 protoni, il piombo 82.',
@@ -18,14 +19,14 @@ export const testo = [
   {titolo: 'Le questioni che il conteggio non risolve'},
   'L’ordine effettivo dipende dalle forze nucleari, e i tempi di decadimento presentano una grande varietà: per l’uranio-238 il dimezzamento richiede 4,5 miliardi di anni, per il polonio-214 meno di due decimillesimi di secondo. In un punto la catena si ramifica, poiché il bismuto-214 emette di norma prima una particella β e poi una α, ma in due casi su diecimila segue l’ordine inverso. I due rami si ricongiungono immediatamente, come il conteggio impone.',
   'Il medesimo ragionamento consente di escludere alcuni prodotti finali. Poiché A varia soltanto di quattro unità per volta, il resto della divisione di A per 4 si mantiene uguale lungo l’intera catena; per l’uranio-238 e per il piombo-206 vale 2. I piombi 207 e 208, che danno rispettivamente resto 3 e 0, sono anch’essi stabili e presenti in natura, ma discendono da altri capostipiti. Una quantità che si conserva a ogni passo prende il nome di invariante, ed è lo strumento con cui si risolve anche il problema della [[scacchiera|scacchiera priva di due angoli]].',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Anche in una sequenza alcune grandezze dipendono dai soli estremi. Sūrya Namaskāra A comincia e termina nella stazione eretta, e la somma dei dislivelli del baricentro è nulla qualunque sia l’ordine delle posizioni intermedie, come mostra la [[#lettura-surya-a|lettura del saluto]].',
   'Per ogni altro aspetto l’ordine è determinante. Nella catena radioattiva lo stabiliscono le leggi del nucleo; nel saluto, il respiro e la possibilità di passare da una posizione alla successiva.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Radioactive Series, ChemPRIME, LibreTexts',
     'https://chem.libretexts.org/Bookshelves/General_Chemistry/ChemPRIME_(Moore_et_al.)/19:_Nuclear_Chemistry/19.03:_Radioactive_Series',
@@ -34,7 +35,7 @@ export const fonti = [
     'Uranium series, tempi di dimezzamento e ramificazioni, SUNY Potsdam',
     'https://wiki.potsdam.edu/wikichem/index.php/Radium_series',
   ],
-];
+]);
 
 /* ---------- from uranium to lead ---------- */
 const SIMB = [
@@ -81,7 +82,7 @@ export function esperimento() {
     viewBox: '0 0 260 130',
     class: 'few',
     role: 'img',
-    'aria-label': 'La catena di decadimenti nel piano di protoni e nucleoni',
+    'aria-label': tr`La catena di decadimenti nel piano di protoni e nucleoni`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   let ordine = URANIO;
@@ -132,10 +133,10 @@ export function esperimento() {
       ]),
     );
     nota.textContent = !n
-      ? 'Uranio-238: 92 protoni, 238 nucleoni. Ogni passo è un decadimento α oppure β.'
-      : `Passo ${n}: ${nome(v[n])}. Decadimenti compiuti: ${na} α e ${n - na} β.${n === 14 ? ` La catena termina con il piombo-206${ordine === URANIO ? '' : ', anche nell’ordine casuale'}.` : ''}`;
+      ? tr`Uranio-238: 92 protoni, 238 nucleoni. Ogni passo è un decadimento α oppure β.`
+      : tr`Passo ${n}: ${nome(v[n])}. Decadimenti compiuti: ${na} α e ${n - na} β.${n === 14 ? tr` La catena termina con il piombo-206${ordine === URANIO ? '' : tr`, anche nell’ordine casuale`}.` : ''}`;
   };
-  const P = cursore('Passi', {min: 0, max: 14, v: 0, mostra: String, cambia: () => mostra()});
+  const P = cursore(tr`Passi`, {min: 0, max: 14, v: 0, mostra: String, cambia: () => mostra()});
   const caso = () => {
     const a = [...URANIO];
     for (let i = a.length - 1; i > 0; i--) {
@@ -152,15 +153,15 @@ export function esperimento() {
     [
       P.host,
       tasto(
-        'Un passo',
+        tr`Un passo`,
         () => {
           P.metti(Math.min(14, P.v + 1));
           mostra();
         },
         true,
       ),
-      tasto('Ordine casuale', caso),
-      tasto('Ordine naturale', () => {
+      tasto(tr`Ordine casuale`, caso),
+      tasto(tr`Ordine naturale`, () => {
         ordine = URANIO;
         P.metti(0);
         mostra();
@@ -171,7 +172,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In ascissa il numero di protoni, in ordinata il numero di nucleoni; in oro i decadimenti α, nel colore della materia i β. L’ordine casuale è fittizio e ha il solo scopo di mostrare che il nucleo finale rimane lo stesso.',
+        tr`In ascissa il numero di protoni, in ordinata il numero di nucleoni; in oro i decadimenti α, nel colore della materia i β. L’ordine casuale è fittizio e ha il solo scopo di mostrare che il nucleo finale rimane lo stesso.`,
       ),
     ],
   );

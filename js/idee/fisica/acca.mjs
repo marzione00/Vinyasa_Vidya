@@ -2,8 +2,9 @@
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Una goccia d’inchiostro si diffonde nell’acqua, e il processo inverso non è mai stato osservato. Le leggi che governano le molecole sono tuttavia reversibili: la ripresa di un urto fra due palle da biliardo, proiettata a ritroso, mostra un urto altrettanto possibile. Occorre dunque spiegare come da una moltitudine di eventi reversibili possa risultare un’evoluzione che procede sempre nello stesso verso. Nel 1872 Ludwig Boltzmann ritenne di averne fornito la dimostrazione.',
   {titolo: 'La definizione di H'},
   'Si consideri un gas nel quale ogni molecola possiede una determinata energia e nel quale, a ogni urto, due molecole si ripartiscono la somma delle rispettive energie. Sia f(a) la frazione delle molecole di energia a. Da queste frazioni Boltzmann costruì la grandezza',
@@ -25,14 +26,14 @@ export const testo = [
   'Nel 1876 Josef Loschmidt osservò che, qualora si invertissero nello stesso istante tutte le velocità, il gas ripercorrerebbe a ritroso la propria evoluzione e H aumenterebbe. Poiché le leggi degli urti ammettono tale evoluzione, esse non possono, da sole, imporre la diminuzione di H. Il comando «Inverti le velocità» esegue l’operazione. L’aumento è possibile in quanto, dopo l’inversione, le molecole prossime a urtarsi hanno già interagito in precedenza, e il prodotto f(a) · f(b) non ne esprime più correttamente la frequenza degli urti. L’ipotesi di incontro casuale è dunque valida prima dell’urto e cade dopo di esso; è attraverso questa asimmetria che la direzione del tempo si era introdotta nella dimostrazione.',
   'Vent’anni più tardi Ernst Zermelo richiamò un teorema di Poincaré, secondo il quale un sistema isolato ritorna, dopo un tempo sufficientemente lungo, in prossimità dello stato iniziale. Boltzmann replicò che il tempo richiesto è smisurato.',
   'Il teorema è oggi interpretato in senso probabilistico. Un aumento di H è possibile e, con venti molecole, si osserva di continuo; in un bicchiere d’acqua, che ne contiene circa 10²⁵, un aumento apprezzabile richiederebbe un’attesa incomparabilmente superiore all’età dell’universo. Il tentativo di provocarlo selezionando le molecole una per una si scontrerebbe con [[diavolo|un ulteriore ostacolo]].',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La sequenza raggiunge la massima altezza in Vṛkṣāsana e termina in Śavāsana, con il baricentro al 6 per cento della statura. Se ne potrebbe trarre l’immagine di un sistema che evolve verso l’equilibrio.',
   'Un corpo disteso ne è, al contrario, lontanissimo: mantiene una temperatura di trentasette gradi, consuma ossigeno e conserva separate sostanze che tenderebbero spontaneamente a mescolarsi. L’aumento di entropia avviene in prevalenza nell’ambiente, al quale il corpo cede calore. Fra il riposo della pratica e quello della termodinamica la coincidenza è soltanto terminologica.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'J. Uffink, Boltzmann’s Work in Statistical Physics, Stanford Encyclopedia of Philosophy',
     'https://plato.stanford.edu/entries/statphys-Boltzmann/',
@@ -41,7 +42,7 @@ export const fonti = [
     'H. R. Brown, W. Myrvold, Boltzmann’s H-theorem, its limitations, and the birth of (fully) statistical mechanics',
     'https://arxiv.org/pdf/0809.1304',
   ],
-];
+]);
 
 /* ---------- collisions, and collisions played backwards ---------- */
 // Two molecules share the sum of their energies, every way of sharing being equally likely: a collision and its inverse have the same probability.
@@ -105,7 +106,7 @@ export function esperimento() {
     viewBox: '0 0 260 118',
     class: 'few',
     role: 'img',
-    'aria-label': 'Quante molecole hanno ciascuna energia e l’andamento di H',
+    'aria-label': tr`Quante molecole hanno ciascuna energia e l’andamento di H`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const M = 4;
@@ -142,8 +143,8 @@ export function esperimento() {
         'stroke-dasharray': '2 1.5',
       }),
       el('line', {x1: 6, x2: 124, y1: 100, y2: 100, stroke: 'var(--line-2)', 'stroke-width': 0.5}),
-      scritta(64, 109, 'energia della molecola'),
-      scritta(64, 9, 'quante molecole'),
+      scritta(64, 109, tr`energia della molecola`),
+      scritta(64, 9, tr`quante molecole`),
       el('line', {
         x1: 134,
         x2: 254,
@@ -164,12 +165,12 @@ export function esperimento() {
         'stroke-linejoin': 'round',
       }),
       scritta(194, 9, 'H'),
-      scritta(194, 109, 'urti'),
+      scritta(194, 109, tr`urti`),
     );
     const v = traccia.at(-1);
     nota.textContent = g.indietro
-      ? `Le velocità sono state invertite: gli urti si ripetono in ordine inverso e H aumenta. Il valore attuale è ${inCifre(v, 2)}.`
-      : `${inCifre(n)} molecole, ${inCifre(g.urti)} urti. H vale ${inCifre(v, 2)}; all’equilibrio, con molte molecole, ${inCifre(FONDO, 2)}.`;
+      ? tr`Le velocità sono state invertite: gli urti si ripetono in ordine inverso e H aumenta. Il valore attuale è ${inCifre(v, 2)}.`
+      : tr`${inCifre(n)} molecole, ${inCifre(g.urti)} urti. H vale ${inCifre(v, 2)}; all’equilibrio, con molte molecole, ${inCifre(FONDO, 2)}.`;
   };
   const nuovo = () => {
     ferma?.();
@@ -204,28 +205,28 @@ export function esperimento() {
       return via;
     });
   };
-  const N = cursore('Molecole', {min: 0, max: 3, v: 2, mostra: i => inCifre(TAGLIE[i]), cambia: () => nuovo()});
+  const N = cursore(tr`Molecole`, {min: 0, max: 3, v: 2, mostra: i => inCifre(TAGLIE[i]), cambia: () => nuovo()});
   nuovo();
   return pannello(
     svg,
     [
       N.host,
-      tasto('Avvia gli urti', () => corri(), true),
-      tasto('Inverti le velocità', () => {
+      tasto(tr`Avvia gli urti`, () => corri(), true),
+      tasto(tr`Inverti le velocità`, () => {
         if (g.urti) {
           g.inverti();
           svolta.push(traccia.length - 1);
           corri();
         }
       }),
-      tasto('Ricomincia', nuovo),
+      tasto(tr`Ricomincia`, nuovo),
     ],
     [
       nota,
       h(
         'p',
         {class: 'note'},
-        'All’inizio tutte le molecole hanno energia 4. In oro sono rappresentati la distribuzione di equilibrio e il valore di H corrispondente. Dopo l’inversione il gas ritorna allo stato iniziale, per poi riprendere un’evoluzione casuale.',
+        tr`All’inizio tutte le molecole hanno energia 4. In oro sono rappresentati la distribuzione di equilibrio e il valore di H corrispondente. Dopo l’inversione il gas ritorna allo stato iniziale, per poi riprendere un’evoluzione casuale.`,
       ),
     ],
   );

@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Una vasca è alimentata da un serbatoio che si svuota progressivamente e perde acqua da uno scarico sul fondo. In una prima fase il livello aumenta, poiché l’afflusso è abbondante mentre lo scarico, sotto una modesta altezza d’acqua, ha una portata ridotta; in seguito l’afflusso diminuisce e il livello decresce. In un istante intermedio si raggiunge necessariamente un massimo.',
   'In chimica la situazione è frequente. Molte reazioni avvengono in due stadi, nei quali una sostanza A si trasforma in B e quest’ultima in C; la quantità dell’intermedio B segue un andamento analogo a quello dell’acqua nella vasca. Lo stesso accade nelle catene di decadimenti radioattivi, dove ogni elemento è prodotto dal precedente e alimenta il successivo.',
   {esperimento: true},
@@ -21,14 +22,14 @@ export const testo = [
   },
   {titolo: 'Gli intermedi non osservabili'},
   'Se la costante del secondo stadio è pari alla metà di quella del primo, al massimo B contiene la metà dell’intera sostanza; se è dieci volte maggiore, B non supera mai l’8 per cento. Numerosi intermedi sfuggono all’osservazione per questo motivo, in quanto si consumano appena formati. In tali casi la durata della reazione complessiva è determinata dallo stadio più lento, detto stadio determinante, e un’accelerazione dell’altro non produce effetti apprezzabili.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La pratica del mattino conduce da uno stato iniziale di quiete a uno finale di riposo attraverso una fase di lavoro, la cui durata dipende, come per la sostanza B, dalla rapidità con cui la si raggiunge e la si abbandona.',
   'L’analogia è limitata alla forma della curva. Fra le posizioni non opera alcuna legge di velocità, e i tempi sono stabiliti da chi pratica.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'More Complex Reactions, reazioni consecutive, LibreTexts',
     'https://chem.libretexts.org/Courses/Pacific_Union_College/Kinetics/08%3A_Chemical_Kinetics/8.04%3A_More_Complex_Reactions',
@@ -37,7 +38,7 @@ export const fonti = [
     'Consecutive Reactions, JoVE Science Education',
     'https://www.jove.com/science-education/v/15836/consecutive-reactions',
   ],
-];
+]);
 
 /* ---------- A -> B -> C ---------- */
 export const massimo = (k1, k2) =>
@@ -47,7 +48,7 @@ export function esperimento() {
     viewBox: '0 0 260 112',
     class: 'few',
     role: 'img',
-    'aria-label': 'Le quantità di A, B e C nel tempo',
+    'aria-label': tr`Le quantità di A, B e C nel tempo`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const mostra = () => {
@@ -89,9 +90,9 @@ export function esperimento() {
       scritta(250, 20, 'C', {fill: 'var(--muted)', 'text-anchor': 'end'}),
       scritta(X(tm), 108, 't*'),
     );
-    nota.textContent = `B raggiunge il massimo dopo ${inCifre(tm, 2)} unità di tempo, quando contiene ${conArticolo('il', bm * 100)} per cento della sostanza iniziale. In quell’istante la velocità di formazione uguaglia quella di consumo.`;
+    nota.textContent = tr`B raggiunge il massimo dopo ${inCifre(tm, 2)} unità di tempo, quando contiene ${conArticolo('il', bm * 100)} per cento della sostanza iniziale. In quell’istante la velocità di formazione uguaglia quella di consumo.`;
   };
-  const K1 = cursore('Primo stadio, k₁', {
+  const K1 = cursore(tr`Primo stadio, k₁`, {
     min: 0.2,
     max: 5,
     passo: 0.1,
@@ -99,7 +100,7 @@ export function esperimento() {
     mostra: x => inCifre(x, 1),
     cambia: () => mostra(),
   });
-  const K2 = cursore('Secondo stadio, k₂', {
+  const K2 = cursore(tr`Secondo stadio, k₂`, {
     min: 0.2,
     max: 5,
     passo: 0.1,

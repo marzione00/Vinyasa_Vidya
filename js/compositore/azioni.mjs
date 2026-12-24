@@ -3,6 +3,7 @@ import * as stato from './stato.mjs';
 import {avviso} from '../interfaccia/avviso.mjs';
 import {asana} from '../nucleo/repertorio.mjs';
 import {voce, vuota, quante, LIMITI} from '../nucleo/sequenza.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const {cambia, ridisegna, scegli, scelta, sequenza, voceScelta} = stato;
 const inVista = () => document.querySelector('.row [aria-pressed=true]')?.scrollIntoView({block: 'nearest'});
@@ -10,7 +11,7 @@ const inVista = () => document.querySelector('.row [aria-pressed=true]')?.scroll
 /** Puts an asana after the chosen one, or at the end. */
 export function aggiungi(k) {
   if (quante(sequenza()) >= LIMITI.asana) {
-    avviso(`Una sequenza contiene al massimo ${LIMITI.asana} āsana.`);
+    avviso(tr`Una sequenza contiene al massimo ${LIMITI.asana} āsana.`);
     return;
   }
   const {sezioni} = sequenza();
@@ -28,7 +29,7 @@ export function metti(nuova, dove) {
 export function inserisci(o) {
   const nuova = {...voce(o.k), ...(o.l ? {l: o.l} : {}), ...(o.m ? {u: 'm', r: o.m} : {})};
   metti(nuova, {s: o.s, i: o.i});
-  avviso(`${asana(o.k).n} inserita.`, ['Annulla', stato.annulla]);
+  avviso(tr`${asana(o.k).n} inserita.`, [tr`Annulla`, stato.annulla]);
 }
 /** a.i is the place in the row before the asana is lifted. */
 export function sposta(da, a) {
@@ -70,7 +71,7 @@ export function duplica() {
 
 /* ---------- parts ---------- */
 export function nuovaParte() {
-  cambia(q => q.sezioni.push({t: 'Nuova parte', n: 1, x: '', a: []}));
+  cambia(q => q.sezioni.push({t: tr`Nuova parte`, n: 1, x: '', a: []}));
   scegli(null);
   ridisegna();
 }
@@ -86,7 +87,7 @@ export function togliParte(s) {
   });
   scegli(null);
   ridisegna();
-  avviso('Parte eliminata.', ['Annulla', stato.annulla]);
+  avviso(tr`Parte eliminata.`, [tr`Annulla`, stato.annulla]);
 }
 /** Appends the parts of a ready block; an empty sequence is replaced. */
 export function accoda(sezioni) {

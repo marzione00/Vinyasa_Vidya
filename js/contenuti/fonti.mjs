@@ -1,5 +1,7 @@
 // Texts and sources. Each work: [title, date or kind, what it is used for, address or null].
-export const FONTI = [
+import {traduci} from '../nucleo/lingua.mjs';
+
+export const FONTI = traduci([
   {
     titolo: 'Testi sanscriti',
     presentazione:
@@ -179,4 +181,4 @@ export const FONTI = [
       ],
     ],
   },
-];
+]);

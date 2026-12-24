@@ -8,6 +8,7 @@ import {avviaTrascinamento} from './trascina.mjs';
 import {$, schermoStretto} from '../interfaccia/dom.mjs';
 import {alCambioVista, vistaAttiva} from '../interfaccia/vista.mjs';
 import {sequenzaDa} from '../contenuti/blocchi.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 /* ---------- ways in ---------- */
 export const apriBlocco = b => stato.apri(sequenzaDa(b));
@@ -46,8 +47,8 @@ const AGGIORNA = {
   },
   salvato: () => {
     $('salvato').textContent = stato.salvata()
-      ? 'Salvato nel browser'
-      : 'Il browser non permette di salvare: scarica il file';
+      ? tr`Salvato nel browser`
+      : tr`Il browser non permette di salvare: scarica il file`;
   },
 };
 
@@ -58,7 +59,7 @@ function vaiArea(nome) {
 }
 function allarga(largo) {
   document.body.dataset.largo = largo;
-  $('largo').textContent = largo ? 'Torna alla sequenza' : 'Allarga';
+  $('largo').textContent = largo ? tr`Torna alla sequenza` : tr`Allarga`;
 }
 
 function scorciatoie(e) {

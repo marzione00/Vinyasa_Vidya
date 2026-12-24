@@ -1,5 +1,6 @@
 // The sequence: its shape, its version, the checks on everything that comes from outside.
 import {asana, esiste} from './repertorio.mjs';
+import {tr} from './lingua.mjs';
 
 // Version of the format of files, links and browser storage. Files of older versions are brought up to date one
 // step at a time by MIGRAZIONI: MIGRAZIONI[n] receives a sequence of version n and returns one of version n + 1.
@@ -28,14 +29,14 @@ export const voce = k => ({k, r: 5, u: 'r', f: '', l: asana(k)?.d ? '2' : 'n', n
 /** @returns {import('../tipi').Sequenza} */
 export const vuota = () => ({
   v: VERSIONE,
-  titolo: 'Nuova sequenza',
+  titolo: tr`Nuova sequenza`,
   sottotitolo: '',
   autore: '',
   epigrafe: '',
   fonte: '',
   nota: '',
   ritmo: 5,
-  sezioni: [{t: 'Prima parte', n: 1, x: '', a: []}],
+  sezioni: [{t: tr`Prima parte`, n: 1, x: '', a: []}],
 });
 
 // Control characters and marks that reverse the direction of writing are left out.
@@ -85,7 +86,7 @@ export function pulita(d) {
   }));
   return {
     v: VERSIONE,
-    titolo: testo(d.titolo, LIMITI.titolo) || 'Senza titolo',
+    titolo: testo(d.titolo, LIMITI.titolo) || tr`Senza titolo`,
     sottotitolo: testo(d.sottotitolo, LIMITI.sottotitolo),
     autore: testo(d.autore, LIMITI.autore),
     epigrafe: testo(d.epigrafe, LIMITI.epigrafe),

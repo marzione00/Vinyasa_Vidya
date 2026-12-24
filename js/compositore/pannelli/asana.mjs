@@ -6,12 +6,13 @@ import {glifo} from '../../interfaccia/figure.mjs';
 import {campo, menu} from '../../interfaccia/campi.mjs';
 import {SCHEDE, asana} from '../../nucleo/repertorio.mjs';
 import {LIMITI} from '../../nucleo/sequenza.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
-const MISURE = {r: 'respiri', m: 'minuti', vi: 'un’inspirazione', ve: 'un’espirazione'};
-const LATI = {n: 'non indicato', 2: 'due lati', d: 'solo destra', s: 'solo sinistra'};
+const MISURE = {r: tr`respiri`, m: tr`minuti`, vi: tr`un’inspirazione`, ve: tr`un’espirazione`};
+const LATI = {n: tr`non indicato`, 2: tr`due lati`, d: tr`solo destra`, s: tr`solo sinistra`};
 const DURATE = {
-  r: {nome: 'Respiri', min: 1, max: LIMITI.respiri, step: 1, inizio: 5},
-  m: {nome: 'Minuti', min: 0.5, max: LIMITI.minuti, step: 0.5, inizio: 1},
+  r: {nome: tr`Respiri`, min: 1, max: LIMITI.respiri, step: 1, inizio: 5},
+  m: {nome: tr`Minuti`, min: 0.5, max: LIMITI.minuti, step: 0.5, inizio: 1},
 };
 
 function cambiaVoce(f, genere) {
@@ -42,7 +43,7 @@ export function pannelloAsana(host) {
       h(
         'p',
         {class: 'empty'},
-        'Seleziona un’āsana della sequenza per regolarne durata, lato e nota. L’ordine si modifica trascinando le figure; sul telefono occorre una pressione prolungata prima del trascinamento.',
+        tr`Seleziona un’āsana della sequenza per regolarne durata, lato e nota. L’ordine si modifica trascinando le figure; sul telefono occorre una pressione prolungata prima del trascinamento.`,
       ),
     );
     return;
@@ -75,22 +76,22 @@ export function pannelloAsana(host) {
         {},
         h('h2', {}, asana(a.k).n),
         h('p', {}, asana(a.k).i),
-        h('p', {class: 'how'}, SCHEDE[a.k].c, ' ', h('a', {href: `#asana-${a.k}`}, 'Scheda completa')),
+        h('p', {class: 'how'}, SCHEDE[a.k].c, ' ', h('a', {href: `#asana-${a.k}`}, tr`Scheda completa`)),
         h(
           'div',
           {class: 'fields'},
-          campo('Si misura in', menu(MISURE, a.u === 'v' ? `v${a.f}` : a.u, cambiaMisura)),
+          campo(tr`Si misura in`, menu(MISURE, a.u === 'v' ? `v${a.f}` : a.u, cambiaMisura)),
           campoDurata(a),
-          campo('Lato', menu(LATI, a.l, cambiaLato)),
-          campo('Nota per chi pratica', nota, true),
+          campo(tr`Lato`, menu(LATI, a.l, cambiaLato)),
+          campo(tr`Nota per chi pratica`, nota, true),
         ),
         h(
           'div',
           {class: 'tools'},
-          tasto('← Prima', () => azioni.spostaDiUno(-1)),
-          tasto('Dopo →', () => azioni.spostaDiUno(1)),
-          tasto('Duplica', azioni.duplica),
-          tasto('Togli', azioni.togli),
+          tasto(tr`← Prima`, () => azioni.spostaDiUno(-1)),
+          tasto(tr`Dopo →`, () => azioni.spostaDiUno(1)),
+          tasto(tr`Duplica`, azioni.duplica),
+          tasto(tr`Togli`, azioni.togli),
         ),
       ),
     ),

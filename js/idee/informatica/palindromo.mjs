@@ -1,8 +1,9 @@
 // Andata e ritorno chiedono memoria.
 import {h, el} from '../../interfaccia/dom.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Un tornello della metropolitana può essere bloccato oppure sbloccato: la convalida di un biglietto lo sblocca, il passaggio di una persona lo blocca nuovamente. In ogni istante il suo comportamento dipende soltanto da quale delle due condizioni sia attuale, indipendentemente dagli eventi precedenti. L’informatica teorica chiama automa a stati finiti ogni macchina di questo genere, che legge un simbolo alla volta e passa da uno stato all’altro, entro un numero di stati fissato all’atto della costruzione.',
   'Anche con pochi stati si possono svolgere compiti di vario genere, quali verificare l’alternanza fra inspirazioni ed espirazioni, riconoscere una parola in un testo o stabilire la divisibilità di un numero per tre. Si affidi ora all’automa un compito in apparenza altrettanto modesto: accettare le sequenze formate da un certo numero di passi di andata seguiti da altrettanti passi di ritorno, e rifiutare tutte le altre.',
   {esperimento: true},
@@ -17,14 +18,14 @@ export const testo = [
   {titolo: 'La memoria a pila'},
   'Il compito richiede una memoria capace di crescere, che può essere tuttavia molto semplice. Si doti l’automa di una pila di gettoni, con la regola che è consentito soltanto deporre un gettone sulla sommità o rimuovere quello che la occupa. A ogni passo di andata ne depone uno, a ogni passo di ritorno ne rimuove uno; se al termine la pila è vuota, i passi delle due specie erano in ugual numero.',
   'La pila possiede capacità ulteriori. Se su ogni gettone si annota il passo compiuto, al ritorno le annotazioni vengono restituite in ordine inverso, dall’ultima alla prima. Diviene così possibile verificare che in un’espressione come [(a + b) · c] le parentesi siano chiuse nell’ordine corretto. Una pila è presente in ogni programma che legga un linguaggio di programmazione, e le macchine di questo tipo, dette automi a pila, riconoscono i linguaggi che in linguistica e in informatica si chiamano liberi dal contesto.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'In Sūrya Namaskāra A le prime quattro posizioni ritornano al termine in ordine inverso. L’esecuzione a memoria del ritorno impiega la mente come una pila, poiché l’ultima posizione incontrata nella discesa è la prima della risalita.',
   'Per quattro posizioni sarebbe sufficiente un automa con un numero adeguato di stati. La pila diviene necessaria per un saluto di profondità arbitraria.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Nonregular Languages, CS103, Stanford University',
     'https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/lectures/18/Lecture%20Slides.pdf',
@@ -33,7 +34,7 @@ export const fonti = [
     'D. Evans, Notes: Pushdown Automata, University of Virginia',
     'https://www.cs.virginia.edu/evans/cs302/classes/notes-pda.pdf',
   ],
-];
+]);
 
 /* ---------- out and back: a counter with k states and a stack ---------- */
 export const contatore = (k, n, m) => {
@@ -49,7 +50,7 @@ export function esperimento() {
     viewBox: '0 0 260 112',
     class: 'few',
     role: 'img',
-    'aria-label': 'Andata e ritorno, la pila e gli stati dell’automa',
+    'aria-label': tr`Andata e ritorno, la pila e gli stati dell’automa`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const mostra = () => {
@@ -67,8 +68,8 @@ export function esperimento() {
         stroke: 'var(--campo)',
         'stroke-width': 1.4,
       }),
-      scritta(218, 109, 'pila'),
-      scritta(246, 109, 'stati'),
+      scritta(218, 109, tr`pila`),
+      scritta(246, 109, tr`stati`),
     ];
     for (let i = 0; i < n; i++) {
       pezzi.push(
@@ -98,11 +99,11 @@ export function esperimento() {
       );
     }
     svg.replaceChildren(...pezzi);
-    nota.textContent = `Andata ${n}, ritorno ${m}: la sequenza è ${vero ? 'da accettare' : 'da rifiutare'}. La pila ${vero ? 'ritorna vuota e accetta' : m > n ? 'si svuota prematuramente e rifiuta' : 'conserva dei gettoni e rifiuta'}. L’automa a ${k} stati ${aut ? 'accetta' : 'rifiuta'}${aut === vero ? '.' : `, commettendo un errore, poiché oltre ${k - 1} passi di andata non è più in grado di distinguerli.`}`;
+    nota.textContent = tr`Andata ${n}, ritorno ${m}: la sequenza è ${vero ? tr`da accettare` : tr`da rifiutare`}. La pila ${vero ? tr`ritorna vuota e accetta` : m > n ? tr`si svuota prematuramente e rifiuta` : tr`conserva dei gettoni e rifiuta`}. L’automa a ${k} stati ${aut ? tr`accetta` : tr`rifiuta`}${aut === vero ? '.' : tr`, commettendo un errore, poiché oltre ${k - 1} passi di andata non è più in grado di distinguerli.`}`;
   };
-  const N = cursore('Passi di andata', {min: 0, max: 9, v: 4, mostra: String, cambia: () => mostra()});
-  const M = cursore('Passi di ritorno', {min: 0, max: 9, v: 4, mostra: String, cambia: () => mostra()});
-  const K = cursore('Stati dell’automa', {min: 2, max: 8, v: 6, mostra: String, cambia: () => mostra()});
+  const N = cursore(tr`Passi di andata`, {min: 0, max: 9, v: 4, mostra: String, cambia: () => mostra()});
+  const M = cursore(tr`Passi di ritorno`, {min: 0, max: 9, v: 4, mostra: String, cambia: () => mostra()});
+  const K = cursore(tr`Stati dell’automa`, {min: 2, max: 8, v: 6, mostra: String, cambia: () => mostra()});
   mostra();
   return pannello(
     svg,
@@ -111,7 +112,7 @@ export function esperimento() {
       M.host,
       K.host,
       tasto(
-        'Induci in errore l’automa',
+        tr`Induci in errore l’automa`,
         () => {
           N.metti(Math.min(9, K.v + 1));
           M.metti(K.v - 1);
@@ -125,7 +126,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'In oro l’andata, nel colore della materia il ritorno. I gettoni tratteggiati sono quelli rimossi durante il ritorno; il cerchio pieno indica lo stato dell’automa al termine dell’andata.',
+        tr`In oro l’andata, nel colore della materia il ritorno. I gettoni tratteggiati sono quelli rimossi durante il ritorno; il cerchio pieno indica lo stato dell’automa al termine dell’andata.`,
       ),
     ],
   );

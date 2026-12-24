@@ -3,32 +3,33 @@ import {$, h} from '../interfaccia/dom.mjs';
 import {tesseraScheda} from '../interfaccia/figure.mjs';
 import {REP, FAMIGLIE, SCHEDE, DRSTI, LIVELLI, SERIE, serie, trova} from '../nucleo/repertorio.mjs';
 import {parole} from '../nucleo/testo.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const EVITA = {
-  i: 'senza inversioni',
-  c: 'senza carico cervicale',
-  p: 'senza carico sui polsi',
-  g: 'senza carico sulle ginocchia',
-  e: 'senza estensioni',
-  f: 'senza flessioni intense',
-  t: 'senza torsioni',
+  i: tr`senza inversioni`,
+  c: tr`senza carico cervicale`,
+  p: tr`senza carico sui polsi`,
+  g: tr`senza carico sulle ginocchia`,
+  e: tr`senza estensioni`,
+  f: tr`senza flessioni intense`,
+  t: tr`senza torsioni`,
 };
 // name: [label, entries, does the asana pass?]
 const FILTRI = {
-  famiglia: ['Famiglia', () => Object.entries(FAMIGLIE), (a, v) => a.f === +v],
-  livello: ['Livello', () => Object.entries(LIVELLI), (a, v) => a.g === +v],
-  serie: ['Serie', () => Object.entries(SERIE), (a, v) => serie(a.k) === v],
+  famiglia: [tr`Famiglia`, () => Object.entries(FAMIGLIE), (a, v) => a.f === +v],
+  livello: [tr`Livello`, () => Object.entries(LIVELLI), (a, v) => a.g === +v],
+  serie: [tr`Serie`, () => Object.entries(SERIE), (a, v) => serie(a.k) === v],
   drsti: [
     'Dṛṣṭi',
     () => Object.entries(DRSTI).map(([k, [nome, dove]]) => [k, `${nome}, ${dove}`]),
     (a, v) => (SCHEDE[a.k].d ?? '').includes(v),
   ],
-  evita: ['Attenzioni', () => Object.entries(EVITA), (a, v) => !(SCHEDE[a.k].x ?? '').includes(v)],
+  evita: [tr`Attenzioni`, () => Object.entries(EVITA), (a, v) => !(SCHEDE[a.k].x ?? '').includes(v)],
 };
 
 function quante(n) {
-  if (n === REP.length) return `${n} āsana in ${FAMIGLIE.length} famiglie. Ogni figura apre la propria scheda.`;
-  return n === 1 ? 'Una āsana.' : `${n} āsana.`;
+  if (n === REP.length) return tr`${n} āsana in ${FAMIGLIE.length} famiglie. Ogni figura apre la propria scheda.`;
+  return n === 1 ? tr`Una āsana.` : tr`${n} āsana.`;
 }
 
 function mostra() {
@@ -60,7 +61,7 @@ export function avviaRepertorio() {
   const cerca = h('input', {
     type: 'search',
     id: 'r-cerca',
-    placeholder: 'sirsasana, triangolo, warrior',
+    placeholder: tr`sirsasana, triangolo, warrior`,
     autocomplete: 'off',
     spellcheck: 'false',
     oninput: mostra,
@@ -73,10 +74,10 @@ export function avviaRepertorio() {
       h(
         'select',
         {id: `r-${nome}`, onchange: mostra},
-        h('option', {value: ''}, 'tutte'),
+        h('option', {value: ''}, tr`tutte`),
         voci().map(([v, t]) => h('option', {value: v}, t)),
       ),
     );
-  $('filtri').replaceChildren(h('label', {}, 'Cerca', cerca), ...Object.entries(FILTRI).map(menu));
+  $('filtri').replaceChildren(h('label', {}, tr`Cerca`, cerca), ...Object.entries(FILTRI).map(menu));
   mostra();
 }

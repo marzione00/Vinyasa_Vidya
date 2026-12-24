@@ -4,8 +4,8 @@
 
 GitHub Pages lets browsers keep every file for ten minutes. Just after a change a reader could then receive
 modules of two versions, which do not fit together. For this reason code, styles, data and typefaces go in a folder
-named after the version, and index.html points there. The folders of the last versions stay, because an index.html
-kept by a browser still asks for them.
+named after the version, and the pages point there. The folders of the last versions stay, because a page kept by a
+browser still asks for them.
 """
 
 import io
@@ -17,8 +17,9 @@ import tarfile
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
-VERSIONATE = ['js', 'css', 'dati', 'caratteri']
-FISSE = ['immagini', 'latex', 'manifest.webmanifest', 'LICENSE', 'LICENSE.md', 'NOTICE.md']
+VERSIONATE = ['js', 'css', 'dati', 'caratteri', 'lingue']
+FISSE = ['en', 'immagini', 'latex', 'manifest.webmanifest', 'LICENSE', 'LICENSE.md', 'NOTICE.md']
+PAGINE = ['index.html', 'en/index.html']
 PRECEDENTI = 5
 
 
@@ -47,15 +48,17 @@ def pubblica(uscita, in_uso=()):
         (shutil.copytree if (RADICE / nome).is_dir() else shutil.copy)(RADICE / nome, uscita / nome)
     for commit in precedenti(list(in_uso)):
         cartella = uscita / versione(commit)
-        archivio = git('archive', commit, *VERSIONATE)
-        if archivio.returncode or cartella.exists():
+        presenti = git('ls-tree', '--name-only', commit, '--', *VERSIONATE).stdout.decode().split()
+        if 'js' not in presenti or cartella.exists():
             continue  # a version of another shape, or a commit that is not here
+        archivio = git('archive', commit, *presenti)
         with tarfile.open(fileobj=io.BytesIO(archivio.stdout)) as t:
             t.extractall(cartella, filter='data')
-    pagina = (RADICE / 'index.html').read_text(encoding='utf8')
-    pagina, n = re.subn(rf'(href|src)="({"|".join(VERSIONATE)})/', rf'\1="{attuale}/\2/', pagina)
-    assert n > 5, 'index.html names no files to redirect'
-    (uscita / 'index.html').write_text(pagina, encoding='utf8')
+    for nome in PAGINE:
+        pagina = (RADICE / nome).read_text(encoding='utf8')
+        pagina, n = re.subn(rf'(href|src)="((?:\.\./)*)({"|".join(VERSIONATE)})/', rf'\1="\2{attuale}/\3/', pagina)
+        assert n > 5, f'{nome} names no files to redirect'
+        (uscita / nome).write_text(pagina, encoding='utf8')
     return attuale
 
 

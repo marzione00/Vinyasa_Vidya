@@ -1,6 +1,7 @@
 // Writes the PDF: vector drawings, embedded typefaces, text that can be searched and copied. No library.
 import {CARATTERI} from '../nucleo/config.mjs';
 import {GLIFI} from '../nucleo/repertorio.mjs';
+import {lingua} from '../nucleo/lingua.mjs';
 import {METRICHE} from './caratteri.mjs';
 import {chiaro} from './disegno.mjs';
 const K = 72 / 25.4;
@@ -142,7 +143,7 @@ export async function pdf({pagine, L, A}, {titolo, autore, creato = new Date()})
   const d2 = n => String(n).padStart(2, '0');
   const data = `D:${creato.getUTCFullYear()}${d2(creato.getUTCMonth() + 1)}${d2(creato.getUTCDate())}${d2(creato.getUTCHours())}${d2(creato.getUTCMinutes())}${d2(creato.getUTCSeconds())}Z`;
   ogg[catalogo - 1] =
-    `<< /Type /Catalog /Pages ${albero} 0 R /Lang (it) /ViewerPreferences << /DisplayDocTitle true >> >>`;
+    `<< /Type /Catalog /Pages ${albero} 0 R /Lang (${lingua}) /ViewerPreferences << /DisplayDocTitle true >> >>`;
   ogg[albero - 1] = `<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k => `${k} 0 R`).join(' ')}] >>`;
   ogg[risorse - 1] = `<< /Font << ${voci.join(' ')} >> >>`;
   ogg[info - 1] =

@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Due bambini si dividono una torta scegliendo a turno la fetta migliore fra quelle rimaste. Chi comincia gode di un vantaggio che, con un’alternanza semplice, si ripete a ogni giro. Per compensarlo si può invertire l’ordine nel secondo giro, facendo scegliere prima Anna e poi Bruno, quindi prima Bruno e poi Anna. Permane un vantaggio di entità minore, per eliminare il quale si inverte l’intero blocco di quattro turni; il procedimento può essere proseguito indefinitamente, con un raddoppio a ogni passaggio.',
   'Indicando i due bambini con A e B si ottiene A B, poi A B B A, poi A B B A B A A B. La successione che ne risulta prende il nome da Axel Thue, che la studiò nel 1906, e da Marston Morse, che la riscoprì nel 1921. L’aveva già impiegata Eugène Prouhet nel 1851, in virtù della proprietà di cui si tratta in questa pagina.',
   {esperimento: true},
@@ -19,14 +20,14 @@ export const testo = [
   },
   {titolo: 'Il calcolo diretto di un termine'},
   'Per stabilire a chi spetti il turno n non è necessario ricostruire i precedenti. Si scrive n in base due e si contano le cifre 1: se il loro numero è pari il turno spetta ad A, se è dispari a B. Il turno 6, che in base due è 110, contiene due 1 e spetta ad A. Per leggere le cifre e conservare la parità è sufficiente una macchina con due soli stati, del genere descritto a proposito della [[palindromo|memoria degli automi]]. Thue dimostrò inoltre che nella successione, per quanto la si prolunghi, nessun blocco compare tre volte consecutive.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Nell’Ashtanga l’esecuzione comincia di norma dal lato destro, cosicché il sinistro è sempre praticato con il corpo lievemente più affaticato, o più caldo. Per compensare l’asimmetria si può scegliere il lato iniziale, da una posizione alla successiva, secondo l’ordine destra, sinistra, sinistra, destra.',
   'Il calcolo considera il solo ordine; la scelta della tradizione può essere dipesa da altre ragioni.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'J.-P. Allouche, J. Shallit, The ubiquitous Prouhet-Thue-Morse sequence',
     'https://cs.uwaterloo.ca/%7Eshallit/Papers/ubiq.pdf',
@@ -35,7 +36,7 @@ export const fonti = [
     'Voce «Thue-Morse sequence», Encyclopedia of Mathematics',
     'https://encyclopediaofmath.org/wiki/Thue-Morse_sequence',
   ],
-];
+]);
 
 /* ---------- taking turns ---------- */
 export const turni = (n, modo) =>
@@ -45,18 +46,18 @@ export const turni = (n, modo) =>
 export const potenze = (v, p) => [0, 1].map(l => v.reduce((s, x, i) => (x === l ? s + i ** p : s), 0));
 export function esperimento() {
   const MODI = [
-    ['alterna', 'Sempre la destra per prima'],
-    ['coppie', 'A coppie invertite'],
-    ['thue', 'Thue e Morse'],
+    ['alterna', tr`Sempre la destra per prima`],
+    ['coppie', tr`A coppie invertite`],
+    ['thue', tr`Thue e Morse`],
   ];
   const svg = el('svg', {
     viewBox: '0 0 260 96',
     class: 'few',
     role: 'img',
-    'aria-label': 'Qualità di ogni turno, per lato',
+    'aria-label': tr`Qualità di ogni turno, per lato`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': 'Ordine dei turni'});
+  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Ordine dei turni`});
   let modo = 'alterna';
   const mostra = () => {
     const n = 2 ** E.v;
@@ -95,10 +96,10 @@ export function esperimento() {
         ),
       ),
     );
-    nota.textContent = `Qualità media dei turni: destra ${inCifre(m[0], 2)}, sinistra ${inCifre(m[1], 2)}. Somme dei numeri di turno, contati da zero: ${p1[0]} e ${p1[1]}; dei quadrati: ${inCifre(p2[0])} e ${inCifre(p2[1])}; dei cubi: ${inCifre(p3[0])} e ${inCifre(p3[1])}.`;
+    nota.textContent = tr`Qualità media dei turni: destra ${inCifre(m[0], 2)}, sinistra ${inCifre(m[1], 2)}. Somme dei numeri di turno, contati da zero: ${p1[0]} e ${p1[1]}; dei quadrati: ${inCifre(p2[0])} e ${inCifre(p2[1])}; dei cubi: ${inCifre(p3[0])} e ${inCifre(p3[1])}.`;
   };
-  const E = cursore('Turni', {min: 1, max: 4, v: 3, mostra: x => String(2 ** x), cambia: () => mostra()});
-  const A = cursore('Diminuzione a ogni turno', {
+  const E = cursore(tr`Turni`, {min: 1, max: 4, v: 3, mostra: x => String(2 ** x), cambia: () => mostra()});
+  const A = cursore(tr`Diminuzione a ogni turno`, {
     min: 0,
     max: 3,
     passo: 0.25,
@@ -106,7 +107,7 @@ export function esperimento() {
     mostra: x => inCifre(x, 2),
     cambia: () => mostra(),
   });
-  const B = cursore('Accelerazione della diminuzione', {
+  const B = cursore(tr`Accelerazione della diminuzione`, {
     min: 0,
     max: 0.2,
     passo: 0.02,

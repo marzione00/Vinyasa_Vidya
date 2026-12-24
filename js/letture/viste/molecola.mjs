@@ -5,6 +5,7 @@ import {asana} from '../../nucleo/repertorio.mjs';
 import {arrotonda} from '../../nucleo/testo.mjs';
 import {TONO, testo, parole, scena} from './comune.mjs';
 import * as L from '../calcolo.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 export function molecola(q, {scala = 3.6} = {}) {
   const v = L.una(q);
@@ -21,23 +22,25 @@ export function molecola(q, {scala = 3.6} = {}) {
   const iso = L.isomeri(q);
   const dati = [
     [
-      'Formula grezza',
+      tr`Formula grezza`,
       h(
         'span',
         {class: 'formula'},
         L.formula(q).flatMap(([s, x]) => [s, x > 1 ? h('sub', {}, String(x)) : '']),
       ),
-      'un simbolo per famiglia, con le ripetizioni',
+      tr`un simbolo per famiglia, con le ripetizioni`,
     ],
     [
-      'Coppie',
+      tr`Coppie`,
       String(cp.length),
-      cp.length ? `${n - 2 * cp.length} posizioni rimangono libere` : 'nessuna āsana ricorre a distanza sufficiente',
+      cp.length
+        ? tr`${n - 2 * cp.length} posizioni rimangono libere`
+        : tr`nessuna āsana ricorre a distanza sufficiente`,
     ],
     [
-      'Isomeri',
+      tr`Isomeri`,
       iso > 6 ? h('span', {}, '10', h('sup', {}, arrotonda(iso))) : arrotonda(10 ** iso),
-      'ordini diversi delle stesse āsana',
+      tr`ordini diversi delle stesse āsana`,
     ],
   ];
   if (f) {
@@ -51,7 +54,7 @@ export function molecola(q, {scala = 3.6} = {}) {
     const cx = X(f.gambo - 1) + 17;
     const r = f.ansa;
     const W = cx + 58;
-    const {svg, host, centra} = scena(W, alto, scala, `Forcina con ${f.gambo} coppie e un’ansa di ${f.ansa}`);
+    const {svg, host, centra} = scena(W, alto, scala, tr`Forcina con ${f.gambo} coppie e un’ansa di ${f.ansa}`);
     const pos = [];
     for (let i = 0; i < n; i++) {
       if (i < f.gambo) pos.push([X(i), ys]);
@@ -113,7 +116,7 @@ export function molecola(q, {scala = 3.6} = {}) {
   const prof = cp.length ? Math.min(46, lungo * P * 0.24) : 0;
   const base = prof + 24;
   const alto = base + 12;
-  const {svg, host, centra} = scena(W, alto, scala, `Catena di ${n} āsana con ${cp.length} coppie`);
+  const {svg, host, centra} = scena(W, alto, scala, tr`Catena di ${n} āsana con ${cp.length} coppie`);
   const archi = cp.map(([i, j]) => {
     const r = (prof * (j - i)) / lungo;
     return el('path', {

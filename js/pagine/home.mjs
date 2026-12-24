@@ -13,9 +13,10 @@ import {CAMPI, CORRISPONDENZE} from '../contenuti/corrispondenze.mjs';
 import * as viste from '../letture/viste/viste.mjs';
 import * as stato from '../compositore/stato.mjs';
 import {offerta} from './offerta.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 /* ---------- the moving figure ---------- */
-const NUMERI = ['', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove'];
+const NUMERI = ['', tr`uno`, tr`due`, tr`tre`, tr`quattro`, tr`cinque`, tr`sei`, tr`sette`, tr`otto`, tr`nove`];
 // The figure starts before the repertoire arrives, so its names are written here.
 const NOMI = {
   tadasana: 'Samasthiti',
@@ -39,15 +40,15 @@ function regola() {
   if (!corpo) return;
   if (!pausa && visibile && !document.hidden && vistaAttiva() === 'home') corpo.parti();
   else corpo.ferma();
-  $('ferma-saluto').textContent = pausa ? 'Riprendi il movimento' : 'Ferma';
+  $('ferma-saluto').textContent = pausa ? tr`Riprendi il movimento` : tr`Ferma`;
   $('ferma-saluto').setAttribute('aria-pressed', pausa);
 }
 function didascalia(i, [, , k, verso, numero], ferma) {
   $('posa').textContent = NOMI[k];
   $('posa').href = `#asana-${k}`;
-  $('conteggio').textContent = numero ? `Vinyāsa ${NUMERI[numero]} di nove` : 'Stazione eretta';
-  if (ferma) $('fase').textContent = 'respira';
-  else $('fase').textContent = verso === 'i' ? 'inspira' : 'espira';
+  $('conteggio').textContent = numero ? tr`Vinyāsa ${NUMERI[numero]} di nove` : tr`Stazione eretta`;
+  if (ferma) $('fase').textContent = tr`respira`;
+  else $('fase').textContent = verso === 'i' ? tr`inspira` : tr`espira`;
   $('fase').dataset.f = ferma ? '' : verso;
   vista?.illumina(i + 1, voci.length > 0 && !pausa);
 }
@@ -107,26 +108,26 @@ function entra() {
 
 /* ---------- five views of the same salutation ---------- */
 const LENTI = {
-  partitura: ['Partitura', '', 'La linea sale durante l’inspirazione e scende durante l’espirazione.'],
+  partitura: [tr`Partitura`, '', tr`La linea sale durante l’inspirazione e scende durante l’espirazione.`],
   fisica: [
-    'Moto',
+    tr`Moto`,
     'fisica',
-    'La linea rappresenta l’altezza del baricentro. Il saluto comincia e termina nella stazione eretta, e l’energia finale è uguale a quella iniziale.',
+    tr`La linea rappresenta l’altezza del baricentro. Il saluto comincia e termina nella stazione eretta, e l’energia finale è uguale a quella iniziale.`,
   ],
   chimica: [
-    'Molecola',
+    tr`Molecola`,
     'chimica',
-    'Le prime quattro āsana ritornano al termine in ordine inverso, e la sequenza si ripiega come una forcina di RNA, con un gambo di quattro coppie e un’ansa di tre.',
+    tr`Le prime quattro āsana ritornano al termine in ordine inverso, e la sequenza si ripiega come una forcina di RNA, con un gambo di quattro coppie e un’ansa di tre.`,
   ],
   matematica: [
-    'Dimostrazione',
+    tr`Dimostrazione`,
     'matematica',
-    'In un giro del saluto il lavoro del peso è nullo. Nella somma dei dislivelli Δh le altezze intermedie si elidono, e il totale S è zero.',
+    tr`In un giro del saluto il lavoro del peso è nullo. Nella somma dei dislivelli Δh le altezze intermedie si elidono, e il totale S è zero.`,
   ],
   informatica: [
-    'Messaggio',
+    tr`Messaggio`,
     'informatica',
-    'Con sette simboli e dieci passaggi il saluto descrive un cammino chiuso, che ritorna al punto di partenza.',
+    tr`Con sette simboli e dieci passaggi il saluto descrive un cammino chiuso, che ritorna al punto di partenza.`,
   ],
 };
 // Each view answers {host, illumina(n), muovi?(n, u, t)}: figure n, fraction u of the way to the next one, time t.
@@ -169,7 +170,7 @@ function spartito(quale = 'partitura') {
   $('spartito').replaceChildren(vista.host);
   $('spiega').replaceChildren(
     h('p', {}, LENTI[quale][2]),
-    quale === 'partitura' ? '' : h('a', {href: '#lettura-surya-a'}, 'La lettura completa'),
+    quale === 'partitura' ? '' : h('a', {href: '#lettura-surya-a'}, tr`La lettura completa`),
   );
   $('lenti').replaceChildren(
     ...Object.entries(LENTI).map(([k, [nome, classe]]) =>
@@ -195,7 +196,7 @@ function tempo() {
       .forEach(x => x.setAttribute('aria-pressed', x.dataset.id === b.id));
     $('proposta').replaceChildren(
       offerta(b, [h('h3', {}, b.titolo), h('p', {class: 'use'}, b.uso), h('p', {}, b.testo)]),
-      scorri(comeSequenza(b.sezioni), {scala: 3.5, nome: `${b.titolo}, partitura`}).host,
+      scorri(comeSequenza(b.sezioni), {scala: 3.5, nome: tr`${b.titolo}, partitura`}).host,
     );
   };
   $('tempi').replaceChildren(
@@ -241,7 +242,7 @@ function riprendi() {
   const a = $('again');
   a.hidden = !id;
   if (!id) return;
-  a.textContent = `Riprendi «${ultimaAperta.q.titolo}»`;
+  a.textContent = tr`Riprendi «${ultimaAperta.q.titolo}»`;
   a.onclick = () => stato.passaA(id);
 }
 

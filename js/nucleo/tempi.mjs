@@ -1,4 +1,7 @@
 // How long asanas, parts and sequences last, and how it is written.
+import {tr} from './lingua.mjs';
+import {arrotonda} from './testo.mjs';
+
 export const RITMO = 5; // seconds for a breath, when the sequence does not say otherwise
 
 // A list of parts as a sequence with the ordinary rhythm.
@@ -21,14 +24,14 @@ export function durata(s) {
   if (s < 60) return `${Math.round(s)} s`;
   const m = Math.round(s / 60);
   if (m < 60) return `${m} min`;
-  return `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  return tr`${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
 }
 
-export const LATI = {n: '', 2: 'due lati', d: 'destra', s: 'sinistra'};
+export const LATI = {n: '', 2: tr`due lati`, d: tr`destra`, s: tr`sinistra`};
 export function tempo(a) {
-  if (a.u === 'v') return a.f === 'e' ? 'espira' : 'inspira';
-  if (a.u === 'm') return `${String(a.r).replace('.', ',')} min`;
-  return a.r + (a.r === 1 ? ' respiro' : ' respiri');
+  if (a.u === 'v') return a.f === 'e' ? tr`espira` : tr`inspira`;
+  if (a.u === 'm') return `${arrotonda(a.r, 2)} min`;
+  return a.r === 1 ? tr`1 respiro` : tr`${a.r} respiri`;
 }
 export const dettaglio = a => tempo(a) + (a.l === 'n' ? '' : ` · ${LATI[a.l]}`);
 

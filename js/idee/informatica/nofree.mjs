@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Un programma di apprendimento automatico riceve un insieme di esempi già risolti e deve fornire risposte su casi nuovi. I metodi disponibili sono numerosi, e altri ne vengono proposti ogni anno; è dunque naturale domandarsi se ne esista uno superiore a tutti gli altri, qualunque sia il problema. Nel 1996 David Wolpert dimostrò che la risposta è negativa. Il risultato prende il nome da un’espressione proverbiale americana, «no free lunch», secondo la quale nessun pranzo è gratuito.',
   {titolo: 'Un modello elementare'},
   'Siano dati otto casi, a ciascuno dei quali corrisponde una risposta corretta, sì o no. L’oggetto dell’apprendimento è una regola, ossia un elenco di otto risposte, e le regole possibili sono 2⁸ = 256. Il metodo riceve le risposte relative a tre casi e deve prevedere le altre cinque. Il punteggio è calcolato esclusivamente su queste ultime, poiché la riproduzione degli esempi già noti non costituisce una prova di apprendimento.',
@@ -21,14 +22,14 @@ export const testo = [
   'Ogni metodo efficace contiene un’ipotesi di questo genere, quale la vicinanza, oppure l’assunzione che l’identità di un oggetto in una fotografia sia indipendente dalla sua posizione. Il teorema afferma che un’ipotesi è indispensabile, e che un buon risultato è attribuibile in parte al metodo, in parte alla sua affinità con il problema.',
   {titolo: 'Un’interpretazione errata'},
   'Il teorema viene talvolta invocato per sostenere che tutti gli algoritmi si equivalgono. Per un problema determinato, al contrario, alcuni metodi sono superiori ad altri, e la differenza è misurabile. Fra gli specialisti si discute inoltre sulla plausibilità della media uniforme. Uno studio recente sostiene che i dati reali hanno in genere complessità bassa e che le reti neurali tendono spontaneamente verso soluzioni di complessità bassa; la corrispondenza fra le due proprietà spiegherebbe perché uno stesso modello risulti efficace in ambiti tanto lontani.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Agli insegnanti si domanda spesso quale sia la sequenza migliore. La pratica lenta è indicata per la sera o per una giornata di affaticamento, mentre il mattino di un’altra persona ne richiede una diversa.',
   'Il teorema riguarda algoritmi e medie su tutte le regole possibili, e alle sequenze si applica soltanto come immagine. Ne discende comunque un’indicazione metodologica: di fronte a un metodo presentato come universale, è opportuno accertare su quali casi sia stato verificato e quali ipotesi presupponga.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'T. F. Sterkenburg, P. D. Grünwald, The no-free-lunch theorems of supervised learning',
     'https://arxiv.org/pdf/2202.04513',
@@ -41,13 +42,13 @@ export const fonti = [
     'T. Lattimore, M. Hutter, No Free Lunch versus Occam’s Razor in Supervised Learning',
     'https://arxiv.org/pdf/1111.3846',
   ],
-];
+]);
 
 /* ---------- all the worlds ---------- */
 export const METODI = {
   vicino: [
-    'Riproduce l’esempio più vicino',
-    'vicino',
+    tr`Riproduce l’esempio più vicino`,
+    tr`vicino`,
     (es, i) => {
       let m = null;
       for (const [j, v] of es) if (m === null || Math.abs(j - i) < Math.abs(m[0] - i)) m = [j, v];
@@ -55,11 +56,11 @@ export const METODI = {
     },
   ],
   maggioranza: [
-    'Segue la maggioranza degli esempi',
-    'maggioranza',
+    tr`Segue la maggioranza degli esempi`,
+    tr`maggioranza`,
     es => (es.reduce((s, [, v]) => s + (v ? 1 : -1), 0.5) > 0 ? 1 : 0),
   ],
-  contrario: ['Risponde il contrario del più vicino', 'contrario', (es, i) => 1 - METODI.vicino[2](es, i)],
+  contrario: [tr`Risponde il contrario del più vicino`, tr`contrario`, (es, i) => 1 - METODI.vicino[2](es, i)],
 };
 export const REGOLE8 = Array.from({length: 256}, (_, n) => Array.from({length: 8}, (_, i) => (n >> i) & 1));
 export const ordinate = r => r.slice(1).filter((x, i) => x !== r[i]).length <= 1;
@@ -86,12 +87,12 @@ export function esperimento() {
     viewBox: '0 0 260 52',
     class: 'few',
     role: 'img',
-    'aria-label': 'Precisione media di ciascun metodo',
+    'aria-label': tr`Precisione media di ciascun metodo`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': 'Regole considerate'});
+  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Regole considerate`});
   const insieme = () => (tutte ? REGOLE8 : REGOLE8.filter(ordinate));
-  const si = v => (v ? 'sì' : 'no');
+  const si = v => (v ? tr`sì` : tr`no`);
   const mostra = () => {
     const es = visti.map(i => [i, r[i]]);
     const R = insieme();
@@ -102,7 +103,7 @@ export function esperimento() {
         h(
           'tr',
           {},
-          h('th', {scope: 'row'}, 'Regola vera'),
+          h('th', {scope: 'row'}, tr`Regola vera`),
           r.map((v, i) =>
             h(
               'td',
@@ -112,7 +113,7 @@ export function esperimento() {
                 {
                   type: 'button',
                   'aria-pressed': visti.includes(i),
-                  'aria-label': `Caso ${i + 1}, ${si(v)}, ${visti.includes(i) ? 'mostrato' : 'nascosto'}`,
+                  'aria-label': tr`Caso ${i + 1}, ${si(v)}, ${visti.includes(i) ? tr`mostrato` : tr`nascosto`}`,
                   onclick: () => {
                     visti = visti.includes(i) ? visti.filter(j => j !== i) : [...visti, i].sort((a, b) => a - b);
                     if (visti.length > 7) visti = visti.filter(j => j !== i);
@@ -141,8 +142,8 @@ export function esperimento() {
     );
     chi.replaceChildren(
       ...[
-        [true, 'Tutte le 256 regole'],
-        [false, 'Soltanto le 16 regole ordinate'],
+        [true, tr`Tutte le 256 regole`],
+        [false, tr`Soltanto le 16 regole ordinate`],
       ].map(([q, t]) =>
         h(
           'button',
@@ -187,8 +188,8 @@ export function esperimento() {
       }),
     );
     nota.textContent = tutte
-      ? 'Nella media su tutte le regole la precisione dei tre metodi sui casi nuovi è del 50 per cento, quali che siano gli esempi mostrati.'
-      : 'Se la regola cambia risposta al massimo una volta lungo la successione, la vicinanza diviene un indizio attendibile e i metodi si differenziano.';
+      ? tr`Nella media su tutte le regole la precisione dei tre metodi sui casi nuovi è del 50 per cento, quali che siano gli esempi mostrati.`
+      : tr`Se la regola cambia risposta al massimo una volta lungo la successione, la vicinanza diviene un indizio attendibile e i metodi si differenziano.`;
   };
   const altra = () => {
     const R = insieme();
@@ -198,13 +199,13 @@ export function esperimento() {
   mostra();
   return pannello(
     h('div', {}, h('div', {class: 'scroll'}, tab), svg),
-    [chi, tasto('Un’altra regola', altra, true)],
+    [chi, tasto(tr`Un’altra regola`, altra, true)],
     [
       nota,
       h(
         'p',
         {class: 'note'},
-        'Toccando un caso della prima riga lo si mostra ai metodi o lo si nasconde; quelli mostrati sono evidenziati. La tabella si riferisce a una sola regola, mentre le barre rappresentano la media esatta su tutte quelle selezionate, calcolata sui soli casi nascosti.',
+        tr`Toccando un caso della prima riga lo si mostra ai metodi o lo si nasconde; quelli mostrati sono evidenziati. La tabella si riferisce a una sola regola, mentre le barre rappresentano la media esatta su tutte quelle selezionate, calcolata sui soli casi nascosti.`,
       ),
     ],
   );

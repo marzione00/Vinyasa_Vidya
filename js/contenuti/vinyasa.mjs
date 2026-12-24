@@ -4,6 +4,8 @@
 //   A = 1-6, from standing to the downward dog       P = the first four of them
 //   M = up, back, upward dog, downward dog           F = M and the return to standing (6)
 //   G = F without «up» (5)       H = G without «back», after a roll or from the ground (4)
+import {tr, traduci} from '../nucleo/lingua.mjs';
+
 const PEZZI = {
   P: [
     'i urdhva-vrksasana braccia in alto',
@@ -125,7 +127,7 @@ Object.assign(V, {
   'supta-parsvasahita': V['supta-padangusthasana'],
   'tittibhasana-b': V.tittibhasana,
 });
-export const NOTE = {
+export const NOTE = traduci({
   'garbha-pindasana': 'La fonte dichiara 14 vinyāsa e ne numera 15.',
   'upavistha-konasana': 'La fonte dichiara 15 vinyāsa e ne numera 16.',
   'urdhva-upavistha-konasana': 'La fonte dichiara 15 vinyāsa e ne numera 16.',
@@ -133,7 +135,7 @@ export const NOTE = {
   'supta-vajrasana':
     'Nella serie la posizione ha inizio dal loto; la figura rappresenta la forma con inizio dalla seduta sui talloni.',
   vatayanasana: 'Fino alla prima posizione è nel loto la gamba destra, in seguito la sinistra.',
-};
+});
 const aperto = t =>
   t.split(';').flatMap(x => {
     x = x.trim();
@@ -144,7 +146,7 @@ export function movimenti(k) {
   return V[k]
     ? aperto(V[k]).map((r, j) => {
         const [, f, posa, g, t] = /^([ie])(\*?) (\S+) ?(.*)$/.exec(r);
-        return {f, k: g, t, posa: !!posa, n: j + 1};
+        return {f, k: g, t: tr(t), posa: !!posa, n: j + 1};
       })
     : null;
 }

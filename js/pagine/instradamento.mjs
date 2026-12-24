@@ -13,6 +13,7 @@ import {conVinyasa, schedaAsana} from './asana.mjs';
 import {eLezione, lezione} from './lezioni.mjs';
 import {atlante, eLettura, lettura} from './letture.mjs';
 import {paginaIdea} from './idee.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const ANTICHI = new Map([
   ['pratica', 'sequenze'],
@@ -32,10 +33,10 @@ const CON_NOME = {
         const vedi = () => {
           location.hash = '#componi';
         };
-        avviso(`${asana(k).n} aggiunta a «${stato.sequenza().titolo}».`, ['Vedi', vedi]);
+        avviso(tr`${asana(k).n} aggiunta a «${stato.sequenza().titolo}».`, [tr`Vedi`, vedi]);
       },
       componi() {
-        stato.apri(pulita({titolo: `${asana(k).n}, con i vinyāsa`, sezioni: conVinyasa(k, true).sezioni}));
+        stato.apri(pulita({titolo: tr`${asana(k).n}, con i vinyāsa`, sezioni: conVinyasa(k, true).sezioni}));
         location.hash = '#componi';
       },
     });
@@ -80,12 +81,12 @@ async function riceviSequenza(testo) {
   history.replaceState(null, '', '#componi');
   if (!q) {
     mostraVista('home');
-    avviso('Il collegamento non contiene una sequenza leggibile.');
+    avviso(tr`Il collegamento non contiene una sequenza leggibile.`);
     return;
   }
   stato.apri(q);
   mostraVista('componi', {area: 'sequenza'});
-  avviso('Sequenza ricevuta e aggiunta a quelle conservate.');
+  avviso(tr`Sequenza ricevuta e aggiunta a quelle conservate.`);
 }
 
 export async function vaiAllIndirizzo() {

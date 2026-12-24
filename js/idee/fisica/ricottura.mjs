@@ -2,8 +2,9 @@
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Si immagini un escursionista che, immerso nella nebbia, debba raggiungere il punto più basso di una regione montuosa disponendo di una sola informazione, la pendenza del terreno sotto i piedi. Scendendo a ogni passo perverrà certamente al fondo di una valle, dal quale ogni direzione è in salita, ma non avrà modo di sapere se ne esista altrove una più profonda. Per accertarlo dovrebbe accettare di risalire.',
   'Una situazione analoga si presenta nella lavorazione dei metalli. Un pezzo raffreddato rapidamente risulta duro e fragile, poiché gli atomi si sono arrestati in una disposizione accettabile ma lontana dalla migliore. Mediante un nuovo riscaldamento, seguito da un raffreddamento lento, si concede loro il tempo di raggiungerne una più stabile; l’operazione prende il nome di ricottura. Nel 1983 Kirkpatrick, Gelatt e Vecchi, nei laboratori dell’IBM, ne ricavarono un algoritmo per i problemi in cui si cerca l’ottimo fra un numero enorme di possibilità, quale la disposizione dei circuiti in un calcolatore.',
   {titolo: 'La regola'},
@@ -31,14 +32,14 @@ export const testo = [
   },
   {titolo: 'Il tempo necessario'},
   'La condizione finale è assai restrittiva. Un teorema di Hajek stabilisce la lentezza necessaria perché la probabilità di successo tenda a uno: la temperatura deve decrescere come l’inverso del logaritmo del numero di passi, cosicché per dimezzarla occorre elevare al quadrato il numero dei passi già compiuti. Un raffreddamento simile è impraticabile, e nelle applicazioni se ne adotta uno più rapido, rinunciando alla garanzia. Il comando «Ripeti 200 volte» ne mostra la conseguenza: all’aumentare della durata cresce la frequenza dei successi, che non raggiunge tuttavia la certezza.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La prima serie procede dalle posizioni in piedi a quelle sedute e infine al riposo, con risalite in corrispondenza dei saluti, degli archi e delle inversioni. Il profilo richiama quello di un metallo sottoposto a ricottura, e l’analogia ne facilita la memorizzazione.',
   'Nell’algoritmo, tuttavia, le risalite sono casuali e servono ad abbandonare una valle secondaria, mentre quelle della serie occupano un posto stabilito da chi l’ha composta.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'S. Kirkpatrick, C. D. Gelatt, M. P. Vecchi, Optimization by Simulated Annealing, Science, 1983',
     'https://pubmed.ncbi.nlm.nih.gov/17813860/',
@@ -51,7 +52,7 @@ export const fonti = [
     'D. Bertsimas, J. Tsitsiklis, Simulated Annealing, con il teorema di Hajek',
     'https://www.nap.edu/read/2026/chapter/3',
   ],
-];
+]);
 
 /* ---------- a valley in the fog ---------- */
 const PUNTI = 240;
@@ -87,7 +88,7 @@ export function esperimento() {
     viewBox: '0 0 260 112',
     class: 'few',
     role: 'img',
-    'aria-label': 'Un paesaggio con tre valli e una pallina',
+    'aria-label': tr`Un paesaggio con tre valli e una pallina`,
   });
   const X = i => 8 + (i / (PUNTI - 1)) * 244;
   const basso = Math.min(...TERRA);
@@ -98,7 +99,7 @@ export function esperimento() {
   const nota = h(
     'p',
     {class: 'reading-line', role: 'status'},
-    'La pallina parte dalla valle di sinistra; la più profonda si trova a destra.',
+    tr`La pallina parte dalla valle di sinistra; la più profonda si trova a destra.`,
   );
   let ferma = null;
   let x = 40;
@@ -106,21 +107,21 @@ export function esperimento() {
   svg.append(
     el('path', {d: `${d}L252 110L8 110Z`, fill: 'var(--campo)', 'fill-opacity': 0.1}),
     el('path', {d, fill: 'none', stroke: 'var(--campo)', 'stroke-width': 1.2, 'stroke-linejoin': 'round'}),
-    scritta(X(FONDO), 107, 'minimo assoluto'),
+    scritta(X(FONDO), 107, tr`minimo assoluto`),
     caldo,
-    scritta(8, 11, 'temperatura', {'text-anchor': 'start', 'font-size': 3.6}),
+    scritta(8, 11, tr`temperatura`, {'text-anchor': 'start', 'font-size': 3.6}),
     palla,
   );
   const posa = () => {
     palla.setAttribute('cx', X(x));
     palla.setAttribute('cy', Y(x) - 3.4);
   };
-  const passi = cursore('Durata del raffreddamento', {
+  const passi = cursore(tr`Durata del raffreddamento`, {
     min: 200,
     max: 8000,
     passo: 200,
     v: 4000,
-    mostra: v => `${inCifre(v)} passi`,
+    mostra: v => tr`${inCifre(v)} passi`,
     cambia: () => {},
   });
   const via = freddo => {
@@ -136,14 +137,14 @@ export function esperimento() {
     const fine = () => {
       nota.textContent =
         Math.abs(x - FONDO) <= 9
-          ? 'La pallina ha raggiunto la valle più profonda.'
+          ? tr`La pallina ha raggiunto la valle più profonda.`
           : freddo
-            ? 'Accettando le sole discese, la pallina si arresta nella prima valle che incontra.'
-            : 'In questa esecuzione il raffreddamento ha arrestato la pallina in una valle secondaria. Con una durata maggiore l’esito diviene meno frequente.';
+            ? tr`Accettando le sole discese, la pallina si arresta nella prima valle che incontra.`
+            : tr`In questa esecuzione il raffreddamento ha arrestato la pallina in una valle secondaria. Con una durata maggiore l’esito diviene meno frequente.`;
     };
     nota.textContent = freddo
-      ? 'La pallina accetta soltanto le discese.'
-      : 'La pallina accetta anche alcune risalite, con frequenza decrescente.';
+      ? tr`La pallina accetta soltanto le discese.`
+      : tr`La pallina accetta anche alcune risalite, con frequenza decrescente.`;
     if (quieto()) {
       avanza(N);
       return fine();
@@ -166,7 +167,7 @@ export function esperimento() {
     };
     const a = conta(true);
     const b = conta(false);
-    nota.textContent = `Su 200 partenze casuali il minimo assoluto è raggiunto ${a} volte dalla sola discesa e ${b} volte dalla ricottura di ${inCifre(N)} passi.`;
+    nota.textContent = tr`Su 200 partenze casuali il minimo assoluto è raggiunto ${a} volte dalla sola discesa e ${b} volte dalla ricottura di ${inCifre(N)} passi.`;
   };
   x = 12;
   posa();
@@ -174,9 +175,9 @@ export function esperimento() {
     svg,
     [
       passi.host,
-      tasto('Ricottura', () => via(false), true),
-      tasto('Sola discesa', () => via(true)),
-      tasto('Ripeti 200 volte', prova),
+      tasto(tr`Ricottura`, () => via(false), true),
+      tasto(tr`Sola discesa`, () => via(true)),
+      tasto(tr`Ripeti 200 volte`, prova),
     ],
     nota,
   );

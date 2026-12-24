@@ -2,8 +2,9 @@
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Il rallentamento degli orologi in moto, che della relatività ristretta costituisce il risultato più noto, si dimostra in poche righe con il solo teorema di Pitagora, purché si accolga un fatto accertato dagli esperimenti: la velocità della luce risulta identica per ogni osservatore, tanto per chi le muove incontro quanto per chi è in quiete, e vale circa trecentomila chilometri al secondo. Nel 1905 Einstein ne fece uno dei due fondamenti della teoria, insieme al principio secondo cui le leggi della fisica hanno la stessa forma per tutti gli osservatori in moto uniforme.',
   {titolo: 'L’orologio'},
   'Si dispongano due specchi paralleli, l’uno sopra l’altro, a distanza L, fra i quali si rifletta di continuo un lampo di luce, e si convenga che l’orologio batta un colpo a ogni riflessione. Per un osservatore solidale con l’apparecchio, fra due colpi successivi trascorre un tempo T₀, durante il quale la luce percorre la distanza cT₀ = L.',
@@ -23,14 +24,14 @@ export const testo = [
   {titolo: 'Muoni e satelliti'},
   'I raggi cosmici producono nell’alta atmosfera particelle dette muoni, la cui vita media è di 2,2 milionesimi di secondo. In un tempo simile la luce percorre 660 metri, e i muoni dovrebbero pertanto estinguersi molto prima di raggiungere il suolo. Alla velocità con cui viaggiano, pari al 99,5 per cento di quella della luce, il fattore di rallentamento vale 10, il che spiega l’abbondanza con cui vengono rivelati a terra.',
   'Gli orologi dei satelliti GPS, che si muovono a quattordicimila chilometri l’ora, accumulano per effetto della velocità un ritardo di 7 milionesimi di secondo al giorno; per effetto della gravità, più debole alla loro quota, guadagnano invece 45 milionesimi, come prevede la relatività generale. La differenza, pari a 38 milionesimi, viene corretta, poiché trascurandola l’errore di posizione raggiungerebbe in un solo giorno l’ordine dei chilometri.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Nella pratica il tempo si misura in respiri. Anche il respiro costituisce dunque un orologio, il cui ritmo rallenta al diminuire dell’attività del corpo.',
   'Un rallentamento di questo tipo ha origine fisiologica, e qualunque orologio esterno consente di misurarlo. Quello relativistico concerne invece il tempo stesso e, alle velocità ordinarie, è impercettibile: per un’ora di volo su un aereo di linea ammonta a circa un miliardesimo di secondo.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Voce «Experimental testing of time dilation», Wikipedia',
     'https://www.wikiwand.com/en/articles/Experimental_testing_of_time_dilation',
@@ -40,7 +41,7 @@ export const fonti = [
     'https://sydney.edu.au/science/news-and-events/2023/08/11/dr-karl-super-accurate-clocks.html',
   ],
   ['Voce «Hafele–Keating experiment», Wikipedia', 'https://en.wikipedia.com/wiki/Hafele-Keating_experiment'],
-];
+]);
 
 /* ---------- a clock made of light ---------- */
 export const fattore = b => 1 / Math.sqrt(1 - b * b);
@@ -49,7 +50,7 @@ export function esperimento() {
     viewBox: '0 0 260 104',
     class: 'few',
     role: 'img',
-    'aria-label': 'Un orologio di luce fermo e uno in moto',
+    'aria-label': tr`Un orologio di luce fermo e uno in moto`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const SU = 22;
@@ -86,8 +87,8 @@ export function esperimento() {
       pts.push([x, onda(fine)]);
     }
     svg.replaceChildren(
-      scritta(26, 10, 'fermo'),
-      scritta(GX + LARGO / 2 - 6, 10, 'in moto, visto dalla banchina'),
+      scritta(26, 10, tr`fermo`),
+      scritta(GX + LARGO / 2 - 6, 10, tr`in moto, visto dalla banchina`),
       el('line', {x1: 52, x2: 52, y1: 4, y2: 98, stroke: 'var(--line-2)', 'stroke-width': 0.5}),
       ...specchi(26, 'var(--gold)'),
       el('circle', {cx: 26, cy: onda(u), r: 2.8, fill: 'var(--bright)'}),
@@ -102,20 +103,20 @@ export function esperimento() {
         : '',
       ...specchi(x, 'var(--campo)'),
       el('circle', {cx: x, cy: onda(w), r: 2.8, fill: 'var(--bright)'}),
-      scritta(26, 90, `${inCifre(Math.floor(u))} ${Math.floor(u) === 1 ? 'colpo' : 'colpi'}`, {
+      scritta(26, 90, `${inCifre(Math.floor(u))} ${Math.floor(u) === 1 ? tr`colpo` : tr`colpi`}`, {
         'font-size': 5,
         fill: 'var(--gold)',
       }),
-      scritta(GX + LARGO / 2 - 6, 90, `${inCifre(Math.floor(w))} ${Math.floor(w) === 1 ? 'colpo' : 'colpi'}`, {
+      scritta(GX + LARGO / 2 - 6, 90, `${inCifre(Math.floor(w))} ${Math.floor(w) === 1 ? tr`colpo` : tr`colpi`}`, {
         'font-size': 5,
         fill: 'var(--campo)',
       }),
     );
     nota.textContent = b
-      ? `A una velocità pari ${conArticolo('al', b * 100)} per cento di quella della luce, fra due colpi dell’orologio in moto quello in quiete ne batte ${inCifre(g, 2)}. A un’ora di viaggio corrispondono, sulla banchina, ${inCifre(Math.floor(g))} ${Math.floor(g) === 1 ? 'ora' : 'ore'} e ${inCifre(Math.floor((g % 1) * 60))} minuti.`
-      : 'I due orologi sono in quiete l’uno rispetto all’altro e battono all’unisono.';
+      ? tr`A una velocità pari ${conArticolo('al', b * 100)} per cento di quella della luce, fra due colpi dell’orologio in moto quello in quiete ne batte ${inCifre(g, 2)}. A un’ora di viaggio corrispondono, sulla banchina, ${inCifre(Math.floor(g))} ${Math.floor(g) === 1 ? tr`ora` : tr`ore`} e ${inCifre(Math.floor((g % 1) * 60))} minuti.`
+      : tr`I due orologi sono in quiete l’uno rispetto all’altro e battono all’unisono.`;
   };
-  const V = cursore('Velocità, rispetto alla luce', {
+  const V = cursore(tr`Velocità, rispetto alla luce`, {
     min: 0,
     max: 0.95,
     passo: 0.01,
@@ -127,12 +128,12 @@ export function esperimento() {
     },
   });
   const B = tasto(
-    'Avvia',
+    tr`Avvia`,
     () => {
       if (vivo) {
         ferma?.();
         vivo = false;
-        B.textContent = 'Avvia';
+        B.textContent = tr`Avvia`;
         return;
       }
       t = 0;
@@ -141,7 +142,7 @@ export function esperimento() {
         return mostra();
       }
       vivo = true;
-      B.textContent = 'Ferma';
+      B.textContent = tr`Ferma`;
       ferma = anima(svg, d => {
         t += d * 1.4;
         mostra();
@@ -160,7 +161,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'I due lampi viaggiano alla stessa velocità, ma quello dell’orologio in moto percorre la linea tratteggiata, che è più lunga. Nel disegno è trascurata la contrazione degli oggetti nella direzione del moto, anch’essa prevista dalla teoria.',
+        tr`I due lampi viaggiano alla stessa velocità, ma quello dell’orologio in moto percorre la linea tratteggiata, che è più lunga. Nel disegno è trascurata la contrazione degli oggetti nella direzione del moto, anch’essa prevista dalla teoria.`,
       ),
     ],
   );

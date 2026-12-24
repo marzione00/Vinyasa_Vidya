@@ -3,8 +3,9 @@ import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {esponenti} from '../../interfaccia/testo.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Nel 1867 James Clerk Maxwell immaginò un essere minuscolo, posto a guardia di uno sportello fra due camere piene d’aria, il quale consentisse il passaggio verso destra alle sole molecole veloci e verso sinistra alle sole lente. Dopo un certo tempo una camera risulterebbe calda e l’altra fredda, e la differenza di temperatura sarebbe sufficiente ad azionare un motore senza che alcun lavoro sia stato compiuto, in contrasto con il secondo principio della termodinamica. L’individuazione dell’errore richiese più di un secolo.',
   {titolo: 'Il motore di Szilard'},
   'Leo Szilard ricondusse la questione ai termini essenziali. Un recipiente contiene una sola molecola ed è a contatto con un ambiente a temperatura T. Il diavoletto inserisce una parete a metà, osserva in quale parte si trovi la molecola e colloca un pistone nella parte vuota. Gli urti della molecola sospingono il pistone fino all’estremità del recipiente, sollevando un peso; a ogni urto la molecola cede una piccola quantità di energia, che l’ambiente le restituisce sotto forma di calore. Al termine il recipiente si trova nello stato iniziale e il ciclo può ricominciare.',
@@ -25,14 +26,14 @@ export const testo = [
   {titolo: 'La verifica sperimentale'},
   'Nel 2012 un gruppo di ricerca di Lione utilizzò come memoria una particella microscopica sospesa in un liquido e confinata in una di due buche di potenziale create dalla luce. Riportando la particella sempre nella stessa buca e misurando il calore ceduto, gli autori osservarono che, al crescere della durata della cancellazione, esso tende a kT · ln 2.',
   'I calcolatori in commercio dissipano per ogni operazione una quantità di energia molto superiore. Il limite riguarda inoltre le sole operazioni che comportano una perdita di informazione; un calcolo interamente reversibile ne sarebbe, in teoria, esente.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La chiusura termina in Śavāsana, alla quale si attribuisce talvolta la funzione di svuotare la mente. Qualora l’espressione fosse intesa alla lettera, il limite di Landauer assegnerebbe all’operazione un costo minimo.',
   'Il calcolo mostra quanto l’osservazione sia priva di conseguenze. Alla temperatura corporea la cancellazione di un miliardo di miliardi di bit richiede almeno 3 millesimi di joule, mentre un corpo a riposo ne consuma circa ottanta al secondo. Non è noto, del resto, come esprimere in bit il contenuto della memoria umana.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'A. Bérut e altri, Experimental verification of Landauer’s principle, Nature, 2012',
     'https://pubmed.ncbi.nlm.nih.gov/22398556/',
@@ -45,7 +46,7 @@ export const fonti = [
     'Y. Jun, M. Gavrilov, J. Bechhoefer, High-precision test of Landauer’s principle in a feedback trap',
     'https://arxiv.org/pdf/1408.5089',
   ],
-];
+]);
 
 /* ---------- the engine with one molecule ---------- */
 export const bitLavoro = T => 1.380649e-23 * T * Math.LN2;
@@ -55,7 +56,7 @@ export function esperimento() {
     viewBox: '0 0 260 104',
     class: 'few',
     role: 'img',
-    'aria-label': 'Un recipiente con una molecola, la memoria del diavoletto e il conto del lavoro',
+    'aria-label': tr`Un recipiente con una molecola, la memoria del diavoletto e il conto del lavoro`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   let memoria;
@@ -78,8 +79,8 @@ export function esperimento() {
       el('rect', {x: X0, y: 16, width: W, height: 36, fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1}),
       fase === 'spinge' ? el('rect', {x: pist - 1.5, y: 16, width: 3, height: 36, fill: 'var(--gold)'}) : '',
       el('circle', {cx: mol, cy: 34, r: 3.4, fill: 'var(--campo)'}),
-      scritta(X0 + W / 2, 11, fase === 'spinge' ? 'la molecola spinge il pistone' : 'una molecola'),
-      scritta(X0 + W / 2, 66, 'memoria del diavoletto'),
+      scritta(X0 + W / 2, 11, fase === 'spinge' ? tr`la molecola spinge il pistone` : tr`una molecola`),
+      scritta(X0 + W / 2, 66, tr`memoria del diavoletto`),
       ...Array.from({length: POSTI}, (_, i) => [
         el('rect', {
           x: X0 + i * 13,
@@ -97,9 +98,9 @@ export function esperimento() {
       ]).flat(),
       el('line', {x1: 140, x2: 254, y1: 88, y2: 88, stroke: 'var(--line-2)', 'stroke-width': 0.5}),
       ...[
-        ['ricavato', avuto, 'var(--campo)'],
-        ['speso', speso, 'var(--red)'],
-        ['netto', avuto - speso, 'var(--gold)'],
+        [tr`ricavato`, avuto, 'var(--campo)'],
+        [tr`speso`, speso, 'var(--red)'],
+        [tr`netto`, avuto - speso, 'var(--gold)'],
       ].flatMap(([t, q, c], i) => {
         const alt = Math.min(q, POSTI);
         return [
@@ -108,14 +109,14 @@ export function esperimento() {
           scritta(159 + i * 38, Y(alt) - 3, zl(q * J), {fill: 'var(--bright)'}),
         ];
       }),
-      scritta(197, 11, 'lavoro, in 10⁻²¹ joule'),
+      scritta(197, 11, tr`lavoro, in 10⁻²¹ joule`),
     );
     nota.textContent =
       memoria.length === POSTI
-        ? 'La memoria è piena e non consente ulteriori annotazioni. Per proseguire occorre cancellarla.'
+        ? tr`La memoria è piena e non consente ulteriori annotazioni. Per proseguire occorre cancellarla.`
         : avuto && avuto === speso
-          ? 'La memoria è vuota come all’inizio. Il lavoro ricavato e quello richiesto dalla cancellazione si equivalgono.'
-          : `A ${inCifre(T.v)} kelvin ogni bit vale almeno ${zl(J)} · 10⁻²¹ joule. ${avuto ? `Cicli compiuti ${inCifre(avuto)}, bit ancora in memoria ${memoria.length}.` : 'La memoria è vuota.'}`;
+          ? tr`La memoria è vuota come all’inizio. Il lavoro ricavato e quello richiesto dalla cancellazione si equivalgono.`
+          : tr`A ${inCifre(T.v)} kelvin ogni bit vale almeno ${zl(J)} · 10⁻²¹ joule. ${avuto ? tr`Cicli compiuti ${inCifre(avuto)}, bit ancora in memoria ${memoria.length}.` : tr`La memoria è vuota.`}`;
     nota.replaceChildren(...esponenti(nota.textContent));
   };
   const ciclo = () => {
@@ -154,17 +155,17 @@ export function esperimento() {
     fase = 'libera';
     mostra();
   };
-  const T = cursore('Temperatura', {min: 3, max: 600, v: 300, mostra: x => `${inCifre(x)} K`, cambia: () => nuovo()});
+  const T = cursore(tr`Temperatura`, {min: 3, max: 600, v: 300, mostra: x => `${inCifre(x)} K`, cambia: () => nuovo()});
   nuovo();
   return pannello(
     svg,
-    [T.host, tasto('Un ciclo', ciclo, true), tasto('Cancella la memoria', cancella), tasto('Ricomincia', nuovo)],
+    [T.host, tasto(tr`Un ciclo`, ciclo, true), tasto(tr`Cancella la memoria`, cancella), tasto(tr`Ricomincia`, nuovo)],
     [
       nota,
       h(
         'p',
         {class: 'note'},
-        'Il calcolo suppone che ogni operazione avvenga in condizioni ideali, ossia con estrema lentezza. Una macchina reale produce un lavoro minore e ne richiede uno maggiore. Nella memoria 0 indica la sinistra, 1 la destra.',
+        tr`Il calcolo suppone che ogni operazione avvenga in condizioni ideali, ossia con estrema lentezza. Una macchina reale produce un lavoro minore e ne richiede uno maggiore. Nella memoria 0 indica la sinistra, 1 la destra.`,
       ),
     ],
   );

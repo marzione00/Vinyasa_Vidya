@@ -1,16 +1,17 @@
 // Which page is shown. The style sheet reads data-vista on the body and hides the others.
 import {NOME} from '../nucleo/config.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const TITOLI = {
-  home: `${NOME} · Comporre sequenze di āsana`,
-  componi: `Componi · ${NOME}`,
-  repertorio: `Repertorio · ${NOME}`,
-  sequenze: `Pratica · ${NOME}`,
-  lezioni: `Studia · ${NOME}`,
-  testi: `Testi e fonti · ${NOME}`,
-  letture: `Letture · ${NOME}`,
-  idee: `Dimostrazioni e algoritmi · ${NOME}`,
-  crediti: `Licenza e crediti · ${NOME}`,
+  home: tr`${NOME} · Comporre sequenze di āsana`,
+  componi: tr`Componi · ${NOME}`,
+  repertorio: tr`Repertorio · ${NOME}`,
+  sequenze: tr`Pratica · ${NOME}`,
+  lezioni: tr`Studia · ${NOME}`,
+  testi: tr`Testi e fonti · ${NOME}`,
+  letture: tr`Letture · ${NOME}`,
+  idee: tr`Dimostrazioni e algoritmi · ${NOME}`,
+  crediti: tr`Licenza e crediti · ${NOME}`,
 };
 const ascoltatori = [];
 export const alCambioVista = f => ascoltatori.push(f);

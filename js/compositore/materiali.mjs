@@ -12,6 +12,7 @@ import {durata, totale} from '../nucleo/tempi.mjs';
 import {parole} from '../nucleo/testo.mjs';
 import {inLink, daFile, nomeFile, scarica} from '../nucleo/scambio.mjs';
 import {BLOCCHI, GRUPPI, chiavi, misura, sequenzaDa} from '../contenuti/blocchi.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const MASSIMO_INDIRIZZO = 16_000; // longer addresses are cut by some programs
 
@@ -34,20 +35,20 @@ function disegnaElenco() {
       famiglia = a.f;
       out.push(h('li', {class: 'title'}, FAMIGLIE[a.f]));
     }
-    const t = tessera(a.k, {'data-k': a.k, 'aria-label': `Aggiungi ${a.n}`});
+    const t = tessera(a.k, {'data-k': a.k, 'aria-label': tr`Aggiungi ${a.n}`});
     t.append(h('small', {}, a.i));
     out.push(h('li', {}, t));
   }
-  if (!out.length) out.push(h('li', {class: 'title'}, 'Nessuna āsana con questo nome'));
+  if (!out.length) out.push(h('li', {class: 'title'}, tr`Nessuna āsana con questo nome`));
   $('elenco').replaceChildren(...out);
 }
 function avviaElenco(vaiArea) {
   const voci = (tipo, x) => Object.entries(x).map(([k, t]) => h('option', {value: tipo + k}, t));
   $('famiglia').replaceChildren(
-    h('option', {value: ''}, 'Tutte le famiglie'),
+    h('option', {value: ''}, tr`Tutte le famiglie`),
     ...voci('', FAMIGLIE),
-    h('optgroup', {label: 'Livello'}, voci('l', LIVELLI)),
-    h('optgroup', {label: 'Serie'}, voci('s', SERIE)),
+    h('optgroup', {label: tr`Livello`}, voci('l', LIVELLI)),
+    h('optgroup', {label: tr`Serie`}, voci('s', SERIE)),
   );
   $('cerca').oninput = disegnaElenco;
   $('famiglia').onchange = disegnaElenco;
@@ -55,7 +56,7 @@ function avviaElenco(vaiArea) {
     const t = e.target.closest('.tile');
     if (!t) return;
     azioni.aggiungi(t.dataset.k);
-    if (schermoStretto()) avviso(`${asana(t.dataset.k).n} aggiunta.`, ['Vedi', () => vaiArea('sequenza')]);
+    if (schermoStretto()) avviso(tr`${asana(t.dataset.k).n} aggiunta.`, [tr`Vedi`, () => vaiArea('sequenza')]);
   };
   disegnaElenco();
 }
@@ -65,7 +66,7 @@ function disegnaBlocchi(vaiArea) {
   const aggiungi = b => {
     azioni.accoda(sequenzaDa(b).sezioni);
     vaiArea('sequenza');
-    avviso(`«${b.titolo}» aggiunto in fondo.`, ['Annulla', stato.annulla]);
+    avviso(tr`«${b.titolo}» aggiunto in fondo.`, [tr`Annulla`, stato.annulla]);
     inFondo();
   };
   const carta = b =>
@@ -76,7 +77,7 @@ function disegnaBlocchi(vaiArea) {
       h('p', {}, b.testo),
       fregio(chiavi(b), 14),
       h('p', {class: 'k'}, misura(b)),
-      h('div', {class: 'tools'}, h('button', {type: 'button', onclick: () => aggiungi(b)}, 'Aggiungi in fondo')),
+      h('div', {class: 'tools'}, h('button', {type: 'button', onclick: () => aggiungi(b)}, tr`Aggiungi in fondo`)),
     );
   $('blocchi').replaceChildren(
     ...GRUPPI.flatMap((g, i) => [h('li', {class: 'title'}, g), ...BLOCCHI.filter(b => b.gruppo === i).map(carta)]),
@@ -87,11 +88,11 @@ function disegnaBlocchi(vaiArea) {
 export function disegnaArchivio() {
   const duplica = q => {
     const copia = structuredClone(q);
-    copia.titolo = `${copia.titolo.slice(0, 110)} (copia)`;
+    copia.titolo = tr`${copia.titolo.slice(0, 110)} (copia)`;
     stato.apri(copia);
     stato.ridisegna();
   };
-  const elimina = (x, titolo) => avviso(`«${titolo}» eliminata.`, ['Annulla', stato.elimina(x)]);
+  const elimina = (x, titolo) => avviso(`«${titolo}» eliminata.`, [tr`Annulla`, stato.elimina(x)]);
   const tasto = (nome, fai) => h('button', {type: 'button', onclick: fai}, nome);
   $('mie').replaceChildren(
     ...stato.elenco().map(([x, {q}]) =>
@@ -99,13 +100,13 @@ export function disegnaArchivio() {
         'li',
         {'aria-current': x === stato.aperta()},
         h('strong', {}, q.titolo),
-        h('p', {class: 'k'}, `${quante(q)} āsana · ${durata(totale(q))}`),
+        h('p', {class: 'k'}, tr`${quante(q)} āsana · ${durata(totale(q))}`),
         h(
           'div',
           {class: 'tools'},
-          x === stato.aperta() ? null : tasto('Apri', () => stato.passaA(x)),
-          tasto('Duplica', () => duplica(q)),
-          tasto('Elimina', () => elimina(x, q.titolo)),
+          x === stato.aperta() ? null : tasto(tr`Apri`, () => stato.passaA(x)),
+          tasto(tr`Duplica`, () => duplica(q)),
+          tasto(tr`Elimina`, () => elimina(x, q.titolo)),
         ),
       ),
     ),
@@ -117,17 +118,17 @@ async function apriFile(e) {
   if (!file) return;
   const q = await daFile(file);
   if (!q) {
-    avviso('Il file non contiene una sequenza creata con questo sito.');
+    avviso(tr`Il file non contiene una sequenza creata con questo sito.`);
     return;
   }
   stato.apri(q);
   stato.ridisegna();
-  avviso('Sequenza aperta.');
+  avviso(tr`Sequenza aperta.`);
 }
 async function creaLink() {
   const indirizzo = await inLink(stato.sequenza());
   if (indirizzo.length > MASSIMO_INDIRIZZO) {
-    avviso('La sequenza è troppo lunga per un collegamento: è possibile scaricarne il file.');
+    avviso(tr`La sequenza è troppo lunga per un collegamento: è possibile scaricarne il file.`);
     return;
   }
   $('link-testo').value = indirizzo;
@@ -135,9 +136,9 @@ async function creaLink() {
   $('link-testo').select();
   try {
     await navigator.clipboard.writeText(indirizzo);
-    avviso('Collegamento copiato.');
+    avviso(tr`Collegamento copiato.`);
   } catch {
-    avviso('Copia il collegamento dal riquadro.');
+    avviso(tr`Copia il collegamento dal riquadro.`);
   }
 }
 function avviaFile(vaiArea) {
@@ -155,7 +156,7 @@ function avviaFile(vaiArea) {
   $('file').onchange = apriFile;
   $('link').onclick = creaLink;
   $('cancella').onclick = () =>
-    avviso('Tutte le sequenze sono state cancellate da questo browser.', ['Annulla', stato.eliminaTutte()]);
+    avviso(tr`Tutte le sequenze sono state cancellate da questo browser.`, [tr`Annulla`, stato.eliminaTutte()]);
 }
 
 export function avviaMateriali({vaiArea}) {

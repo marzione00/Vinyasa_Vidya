@@ -4,6 +4,7 @@ import {figura} from '../../interfaccia/figure.mjs';
 import {arrotonda} from '../../nucleo/testo.mjs';
 import {TONO, testo, scena, voci} from './comune.mjs';
 import * as L from '../calcolo.mjs';
+import {tr} from '../../nucleo/lingua.mjs';
 
 export function energia(q, {scala = 3.6, ciclo} = {}) {
   const v = voci(q);
@@ -18,15 +19,15 @@ export function energia(q, {scala = 3.6, ciclo} = {}) {
     W + 26,
     alto,
     scala,
-    `Energia potenziale lungo la sequenza, da ${arrotonda(L.joule(m.min))} a ${arrotonda(L.joule(m.max))} joule`,
+    tr`Energia potenziale lungo la sequenza, da ${arrotonda(L.joule(m.min))} a ${arrotonda(L.joule(m.max))} joule`,
   );
   const luce = el('rect', {class: 'here', y: 1, height: alto - 2, width: 0, x: 0});
   const segno = el('circle', {class: 'mark f', r: 1.2, cx: -9, cy: 0});
   svg.append(luce);
   for (const [q, t] of [
-    [57, 'in piedi'],
-    [20, 'seduti'],
-    [6.4, 'distesi'],
+    [57, tr`in piedi`],
+    [20, tr`seduti`],
+    [6.4, tr`distesi`],
   ]) {
     svg.append(
       el('line', {
@@ -109,7 +110,7 @@ export function energia(q, {scala = 3.6, ciclo} = {}) {
     testo(
       1,
       base + 25.4,
-      'curvatura della schiena: sopra estensione, sotto flessione',
+      tr`curvatura della schiena: sopra estensione, sotto flessione`,
       1.9,
       'var(--muted)',
       'start',
@@ -134,25 +135,29 @@ export function energia(q, {scala = 3.6, ciclo} = {}) {
       segno.setAttribute('cy', y(quota(x)));
     },
     dati: [
-      ['Escursione', `${arrotonda(L.joule(m.max - m.min))} J`, `${arrotonda(m.max - m.min)} per cento della statura`],
       [
-        'Lavoro contro la gravità',
-        `${arrotonda(L.joule(m.su))} J`,
-        'somma delle risalite fra una posizione e la successiva, ripetizioni comprese',
+        tr`Escursione`,
+        `${arrotonda(L.joule(m.max - m.min))} J`,
+        tr`${arrotonda(m.max - m.min)} per cento della statura`,
       ],
       [
-        'Curvatura media',
+        tr`Lavoro contro la gravità`,
+        `${arrotonda(L.joule(m.su))} J`,
+        tr`somma delle risalite fra una posizione e la successiva, ripetizioni comprese`,
+      ],
+      [
+        tr`Curvatura media`,
         `${m.curva >= 0.5 ? '+' : m.curva <= -0.5 ? '−' : ''}${arrotonda(Math.abs(m.curva))}°`,
         m.curva > 5
-          ? 'prevale l’estensione'
+          ? tr`prevale l’estensione`
           : m.curva < -5
-            ? 'prevale la flessione'
-            : 'estensione e flessione si equivalgono',
+            ? tr`prevale la flessione`
+            : tr`estensione e flessione si equivalgono`,
       ],
       [
-        'Torsione netta',
+        tr`Torsione netta`,
         `${arrotonda(Math.abs(m.giro))}°`,
-        m.giro ? 'un lato prevale sull’altro' : 'destra e sinistra si equivalgono',
+        m.giro ? tr`un lato prevale sull’altro` : tr`destra e sinistra si equivalgono`,
       ],
     ],
   };
@@ -182,16 +187,16 @@ export function orbita(ciclo, lato = 300) {
     width: lato,
     height: lato,
     role: 'img',
-    'aria-label': 'Orbita del saluto al sole nello spazio delle fasi',
+    'aria-label': tr`Orbita del saluto al sole nello spazio delle fasi`,
   });
   let d = '';
   for (let i = 0; i < N; i++) d += `${d ? 'L' : 'M'}${X(M[i]).toFixed(2)} ${Y(lis[i]).toFixed(2)}`;
   const p = el('circle', {r: 1.7, class: 'mark f', cx: X(M[0]), cy: Y(lis[0])});
   svg.append(
     el('line', {x1: 6, x2: 96, y1: 50, y2: 50, stroke: 'var(--line-2)', 'stroke-width': 0.3}),
-    testo(99, 47.5, 'altezza', 3.2, 'var(--muted)', 'end', 'Vidya Mono'),
-    testo(8, 6, 'velocità verso l’alto', 3.2, 'var(--muted)', 'start', 'Vidya Mono'),
-    testo(8, 97, 'velocità verso il basso', 3.2, 'var(--muted)', 'start', 'Vidya Mono'),
+    testo(99, 47.5, tr`altezza`, 3.2, 'var(--muted)', 'end', 'Vidya Mono'),
+    testo(8, 6, tr`velocità verso l’alto`, 3.2, 'var(--muted)', 'start', 'Vidya Mono'),
+    testo(8, 97, tr`velocità verso il basso`, 3.2, 'var(--muted)', 'start', 'Vidya Mono'),
     el('path', {
       d: `${d}Z`,
       fill: TONO.fisica,

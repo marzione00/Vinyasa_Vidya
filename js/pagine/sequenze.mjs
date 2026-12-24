@@ -11,6 +11,7 @@ import {CORRISPONDENZE} from '../contenuti/corrispondenze.mjs';
 import {TAPPE} from '../contenuti/percorso.mjs';
 import {apriBlocco} from '../compositore/compositore.mjs';
 import {offerta} from './offerta.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const secondi = b => totale(comeSequenza(b.sezioni));
 
@@ -35,21 +36,21 @@ function mostraTappa(i) {
       ),
     ),
   );
-  let titolo = `Elementi aggiunti: ${nuove.length} āsana`;
-  if (i === 0) titolo = `${nuove.length} āsana`;
-  else if (!nuove.length) titolo = 'Nessuna āsana nuova';
+  let titolo = tr`Elementi aggiunti: ${nuove.length} āsana`;
+  if (i === 0) titolo = tr`${nuove.length} āsana`;
+  else if (!nuove.length) titolo = tr`Nessuna āsana nuova`;
   const segna = e => {
     ricorda('tappa', e.target.checked ? i + 1 : i);
     mostraTappa(i);
   };
   $('tappa').replaceChildren(
     offerta(p, [h('h3', {}, p.titolo), h('p', {}, p.testo)]),
-    scorri(q, {scala: 3.5, verso: prima, nome: `${p.titolo}, partitura`}).host,
+    scorri(q, {scala: 3.5, verso: prima, nome: tr`${p.titolo}, partitura`}).host,
     h('div', {class: 'news'}, h('h4', {}, titolo), h('ul', {class: 'gallery small'}, nuove.map(tesseraScheda))),
     h(
       'p',
       {class: 'reach'},
-      h('label', {}, h('input', {type: 'checkbox', checked: i < fatte, onchange: segna}), ' Tappa memorizzata'),
+      h('label', {}, h('input', {type: 'checkbox', checked: i < fatte, onchange: segna}), tr` Tappa memorizzata`),
     ),
   );
 }
@@ -76,18 +77,18 @@ function riga(b) {
 
 const minuti = b => secondi(b) / 60;
 const DURATE = {
-  a: ['fino a 10 minuti', m => m <= 10],
-  b: ['da 10 a 25 minuti', m => m > 10 && m <= 25],
-  c: ['oltre 25 minuti', m => m > 25],
+  a: [tr`fino a 10 minuti`, m => m <= 10],
+  b: [tr`da 10 a 25 minuti`, m => m > 10 && m <= 25],
+  c: [tr`oltre 25 minuti`, m => m > 25],
 };
 const FILTRI = {
-  livello: ['Livello', Object.entries(LIVELLI), (b, v) => b.livello === +v],
-  durata: ['Durata', Object.entries(DURATE).map(([k, [nome]]) => [k, nome]), (b, v) => DURATE[v][1](minuti(b))],
-  tema: ['Tema', Object.entries(TEMI), (b, v) => b.temi.includes(v)],
+  livello: [tr`Livello`, Object.entries(LIVELLI), (b, v) => b.livello === +v],
+  durata: [tr`Durata`, Object.entries(DURATE).map(([k, [nome]]) => [k, nome]), (b, v) => DURATE[v][1](minuti(b))],
+  tema: [tr`Tema`, Object.entries(TEMI), (b, v) => b.temi.includes(v)],
 };
 function quante(n) {
-  if (!n) return 'Nessuna sequenza possiede queste caratteristiche. Si consiglia di ampliare la ricerca.';
-  return n === 1 ? 'Una sequenza.' : `${n} sequenze. Le durate sono calcolate con cinque secondi per respiro.`;
+  if (!n) return tr`Nessuna sequenza possiede queste caratteristiche. Si consiglia di ampliare la ricerca.`;
+  return n === 1 ? tr`Una sequenza.` : tr`${n} sequenze. Le durate sono calcolate con cinque secondi per respiro.`;
 }
 function elenca() {
   const attivi = Object.entries(FILTRI)
@@ -113,7 +114,7 @@ export function avviaSequenze() {
         h(
           'select',
           {id: `s-${nome}`, onchange: elenca},
-          h('option', {value: ''}, 'tutti'),
+          h('option', {value: ''}, tr`tutti`),
           voci.map(([v, t]) => h('option', {value: v}, t)),
         ),
       ),

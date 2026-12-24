@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Che la somma degli angoli di un triangolo sia di 180 gradi è fra le prime nozioni di geometria che si apprendono. La dimostrazione è breve, e contiene un passaggio che per duemila anni i matematici considerarono insoddisfacente.',
   {titolo: 'La dimostrazione'},
   'Sia ABC un triangolo. Per il vertice C si tracci la retta parallela al lato AB. Attorno a C, dalla parte del triangolo, si formano tre angoli adiacenti che insieme costituiscono un angolo piatto, ossia 180 gradi. Quello intermedio è l’angolo del triangolo in C.',
@@ -24,14 +25,14 @@ export const testo = [
   },
   {titolo: 'I triangoli sulla superficie terrestre'},
   'Su una superficie sferica lo scarto è di segno opposto. A partire dal Polo Nord si scenda all’equatore lungo un meridiano, si percorra un quarto dell’equatore e si ritorni al Polo: il triangolo così descritto ha tre angoli retti, per una somma di 270 gradi. Anche in un triangolo tracciato su un terreno la somma supera i 180 gradi, ma lo scarto è troppo piccolo per essere rilevato da uno strumento.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Nella chiusura dell’Ashtanga da Sarvāṅgāsana si raggiungono Halāsana, Karṇapīḍāsana, Ūrdhva Padmāsana e Piṇḍāsana senza abbandonare l’appoggio sulle spalle, come corollari di una sola posizione.',
   'Anche in questo caso è necessaria una condizione preliminare, poiché due delle quattro posizioni richiedono il loto. Le āsana della Haṭhapradīpikā sono invece accostabili agli assiomi, in quanto il testo le presenta insieme e quasi nessuna ne prepara un’altra dell’elenco.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'Non-Euclidean geometry, MacTutor, Università di St Andrews',
     'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry/',
@@ -40,7 +41,7 @@ export const fonti = [
     'Eugenio Beltrami, MacTutor, Università di St Andrews',
     'https://mathshistory.st-andrews.ac.uk/Biographies/Beltrami/',
   ],
-];
+]);
 
 /* ---------- the angles of a triangle on three surfaces ---------- */
 export const angoloEquilatero = (l, geo) =>
@@ -51,18 +52,18 @@ export const angoloEquilatero = (l, geo) =>
       : Math.acos(Math.cosh(l) / (1 + Math.cosh(l)));
 export function esperimento() {
   const GEO = [
-    ['piano', 'Piano'],
-    ['sfera', 'Sfera'],
-    ['disco', 'Disco iperbolico'],
+    ['piano', tr`Piano`],
+    ['sfera', tr`Sfera`],
+    ['disco', tr`Disco iperbolico`],
   ];
   const svg = el('svg', {
     viewBox: '0 0 260 150',
     class: 'few',
     role: 'img',
-    'aria-label': 'Un triangolo e i suoi angoli',
+    'aria-label': tr`Un triangolo e i suoi angoli`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': 'Superficie'});
+  const scelta = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Superficie`});
   const TINTE = ['var(--gold)', 'var(--campo)', 'var(--bright)'];
   const G = Math.PI / 180;
   let geo = 'piano';
@@ -111,7 +112,7 @@ export function esperimento() {
       scritta(x0 + base + 5, y0 + 5, 'B', {'text-anchor': 'start'}),
       scritta(cx, cy - 4, 'C'),
     );
-    nota.textContent = `A ${A.v}°, B ${B.v}°, C ${180 - A.v - B.v}°. Nel vertice C i tre angoli sono adiacenti lungo la parallela e formano un angolo di 180 gradi.`;
+    nota.textContent = tr`A ${A.v}°, B ${B.v}°, C ${180 - A.v - B.v}°. Nel vertice C i tre angoli sono adiacenti lungo la parallela e formano un angolo di 180 gradi.`;
   };
   // Equilateral triangle centred in the drawing: sides are arcs of circle, both for the sphere seen from its pole and for the disk.
   const curvo = () => {
@@ -164,11 +165,11 @@ export function esperimento() {
         }),
       ),
     );
-    nota.textContent = `Triangolo con tre lati uguali. La somma degli angoli è di ${inCifre(tot, 1)} gradi: ${inCifre(Math.abs(tot - 180), 1)} ${geo === 'sfera' ? 'in più' : 'in meno'} rispetto a un triangolo del piano. Al ridursi delle dimensioni la differenza tende a zero.`;
+    nota.textContent = tr`Triangolo con tre lati uguali. La somma degli angoli è di ${inCifre(tot, 1)} gradi: ${inCifre(Math.abs(tot - 180), 1)} ${geo === 'sfera' ? tr`in più` : tr`in meno`} rispetto a un triangolo del piano. Al ridursi delle dimensioni la differenza tende a zero.`;
   };
-  const A = cursore('Angolo in A', {min: 20, max: 100, v: 62, mostra: x => `${x}°`, cambia: () => mostra()});
-  const B = cursore('Angolo in B', {min: 20, max: 70, v: 44, mostra: x => `${x}°`, cambia: () => mostra()});
-  const L = cursore('Dimensione', {min: 5, max: 100, passo: 1, v: 70, mostra: x => `${x}%`, cambia: () => mostra()});
+  const A = cursore(tr`Angolo in A`, {min: 20, max: 100, v: 62, mostra: x => `${x}°`, cambia: () => mostra()});
+  const B = cursore(tr`Angolo in B`, {min: 20, max: 70, v: 44, mostra: x => `${x}°`, cambia: () => mostra()});
+  const L = cursore(tr`Dimensione`, {min: 5, max: 100, passo: 1, v: 70, mostra: x => `${x}%`, cambia: () => mostra()});
   const mostra = () => {
     const p = geo === 'piano';
     A.host.hidden = B.host.hidden = !p;
@@ -200,7 +201,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'La sfera è vista dal polo, con l’equatore come contorno. Il disco è uno dei modelli introdotti da Beltrami, nel quale le rette sono archi perpendicolari al bordo. Entrambe le rappresentazioni conservano gli angoli.',
+        tr`La sfera è vista dal polo, con l’equatore come contorno. Il disco è uno dei modelli introdotti da Beltrami, nel quale le rette sono archi perpendicolari al bordo. Entrambe le rappresentazioni conservano gli angoli.`,
       ),
     ],
   );

@@ -2,8 +2,9 @@
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Un termometro collocato in una stanza è soggetto, per la durata della misura, agli urti di miliardi di molecole, e ne registra la media temporale. La meccanica statistica calcola una grandezza diversa, la media sull’insieme di tutti gli stati che l’aria della stanza potrebbe assumere. Maxwell e Boltzmann supposero che i due valori coincidessero; fra il 1931 e il 1932 George Birkhoff e John von Neumann dimostrarono, in due forme distinte, a quali condizioni l’ipotesi è valida.',
   {titolo: 'Le definizioni e le ipotesi'},
   'Lo stato del sistema sia rappresentato da un punto in uno spazio, e l’evoluzione temporale da una trasformazione che a ogni passo sposta il punto. Sia A una regione dello spazio, per esempio quella degli stati nei quali uno strumento segna più di venti gradi. La media temporale è la frazione dei passi che il punto trascorre in A; la media spaziale è il volume di A, che si indica con |A|, posto uguale a 1 il volume totale.',
@@ -26,14 +27,14 @@ export const testo = [
   'La dimostrazione originale di Birkhoff era assai più lunga. Quella qui esposta segue un’idea di Teturo Kamae, semplificata da Yitzhak Katznelson e Benjamin Weiss nel 1982.',
   {titolo: 'I limiti del teorema'},
   'Dimostrare l’ergodicità di un sistema concreto è in genere molto difficile, e il risultato è stato ottenuto per pochi modelli, fra i quali alcuni biliardi. Il teorema, inoltre, non fornisce indicazioni sui tempi: perché un gas percorra anche una piccola parte dei propri stati l’età dell’universo è insufficiente. L’affidabilità dei termometri dipende da una ragione ulteriore. Temperatura e pressione assumono quasi lo stesso valore nella quasi totalità degli stati, e il gas vi perviene rapidamente, come mostra il [[acca|teorema H]].',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'L’altezza media del baricentro nella prima serie può essere determinata in due modi: seguendo una persona dall’inizio alla fine, oppure esaminando in un solo istante una sala nella quale ciascuno si trovi in un punto diverso della serie. Se i praticanti sono distribuiti uniformemente lungo la sua durata, i due risultati coincidono.',
   'L’ipotesi essenziale è che tutti eseguano la medesima serie. In una sala nella quale metà dei presenti pratichi la prima e metà l’intermedia lo spazio è decomponibile, e l’osservazione di una sola persona fornisce un’immagine distorta dell’insieme. Lo stesso errore si commette quando dall’esperienza di un singolo praticante si traggono conclusioni valide per chiunque.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'C. C. Moore, Ergodic theorem, ergodic theory, and statistical mechanics, 2015',
     'https://pmc.ncbi.nlm.nih.gov/articles/PMC4343160',
@@ -43,29 +44,29 @@ export const fonti = [
     'P. Duarte, Birkhoff and Kingman’s Theorems, Università di Lisbona',
     'https://webpages.ciencias.ulisboa.pt/~pmduarte/teoria_ergodica/Birkhoff-Kingman.pdf',
   ],
-];
+]);
 
 /* ---------- time average and space average ---------- */
 const GRANDE = 2147483647;
 export const REGOLE = {
   deriva: {
-    t: 'Passo irrazionale',
+    t: tr`Passo irrazionale`,
     f: ([x, y]) => [(x + Math.SQRT2 - 1) % 1, (y + Math.sqrt(3) - 1) % 1],
-    dice: 'Lo spazio è indecomponibile e la traiettoria lo ricopre per intero.',
+    dice: tr`Lo spazio è indecomponibile e la traiettoria lo ricopre per intero.`,
   },
   gatto: {
-    t: 'Dilata e ripiega',
+    t: tr`Dilata e ripiega`,
     f: ([x, y]) => {
       const a = Math.round(x * GRANDE);
       const b = Math.round(y * GRANDE);
       return [((2 * a + b) % GRANDE) / GRANDE, ((a + b) % GRANDE) / GRANDE];
     },
-    dice: 'A ogni passo il quadrato viene dilatato e ripiegato. La traiettoria ha un aspetto casuale e ricopre l’intero spazio.',
+    dice: tr`A ogni passo il quadrato viene dilatato e ripiegato. La traiettoria ha un aspetto casuale e ricopre l’intero spazio.`,
   },
   razionale: {
-    t: 'Passo razionale',
+    t: tr`Passo razionale`,
     f: ([x, y]) => [(x + 0.2) % 1, (y + 0.4) % 1],
-    dice: 'La traiettoria si richiude dopo cinque passi. Lo spazio si decompone in infinite parti, e il risultato dipende dal punto iniziale.',
+    dice: tr`La traiettoria si richiude dopo cinque passi. Lo spazio si decompone in infinite parti, e il risultato dipende dal punto iniziale.`,
   },
 };
 const RAGGIO = 0.3;
@@ -85,10 +86,10 @@ export function esperimento() {
     viewBox: '0 0 260 122',
     class: 'few',
     role: 'img',
-    'aria-label': 'I punti toccati da una traiettoria in un quadrato e la frazione di tempo trascorsa nel cerchio',
+    'aria-label': tr`I punti toccati da una traiettoria in un quadrato e la frazione di tempo trascorsa nel cerchio`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': 'Regola'});
+  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Regola`});
   const TOT = 3000;
   const X = x => 6 + x * 110;
   const Y = y => 116 - y * 110;
@@ -162,8 +163,8 @@ export function esperimento() {
         'stroke-width': 0.8,
         'stroke-dasharray': '2 1.5',
       }),
-      scritta(254, 124 - AREA * 100, 'area di A', {'text-anchor': 'end', fill: 'var(--gold)'}),
-      scritta(194, 9, 'frazione di tempo in A'),
+      scritta(254, 124 - AREA * 100, tr`area di A`, {'text-anchor': 'end', fill: 'var(--gold)'}),
+      scritta(194, 9, tr`frazione di tempo in A`),
       l,
     );
     nota.textContent = REGOLE[id].dice;
@@ -184,7 +185,7 @@ export function esperimento() {
     a.setAttribute('d', dIn);
     b.setAttribute('d', dOut);
     l.setAttribute('d', linea);
-    nota.textContent = `Dopo ${inCifre(n)} passi il punto ha trascorso in A ${conArticolo('il', (k / n) * 100, 1)} per cento del tempo. L’area di A è ${conArticolo('il', AREA * 100, 1)} per cento. ${REGOLE[id].dice}`;
+    nota.textContent = tr`Dopo ${inCifre(n)} passi il punto ha trascorso in A ${conArticolo('il', (k / n) * 100, 1)} per cento del tempo. L’area di A è ${conArticolo('il', AREA * 100, 1)} per cento. ${REGOLE[id].dice}`;
   };
   const corri = () => {
     ferma?.();
@@ -201,7 +202,7 @@ export function esperimento() {
     [
       chi,
       tasto(
-        'Altro punto iniziale',
+        tr`Altro punto iniziale`,
         () => {
           nuovo();
           corri();
@@ -214,7 +215,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Il quadrato rappresenta lo spazio degli stati e ha area 1; un punto che esce da un lato rientra da quello opposto. Le tre trasformazioni conservano le aree.',
+        tr`Il quadrato rappresenta lo spazio degli stati e ha area 1; un punto che esce da un lato rientra da quello opposto. Le tre trasformazioni conservano le aree.`,
       ),
     ],
   );

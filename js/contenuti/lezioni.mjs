@@ -1,5 +1,7 @@
 // The lessons. testo: paragraphs, {titolo}, {elenco}, {tabella}, {sigle}; figure: shown under the title; sequenza: the ready
 // sequence offered at the end; fonti: [text, address].
+import {traduci} from '../nucleo/lingua.mjs';
+
 const F = {
   elenco: [
     'Voce «List of asanas», Wikipedia, con rinvii a Mallinson e Singleton, Sjoman, Bühnemann',
@@ -39,7 +41,7 @@ const F = {
     'https://global.oup.com/academic/product/yoga-body-9780195395341',
   ],
 };
-export const LEZIONI = [
+export const LEZIONI = traduci([
   {
     id: 'processi',
     titolo: 'Come si legge una sequenza',
@@ -378,8 +380,8 @@ export const LEZIONI = [
       ],
     ],
   },
-];
-export const SIGLE = {
+]);
+export const SIGLE = traduci({
   DU: 'Darśana Upaniṣad',
   PŚV: 'Pātañjalayogaśāstravivaraṇa, VIII secolo',
   AS: 'Ahirbudhnya Saṃhitā, VII secolo',
@@ -397,4 +399,4 @@ export const SIGLE = {
   TK: 'scuola di T. Krishnamacharya, XX secolo',
   TB: 'Theos Bernard, Hatha Yoga',
   LoY: 'B. K. S. Iyengar, Light on Yoga, 1966',
-};
+});

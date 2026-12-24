@@ -1,8 +1,9 @@
 // Ogni simmetria conserva qualcosa.
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
 import {tasto, scritta, anima, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Nell’insegnamento scolastico energia, quantità di moto e momento angolare sono presentati come tre leggi distinte. Nel 1918 Emmy Noether dimostrò che la loro origine è comune, poiché ciascuna esprime l’invarianza delle leggi fisiche rispetto a una determinata operazione, compiuta sull’intero esperimento.',
   'Le operazioni sono tre: ripetere l’esperimento in un altro luogo, ruotare il laboratorio, eseguire la prova in un altro momento. All’indifferenza delle leggi rispetto al luogo corrisponde la conservazione della quantità di moto; all’indifferenza rispetto alla direzione, quella del momento angolare; all’indifferenza rispetto all’istante, quella dell’energia.',
   {esperimento: true},
@@ -28,14 +29,14 @@ export const testo = [
   {titolo: 'L’assenza di simmetria'},
   'Alla variazione di una grandezza corrisponde l’assenza di una simmetria. Un sasso in caduta acquista quantità di moto verso il basso, poiché la presenza della Terra rende la direzione verticale diversa dalle altre. Nel piano orizzontale, dove tutti i luoghi si equivalgono, la quantità di moto è costante.',
   'Noether pervenne al teorema studiando la relatività generale, nella quale il bilancio dell’energia poneva difficoltà a David Hilbert e a Felix Klein. L’enunciato riguarda le simmetrie continue, composte di trasformazioni piccole a piacere. Lo scambio fra destra e sinistra, che non è scomponibile in passaggi intermedi, esula da questa dimostrazione.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'In Prasārita Pādottānāsana la presa delle mani assume quattro forme, mentre la flessione della schiena rimane di 63 gradi. Si tratta di un invariante, individuato dal confronto fra le figure.',
   'Il teorema di Noether fornisce qualcosa di ulteriore, ossia la ragione per cui la costanza è necessaria. Nel caso in esame la ragione risiede nella scelta di chi ha ordinato le quattro forme. La simmetria fra destra e sinistra, ricorrente nelle sequenze, appartiene inoltre al tipo escluso dal teorema.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'P. J. Olver, Emmy Noether: Symmetry and Conservation, 2017',
     'https://www-users.cse.umn.edu/~olver/t_/noether-sdea.pdf',
@@ -45,37 +46,37 @@ export const fonti = [
     'N. Byers, E. Noether’s Discovery of the Deep Connection Between Symmetries and Conservation Laws',
     'https://arxiv.org/pdf/physics/9807044',
   ],
-];
+]);
 
 /* ---------- a body in four worlds ---------- */
 export const MONDI = {
   vuoto: {
-    t: 'Nessuna forza',
+    t: tr`Nessuna forza`,
     f: () => [0, 0],
     U: () => 0,
     da: [-50, -20, 14, 6],
-    dice: 'Tutti i luoghi, le direzioni e gli istanti si equivalgono, e ogni grandezza è costante.',
+    dice: tr`Tutti i luoghi, le direzioni e gli istanti si equivalgono, e ogni grandezza è costante.`,
   },
   peso: {
-    t: 'Peso',
+    t: tr`Peso`,
     f: () => [0, -6],
     U: (x, y) => 6 * y,
     da: [-52, -34, 13, 27],
-    dice: 'La direzione verticale è diversa dalle altre, e la quantità di moto verticale varia. In orizzontale i luoghi si equivalgono.',
+    dice: tr`La direzione verticale è diversa dalle altre, e la quantità di moto verticale varia. In orizzontale i luoghi si equivalgono.`,
   },
   centro: {
-    t: 'Centro attrattivo',
+    t: tr`Centro attrattivo`,
     f: (x, y) => forzaCentro(x, y, 1),
     U: (x, y) => potCentro(x, y, 1),
     da: [36, 0, 0, 12],
-    dice: 'Il sistema è invariante per rotazioni attorno al centro, e il momento angolare è costante. I luoghi differiscono fra loro, e la quantità di moto varia.',
+    dice: tr`Il sistema è invariante per rotazioni attorno al centro, e il momento angolare è costante. I luoghi differiscono fra loro, e la quantità di moto varia.`,
   },
   battito: {
-    t: 'Centro variabile',
+    t: tr`Centro variabile`,
     f: (x, y, t) => forzaCentro(x, y, 1 + 0.45 * Math.sin(1.1 * t)),
     U: (x, y, t) => potCentro(x, y, 1 + 0.45 * Math.sin(1.1 * t)),
     da: [36, 0, 0, 12],
-    dice: 'L’attrazione varia nel tempo, e con essa l’energia. Le direzioni continuano a equivalersi, e il momento angolare è costante.',
+    dice: tr`L’attrazione varia nel tempo, e con essa l’energia. Le direzioni continuano a equivalersi, e il momento angolare è costante.`,
   },
 };
 const KC = 7000;
@@ -106,15 +107,15 @@ export function moto(id, T = 8, passi = 1600) {
 }
 export const ampiezza = (o, i) => Math.max(...o.map(p => p.g[i])) - Math.min(...o.map(p => p.g[i]));
 export function esperimento() {
-  const NOMI = ['moto orizzontale, mv', 'moto verticale, mv', 'momento angolare', 'energia'];
+  const NOMI = [tr`moto orizzontale, mv`, tr`moto verticale, mv`, tr`momento angolare`, tr`energia`];
   const svg = el('svg', {
     viewBox: '0 0 260 124',
     class: 'few',
     role: 'img',
-    'aria-label': 'La traiettoria di un corpo e l’andamento di quattro grandezze',
+    'aria-label': tr`La traiettoria di un corpo e l’andamento di quattro grandezze`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': 'Mondo'});
+  const chi = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Mondo`});
   let o;
   let ferma = null;
   let palla;
@@ -193,13 +194,13 @@ export function esperimento() {
   scegli('peso');
   return pannello(
     svg,
-    [chi, tasto('Avvia', via, true)],
+    [chi, tasto(tr`Avvia`, via, true)],
     [
       nota,
       h(
         'p',
         {class: 'note'},
-        'Le linee colorate rappresentano le grandezze conservate. Il momento angolare è calcolato rispetto al centro del riquadro.',
+        tr`Le linee colorate rappresentano le grandezze conservate. Il momento angolare è calcolato rispetto al centro del riquadro.`,
       ),
     ],
   );

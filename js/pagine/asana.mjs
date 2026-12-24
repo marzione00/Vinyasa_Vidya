@@ -9,34 +9,35 @@ import {maiuscola} from '../nucleo/testo.mjs';
 import {BLOCCHI, chiavi} from '../contenuti/blocchi.mjs';
 import {SIGLE} from '../contenuti/lezioni.mjs';
 import {NOTE, movimenti} from '../contenuti/vinyasa.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 const CAUTELE = {
   i: [
-    'Inversione',
-    'In caso di glaucoma o altre malattie dell’occhio, ipertensione o disturbi cerebrovascolari è necessario un parere medico preventivo.',
+    tr`Inversione`,
+    tr`In caso di glaucoma o altre malattie dell’occhio, ipertensione o disturbi cerebrovascolari è necessario un parere medico preventivo.`,
   ],
   t: [
-    'Torsione',
-    'La rotazione ha origine nella parte superiore della schiena, con il bacino stabile. In gravidanza si scelgono torsioni aperte.',
+    tr`Torsione`,
+    tr`La rotazione ha origine nella parte superiore della schiena, con il bacino stabile. In gravidanza si scelgono torsioni aperte.`,
   ],
   e: [
-    'Estensione',
-    'L’arco deve essere distribuito su tutta la colonna. In presenza di dolore lombare occorre ridurre l’ampiezza.',
+    tr`Estensione`,
+    tr`L’arco deve essere distribuito su tutta la colonna. In presenza di dolore lombare occorre ridurre l’ampiezza.`,
   ],
   f: [
-    'Flessione',
-    'Il movimento ha origine nelle anche. In presenza di dolore lombare o alla parte posteriore della coscia si flettono le ginocchia.',
+    tr`Flessione`,
+    tr`Il movimento ha origine nelle anche. In presenza di dolore lombare o alla parte posteriore della coscia si flettono le ginocchia.`,
   ],
   g: [
-    'Ginocchia',
-    'La rotazione deve provenire dalle anche. Un dolore al ginocchio impone di interrompere la posizione.',
+    tr`Ginocchia`,
+    tr`La rotazione deve provenire dalle anche. Un dolore al ginocchio impone di interrompere la posizione.`,
   ],
-  p: ['Polsi e spalle', 'Il carico deve aumentare per gradi, dopo un riscaldamento di polsi e spalle.'],
+  p: [tr`Polsi e spalle`, tr`Il carico deve aumentare per gradi, dopo un riscaldamento di polsi e spalle.`],
   c: [
-    'Tratto cervicale',
-    'Durante la posizione la testa non deve ruotare. In presenza di problemi cervicali si sceglie un’alternativa.',
+    tr`Tratto cervicale`,
+    tr`Durante la posizione la testa non deve ruotare. In presenza di problemi cervicali si sceglie un’alternativa.`,
   ],
-  q: ['Equilibrio', 'Ai principianti si consiglia di praticare in prossimità di una parete.'],
+  q: [tr`Equilibrio`, tr`Ai principianti si consiglia di praticare in prossimità di una parete.`],
 };
 
 /* ---------- entering and leaving ---------- */
@@ -49,17 +50,17 @@ export function conVinyasa(k, scritto) {
   if (!lista) return null;
   const voci = lista.map(x => {
     const base = {k: x.k, u: x.posa ? 'r' : 'v', r: x.posa ? 5 : 1, f: x.posa ? '' : x.f, l: 'n', n: ''};
-    if (scritto) return {...base, n: `${x.n}. ${x.t || 'posizione'}`};
+    if (scritto) return {...base, n: `${x.n}. ${x.t || tr`posizione`}`};
     const variante = x.t && !eLato(x.t) ? `, ${x.t}` : '';
     const lato = eLato(x.t) ? `, ${x.t}` : '';
     return {
       ...base,
       nome: x.posa ? asana(x.k).n + variante : maiuscola(x.t),
-      et: `${x.n} ${x.f === 'i' ? 'inspira' : 'espira'}${lato}`,
+      et: `${x.n} ${x.f === 'i' ? tr`inspira` : tr`espira`}${lato}`,
       spento: !x.posa,
     };
   });
-  return comeSequenza([{t: `${asana(k).n}, dall’inizio alla fine`, n: 1, x: '', a: voci}]);
+  return comeSequenza([{t: tr`${asana(k).n}, dall’inizio alla fine`, n: 1, x: '', a: voci}]);
 }
 function entrareEUscire(k, componi) {
   const q = conVinyasa(k);
@@ -68,28 +69,28 @@ function entrareEUscire(k, componi) {
   const riga = scorri(q, {
     scala: 3.7,
     verso: voci.findIndex(a => !a.spento),
-    nome: 'Movimenti di ingresso e di uscita',
+    nome: tr`Movimenti di ingresso e di uscita`,
   });
   return [
-    h('h2', {}, 'Ingresso e uscita'),
+    h('h2', {}, tr`Ingresso e uscita`),
     h(
       'p',
       {class: 'under'},
-      `${voci.length} movimenti numerati, dalla stazione eretta al ritorno. In oro la posizione, tenuta cinque respiri. Fra due numeri possono essere compresi respiri esclusi dal conteggio.`,
+      tr`${voci.length} movimenti numerati, dalla stazione eretta al ritorno. In oro la posizione, tenuta cinque respiri. Fra due numeri possono essere compresi respiri esclusi dal conteggio.`,
     ),
     h('div', {class: 'inout'}, riga.host),
     h(
       'p',
       {class: 'note'},
       NOTE[k] ? `${NOTE[k]} ` : '',
-      'Conteggio di ',
+      tr`Conteggio di `,
       h('a', {href: 'https://www.ashtangayoga.info/', rel: 'noopener'}, 'AshtangaYoga.info'),
       '. ',
     ),
     h(
       'div',
       {class: 'tools'},
-      h('button', {type: 'button', onclick: componi}, 'Trasferisci questi movimenti nel compositore'),
+      h('button', {type: 'button', onclick: componi}, tr`Trasferisci questi movimenti nel compositore`),
     ),
   ];
 }
@@ -104,20 +105,20 @@ const TROVA_SIGLE = new RegExp(
 const sigle = testo => testo.split(TROVA_SIGLE).map((x, i) => (i % 2 ? h('abbr', {title: SIGLE[x]}, x) : x));
 
 function conteggio([, quanti, posizione]) {
-  if (!posizione) return `${quanti} in tutto`;
-  const numeri = posizione.replace(/,/g, ', ').replace(/, (\d+)$/, ' e $1');
-  return `${quanti} in tutto; la posizione si raggiunge al numero ${numeri}`;
+  if (!posizione) return tr`${quanti} in tutto`;
+  const numeri = posizione.replace(/,/g, ', ').replace(/, (\d+)$/, (_, n) => tr` e ${n}`);
+  return tr`${quanti} in tutto; la posizione si raggiunge al numero ${numeri}`;
 }
 function fatti(a, s) {
   const righe = [
-    ['Nome', s.s],
+    [tr`Nome`, s.s],
     s.d && ['Dṛṣṭi', [...s.d].map(x => `${DRSTI[x][0]}, ${DRSTI[x][1]}`).join('; ')],
-    s.v && ['Serie', SERIE[serie(a.k)]],
+    s.v && [tr`Serie`, SERIE[serie(a.k)]],
     s.v?.[1] && ['Vinyāsa', conteggio(s.v)],
-    s.o && ['Attestazione', ...sigle(s.o)],
-    ['Livello', LIVELLI[a.g]],
-    ['Lati', a.d ? 'si esegue a destra e a sinistra' : 'simmetrica'],
-    a.e && ['Altri nomi', a.e],
+    s.o && [tr`Attestazione`, ...sigle(s.o)],
+    [tr`Livello`, LIVELLI[a.g]],
+    [tr`Lati`, a.d ? tr`si esegue a destra e a sinistra` : tr`simmetrica`],
+    a.e && [tr`Altri nomi`, a.e],
   ];
   return h(
     'dl',
@@ -131,13 +132,13 @@ const galleria = (titolo, lista) =>
 function attenzioni(x) {
   if (!x) return [];
   const voce = c => h('li', {}, h('strong', {}, CAUTELE[c][0]), ' ', CAUTELE[c][1]);
-  return [h('h2', {}, 'Attenzioni'), h('ul', {class: 'warnings'}, [...x].map(voce))];
+  return [h('h2', {}, tr`Attenzioni`), h('ul', {class: 'warnings'}, [...x].map(voce))];
 }
 function contenutaIn(k) {
   const blocchi = BLOCCHI.filter(b => chiavi(b).includes(k));
   if (!blocchi.length) return [];
   const voci = blocchi.flatMap((b, i) => [i ? ', ' : '', h('a', {href: `#sequenza-${b.id}`}, b.titolo)]);
-  return [h('h2', {}, 'Sequenze che la contengono'), h('p', {}, ...voci, '.')];
+  return [h('h2', {}, tr`Sequenze che la contengono`), h('p', {}, ...voci, '.')];
 }
 const vicina = a => a && {href: `#asana-${a.k}`, testo: a.n};
 
@@ -147,7 +148,7 @@ export function schedaAsana(k, {aggiungi, componi}) {
   const s = SCHEDE[k];
   const i = REP.indexOf(a);
   $('asana').replaceChildren(
-    h('p', {class: 'path'}, h('a', {href: '#repertorio'}, 'Repertorio'), ' / ', FAMIGLIE[a.f]),
+    h('p', {class: 'path'}, h('a', {href: '#repertorio'}, tr`Repertorio`), ' / ', FAMIGLIE[a.f]),
     h(
       'div',
       {class: 'card-head'},
@@ -162,25 +163,25 @@ export function schedaAsana(k, {aggiungi, componi}) {
         h(
           'div',
           {class: 'tools'},
-          h('button', {type: 'button', class: 'primary', onclick: aggiungi}, 'Aggiungi alla sequenza'),
+          h('button', {type: 'button', class: 'primary', onclick: aggiungi}, tr`Aggiungi alla sequenza`),
         ),
       ),
     ),
     ...entrareEUscire(k, componi),
     ...attenzioni(s.x),
-    ...galleria('Posizioni preparatorie', s.p),
-    ...galleria('Posizioni di compensazione', s.q),
+    ...galleria(tr`Posizioni preparatorie`, s.p),
+    ...galleria(tr`Posizioni di compensazione`, s.q),
     ...contenutaIn(k),
-    voltaPagina('Altre schede', vicina(REP[i - 1]), vicina(REP[i + 1])),
+    voltaPagina(tr`Altre schede`, vicina(REP[i - 1]), vicina(REP[i + 1])),
     h(
       'p',
       {class: 'note'},
-      'La scheda ha finalità di studio. ',
-      h('a', {href: '#lezione-storia'}, 'Significato delle sigle'),
+      tr`La scheda ha finalità di studio. `,
+      h('a', {href: '#lezione-storia'}, tr`Significato delle sigle`),
       '. ',
-      h('a', {href: '#testi'}, 'Testi e fonti'),
+      h('a', {href: '#testi'}, tr`Testi e fonti`),
       '. ',
-      h('a', {href: '#lezione-prudenza'}, 'Indicazioni di prudenza'),
+      h('a', {href: '#lezione-prudenza'}, tr`Indicazioni di prudenza`),
       '.',
     ),
   );

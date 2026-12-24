@@ -3,8 +3,9 @@ import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre} from '../../nucleo/testo.mjs';
 import {MECC} from '../../letture/calcolo.mjs';
 import {cursore, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Una spinta sufficiente a rovesciare un armadio alto e stretto lascia pressoché immobile una cassapanca; allo stesso modo, chi prevede un urto divarica istintivamente i piedi e flette le ginocchia. In entrambi i casi la stabilità dipende da due grandezze, la larghezza della base e l’altezza del baricentro, la cui combinazione può essere determinata per via geometrica.',
   {esperimento: true},
   {titolo: 'Il bordo della base'},
@@ -22,20 +23,20 @@ export const testo = [
   'e, moltiplicato per il peso, fornisce il lavoro che una spinta deve compiere. Per una persona di 70 chilogrammi in equilibrio su un solo piede, con una base di 10 centimetri, l’innalzamento è di un millimetro e il lavoro inferiore a un joule. Con le gambe divaricate, i piedi a 110 centimetri di distanza e il busto flesso, il baricentro deve innalzarsi di 27 centimetri, per un lavoro di 184 joule, e l’angolo critico passa da 2,6 a 52 gradi.',
   {titolo: 'I limiti del modello rigido'},
   'Una persona mantiene l’equilibrio su un piede solo anche per alcuni minuti, sebbene il margine sia di appena due gradi e mezzo; un armadio dotato dello stesso margine si rovescerebbe alla minima vibrazione del pavimento. La differenza è dovuta alle correzioni continue, in quanto la caviglia sposta il centro di pressione sotto il piede, mentre il bacino e le braccia riconducono il baricentro sopra la base. Il calcolo determina l’ampiezza entro la quale tali correzioni devono risultare efficaci.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Le posizioni in piedi coprono quasi per intero l’intervallo degli angoli critici. Secondo le altezze fornite dal modello del corpo, per una statura di 1,75 metri e per basi di larghezza indicativa, si passa dai 2,6 gradi laterali di Vṛkṣāsana ai 52 di Prasārita Pādottānāsana.',
   'Nella composizione di una sequenza questa scala consente di alternare posizioni che esigono un controllo continuo ad altre nelle quali l’equilibrio è garantito dalla forma stessa.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   ['OpenStax, College Physics, 9.3 Stability', 'https://openstax.org/books/college-physics/pages/9-3-stability'],
   [
     'Stability and Critical Angle of a Box, Wolfram Demonstrations Project',
     'https://demonstrations.wolfram.com/StabilityAndCriticalAngleOfABox/',
   ],
-];
+]);
 
 /* ---------- tipping ---------- */
 export const critico = (b, a) => (Math.atan(b / (2 * a)) * 180) / Math.PI;
@@ -43,13 +44,13 @@ export function esperimento() {
   const svg = el('svg', {
     viewBox: '0 0 260 132',
     role: 'img',
-    'aria-label': 'Un corpo rigido inclinato sul bordo della base',
+    'aria-label': tr`Un corpo rigido inclinato sul bordo della base`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const PRE = [
-    ['vrksasana', 10, 'Su un solo piede'],
-    ['tadasana', 20, 'Piedi uniti'],
-    ['prasarita-padottanasana-a', 110, 'Gambe larghe'],
+    ['vrksasana', 10, tr`Su un solo piede`],
+    ['tadasana', 20, tr`Piedi uniti`],
+    ['prasarita-padottanasana-a', 110, tr`Gambe larghe`],
   ];
   const mostra = () => {
     const b = B.v;
@@ -83,9 +84,9 @@ export function esperimento() {
       }),
       el('circle', {cx: c[0], cy: c[1], r: 2.6, fill: fuori ? 'var(--red)' : 'var(--bright)'}),
     );
-    nota.textContent = `Angolo critico ${inCifre(critico(b, a), 1)}°. Con un’inclinazione di ${T.v}° la verticale del baricentro cade ${fuori ? 'all’esterno della base: il corpo si rovescia' : 'all’interno della base: il corpo ritorna in posizione'}. Il rovesciamento richiede che il baricentro si innalzi di ${inCifre(sale, 1)} centimetri, ossia un lavoro di ${inCifre((70 * 9.80665 * sale) / 100)} joule per una massa di 70 chilogrammi.`;
+    nota.textContent = tr`Angolo critico ${inCifre(critico(b, a), 1)}°. Con un’inclinazione di ${T.v}° la verticale del baricentro cade ${fuori ? tr`all’esterno della base: il corpo si rovescia` : tr`all’interno della base: il corpo ritorna in posizione`}. Il rovesciamento richiede che il baricentro si innalzi di ${inCifre(sale, 1)} centimetri, ossia un lavoro di ${inCifre((70 * 9.80665 * sale) / 100)} joule per una massa di 70 chilogrammi.`;
   };
-  const B = cursore('Larghezza della base', {
+  const B = cursore(tr`Larghezza della base`, {
     min: 5,
     max: 120,
     passo: 5,
@@ -93,21 +94,21 @@ export function esperimento() {
     mostra: x => `${x} cm`,
     cambia: () => mostra(),
   });
-  const A = cursore('Altezza del baricentro', {
+  const A = cursore(tr`Altezza del baricentro`, {
     min: 20,
     max: 110,
     v: 100,
     mostra: x => `${x} cm`,
     cambia: () => mostra(),
   });
-  const T = cursore('Inclinazione', {min: 0, max: 60, v: 4, mostra: x => `${x}°`, cambia: () => mostra()});
+  const T = cursore(tr`Inclinazione`, {min: 0, max: 60, v: 4, mostra: x => `${x}°`, cambia: () => mostra()});
   mostra();
   return pannello(
     svg,
     [
       h(
         'div',
-        {class: 'chips', role: 'group', 'aria-label': 'Esempi'},
+        {class: 'chips', role: 'group', 'aria-label': tr`Esempi`},
         PRE.map(([k, b, t]) =>
           h(
             'button',
@@ -132,7 +133,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Negli esempi l’altezza del baricentro è ricavata dal modello del corpo, per una statura di 1,75 metri, mentre la larghezza della base è indicativa. La base è rappresentata in oro.',
+        tr`Negli esempi l’altezza del baricentro è ricavata dal modello del corpo, per una statura di 1,75 metri, mentre la larghezza della base è indicativa. La base è rappresentata in oro.`,
       ),
     ],
   );

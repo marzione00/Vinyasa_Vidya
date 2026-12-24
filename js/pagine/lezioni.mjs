@@ -8,6 +8,7 @@ import {blocco} from '../contenuti/blocchi.mjs';
 import {FONTI} from '../contenuti/fonti.mjs';
 import {LEZIONI, SIGLE} from '../contenuti/lezioni.mjs';
 import {apriBlocco} from '../compositore/compositore.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 export const eLezione = id => LEZIONI.some(l => l.id === id);
 
@@ -83,7 +84,7 @@ export function lezione(id) {
   const b = blocco(l.sequenza);
   const figura = k => h('li', {}, h('a', {href: `#asana-${k}`, 'aria-label': asana(k).n, title: asana(k).n}, glifo(k)));
   $('lezione').replaceChildren(
-    h('p', {class: 'path'}, h('a', {href: '#lezioni'}, 'Studia'), ' / Lezione ', String(i + 1)),
+    h('p', {class: 'path'}, h('a', {href: '#lezioni'}, tr`Studia`), tr` / Lezione `, String(i + 1)),
     h('h1', {}, l.titolo),
     h('p', {class: 'ask'}, l.sommario),
     h('ul', {class: 'figures'}, l.figure.map(figura)),
@@ -95,13 +96,13 @@ export function lezione(id) {
           h(
             'a',
             {class: 'button primary', href: '#componi', onclick: () => apriBlocco(b)},
-            `Apri «${b.titolo}» nel compositore`,
+            tr`Apri «${b.titolo}» nel compositore`,
           ),
         )
       : '',
-    h('h2', {}, 'Fonti'),
+    h('h2', {}, tr`Fonti`),
     elencoFonti(l.fonti),
-    voltaPagina('Altre lezioni', vicina(LEZIONI[i - 1]), vicina(LEZIONI[i + 1])),
+    voltaPagina(tr`Altre lezioni`, vicina(LEZIONI[i - 1]), vicina(LEZIONI[i + 1])),
   );
   return l.titolo;
 }
@@ -117,12 +118,12 @@ function testi() {
       h('p', {}, uso),
     );
   $('testi').replaceChildren(
-    h('p', {class: 'path'}, h('a', {href: '#lezioni'}, 'Studia'), ' / Testi e fonti'),
-    h('h1', {}, 'Testi e fonti'),
+    h('p', {class: 'path'}, h('a', {href: '#lezioni'}, tr`Studia`), tr` / Testi e fonti`),
+    h('h1', {}, tr`Testi e fonti`),
     h(
       'p',
       {},
-      'Le opere sono distinte per natura, poiché un trattato, uno studio e un elenco richiedono un diverso grado di cautela.',
+      tr`Le opere sono distinte per natura, poiché un trattato, uno studio e un elenco richiedono un diverso grado di cautela.`,
     ),
     ...FONTI.flatMap(g => [
       h('h2', {}, g.titolo),
@@ -132,8 +133,8 @@ function testi() {
     h(
       'p',
       {class: 'note'},
-      'Le sigle delle schede sono spiegate in ',
-      h('a', {href: '#lezione-storia'}, 'Storia e testi'),
+      tr`Le sigle delle schede sono spiegate in `,
+      h('a', {href: '#lezione-storia'}, tr`Storia e testi`),
       '.',
     ),
   );

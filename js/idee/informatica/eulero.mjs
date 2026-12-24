@@ -4,8 +4,9 @@ import {glifo} from '../../interfaccia/figure.mjs';
 import {asana} from '../../nucleo/repertorio.mjs';
 import {voce} from '../../nucleo/sequenza.mjs';
 import {cursore, tasto, anima, figurina} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'La città di Königsberg era attraversata da un fiume che vi formava due isole, collegate fra loro e alle rive da sette ponti. Gli abitanti si domandavano se fosse possibile una passeggiata che attraversasse ogni ponte una e una sola volta. Eulero ne diede la soluzione nel 1736, inaugurando la teoria dei grafi, ossia delle figure costituite da punti e da linee che li congiungono.',
   'Il medesimo problema si presenta quando si intende esercitare, oltre alle posizioni, anche i passaggi dall’una all’altra. Con tre āsana i passaggi sono sei, dal momento che procedere da Tāḍāsana a Uttānāsana e compiere il percorso inverso costituiscono movimenti diversi; con k āsana sono k(k − 1). Si ricerca una sequenza che li comprenda tutti senza ripeterne alcuno.',
   {esperimento: true},
@@ -36,17 +37,17 @@ export const testo = [
   },
   {titolo: 'Un problema solo in apparenza simile'},
   'Se si richiede di attraversare una sola volta ogni punto, anziché ogni linea, il problema sembra equivalente. Per le linee, tuttavia, la condizione si verifica immediatamente, mentre per i punti non è noto alcun metodo che rimanga rapido su grafi di grandi dimensioni. Con l’ulteriore richiesta che il percorso sia il più breve si perviene al problema del [[commesso|commesso viaggiatore]].',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'Ogni sequenza che termini nella posizione iniziale costituisce un giro di questo tipo sui propri passaggi. Il saluto alla luna comincia e termina nella stazione eretta, e in ciascuna delle sue posizioni le entrate sono tante quante le uscite, come si può verificare sul grafo della relativa lettura.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   ['Voce «Eulerian path», Wikipedia', 'https://en.wikipedia.org/wiki/Eulerian_path'],
   ['D. Eppstein, Graph Algorithms, lezione 4b: Euler tours', 'https://www.ics.uci.edu/~eppstein/163/lecture4b.pdf'],
   ['S. Wild, Space-Efficient Hierholzer, 2025', 'https://arxiv.org/html/2508.05251v2'],
-];
+]);
 
 /* ---------- every passage once ---------- */
 // Hierholzer on the complete directed graph of k points: a closed walk through every ordered pair.
@@ -75,11 +76,11 @@ export function esperimento({apri}) {
   const svg = el('svg', {
     viewBox: '-74 -66 148 132',
     role: 'img',
-    'aria-label': 'Grafo dei passaggi fra le posizioni scelte',
+    'aria-label': tr`Grafo dei passaggi fra le posizioni scelte`,
   });
   const fila = h('ol', {class: 'kahn'});
   const nota = h('p', {class: 'reading-line', role: 'status'});
-  const chips = h('div', {class: 'chips', role: 'group', 'aria-label': 'Posizioni'});
+  const chips = h('div', {class: 'chips', role: 'group', 'aria-label': tr`Posizioni`});
   const id = `fe${Math.random().toString(36).slice(2, 7)}`;
   let seq = [];
   let frecce = [];
@@ -95,10 +96,10 @@ export function esperimento({apri}) {
       li.className = i <= x ? 'done' : 'wait';
     });
     nota.textContent = x
-      ? `Passaggio ${x} di ${tot}: da ${asana(seq[x - 1]).n} a ${asana(seq[x]).n}.${x === tot ? ' Il giro è chiuso: ogni coppia ordinata è comparsa una volta.' : ''}`
-      : `${k} posizioni, ${tot} passaggi dall’una all’altra. Il giro li comprende tutti, una volta ciascuno.`;
+      ? tr`Passaggio ${x} di ${tot}: da ${asana(seq[x - 1]).n} a ${asana(seq[x]).n}.${x === tot ? tr` Il giro è chiuso: ogni coppia ordinata è comparsa una volta.` : ''}`
+      : tr`${k} posizioni, ${tot} passaggi dall’una all’altra. Il giro li comprende tutti, una volta ciascuno.`;
   };
-  const passi = cursore('Passaggi percorsi', {
+  const passi = cursore(tr`Passaggi percorsi`, {
     min: 0,
     max: 6,
     v: 0,
@@ -165,7 +166,7 @@ export function esperimento({apri}) {
           {},
           glifo(q, true),
           h('span', {class: 'who'}, asana(q).n),
-          h('span', {class: 'how'}, i ? `${i}º` : 'partenza'),
+          h('span', {class: 'how'}, i ? tr`${i}º` : tr`partenza`),
         ),
       ),
     );
@@ -221,14 +222,14 @@ export function esperimento({apri}) {
       'div',
       {class: 'controls'},
       passi.host,
-      tasto('Percorri', percorri, true),
-      tasto('Apri nel compositore', () => {
-        apri({titolo: 'Tutti i passaggi', sezioni: [{t: 'Giro', n: 1, x: '', a: seq.map(voce)}]});
+      tasto(tr`Percorri`, percorri, true),
+      tasto(tr`Apri nel compositore`, () => {
+        apri({titolo: tr`Tutti i passaggi`, sezioni: [{t: tr`Giro`, n: 1, x: '', a: seq.map(voce)}]});
         location.hash = '#componi';
       }),
     ),
     nota,
     h('div', {class: 'stagebox flat'}, fila),
-    h('p', {class: 'note'}, 'Da due a cinque posizioni. L’ultima casella ripete la prima, poiché il giro è chiuso.'),
+    h('p', {class: 'note'}, tr`Da due a cinque posizioni. L’ultima casella ripete la prima, poiché il giro è chiuso.`),
   );
 }

@@ -2,8 +2,9 @@
 import {h, el} from '../../interfaccia/dom.mjs';
 import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'Un bagnino scorge al largo una persona in difficoltà, in posizione laterale rispetto alla torretta. Il percorso rettilineo, pur essendo il più breve, richiede un tempo maggiore del necessario, dal momento che sulla sabbia la corsa procede a sette metri al secondo e il nuoto a due soltanto: conviene pertanto prolungare il tratto sulla spiaggia e ridurre quello in acqua. La luce che passa dall’aria all’acqua obbedisce al medesimo criterio, e il punto in cui il raggio si piega è quello che rende minimo il tempo complessivo.',
   {esperimento: true},
   {titolo: 'Da Erone a Fermat'},
@@ -21,18 +22,18 @@ export const testo = [
   {titolo: 'L’interpretazione ondulatoria'},
   'Enunciato in questi termini, il principio parrebbe attribuire alla luce un’intenzione. Una spiegazione si ottiene dalla natura ondulatoria: la luce percorre tutti i cammini, e nel punto di arrivo le onde si sovrappongono. In prossimità del cammino più rapido un piccolo spostamento lascia il tempo quasi invariato, cosicché molte onde giungono in fase e si rinforzano; lontano da esso cammini vicini richiedono tempi diversi, le creste si sovrappongono alle valli e i contributi si annullano.',
   'Il ragionamento presuppone soltanto che il tempo sia quasi costante nell’intorno del cammino percorso. Tale condizione si realizza di solito in corrispondenza di un minimo, ma con determinati specchi concavi si realizza in corrispondenza di un massimo, e la luce segue ugualmente quel cammino. Un principio analogo consente di descrivere l’intera meccanica e costituisce la premessa del [[noether|teorema di Noether]].',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La lettura di questa sequenza la descrive come un cammino in uno spazio di angoli. Fra due posizioni i cammini possibili sono infiniti, e la composizione consiste nel selezionarne uno, come nel caso del bagnino.',
   'Per la luce il criterio è unico, ed è il tempo. Per il corpo concorrono la fatica, il carico sulle ginocchia e il ritmo del respiro, senza che sia definita una sola grandezza da rendere minima; fino a che questa manca, qualificare una transizione come «la più naturale» equivale a esprimere una preferenza.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   ['Voce «Fermat’s principle», Wikipedia', 'https://en.wikipedia.org/wiki/Fermat%27s_principle'],
   ['K. Brown, Stationary Paths, MathPages', 'https://www.mathpages.com/rr/s3-04/3-04.htm'],
   ['A Brief Survey of the History of the Calculus of Variations', 'https://arxiv.org/pdf/math/0402357'],
-];
+]);
 
 /* ---------- the quickest way across the surface ---------- */
 const TERRA_A = [30, 12];
@@ -61,7 +62,7 @@ export function esperimento() {
     viewBox: '0 0 260 160',
     class: 'few',
     role: 'img',
-    'aria-label': 'Un raggio che passa dall’aria all’acqua e il tempo richiesto al variare del punto di ingresso',
+    'aria-label': tr`Un raggio che passa dall’aria all’acqua e il tempo richiesto al variare del punto di ingresso`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const mostra = () => {
@@ -80,8 +81,8 @@ export function esperimento() {
     svg.replaceChildren(
       el('rect', {x: 0, y: RIVA, width: 260, height: 52, fill: 'var(--campo)', 'fill-opacity': 0.12}),
       el('line', {x1: 0, x2: 260, y1: RIVA, y2: RIVA, stroke: 'var(--edge)', 'stroke-width': 0.6}),
-      scritta(254, 51, 'aria', {'text-anchor': 'end'}),
-      scritta(6, 66, 'acqua', {'text-anchor': 'start'}),
+      scritta(254, 51, tr`aria`, {'text-anchor': 'end'}),
+      scritta(6, 66, tr`acqua`, {'text-anchor': 'start'}),
       el('line', {
         x1: x,
         x2: x,
@@ -100,15 +101,15 @@ export function esperimento() {
       ...[TERRA_A, MARE_B].map(([cx, cy]) => el('circle', {cx, cy, r: 3, fill: 'var(--bright)'})),
       el('path', {d: curva, fill: 'none', stroke: 'var(--campo)', 'stroke-width': 1}),
       el('circle', {cx: x, cy: Y(x), r: 2.6, fill: 'var(--bright)', stroke: 'var(--campo)'}),
-      scritta(128, 156, 'tempo del percorso, per ogni punto di ingresso'),
+      scritta(128, 156, tr`tempo del percorso, per ogni punto di ingresso`),
     );
     const pc = (t / tm - 1) * 100;
     nota.textContent =
       pc < 0.005
-        ? `È il cammino più rapido. Il rapporto sin i / sin r vale ${inCifre(si / sr, 2)}, quanto il rapporto fra le due velocità.`
-        : `Questo cammino richiede un tempo superiore al minimo ${conArticolo('del', pc, pc < 1 ? 2 : 1)} per cento. Il rapporto sin i / sin r è ${sr < 1e-6 ? 'infinito' : inCifre(si / sr, 2)}, quello fra le velocità ${inCifre(n, 2)}.`;
+        ? tr`È il cammino più rapido. Il rapporto sin i / sin r vale ${inCifre(si / sr, 2)}, quanto il rapporto fra le due velocità.`
+        : tr`Questo cammino richiede un tempo superiore al minimo ${conArticolo('del', pc, pc < 1 ? 2 : 1)} per cento. Il rapporto sin i / sin r è ${sr < 1e-6 ? tr`infinito` : inCifre(si / sr, 2)}, quello fra le velocità ${inCifre(n, 2)}.`;
   };
-  const X = cursore('Punto di ingresso', {
+  const X = cursore(tr`Punto di ingresso`, {
     min: 30,
     max: 226,
     passo: 0.5,
@@ -116,7 +117,7 @@ export function esperimento() {
     mostra: x => `${inCifre((x - 30) / 1.96)}%`,
     cambia: () => mostra(),
   });
-  const N = cursore('Velocità in aria rispetto all’acqua', {
+  const N = cursore(tr`Velocità in aria rispetto all’acqua`, {
     min: 1,
     max: 2.5,
     passo: 0.01,
@@ -132,7 +133,7 @@ export function esperimento() {
       X.host,
       N.host,
       tasto(
-        'Individua il più rapido',
+        tr`Individua il più rapido`,
         () => {
           X.metti(rapido(N.v));
           mostra();
@@ -145,7 +146,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Al valore 1 corrispondono due mezzi uguali, per i quali il cammino più rapido è rettilineo. Per l’acqua il valore è 1,33, per il diamante 2,42.',
+        tr`Al valore 1 corrispondono due mezzi uguali, per i quali il cammino più rapido è rettilineo. Per l’acqua il valore è 1,33, per il diamante 2,42.`,
       ),
     ],
   );

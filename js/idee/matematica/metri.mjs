@@ -1,8 +1,9 @@
 // Le brevi e le lunghe di Hemacandra.
 import {h, el} from '../../interfaccia/dom.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
+import {tr, traduci} from '../../nucleo/lingua.mjs';
 
-export const testo = [
+export const testo = traduci([
   'La metrica sanscrita distingue le sillabe brevi dalle lunghe e attribuisce a queste ultime una durata doppia. In molti metri è fissata la durata complessiva del verso, mentre il numero e l’ordine delle sillabe rimangono liberi. Agli autori dei trattati si poneva quindi un problema di conteggio: determinare quanti versi diversi abbiano una durata assegnata.',
   'La regola compare in Virahāṅka, fra il 600 e l’800, quindi in Gopāla, prima del 1135, e in Hemacandra, intorno al 1150. In Europa gli stessi numeri furono introdotti nel 1202 dal Liber abaci di Leonardo Pisano, detto Fibonacci, in relazione alla crescita di una famiglia di conigli.',
   {esperimento: true},
@@ -22,14 +23,14 @@ export const testo = [
   },
   {titolo: 'La crescita'},
   'I rapporti fra termini consecutivi sono 1,5, poi 1,667, 1,6, 1,625, e convergono a 1,618. Il valore si deduce dalla regola: se il rapporto tende a un numero r, dividendo per M(n − 1) si ottiene r = 1 + 1/r, la cui unica soluzione positiva è (1 + √5)/2, la sezione aurea. Ogni unità di durata aggiuntiva moltiplica pertanto le possibilità per 1,618.',
-];
+]);
 
-export const nesso = [
+export const nesso = traduci([
   'La composizione di una sequenza pone un problema analogo, con movimenti di mezzo respiro e tenute di un respiro intero. Cinque respiri, pari a dieci mezzi respiri, possono essere suddivisi in 89 modi.',
   'Il numero esprime l’ampiezza delle scelte possibili già in mezzo minuto di pratica. Quale di esse sia opportuna è questione che compete all’insegnamento.',
-];
+]);
 
-export const fonti = [
+export const fonti = traduci([
   [
     'P. Singh, The So-called Fibonacci Numbers in Ancient and Medieval India, Historia Mathematica, 1985',
     'https://doi.org/10.1016/0315-0860(85)90021-7',
@@ -38,7 +39,7 @@ export const fonti = [
     'R. W. Hall, Math for Poets and Drummers',
     'https://sanskrit.uohyd.ac.in/Algorithms_in_Ancient_India/Material/mathforpoets.pdf',
   ],
-];
+]);
 
 /* ---------- short and long ---------- */
 export const metri = n =>
@@ -47,7 +48,7 @@ export function esperimento() {
   const svg = el('svg', {
     class: 'few',
     role: 'img',
-    'aria-label': 'Tutte le sequenze di brevi e lunghe della durata scelta',
+    'aria-label': tr`Tutte le sequenze di brevi e lunghe della durata scelta`,
   });
   const nota = h('p', {class: 'reading-line', role: 'status'});
   const mostra = n => {
@@ -60,8 +61,8 @@ export function esperimento() {
     const R = Math.max(3.6, Math.min(7, 90 / Math.max(ra, rb)));
     const alto = Math.max(44, 16 + Math.max(ra, rb) * R);
     const pezzi = [
-      scritta(4, 8, `ultima breve: ${a}`, {'text-anchor': 'start'}),
-      scritta(134, 8, `ultima lunga: ${b}`, {'text-anchor': 'start'}),
+      scritta(4, 8, tr`ultima breve: ${a}`, {'text-anchor': 'start'}),
+      scritta(134, 8, tr`ultima lunga: ${b}`, {'text-anchor': 'start'}),
     ];
     v.forEach((riga, i) => {
       const sin = i < a;
@@ -87,12 +88,12 @@ export function esperimento() {
     svg.replaceChildren(...pezzi);
     nota.textContent =
       n === 1
-        ? 'Durata 1: un solo modo, una breve.'
+        ? tr`Durata 1: un solo modo, una breve.`
         : n === 2
-          ? 'Durata 2: 2 modi, due brevi oppure una lunga.'
-          : `Durata ${n}: ${v.length} modi. In ${a} l’ultima sillaba è breve, quanti sono i modi di durata ${n - 1}; in ${b} è lunga, quanti sono quelli di durata ${n - 2}.`;
+          ? tr`Durata 2: 2 modi, due brevi oppure una lunga.`
+          : tr`Durata ${n}: ${v.length} modi. In ${a} l’ultima sillaba è breve, quanti sono i modi di durata ${n - 1}; in ${b} è lunga, quanti sono quelli di durata ${n - 2}.`;
   };
-  const N = cursore('Durata', {min: 1, max: 10, v: 6, mostra: String, cambia: x => mostra(x)});
+  const N = cursore(tr`Durata`, {min: 1, max: 10, v: 6, mostra: String, cambia: x => mostra(x)});
   mostra(6);
   return pannello(
     svg,
@@ -102,7 +103,7 @@ export function esperimento() {
       h(
         'p',
         {class: 'note'},
-        'Ogni riga rappresenta una sequenza. Le brevi hanno il colore della materia, le lunghe sono in oro; l’ultimo elemento è evidenziato.',
+        tr`Ogni riga rappresenta una sequenza. Le brevi hanno il colore della materia, le lunghe sono in oro; l’ultimo elemento è evidenziato.`,
       ),
     ],
   );

@@ -1,6 +1,7 @@
 // Pieces that several pages share.
 import {h} from './dom.mjs';
 import {CAMPI} from '../contenuti/corrispondenze.mjs';
+import {tr} from '../nucleo/lingua.mjs';
 
 /** The links to the page before and the page after: each is {href, testo} or nothing. */
 export const voltaPagina = (etichetta, prima, dopo) =>
@@ -20,7 +21,7 @@ export const elencoFonti = fonti =>
 
 /** One button for every field and one for all of them. */
 export const sceltaCampo = (campo, scegli) =>
-  [['', 'Tutte'], ...Object.entries(CAMPI).map(([k, c]) => [k, c.nome])].map(([k, nome]) =>
+  [['', tr`Tutte`], ...Object.entries(CAMPI).map(([k, c]) => [k, c.nome])].map(([k, nome]) =>
     h('button', {type: 'button', class: k || null, 'aria-pressed': k === campo, onclick: () => scegli(k)}, nome),
   );
 
