@@ -7,7 +7,7 @@ import {scorri} from './partitura.mjs';
 import {caricaMovimento} from './movimento.mjs';
 import * as L from './letture.mjs';
 import * as V from './viste.mjs';
-import {ideaDi} from './idee.mjs';
+import {ideeDi} from './idee.mjs';
 import {preferenza, ricorda} from './archivio.mjs';
 const blocco = id => BLOCCHI.find(b => b.id === id);
 export const segno = campo => h('span', {class: 'field ' + campo}, CAMPI[campo][0]);
@@ -53,7 +53,7 @@ export async function lettura(id, {mia, apri, pratica}) {
       ...parti.map(([c, t, p, v, d]) => c === 'matematica' && id === 'surya-a' ? h('section', {class: 'reading ' + c}, segno(c), h('h2', {}, 'La somma che si chiude'), h('p', {class: 'under'}, 'A ogni movimento il baricentro cambia altezza di Δh. S è la somma delle differenze fino a quel punto, in per cento della statura.'), h('div', {class: 'inout'}, V.telescopio(intera, {scala: 4}).host, teorema(id))) : h('section', {class: 'reading ' + c}, segno(c), h('h2', {}, t), h('p', {class: 'under'}, p), c === 'calcolo' ? h('div', {class: 'two'}, v, V.tabella(d)) : h('div', {class: 'inout'}, v), c === 'fisica' && ciclo ? orbitaViva(ciclo) : '', c === 'matematica' && TEOREMI[id] ? h('div', {class: 'inout'}, teorema(id)) : '', c === 'calcolo' ? '' : V.tabella(d))),
       mute.length ? h('section', {class: 'mute'}, h('h2', {}, 'Letture che qui aggiungono poco'), h('ul', {}, mute.map(x => h('li', {}, x[5])))) : '',
       h('nav', {class: 'turn', 'aria-label': 'Altre letture'}, i > 0 ? h('a', {href: '#lettura-' + ids[i - 1]}, '← ' + CORRISPONDENZE[ids[i - 1]][1]) : h('span'), i >= 0 && i < ids.length - 1 ? h('a', {href: '#lettura-' + ids[i + 1]}, CORRISPONDENZE[ids[i + 1]][1] + ' →') : h('span')),
-      ideaDi(id) ? h('p', {class: 'deeper'}, 'L’idea spiegata per tutti: ', h('a', {href: '#idea-' + ideaDi(id).id}, ideaDi(id).t), '.') : '',
+      ideeDi(id).length ? h('p', {class: 'deeper'}, 'Dimostrazioni e algoritmi su questa sequenza: ', ideeDi(id).flatMap((x, i) => [i ? ', ' : '', h('a', {href: '#idea-' + x.id}, x.t)]), '.') : '',
       h('p', {class: 'note'}, h('a', {href: '#lezione-processi'}, 'Definizioni, formule e limiti del metodo'), '.'));
     scrollTo(0, y); requestAnimationFrame(() => requestAnimationFrame(() => main.querySelectorAll('.score').forEach(x => x.dataset.centro && (x.scrollLeft = x.dataset.centro - x.clientWidth / 2))));
   };

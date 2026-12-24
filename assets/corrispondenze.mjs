@@ -3,7 +3,7 @@ export const CAMPI = {
   fisica: ['Fisica', 'Moto', 'Il corpo come sistema meccanico: a ogni figura corrispondono un’altezza del baricentro e un’energia.'],
   chimica: ['Chimica', 'Molecola', 'La sequenza come catena: le āsana uguali si legano fra loro e la catena si ripiega.'],
   matematica: ['Matematica', 'Dimostrazione', 'La sequenza come derivazione: ogni āsana poggia su quelle che la preparano, fino alla tesi.'],
-  calcolo: ['Calcolo', 'Messaggio', 'La sequenza come stringa di simboli: varietà, ripetizione, distanza da altre stringhe.'],
+  calcolo: ['Informatica', 'Messaggio', 'La sequenza come stringa di simboli: varietà, ripetizione, distanza da altre stringhe.'],
 };
 // How far the comparison goes. The judgement is part of the reading and is shown beside its name.
 export const GRADI = {

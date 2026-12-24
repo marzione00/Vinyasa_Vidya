@@ -3,8 +3,11 @@
 import {h, $, s as el, glifo} from './dom.mjs';
 import {BLOCCHI} from './blocchi.mjs';
 import {CAMPI} from './corrispondenze.mjs';
-import {ESPERIMENTI} from './esperimenti.mjs';
-export const IDEE = [
+import {ESPERIMENTI as PRIMI} from './esperimenti.mjs';
+import {ALTRI} from './esperimenti2.mjs';
+import {NUOVE} from './idee2.mjs';
+const ESPERIMENTI = {...PRIMI, ...ALTRI};
+const PRIME = [
   {id: 'asta', campo: 'fisica', tipo: 'Dimostrazione', t: 'Un’asta lunga cade più piano', d: 'Perché una scopa sta in equilibrio sul palmo e una matita no?', intro: [
     'Un’asta appoggiata a un estremo e lasciata quasi verticale comincia a cadere. Chi vuole tenerla in piedi deve accorgersi dell’inclinazione e spostare la mano prima che sia tardi. Conta quindi il tempo della caduta, e questo tempo dipende dalla lunghezza.'],
     v: ['Un’asta uniforme di massa m e lunghezza L è inclinata di un angolo θ rispetto alla verticale. Il peso agisce a metà asta e produce il momento mg(L/2) sin θ. Il momento d’inerzia rispetto all’appoggio è mL²/3.', 'La seconda legge della dinamica dà θ″ = (3g/2L) sin θ. La massa si semplifica: una scopa pesante e una leggera, a parità di lunghezza, cadono insieme.', 'Si misura il tempo con un orologio adattato all’asta, s = t · √(3g/2L). L’equazione diventa θ″ = sin θ, dove L non compare più.', 'Tutte le aste, viste ciascuna con il proprio orologio, compiono dunque lo stesso moto. Il tempo reale è proporzionale a √L: un’asta quattro volte più lunga impiega il doppio.'],
@@ -58,9 +61,12 @@ export const IDEE = [
     seq: 'serie-2', nesso: 'L’ordine che si ottiene è uno dei molti possibili e rispetta soltanto le preparazioni: ignora durata, compensazioni e riposo. Va usato come ossatura, da completare nel compositore.',
     fonti: [['A. B. Kahn, Topological sorting of large networks, Communications of the ACM, 1962', 'https://doi.org/10.1145/368996.369025']]},
 ];
+// Grouped by field; computer science comes last and is the largest group.
+const ORDINE = ['asta', 'ricottura', 'appoggio', 'uranio', 'specchio', 'piega', 'catena', 'codoni', 'scacchiera', 'euclide', 'thue', 'metri', 'cassetti', 'ordine', 'palindromo', 'eulero', 'commesso', 'fermata'];
+export const IDEE = ORDINE.map(id => [...PRIME, ...NUOVE].find(x => x.id === id));
 const idea = id => IDEE.find(x => x.id === id);
 export const eIdea = id => !!idea(id), titoloIdea = id => idea(id).t;
-export const ideaDi = seq => IDEE.find(x => x.seq === seq);
+export const ideeDi = seq => IDEE.filter(x => x.seq === seq);
 /* ---------- a small drawing for each ---------- */
 const L = (d, a = {}) => el('path', {d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...a});
 const SEGNI = {
@@ -71,11 +77,25 @@ const SEGNI = {
   scacchiera: () => [0, 1, 2, 3].flatMap(i => [0, 1, 2, 3].filter(j => !(i + j === 0 || i + j === 6)).map(j => el('rect', {x: 12 + i * 10, y: 6 + j * 10, width: 10, height: 10, fill: 'currentColor', 'fill-opacity': (i + j) % 2 ? .75 : .2}))),
   euclide: () => [L('M6 10H58V42H6ZM38 10V42M38 30H58M50 30V42M50 36H58')],
   cassetti: () => [...[0, 1, 2, 3].map(i => el('circle', {cx: 14 + i * 12, cy: 12, r: 3.6, fill: 'currentColor'})), ...[0, 1, 2].map(i => L(`M${14 + i * 14} 28V42H${26 + i * 14}V28`))],
+  appoggio: () => [L('M6 44H58'), L('M34 44L22 38L32 10L44 16Z'), L('M33 24V44', {'stroke-dasharray': '2 3'}), el('circle', {cx: 33, cy: 24, r: 2.6, fill: 'currentColor'})],
+  uranio: () => [L('M52 8L42 18H50L40 28L30 38H38L28 46'), ...[[52, 8], [28, 46]].map(([cx, cy]) => el('circle', {cx, cy, r: 3.4, fill: 'currentColor'}))],
+  catena: () => [L('M6 8C14 34 30 42 58 43', {'stroke-opacity': .5}), L('M6 44C14 10 24 14 34 28S50 42 58 43', {'stroke-width': 2.4}), L('M6 44C30 42 44 20 58 9', {'stroke-opacity': .5})],
+  codoni: () => [0, 1, 2].flatMap(g => [...[0, 1, 2].map(i => el('circle', {cx: 9 + g * 20 + i * 5.5, cy: 20, r: 2.2, fill: 'currentColor'})), L(`M${7 + g * 20} 28V32H${22 + g * 20}V28`)]),
+  thue: () => [0, 1, 1, 0, 1, 0, 0, 1].map((x, i) => el('rect', {x: 5 + i * 7, y: 16, width: 5.4, height: 18, fill: 'currentColor', 'fill-opacity': x ? .25 : .9})),
+  metri: () => [[1, 1, 2], [1, 2, 1], [2, 1, 1]].flatMap((r, j) => { let x = 12; return r.map(d => { const e = el('rect', {x, y: 9 + j * 12, width: d * 10 - 2, height: 7, fill: 'currentColor', 'fill-opacity': d === 2 ? .9 : .4}); x += d * 10; return e; }); }),
+  palindromo: () => [L('M8 12L20 24M56 12L44 24'), ...[0, 1, 2].map(i => L(`M22 ${42 - i * 8}H42`, {'stroke-width': 4}))],
+  eulero: () => [L('M14 40L32 10L50 40Z'), L('M14 40C24 30 40 30 50 40', {'stroke-opacity': .5}), ...[[14, 40], [32, 10], [50, 40]].map(([cx, cy]) => el('circle', {cx, cy, r: 4.6, fill: 'currentColor'}))],
+  commesso: () => [L('M10 38L18 14L34 22L52 10L56 34L38 42Z'), ...[[10, 38], [18, 14], [34, 22], [52, 10], [56, 34], [38, 42]].map(([cx, cy]) => el('circle', {cx, cy, r: 3, fill: 'currentColor'}))],
+  fermata: () => [L('M4 42L12 20L18 30L26 8L32 26L40 18L46 36L52 32L60 42')],
   ordine: () => [L('M12 12L30 26L12 40M30 26H50'), ...[[12, 12], [12, 40], [30, 26], [52, 26]].map(([cx, cy]) => el('circle', {cx, cy, r: 5, fill: 'currentColor'}))],
 };
 const segnetto = id => el('svg', {viewBox: '0 0 64 50', 'aria-hidden': 'true'}, ...SEGNI[id]());
 const carta = x => h('li', {class: x.campo}, h('span', {class: 'sign'}, segnetto(x.id)), h('div', {}, h('p', {class: 'marks'}, h('span', {class: 'field ' + x.campo}, CAMPI[x.campo][0]), h('span', {class: 'grade'}, x.tipo)), h('h3', {}, h('a', {href: '#idea-' + x.id}, x.t)), h('p', {}, x.d)));
-export function indiceIdee() { $('idee-casa').replaceChildren(...IDEE.filter(x => ['asta', 'specchio', 'euclide', 'ordine'].includes(x.id)).map(carta)); $('elenco-idee').replaceChildren(...IDEE.map(carta)); }
+export function indiceIdee(campo = '') {
+  $('idee-casa').replaceChildren(...IDEE.filter(x => ['asta', 'codoni', 'thue', 'palindromo'].includes(x.id)).map(carta));
+  $('campi-idee').replaceChildren(...[['', 'Tutte'], ...Object.entries(CAMPI).map(([k, v]) => [k, v[0]])].map(([k, t]) => h('button', {type: 'button', class: k || null, 'aria-pressed': k === campo, onclick: () => indiceIdee(k)}, t)));
+  $('elenco-idee').replaceChildren(...IDEE.filter(x => !campo || x.campo === campo).map(carta));
+}
 export function paginaIdea(id, {apri}) {
   const i = IDEE.findIndex(x => x.id === id), x = IDEE[i], b = BLOCCHI.find(z => z.id === x.seq);
   $('idea').replaceChildren(h('p', {class: 'path'}, h('a', {href: '#idee'}, 'Dimostrazioni e algoritmi'), ' / ', CAMPI[x.campo][0]), h('p', {class: 'marks'}, h('span', {class: 'field ' + x.campo}, CAMPI[x.campo][0]), h('span', {class: 'grade'}, x.tipo)), h('h1', {}, x.t), h('p', {class: 'ask'}, x.d),
