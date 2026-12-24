@@ -1,6 +1,6 @@
 // L’ordine più corto.
 import {h, el} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {blocco} from '../../contenuti/blocchi.mjs';
 import {MECC, una} from '../../letture/calcolo.mjs';
 import {tasto, scritta, pannello, figurina} from '../strumenti.mjs';
@@ -177,8 +177,8 @@ export function esperimento() {
       modo === 'base'
         ? `${n} posizioni nell’ordine della sequenza: la lunghezza del percorso è di ${inCifre(l0)} unità del disegno. Gli ordini possibili sono ${ordini}.${n > 12 ? ' Il loro numero eccede le possibilità della tabella esatta; rimane applicabile l’eliminazione degli incroci.' : ''}`
         : modo === 'opt'
-          ? `Eliminati gli incroci, la lunghezza del percorso è ${inCifre(l)}, con una riduzione del ${inCifre((1 - l / l0) * 100)} per cento. Nessuna inversione lo abbrevia ulteriormente, sebbene possa esistere un ordine migliore.`
-          : `La lunghezza minima fra tutti gli ordini è ${inCifre(l)}, inferiore del ${inCifre((1 - l / l0) * 100)} per cento a quella della sequenza. Il risultato è garantito dalla tabella di Held e Karp, con ${inCifre(n * n * 2 ** n)} operazioni in luogo di ${ordini} tentativi.`;
+          ? `Eliminati gli incroci, la lunghezza del percorso è ${inCifre(l)}, con una riduzione ${conArticolo('del', (1 - l / l0) * 100)} per cento. Nessuna inversione lo abbrevia ulteriormente, sebbene possa esistere un ordine migliore.`
+          : `La lunghezza minima fra tutti gli ordini è ${inCifre(l)}, inferiore ${conArticolo('del', (1 - l / l0) * 100)} per cento a quella della sequenza. Il risultato è garantito dalla tabella di Held e Karp, con ${inCifre(n * n * 2 ** n)} operazioni in luogo di ${ordini} tentativi.`;
   };
   const prepara = id => {
     quale = id;

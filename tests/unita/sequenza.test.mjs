@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {leggi} from './preparazione.mjs';
+import {conArticolo} from '../../js/nucleo/testo.mjs';
 import {LIMITI, VERSIONE, pulita, quante, voce, vuota} from '../../js/nucleo/sequenza.mjs';
 import {daLink, inLink, nomeFile} from '../../js/nucleo/scambio.mjs';
 import {comeSequenza, dettaglio, durata, passi, secondi, totale} from '../../js/nucleo/tempi.mjs';
@@ -103,4 +104,18 @@ test('osservazioni sull’equilibrio', () => {
     const q = sequenzaDa(b);
     for (const a of analizza(q).avvisi) assert.ok(a.i <= q.sezioni[a.s].a.length, b.id);
   }
+});
+
+test('le percentuali prendono l’articolo italiano', () => {
+  const casi = [
+    ['il', 45, 0, 'il 45'],
+    ['al', 80, 0, 'all’80'],
+    ['il', 8, 0, 'l’8'],
+    ['del', 11, 0, 'dell’11'],
+    ['al', 1.5, 1, 'all’1,5'],
+    ['del', 0.25, 2, 'dello 0,25'],
+    ['il', 18, 0, 'il 18'],
+    ['al', 100, 0, 'al 100'],
+  ];
+  for (const [articolo, x, d, atteso] of casi) assert.equal(conArticolo(articolo, x, d), atteso);
 });

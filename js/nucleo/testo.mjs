@@ -16,5 +16,16 @@ export const maiuscola = testo => testo[0].toUpperCase() + testo.slice(1);
 export const inCifre = (x, d = 0) =>
   x.toLocaleString('it-IT', {maximumFractionDigits: d, minimumFractionDigits: d}).replace('-', '−');
 
+// A percentage with its article or preposition: «il 45», «l’8», «all’80», «dello 0,5». Italian elides
+// before the numbers read otto, ottanta, undici, uno, and uses «lo» before zero.
+const ELISIONE = {il: 'l’', al: 'all’', del: 'dell’'};
+const ZERO = {il: 'lo', al: 'allo', del: 'dello'};
+export function conArticolo(articolo, x, d = 0) {
+  const cifra = inCifre(x, d);
+  const intero = cifra.split(',')[0];
+  if (/^(1|11|8\d?)$/.test(intero)) return ELISIONE[articolo] + cifra;
+  return `${intero === '0' ? ZERO[articolo] : articolo} ${cifra}`;
+}
+
 // A number with at most d decimals.
 export const arrotonda = (x, d = 0) => x.toLocaleString('it-IT', {maximumFractionDigits: d, minimumFractionDigits: 0});

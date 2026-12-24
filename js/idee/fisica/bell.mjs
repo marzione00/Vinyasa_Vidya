@@ -1,6 +1,6 @@
 // Un gioco che i fotoni vincono.
 import {h, el} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -143,7 +143,7 @@ export function esperimento() {
       scritta(X(0.75) + 4, 42, 'limite delle strategie, 75%', {'text-anchor': 'end'}),
     );
     const v = ok.filter(Boolean).length;
-    nota.textContent = `La strategia vince con ${v} coppie di domande su 4. ${v === 3 ? 'È il massimo possibile.' : 'Modificando una risposta si raggiunge il valore 3.'}${esiti[1] === null ? '' : ` Con i fotoni è stato vinto il ${inCifre(esiti[1] * 100, 1)} per cento delle partite; la previsione è 85,4.`}`;
+    nota.textContent = `La strategia vince con ${v} coppie di domande su 4. ${v === 3 ? 'È il massimo possibile.' : 'Modificando una risposta si raggiunge il valore 3.'}${esiti[1] === null ? '' : ` Con i fotoni è stato vinto ${conArticolo('il', esiti[1] * 100, 1)} per cento delle partite; la previsione è 85,4.`}`;
   };
   mostra();
   return pannello(

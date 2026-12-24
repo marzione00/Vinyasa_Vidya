@@ -1,6 +1,6 @@
 // Una carta posata sul suo territorio.
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -120,7 +120,7 @@ export function esperimento() {
       el('circle', {cx: 130 + z[0], cy: 75 + z[1], r: 3, fill: 'none', stroke: 'var(--bright)', 'stroke-width': 1}),
     );
     nota.textContent = N
-      ? `Dopo ${N} ${N === 1 ? 'applicazione' : 'applicazioni'} la distanza del punto iniziale, in alto a sinistra, dal punto fisso, segnato dal cerchio, si è ridotta al ${inCifre((100 * Math.hypot(p[0] - z[0], p[1] - z[1])) / D, 1)} per cento del valore di partenza.`
+      ? `Dopo ${N} ${N === 1 ? 'applicazione' : 'applicazioni'} la distanza del punto iniziale, in alto a sinistra, dal punto fisso, segnato dal cerchio, si è ridotta ${conArticolo('al', (100 * Math.hypot(p[0] - z[0], p[1] - z[1])) / D, 1)} per cento del valore di partenza.`
       : 'Il territorio, con una casa e una strada. Il cerchio indica il luogo che, una volta distesa la carta, coinciderà con il punto che lo rappresenta.';
   };
   const P = cursore('Ripetizioni', {

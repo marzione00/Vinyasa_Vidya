@@ -1,6 +1,6 @@
 // La strada più rapida.
 import {h, el} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -106,7 +106,7 @@ export function esperimento() {
     nota.textContent =
       pc < 0.005
         ? `È il cammino più rapido. Il rapporto sin i / sin r vale ${inCifre(si / sr, 2)}, quanto il rapporto fra le due velocità.`
-        : `Questo cammino richiede un tempo superiore al minimo del ${inCifre(pc, pc < 1 ? 2 : 1)} per cento. Il rapporto sin i / sin r è ${sr < 1e-6 ? 'infinito' : inCifre(si / sr, 2)}, quello fra le velocità ${inCifre(n, 2)}.`;
+        : `Questo cammino richiede un tempo superiore al minimo ${conArticolo('del', pc, pc < 1 ? 2 : 1)} per cento. Il rapporto sin i / sin r è ${sr < 1e-6 ? 'infinito' : inCifre(si / sr, 2)}, quello fra le velocità ${inCifre(n, 2)}.`;
   };
   const X = cursore('Punto di ingresso', {
     min: 30,

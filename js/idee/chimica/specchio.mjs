@@ -1,7 +1,7 @@
 // La destra non diventa sinistra.
 import {h, el} from '../../interfaccia/dom.mjs';
 import {GLIFI} from '../../nucleo/repertorio.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -133,7 +133,7 @@ export function esperimento() {
     punto.setAttribute('cx', X(a));
     punto.setAttribute('cy', Y(v));
     const m = Math.max(...s.giri);
-    nota.textContent = `Con un angolo di ${a} gradi l’area comune alle due figure è pari al ${inCifre(v * 100)} per cento. Il massimo, su tutti gli angoli, è il ${inCifre(m * 100)} per cento${m > 0.97 ? ': la figura possiede un asse di simmetria e coincide con la propria immagine.' : ': la sovrapposizione completa è impossibile.'}`;
+    nota.textContent = `Con un angolo di ${a} gradi l’area comune alle due figure è pari ${conArticolo('al', v * 100)} per cento. Il massimo, su tutti gli angoli, è ${conArticolo('il', m * 100)} per cento${m > 0.97 ? ': la figura possiede un asse di simmetria e coincide con la propria immagine.' : ': la sovrapposizione completa è impossibile.'}`;
   };
   const ang = cursore('Rotazione', {min: -180, max: 180, passo: 3, v: 0, mostra: a => `${a}°`, cambia: gira});
   const sceglie = h('div', {class: 'chips', role: 'group', 'aria-label': 'Figura'});

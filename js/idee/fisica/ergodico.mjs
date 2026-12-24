@@ -1,6 +1,6 @@
 // Una traiettoria vale per tutte.
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -184,7 +184,7 @@ export function esperimento() {
     a.setAttribute('d', dIn);
     b.setAttribute('d', dOut);
     l.setAttribute('d', linea);
-    nota.textContent = `Dopo ${inCifre(n)} passi il punto ha trascorso in A il ${inCifre((k / n) * 100, 1)} per cento del tempo. L’area di A è il ${inCifre(AREA * 100, 1)} per cento. ${REGOLE[id].dice}`;
+    nota.textContent = `Dopo ${inCifre(n)} passi il punto ha trascorso in A ${conArticolo('il', (k / n) * 100, 1)} per cento del tempo. L’area di A è ${conArticolo('il', AREA * 100, 1)} per cento. ${REGOLE[id].dice}`;
   };
   const corri = () => {
     ferma?.();

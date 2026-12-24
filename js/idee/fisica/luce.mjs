@@ -1,6 +1,6 @@
 // Un orologio fatto di luce.
 import {h, el, quieto} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, tasto, scritta, anima, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -112,7 +112,7 @@ export function esperimento() {
       }),
     );
     nota.textContent = b
-      ? `A una velocità pari al ${inCifre(b * 100)} per cento di quella della luce, fra due colpi dell’orologio in moto quello in quiete ne batte ${inCifre(g, 2)}. A un’ora di viaggio corrispondono, sulla banchina, ${inCifre(Math.floor(g))} ${Math.floor(g) === 1 ? 'ora' : 'ore'} e ${inCifre(Math.floor((g % 1) * 60))} minuti.`
+      ? `A una velocità pari ${conArticolo('al', b * 100)} per cento di quella della luce, fra due colpi dell’orologio in moto quello in quiete ne batte ${inCifre(g, 2)}. A un’ora di viaggio corrispondono, sulla banchina, ${inCifre(Math.floor(g))} ${Math.floor(g) === 1 ? 'ora' : 'ore'} e ${inCifre(Math.floor((g % 1) * 60))} minuti.`
       : 'I due orologi sono in quiete l’uno rispetto all’altro e battono all’unisono.';
   };
   const V = cursore('Velocità, rispetto alla luce', {

@@ -1,6 +1,6 @@
 // La sostanza di passaggio.
 import {h, el} from '../../interfaccia/dom.mjs';
-import {inCifre} from '../../nucleo/testo.mjs';
+import {inCifre, conArticolo} from '../../nucleo/testo.mjs';
 import {cursore, scritta, pannello} from '../strumenti.mjs';
 
 export const testo = [
@@ -89,7 +89,7 @@ export function esperimento() {
       scritta(250, 20, 'C', {fill: 'var(--muted)', 'text-anchor': 'end'}),
       scritta(X(tm), 108, 't*'),
     );
-    nota.textContent = `B raggiunge il massimo dopo ${inCifre(tm, 2)} unità di tempo, quando contiene il ${inCifre(bm * 100)} per cento della sostanza iniziale. In quell’istante la velocità di formazione uguaglia quella di consumo.`;
+    nota.textContent = `B raggiunge il massimo dopo ${inCifre(tm, 2)} unità di tempo, quando contiene ${conArticolo('il', bm * 100)} per cento della sostanza iniziale. In quell’istante la velocità di formazione uguaglia quella di consumo.`;
   };
   const K1 = cursore('Primo stadio, k₁', {
     min: 0.2,
