@@ -1,0 +1,38 @@
+/* Typefaces of the site: Vidya Title, Vidya Sans, Vidya Mono, made from Chakra Petch and IBM Plex by
+   tools/caratteri.py with the letters of transliteration. SIL Open Font License 1.1, texts in caratteri/. */
+@font-face {
+  font-family: 'Vidya Title';
+  font-weight: 600;
+  font-display: swap;
+  src: url(../caratteri/vidya-title-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Vidya Title';
+  font-weight: 700;
+  font-display: swap;
+  src: url(../caratteri/vidya-title-700.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Vidya Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../caratteri/vidya-sans-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Vidya Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url(../caratteri/vidya-sans-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Vidya Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../caratteri/vidya-mono-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Vidya Mono';
+  font-weight: 500;
+  font-display: swap;
+  src: url(../caratteri/vidya-mono-500.woff2) format('woff2');
+}
